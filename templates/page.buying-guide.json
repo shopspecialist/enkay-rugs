@@ -456,10 +456,7 @@
       "type": "contact-form",
       "settings": {
         "section_id": "contact-form",
-        "customer_service_heading": "Additional Design Support",
-        "customer_service_phone": "",
-        "customer_service_email_text": "hello@enkay.com",
-        "customer_service_email_link": ""
+        "customer_service_email_text": "hello@enkay.com"
       }
     }
   },

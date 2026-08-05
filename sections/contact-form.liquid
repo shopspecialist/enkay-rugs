@@ -1,11 +1,146 @@
-<div id="{{ section.settings.section_id | escape }}" class="contact-form-section">
-  <contact-informations
-    heading="{{ section.settings.customer_service_heading | escape }}"
-    phone="{{ section.settings.customer_service_phone | escape }}"
-    email="{{ section.settings.customer_service_email_text | escape }}"
-    link="{{ section.settings.customer_service_email_link | escape }}"
-    ></contact-informations>
-    <div class="contact-form__container">
+<style>
+  .contact-form-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 40px;
+    align-items: start;
+  }
+
+  .contact-form__info {
+    padding-right: 60px;
+    border-right: 1px solid #e8e8e8;
+  }
+
+  .contact-form__info-heading {
+    font-family: "Rajdhani", sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #999;
+    margin-bottom: 32px;
+  }
+
+  .contact-form__info-block {
+    margin-bottom: 32px;
+  }
+
+  .contact-form__info-label {
+    font-family: "Rajdhani", sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #999;
+    margin-bottom: 6px;
+  }
+
+  .contact-form__info-value {
+    font-family: "Rajdhani", sans-serif;
+    font-size: 18px;
+    color: #1a1a1a;
+    line-height: 1.6;
+  }
+
+  .contact-form__info-value a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid #ccc;
+    transition: border-color 0.2s;
+  }
+
+  .contact-form__info-value a:hover {
+    border-color: #1a1a1a;
+  }
+
+  .contact-form__form-wrap {
+    padding-left: 60px;
+  }
+
+  .contact-form__form-heading {
+    font-family: "Rajdhani", sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #999;
+    margin-bottom: 32px;
+  }
+
+  .contact-form__select-wrap { position: relative; }
+  .contact-form__select {
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%23666' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 40px !important;
+  }
+  .contact-form__select option[value=""][disabled] { color: #999; }
+
+  .contact-form__unsubscribe {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e8e8e8;
+    text-align: center;
+    font-family: "Rajdhani", sans-serif;
+    font-size: 15px;
+    color: #999;
+  }
+
+  .contact-form__unsubscribe a {
+    color: #666;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    .contact-form-section {
+      grid-template-columns: 1fr;
+      padding: 40px 24px;
+    }
+    .contact-form__info {
+      padding-right: 0;
+      border-right: none;
+      border-bottom: 1px solid #e8e8e8;
+      padding-bottom: 40px;
+      margin-bottom: 40px;
+    }
+    .contact-form__form-wrap {
+      padding-left: 0;
+    }
+  }
+</style>
+
+<div id="{{ section.settings.section_id | escape }}">
+  <h1 style="font-family: 'Rajdhani', sans-serif; text-align: center; font-size: 36px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 48px; color: #1a1a1a;">Contact Us</h1>
+<div class="contact-form-section">
+
+  <div class="contact-form__info">
+    <p class="contact-form__info-heading">Get In Touch</p>
+
+    <div class="contact-form__info-block">
+      <p class="contact-form__info-label">Hours</p>
+      <p class="contact-form__info-value">{{ section.settings.hours_line_1 }}<br>{{ section.settings.hours_line_2 }}</p>
+    </div>
+
+    <div class="contact-form__info-block">
+      <p class="contact-form__info-label">Call Us</p>
+      <p class="contact-form__info-value">
+        <a href="tel:{{ section.settings.phone_number | remove: '-' | remove: ' ' | remove: '(' | remove: ')' }}">{{ section.settings.phone_number }}</a>
+      </p>
+    </div>
+
+    <div class="contact-form__info-block">
+      <p class="contact-form__info-label">Email Us</p>
+      <p class="contact-form__info-value">
+        <a href="mailto:{{ section.settings.customer_service_email_text | escape }}">{{ section.settings.customer_service_email_text | escape }}</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="contact-form__form-wrap">
+    <p class="contact-form__form-heading">Send Us a Message</p>
     {%- form 'contact' -%}
       {%- if form.posted_successfully? -%}
         <p class="form-success">{{ 'contact.form.post_success' | t }}</p>
@@ -45,9 +180,25 @@
           value="{% if form[phone] %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
           pattern="[0-9\-]*">
       </div>
+      <div class="text-input contact-form__input contact-form__select-wrap">
+        <label class="u-sr-only" for="ContactFormReason">Reason for contacting</label>
+        <select
+          class="text-input__input contact-form__select"
+          name="contact[Reason for Contact]"
+          id="ContactFormReason"
+          required>
+          <option value="" disabled selected>Reason for contacting</option>
+          <option value="General Inquiry">General Inquiry</option>
+          <option value="Order Status">Order Status</option>
+          <option value="Start a Return">Start a Return</option>
+          <option value="Product Question">Product Question</option>
+          <option value="Custom Rug Inquiry">Custom Rug Inquiry</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
       <div class="text-input contact-form__input">
         <label class="u-sr-only" for="ContactFormMessage">{{ 'contact.form.message' | t }}</label>
-        <textarea rows="10"
+        <textarea rows="6"
           name="contact[body]"
           id="ContactFormMessage"
           class="text-input__input"
@@ -59,7 +210,12 @@
       </div>
       <base-button class="button--full-width" type="submit">{{ 'contact.form.send' | t }}</base-button>
     {%- endform -%}
+    <p class="contact-form__unsubscribe">
+      Looking to unsubscribe from emails? <a href="http://manage.kmail-lists.com/subscriptions/unsubscribe?cy=WcFeTD" target="_blank" rel="noopener">Click here</a>.
+    </p>
   </div>
+
+</div>
 </div>
 
 {% schema %}
@@ -71,33 +227,31 @@
       "id": "section_id",
       "label": "Section ID",
       "default": "contact-form",
-      "info": "Set a custom section ID for anchor links. Example: 'contact-form'"
+      "info": "Set a custom section ID for anchor links."
     },
     {
       "type": "text",
-      "id": "customer_service_heading",
-      "label": "Customer Service Heading",
-      "default": "Customer Service",
-      "info": "Default is 'Customer Service'"
+      "id": "hours_line_1",
+      "label": "Hours Line 1",
+      "default": "Monday – Friday"
     },
     {
       "type": "text",
-      "id": "customer_service_phone",
-      "label": "Customer Service Number",
-      "default": "+1 (646) 558-9846",
-      "info": "Default is '+1 (646) 558-9846'"
+      "id": "hours_line_2",
+      "label": "Hours Line 2",
+      "default": "9am – 5pm EST"
+    },
+    {
+      "type": "text",
+      "id": "phone_number",
+      "label": "Phone Number",
+      "default": "888-77-ENKAY"
     },
     {
       "type": "text",
       "id": "customer_service_email_text",
-      "label": "Customer Service Email",
-      "default": "hi@enkay.com",
-      "info": "Default is 'hi@enkay.com'"
-    },
-    {
-      "type": "url",
-      "id": "customer_service_email_link",
-      "label": "Customer Service Email Link"
+      "label": "Email Address",
+      "default": "hello@enkay.com"
     }
   ],
   "presets": [

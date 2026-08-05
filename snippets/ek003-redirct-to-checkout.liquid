@@ -230,18 +230,6 @@
                         return $res.json();
                     }).then(($data)=>{
                         window.sessionStorage.setItem($t.sessionTag, JSON.stringify($data));
-
-                        // Add the 50% tariff fee to the cart
-                        const total = $data.total_price;
-                        const tariffFee = total * 0.50;
-                        // Add a custom line item for the tariff
-                        $data.items.push({
-                            title: "Tariff Fee",
-                            price: tariffFee,
-                            quantity: 1
-                        });
-
-                        // Save the updated cart with the tariff fee
                         $callBack($data);
                     });
                 }

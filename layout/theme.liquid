@@ -3,7 +3,7 @@
   <head>
 	{% render 'pandectes-rules' %}
 	
-	
+	{% render 'tie-loader' %}
 	
 	
 	
@@ -11,22 +11,28 @@
     {%- include 'template-head' -%}
     {{ content_for_header }}
     <meta name="theme" content="KwWbWLdcwmUmlO7XMNOrQWLWTIwFDFRuQXj-hrIZXbo" />
-
+{% comment %}
     <!-- begin Convert Experiences code-->
       <script type="text/javascript" src="//cdn-4.convertexperiments.com/js/10041221-10049481.js"></script>
       <script>window.croCurrency = '{{ cart.currency.symbol | default: '$' }}';</script>
+{% endcomment %}
+ <script>window.croCurrency = '{{ cart.currency.symbol | default: '$' }}';</script>
     <!-- end Convert Experiences code -->
  <!-- Lead Widget/audienceOS Pixel Tag --><script>!function(t,e,r,a,n,s){t.ClAnalyticsObject=a,t[a]=t[a]||[],t[a].endpoint="https://wioaavu.enkay.com/cl4629ditj9y2u/js",t[a].methods=["trackSubmit","trackClick","pageview","identify","track","trackConsent"],t[a].factory=function(e){return function(){var r=Array.prototype.slice.call(arguments);return r.unshift(e),t[a].push(r),t[a]}};for(var i=0;i<t[a].methods.length;i++){var o=t[a].methods[i];t[a][o]=t[a].factory(o)};n=e.createElement(r),s=e.getElementsByTagName(r)[0],n.async=1,n.crossOrigin="anonymous",n.onerror=function(){var d=e.createElement(r);d.async=1,d.crossOrigin="anonymous",d.type="text/javascript",t[a].endpoint="https://cdn.js.1p-data.com/cl4629ditj9y2u.js", d.src=t[a].endpoint,s.parentNode.insertBefore(d,s)},n.src=t[a].endpoint,s.parentNode.insertBefore(n,s)}(window,document,"script","_cl"),_cl.SNIPPET_VERSION="2.0.0"</script><!-- End of Lead Widget/audienceOS Tag --> 
 <!--START Digioh Fast Activation Javascript-->
 <script async type='text/javascript' src='https://www.lightboxcdn.com/vendor/f1bc69f2-7604-49bd-a3df-5fc5ffb0aafb/lightbox_inline.js'></script>
 <!--END Digioh Fast Activation Javascript-->  
+{% comment %}
     <script src="{{ 'custom_convert.js' | asset_url }}" defer="defer"></script>
+{% endcomment %}
 
 
 
   </head>
 
-  <body class="template-{{ template.name | handle }} {% if template.suffix %}template-{{ template.name | handle }}-{{ template.suffix }}{% endif %} layout--default{% if settings.ss_enable and collection.handle and collection.handle == settings.ss_collection_handle %} ss-shop{% endif %}">
+  <body class="template-{{ template.name | handle }} {% if template.suffix %}template-{{ template.name | handle }}-{{ template.suffix }}{% endif %} layout--default{% if settings.ss_enable and collection.handle and collection.handle == settings.ss_collection_handle %} ss-shop{% endif %}"
+    data-cro-implementation-ek024="v1"
+  >
     {% render 'icon-store' %}
 
     <!-- Google Tag Manager (noscript) -->
@@ -92,8 +98,53 @@
           customer-email="{{ customer.email }}"
         {% endif %}
         permanent-domain="{{ shop.permanent_domain }}"
+        props-list="{{ settings.ek018-prop-values | strip | default: "" }}"
       >
       </sidecart>
+      <style>
+        .ek018-cart-drawer-props-block{
+            width: 100%;
+            height: auto;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .ek018-cart-drawer-props-list{
+            width: 100%;
+            height: auto;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            list-style: none;
+        }
+        .ek018-cart-drawer-props-list-item{
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+        .ek018-cart-drawer-props-list-item:before{
+            width: 5px;
+            height: 10px;
+            margin: 0;
+            padding: 0;
+            border-bottom: solid 2px #B8BD9E;
+            border-right: solid 2px #B8BD9E;
+            display: flex;
+            content: '';
+            transform: rotate(45deg);
+        }
+        .sidecart__footer--empty .ek018-cart-drawer-props-block{
+            display: none;
+        }
+      </style>
 
       {% if template.name == 'collection' %}
         <collection-compare-logic
@@ -134,8 +185,16 @@
       },2000)
       
     </script>
+    
 
+      {%- liquid 
+          if template contains 'product'
+              sections 'product-special-section'
+          endif 
+      -%}
+      {%- sections 'footer-group' -%}
 
+    {%- render 'ek024-search-cleanup' -%}
 
   </body>
 </html>

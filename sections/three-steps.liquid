@@ -1,0 +1,384 @@
+<style>
+  .ts-section-{{ section.id }} {
+    background-color: {{ section.settings.background_color }};
+    padding: {{ section.settings.padding_top }}px 40px {{ section.settings.padding_bottom }}px;
+    box-sizing: border-box;
+  }
+
+  /* ── Desktop: 4-column grid ──────────────────────────────── */
+  .ts-grid-{{ section.id }} {
+    display: grid;
+    grid-template-columns: 1fr repeat({{ section.blocks.size }}, 1fr);
+    gap: 0;
+    max-width: {{ section.settings.max_width }}px;
+    margin: 0 auto;
+  }
+  .ts-intro-{{ section.id }} {
+    padding-right: 40px;
+    border-right: 1px solid rgba(255,255,255,0.2);
+  }
+  .ts-eyebrow-{{ section.id }} {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: {{ section.settings.eyebrow_color }};
+    margin: 0 0 16px;
+    font-style: normal;
+  }
+  .ts-heading-{{ section.id }} {
+    font-size: clamp(28px, 3vw, 46px);
+    font-weight: 400;
+    line-height: 1.15;
+    color: {{ section.settings.heading_color }};
+    margin: 0;
+  }
+  .ts-step-{{ section.id }} {
+    padding: 0 32px;
+    border-right: 1px solid rgba(255,255,255,0.2);
+  }
+  .ts-step-{{ section.id }}:last-child {
+    border-right: none;
+  }
+  .ts-num-{{ section.id }} {
+    font-size: clamp(36px, 3.5vw, 56px);
+    font-weight: 300;
+    color: {{ section.settings.number_color }};
+    margin: 0 0 12px;
+    line-height: 1;
+  }
+  .ts-step-title-{{ section.id }} {
+    font-size: clamp(16px, 1.4vw, 22px);
+    font-weight: 500;
+    color: {{ section.settings.step_title_color }};
+    margin: 0 0 12px;
+    line-height: 1.3;
+  }
+  .ts-step-body-{{ section.id }} {
+    font-size: 13px;
+    line-height: 1.7;
+    color: {{ section.settings.step_body_color }};
+    margin: 0;
+  }
+  .ts-step-body-{{ section.id }} p { margin: 0 0 6px; }
+  .ts-step-body-{{ section.id }} p:last-child { margin: 0; }
+
+  /* Mobile accordion — hidden on desktop */
+  .ts-mobile-{{ section.id }} { display: none; }
+
+  @media (max-width: 767px) {
+    .ts-section-{{ section.id }} {
+      padding: {{ section.settings.padding_top | times: 0.75 | round }}px 24px {{ section.settings.padding_bottom | times: 0.75 | round }}px;
+    }
+    .ts-grid-{{ section.id }}  { display: none; }
+    .ts-mobile-{{ section.id }} { display: block; }
+
+    .ts-mobile-eyebrow-{{ section.id }} {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: {{ section.settings.eyebrow_color }};
+      margin: 0 0 12px;
+      text-align: {{ section.settings.mobile_text_align }};
+    }
+    .ts-mobile-heading-{{ section.id }} {
+      font-size: clamp(26px, 7vw, 36px);
+      font-weight: 400;
+        line-height: 1.2;
+      color: {{ section.settings.heading_color }};
+      margin: 0 0 28px;
+      text-align: {{ section.settings.mobile_text_align }};
+    }
+
+    /* Accordion items */
+    .ts-accordion-item-{{ section.id }} {
+      border-top: 1px solid rgba(255,255,255,0.2);
+    }
+    .ts-accordion-item-{{ section.id }}:last-child {
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+    .ts-accordion-trigger-{{ section.id }} {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 18px 0;
+      text-align: left;
+    }
+    .ts-accordion-num-{{ section.id }} {
+      font-size: 22px;
+      font-weight: 300;
+        color: {{ section.settings.number_color }};
+      flex-shrink: 0;
+      min-width: 36px;
+    }
+    .ts-accordion-label-{{ section.id }} {
+      flex: 1;
+      font-size: 15px;
+      font-weight: 500;
+      color: {{ section.settings.step_title_color }};
+    }
+    .ts-accordion-chevron-{{ section.id }} {
+      flex-shrink: 0;
+      color: {{ section.settings.step_title_color }};
+      transition: transform 0.25s;
+    }
+    .ts-accordion-item-{{ section.id }}.is-open .ts-accordion-chevron-{{ section.id }} {
+      transform: rotate(180deg);
+    }
+    .ts-accordion-body-{{ section.id }} {
+      display: none;
+      padding: 0 0 18px 52px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: {{ section.settings.step_body_color }};
+    }
+    .ts-accordion-body-{{ section.id }} p { margin: 0 0 6px; }
+    .ts-accordion-body-{{ section.id }} p:last-child { margin: 0; }
+    .ts-accordion-item-{{ section.id }}.is-open .ts-accordion-body-{{ section.id }} {
+      display: block;
+    }
+  }
+</style>
+
+<div class="ts-section-{{ section.id }}" {% render "section-id" %}>
+
+  {%- comment -%} ── Desktop grid ── {%- endcomment -%}
+  <div class="ts-grid-{{ section.id }}">
+    <div class="ts-intro-{{ section.id }}">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="ts-eyebrow-{{ section.id }}">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="ts-heading-{{ section.id }}">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+    </div>
+
+    {%- for block in section.blocks -%}
+      <div class="ts-step-{{ section.id }}" {{ block.shopify_attributes }}>
+        {%- if block.settings.number != blank -%}
+          <p class="ts-num-{{ section.id }}">{{ block.settings.number }}</p>
+        {%- endif -%}
+        {%- if block.settings.title != blank -%}
+          <h3 class="ts-step-title-{{ section.id }}">{{ block.settings.title }}</h3>
+        {%- endif -%}
+        {%- if block.settings.body != blank -%}
+          <div class="ts-step-body-{{ section.id }}">{{ block.settings.body }}</div>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+
+  {%- comment -%} ── Mobile accordion ── {%- endcomment -%}
+  <div class="ts-mobile-{{ section.id }}">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="ts-mobile-eyebrow-{{ section.id }}">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <h2 class="ts-mobile-heading-{{ section.id }}">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    {%- for block in section.blocks -%}
+      <div class="ts-accordion-item-{{ section.id }}" data-ts-item="{{ section.id }}" {{ block.shopify_attributes }}>
+        <button class="ts-accordion-trigger-{{ section.id }}" aria-expanded="false">
+          {%- if block.settings.number != blank -%}
+            <span class="ts-accordion-num-{{ section.id }}">{{ block.settings.number }}</span>
+          {%- endif -%}
+          <span class="ts-accordion-label-{{ section.id }}">{{ block.settings.title }}</span>
+          <svg class="ts-accordion-chevron-{{ section.id }}" width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M4 7l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        {%- if block.settings.body != blank -%}
+          <div class="ts-accordion-body-{{ section.id }}">{{ block.settings.body }}</div>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+
+</div>
+
+<script>
+(function() {
+  var sectionId = '{{ section.id }}';
+
+  function init() {
+    var triggers = document.querySelectorAll(
+      '.ts-section-' + sectionId + ' .ts-accordion-trigger-' + sectionId
+    );
+    triggers.forEach(function(btn) {
+      if (btn._tsInit) return;
+      btn._tsInit = true;
+      btn.addEventListener('click', function() {
+        var item = btn.closest('[data-ts-item="' + sectionId + '"]');
+        var isOpen = item.classList.contains('is-open');
+        /* Close all */
+        document.querySelectorAll('[data-ts-item="' + sectionId + '"]').forEach(function(i) {
+          i.classList.remove('is-open');
+          i.querySelector('.ts-accordion-trigger-' + sectionId).setAttribute('aria-expanded', 'false');
+        });
+        /* Open clicked (unless it was already open) */
+        if (!isOpen) {
+          item.classList.add('is-open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+  document.addEventListener('shopify:section:load', function(e) {
+    if (e.detail && e.detail.sectionId === sectionId) init();
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Three Steps",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "How it works"
+    },
+    {
+      "type": "select",
+      "id": "mobile_text_align",
+      "label": "Mobile heading alignment",
+      "options": [
+        { "value": "left",   "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right",  "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Three steps to your perfect rug"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#3d4a38"
+    },
+    {
+      "type": "color",
+      "id": "eyebrow_color",
+      "label": "Eyebrow color",
+      "default": "#a8b8a0"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#fefef8"
+    },
+    {
+      "type": "color",
+      "id": "number_color",
+      "label": "Number color",
+      "default": "#a8b8a0"
+    },
+    {
+      "type": "color",
+      "id": "step_title_color",
+      "label": "Step title color",
+      "default": "#fefef8"
+    },
+    {
+      "type": "color",
+      "id": "step_body_color",
+      "label": "Step body color",
+      "default": "#c8d4c0"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Max width",
+      "min": 800, "max": 1600, "step": 40, "default": 1200,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0, "max": 120, "step": 4, "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0, "max": 120, "step": 4, "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "text",
+      "id": "section_id",
+      "label": "Section ID",
+      "info": "For anchor links. Lowercase, dashes only."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Number",
+          "default": "01"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "Body text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Three Steps",
+      "settings": {
+        "eyebrow": "How it works",
+        "heading": "Three steps to your perfect rug"
+      },
+      "blocks": [
+        { "type": "step", "settings": { "number": "01", "title": "Discover Your Style", "body": "<p>Explore artisan-crafted rugs and select samples from the designs that speak to your space.</p>" } },
+        { "type": "step", "settings": { "number": "02", "title": "Experience the Texture", "body": "<p>Compare materials, tones, and finishes in your home to find the right fit.</p>" } },
+        { "type": "step", "settings": { "number": "03", "title": "Size With Confidence", "body": "<p>Choose the ideal dimensions for your room, then place your order.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

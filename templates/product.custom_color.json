@@ -12,10 +12,17 @@
     "header": {
       "type": "product-header",
       "settings": {
-        "ek003-redirect-to-checkout": true,
+        "ek003-redirect-to-checkout": false,
+        "ek013-show-simple-popup": true,
         "ek002-affirm-desktop": false,
         "ek002-affirm-mobile": true,
-        "ek002-affirm-css-selector": ".product-form .product-price .affirm-as-low-as"
+        "ek002-affirm-css-selector": ".product-form .product-price .affirm-as-low-as",
+        "ek022-show-urgency-prop-desktop": true,
+        "ek022-show-urgency-prop-mobile": true,
+        "ek022-show-urgency-prop-label": "Limited Inventory - Act Fast!",
+        "ek022-show-urgency-prop-image": "shopify://shop_images/clock-54x54_2.png",
+        "ek022-show-urgency-prop-image-width": 25,
+        "ek022-show-urgency-prop-image-height": 25
       }
     },
     "specifications": {

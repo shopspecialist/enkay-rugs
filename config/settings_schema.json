@@ -388,6 +388,58 @@
         "id": "upsell_cart_product_03",
         "label": "Upsell Product 03",
         "info": "Third Product to display in the sidecart upsell section"
+      },
+      {
+        "type": "header",
+        "content": "Sidecart Property Values"
+      },
+      {
+        "type": "textarea",
+        "id": "ek018-prop-values",
+        "label": "Property Values List",
+        "default":"Timeless Designs,Quiet Luxury",
+        "info": "Comma separated list. Example: Timeless Designs,Quiet Luxury"
+      },
+      {
+        "type": "header",
+        "content": "Simple Popup Free Shipping Message"
+      },
+      {
+        "type": "textarea",
+        "id":"ek021_free_ship_on_rugs_msg",
+        "label": "Product Added To Cart Simple Popup Free Shipping Message On Rugs",
+        "default":"You get FREE shipping!",
+        "info": "Example: You get FREE shipping!"
+      },
+      {
+        "type":"header",
+        "content":"Simple Popup Urgency Prop"
+      },
+      {
+        "type":"checkbox",
+        "id":"ek023-show-urgency-prop-desktop",
+        "label":"Display on desktop",
+        "default":false
+      },
+      {
+        "type":"checkbox",
+        "id":"ek023-show-urgency-prop-mobile",
+        "label":"Display on mobile",
+        "default":false
+      },
+      {
+        "type":"text",
+        "id":"ek023-show-urgency-prop-label",
+        "label":"Content",
+        "default":"Low Stock",
+        "info":"Low Stock"
+      },
+      {
+        "type": "color",
+        "id":"ek023-show-urgency-prop-font-color",
+        "label": "Font Color",
+        "default":"#ba8e23",
+        "info": "#ba8e23"
       }
     ]
   },

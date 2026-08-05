@@ -126,10 +126,7 @@
     "contact-form": {
       "type": "contact-form",
       "settings": {
-        "customer_service_heading": "Request a Custom Quote",
-        "customer_service_phone": "",
-        "customer_service_email_text": "hello@enkay.com",
-        "customer_service_email_link": ""
+        "customer_service_email_text": "hello@enkay.com"
       }
     },
     "da6347ed-7955-4cbd-8e46-8ff044eb6b91": {

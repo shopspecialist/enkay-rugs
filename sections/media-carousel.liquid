@@ -1,0 +1,434 @@
+{%- capture slider_options -%}
+{
+  "preloadImages": false,
+  "watchSlidesVisibility": true,
+  "centeredSlides": false,
+  "slidesPerView": {{ section.settings.slides_desktop }},
+  "spaceBetween": {{ section.settings.gap }},
+  "loop": false,
+  "pagination": false,
+  "breakpoints": {
+    "1024": {
+      "slidesPerView": {{ section.settings.slides_desktop }},
+      "spaceBetween": {{ section.settings.gap }}
+    },
+    "640": {
+      "slidesPerView": {{ section.settings.slides_tablet }},
+      "spaceBetween": {{ section.settings.gap }}
+    },
+    "0": {
+      "slidesPerView": {{ section.settings.slides_mobile }},
+      "spaceBetween": {{ section.settings.gap }}
+    }
+  }
+}
+{%- endcapture -%}
+
+<style>
+  .mc-section {
+    background-color: {{ section.settings.background_color }};
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+  }
+  .mc-header {
+    text-align: center;
+    margin: 0 0 32px;
+    padding: 0 20px;
+  }
+  .mc-header__title {
+    font-size: clamp(28px, 3.5vw, 52px);
+    font-weight: 400;
+    color: {{ section.settings.heading_color }};
+    margin: 0 0 10px;
+    line-height: 1.1;
+  }
+  .mc-header__body {
+    font-size: 14px;
+    color: {{ section.settings.body_color }};
+    margin: 0;
+    line-height: 1.5;
+  }
+  .mc-carousel-wrap {
+    padding: 0 {{ section.settings.side_padding }}px;
+    box-sizing: border-box;
+  }
+  /* Hide pagination counter, keep arrows — push both to the right */
+  .mc-carousel-wrap .carousel__navigation {
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 0 0;
+  }
+  .mc-carousel-wrap .carousel__pagination { display: none; }
+  .mc-slide {
+    position: relative;
+    border-radius: {{ section.settings.card_radius }}px;
+    overflow: hidden;
+    aspect-ratio: {{ section.settings.card_aspect }};
+    background: #111;
+    display: block;
+  }
+  .mc-slide__media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .mc-slide__gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.1) 50%, transparent 70%);
+    pointer-events: none;
+  }
+  .mc-slide__text {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 20px 18px;
+    color: #fff;
+  }
+  .mc-slide__title {
+    font-size: clamp(14px, 1.4vw, 20px);
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 4px;
+  }
+  .mc-slide__subtitle {
+    font-size: clamp(11px, 1vw, 14px);
+    opacity: 0.85;
+    margin: 0;
+  }
+  /* Video controls */
+  .mc-slide__controls {
+    position: absolute;
+    top: 14px; left: 14px;
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+  }
+  .mc-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.92);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: background 0.15s;
+    flex-shrink: 0;
+  }
+  .mc-btn:hover { background: #fff; }
+  .mc-btn svg { width: 16px; height: 16px; display: block; }
+</style>
+
+<div class="mc-section" {% render "section-id" %} data-section-id="{{ section.id }}">
+
+  {%- if section.settings.heading != blank or section.settings.body_text != blank -%}
+    <div class="mc-header">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="mc-header__title">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.body_text != blank -%}
+        <p class="mc-header__body">{{ section.settings.body_text }}</p>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <div class="mc-carousel-wrap">
+    <carousel name="mc-carousel-{{ section.id }}" :options="{{ slider_options | escape }}">
+      {%- for block in section.blocks -%}
+        {%- assign is_video = false -%}
+        {%- if block.settings.video_url != blank -%}{%- assign is_video = true -%}{%- endif -%}
+
+        <swiper-slide key="mc-slide-{{ section.id }}-{{ forloop.index }}" {{ block.shopify_attributes }}>
+          {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}" class="mc-slide">{%- else -%}<div class="mc-slide">{%- endif -%}
+
+            {%- if is_video -%}
+              <video
+                class="mc-slide__media"
+                src="{{ block.settings.video_url }}"
+                loop muted playsinline preload="metadata"
+                id="mc-video-{{ section.id }}-{{ forloop.index }}"
+              ></video>
+            {%- elsif block.settings.image != blank -%}
+              <img
+                class="mc-slide__media"
+                src="{{ block.settings.image | image_url: width: 900 }}"
+                alt="{{ block.settings.image_alt | default: block.settings.title | escape }}"
+                width="{{ block.settings.image.width }}"
+                height="{{ block.settings.image.height }}"
+                loading="lazy"
+              >
+            {%- else -%}
+              <div class="mc-slide__media" style="background:#ddd;"></div>
+            {%- endif -%}
+
+            <div class="mc-slide__gradient"></div>
+
+            {%- if is_video -%}
+              <div class="mc-slide__controls">
+                <button class="mc-btn" aria-label="Play/Pause"
+                  data-mc-play="{{ section.id }}-{{ forloop.index }}">
+                  <svg viewBox="0 0 16 16" fill="none" class="mc-icon-play">
+                    <path d="M3 2.5L13 8L3 13.5V2.5Z" fill="#222"/>
+                  </svg>
+                  <svg viewBox="0 0 16 16" fill="none" class="mc-icon-pause" style="display:none">
+                    <rect x="3" y="2" width="4" height="12" rx="1" fill="#222"/>
+                    <rect x="9" y="2" width="4" height="12" rx="1" fill="#222"/>
+                  </svg>
+                </button>
+                <button class="mc-btn" aria-label="Mute/Unmute"
+                  data-mc-mute="{{ section.id }}-{{ forloop.index }}">
+                  <svg viewBox="0 0 16 16" fill="none" class="mc-icon-sound">
+                    <path d="M2 5.5H4.5L8 2.5V13.5L4.5 10.5H2V5.5Z" fill="#222"/>
+                    <path d="M10.5 5C11.5 6 11.5 10 10.5 11" stroke="#222" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M12 3.5C14 5.5 14 10.5 12 12.5" stroke="#222" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                  <svg viewBox="0 0 16 16" fill="none" class="mc-icon-muted" style="display:none">
+                    <path d="M2 5.5H4.5L8 2.5V13.5L4.5 10.5H2V5.5Z" fill="#222"/>
+                    <line x1="10" y1="5" x2="14" y2="11" stroke="#222" stroke-width="1.5" stroke-linecap="round"/>
+                    <line x1="14" y1="5" x2="10" y2="11" stroke="#222" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                </button>
+              </div>
+            {%- endif -%}
+
+            {%- if block.settings.title != blank or block.settings.subtitle != blank -%}
+              <div class="mc-slide__text">
+                {%- if block.settings.title != blank -%}
+                  <p class="mc-slide__title">{{ block.settings.title }}</p>
+                {%- endif -%}
+                {%- if block.settings.subtitle != blank -%}
+                  <p class="mc-slide__subtitle">{{ block.settings.subtitle }}</p>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+
+          {%- if block.settings.link != blank -%}</a>{%- else -%}</div>{%- endif -%}
+        </swiper-slide>
+      {%- endfor -%}
+    </carousel>
+  </div>
+
+</div>
+
+<script>
+(function() {
+  /* Video controls — wired after DOM ready */
+  function initVideos() {
+    document.querySelectorAll('[data-mc-play]').forEach(function(btn) {
+      var key   = btn.getAttribute('data-mc-play');
+      var video = document.getElementById('mc-video-' + key);
+      if (!video || btn._mcInit) return;
+      btn._mcInit = true;
+      var muteBtn = document.querySelector('[data-mc-mute="' + key + '"]');
+
+      function syncPlay() {
+        var ip = btn.querySelector('.mc-icon-play');
+        var iu = btn.querySelector('.mc-icon-pause');
+        if (ip) ip.style.display = video.paused ? '' : 'none';
+        if (iu) iu.style.display = video.paused ? 'none' : '';
+      }
+      function syncMute() {
+        if (!muteBtn) return;
+        var is = muteBtn.querySelector('.mc-icon-sound');
+        var im = muteBtn.querySelector('.mc-icon-muted');
+        if (is) is.style.display = video.muted ? 'none' : '';
+        if (im) im.style.display = video.muted ? '' : 'none';
+      }
+
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        var p = video.paused ? video.play() : (video.pause(), null);
+        if (p && p.catch) p.catch(function(){});
+      });
+      if (muteBtn) {
+        muteBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          video.muted = !video.muted;
+          syncMute();
+        });
+      }
+      video.addEventListener('play',  syncPlay);
+      video.addEventListener('pause', syncPlay);
+      syncPlay(); syncMute();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initVideos);
+  } else {
+    setTimeout(initVideos, 300);
+  }
+  document.addEventListener('shopify:section:load', initVideos);
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Media Carousel",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section header"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#222222"
+    },
+    {
+      "type": "text",
+      "id": "body_text",
+      "label": "Body text"
+    },
+    {
+      "type": "color",
+      "id": "body_color",
+      "label": "Body text color",
+      "default": "#555555"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0, "max": 120, "step": 4, "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0, "max": 120, "step": 4, "default": 60
+    },
+    {
+      "type": "range",
+      "id": "side_padding",
+      "label": "Side padding",
+      "min": 0, "max": 80, "step": 4, "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "Gap between cards",
+      "min": 4, "max": 40, "step": 2, "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card corner radius",
+      "min": 0, "max": 24, "step": 2, "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "text",
+      "id": "card_aspect",
+      "label": "Card aspect ratio",
+      "default": "3/4",
+      "info": "e.g. 3/4, 9/16, 4/5, 1/1"
+    },
+    {
+      "type": "header",
+      "content": "Cards per row"
+    },
+    {
+      "type": "range",
+      "id": "slides_desktop",
+      "label": "Desktop",
+      "min": 1, "max": 6, "step": 1, "default": 4
+    },
+    {
+      "type": "range",
+      "id": "slides_tablet",
+      "label": "Tablet",
+      "min": 1, "max": 4, "step": 1, "default": 2
+    },
+    {
+      "type": "range",
+      "id": "slides_mobile",
+      "label": "Mobile",
+      "min": 1, "max": 3, "step": 1, "default": 1
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Media — image OR video"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Image alt text"
+        },
+        {
+          "type": "text",
+          "id": "video_url",
+          "label": "Video URL (.mp4)",
+          "info": "Upload via Settings → Files, paste the URL here. Video overrides image if both are set."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link URL"
+        },
+        {
+          "type": "header",
+          "content": "Text overlay"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Media Carousel",
+      "settings": {
+        "heading": "Enkay in Home",
+        "body_text": "Explore real spaces layered with Enkay"
+      },
+      "blocks": [
+        { "type": "slide" },
+        { "type": "slide" },
+        { "type": "slide" },
+        { "type": "slide" }
+      ]
+    }
+  ]
+}
+{% endschema %}

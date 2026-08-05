@@ -1,0 +1,382 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "swatch-hero": {
+      "type": "hero",
+      "blocks": {
+        "swatch-hero-slide": {
+          "type": "hero_slide",
+          "settings": {
+            "mobile_background_image": "shopify://shop_images/Mobile_Hero_Swatches_v4.jpg",
+            "background_image": "shopify://shop_images/Desktop_Hero_Swatches_v4.jpg",
+            "video_url_text": "",
+            "background_image_alt": "Feel it before you live with it",
+            "title": "Feel it before you live with it.",
+            "title_color": "#222222",
+            "body_text": "<p>An 18”×18” handcrafted swatch of your dream rug, delivered to your door for $25.</p><p>Love it, and we’ll credit up to $100 toward your full-size rug purchase.</p>",
+            "body_text_color": "#222222",
+            "body_content_overlay_color": "#fefef8",
+            "body_content_opacity": 0,
+            "cta_label": "EXPLORE BEST SELLING RUGS",
+            "cta_link": "shopify://collections/best-sellers",
+            "text_position_vertical": "center",
+            "text_vertical_offset": 0,
+            "text_position_horizontal": "center",
+            "text_align": "center",
+            "content_width": "30%",
+            "content_top_mobile": "",
+            "content_below": false,
+            "overlay_color": "#000000",
+            "overlay_opacity": 0,
+            "mobile_text_position_vertical": "center",
+            "mobile_text_position_horizontal": "center",
+            "mobile_overlay_color": "#ffffff",
+            "mobile_overlay_opacity": 0,
+            "mobile_hide_content_bg": true
+          }
+        }
+      },
+      "block_order": [
+        "swatch-hero-slide"
+      ],
+      "settings": {
+        "margin": 0,
+        "padding": 0,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "three_steps_bEUDVr": {
+      "type": "three-steps",
+      "blocks": {
+        "step_tB7nLr": {
+          "type": "step",
+          "settings": {
+            "number": "01",
+            "title": "Discover Your Style",
+            "body": "<p>Explore artisan-crafted rugs and select samples from the designs that speak to your space.</p>"
+          }
+        },
+        "step_rp7JjP": {
+          "type": "step",
+          "settings": {
+            "number": "02",
+            "title": "Experience the Texture",
+            "body": "<p>Compare materials, tones, and finishes in your home to find the right fit.</p>"
+          }
+        },
+        "step_cbrmz9": {
+          "type": "step",
+          "settings": {
+            "number": "03",
+            "title": "Size With Confidence",
+            "body": "<p>Choose the ideal dimensions for your room, then place your order.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "step_tB7nLr",
+        "step_rp7JjP",
+        "step_cbrmz9"
+      ],
+      "name": "Three Steps",
+      "settings": {
+        "eyebrow": "How it works",
+        "mobile_text_align": "center",
+        "heading": "Three steps to your perfect rug",
+        "background_color": "#3d4a38",
+        "eyebrow_color": "#a8b8a0",
+        "heading_color": "#fefef8",
+        "number_color": "#a8b8a0",
+        "step_title_color": "#fefef8",
+        "step_body_color": "#c8d4c0",
+        "max_width": 1200,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "section_id": ""
+      }
+    },
+    "hero_RXzQCC": {
+      "type": "hero",
+      "blocks": {
+        "hero_slide_beaWBk": {
+          "type": "hero_slide",
+          "settings": {
+            "background_image": "shopify://shop_images/Perfect_Rug_Steps.jpg",
+            "video_url_text": "",
+            "background_image_alt": "",
+            "title": "",
+            "title_color": "#ffffff",
+            "body_text": "",
+            "body_text_color": "#ffffff",
+            "body_content_overlay_color": "",
+            "body_content_opacity": 0,
+            "cta_label": "",
+            "cta_link": "shopify://collections/best-sellers",
+            "text_position_vertical": "center",
+            "text_vertical_offset": 0,
+            "text_position_horizontal": "flex-start",
+            "text_align": "left",
+            "content_width": "40%",
+            "content_top_mobile": "",
+            "content_below": false,
+            "overlay_color": "#000000",
+            "overlay_opacity": 0.2,
+            "mobile_text_position_vertical": "center",
+            "mobile_text_position_horizontal": "flex-start",
+            "mobile_overlay_color": "",
+            "mobile_overlay_opacity": 0,
+            "mobile_hide_content_bg": false
+          }
+        }
+      },
+      "block_order": [
+        "hero_slide_beaWBk"
+      ],
+      "disabled": true,
+      "settings": {
+        "margin": 0,
+        "padding": 0,
+        "section_id": "3-Steps",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "swatch-product-grid": {
+      "type": "featured-collection",
+      "settings": {
+        "section_title": "Shop Best Sellers",
+        "featured_collection": "best-sellers",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "swatch-shoppable-image": {
+      "type": "shoppable-image",
+      "blocks": {
+        "hotspot_nxf37K": {
+          "type": "hotspot",
+          "settings": {
+            "product": "cmb01",
+            "product_image": "shopify://shop_images/CMB02_RUG150387_RCT_OCS_f204603d-050c-4f0f-9633-84ed254c1cad.jpg",
+            "position": "83,38",
+            "position_mobile": "84,77"
+          }
+        },
+        "hotspot_Xp7Cbb": {
+          "type": "hotspot",
+          "settings": {
+            "product": "raksha-rug",
+            "product_image": "shopify://shop_images/SAG10_RUG149391_RCT_OCS_1_3dc26d76-3e8d-4eaa-bad9-5dcc6efcca35.jpg",
+            "position": "65,63",
+            "position_mobile": "51,62"
+          }
+        },
+        "hotspot_bpEbNY": {
+          "type": "hotspot",
+          "settings": {
+            "product": "ami01",
+            "product_image": "shopify://shop_images/AMI05_RUG155794_RCT_OCS.jpg",
+            "position": "55,75",
+            "position_mobile": "26,27"
+          }
+        }
+      },
+      "block_order": [
+        "hotspot_nxf37K",
+        "hotspot_Xp7Cbb",
+        "hotspot_bpEbNY"
+      ],
+      "settings": {
+        "section_title": "",
+        "image": "shopify://shop_images/Hotspot_Swatches_v2.jpg",
+        "image_alt": "",
+        "mobile_image": "shopify://shop_images/Mobile_Hotspot_Swatches_v2.jpg",
+        "mobile_image_alt": "",
+        "background_color": "#fefef8",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "box_title": "Heirloom-Quality Rugs",
+        "box_title_color": "#fefef8",
+        "box_body": "<p>At Enkay, we believe the beauty of a rug lies not only in how it looks, but in how it's made. Each piece in our collection is handcrafted by skilled artisans, many of whom have passed down their techniques through generations. </p>",
+        "box_text_color": "#fefef8",
+        "box_cta_label": "SHOP RUGS",
+        "box_cta_link": "shopify://collections/all-rugs",
+        "box_cta_color": "#fefef8",
+        "box_bg_color": "#3d4a38",
+        "box_width": "42%",
+        "box_padding": 40,
+        "box_horizontal": "left",
+        "box_vertical": "middle"
+      }
+    },
+    "media_carousel_mBkbYF": {
+      "type": "media-carousel",
+      "blocks": {
+        "slide_UpnkAr": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Joe_Henry_Baker_Brae_Moss.jpg",
+            "image_alt": "",
+            "video_url": "",
+            "link": "shopify://products/ami01",
+            "title": "Styled by Joe Henry Baker",
+            "subtitle": "Brae Rug"
+          }
+        },
+        "slide_zBrpLK": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Cove_House_Raksha_v1.jpg",
+            "image_alt": "",
+            "video_url": "",
+            "link": "shopify://products/raksha-rug",
+            "title": "Styled by Cove House",
+            "subtitle": "Raksha Rug"
+          }
+        },
+        "slide_dj6rAF": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Heather_Barta_Semblance_v1.jpg",
+            "image_alt": "",
+            "video_url": "",
+            "link": "shopify://products/semblance-rug",
+            "title": "Styled by Heather Barta",
+            "subtitle": "Semblance Rug"
+          }
+        },
+        "slide_GCYAWt": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Jessi_Malay_Parvati_v1.jpg",
+            "image_alt": "",
+            "video_url": "",
+            "link": "shopify://products/parvati",
+            "title": "Styled by Jessi Malay",
+            "subtitle": "Parvati Rug"
+          }
+        },
+        "slide_Dxwjyh": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Erin_Featherston_Dosha_v1.jpg",
+            "image_alt": "",
+            "video_url": "",
+            "link": "shopify://products/dosha-rug",
+            "title": "Styled by Erin Featherston",
+            "subtitle": "Dosha Rug"
+          }
+        },
+        "slide_cFDUtx": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Zaras_Alondra_v1.jpg",
+            "image_alt": "",
+            "video_url": "",
+            "link": "",
+            "title": "Styled by The Zaras",
+            "subtitle": "Alondra Rug"
+          }
+        }
+      },
+      "block_order": [
+        "slide_UpnkAr",
+        "slide_zBrpLK",
+        "slide_dj6rAF",
+        "slide_GCYAWt",
+        "slide_Dxwjyh",
+        "slide_cFDUtx"
+      ],
+      "name": "Media Carousel",
+      "settings": {
+        "heading": "Enkay in Home",
+        "heading_color": "#222222",
+        "body_text": "Explore real spaces layered with Enkay",
+        "body_color": "#555555",
+        "background_color": "#fefef8",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "side_padding": 20,
+        "gap": 16,
+        "card_radius": 0,
+        "card_aspect": "3/4",
+        "slides_desktop": 4,
+        "slides_tablet": 2,
+        "slides_mobile": 1
+      }
+    },
+    "newsletter_hero_fKEmGw": {
+      "type": "newsletter-hero",
+      "blocks": {
+        "benefit_L3iERg": {
+          "type": "benefit",
+          "settings": {
+            "icon": "clock",
+            "title": "Early access",
+            "subtitle": "New arrivals first"
+          }
+        },
+        "benefit_yzy4r7": {
+          "type": "benefit",
+          "settings": {
+            "icon": "check",
+            "title": "Curated edits",
+            "subtitle": "Seasonal inspiration"
+          }
+        },
+        "benefit_hrheMY": {
+          "type": "benefit",
+          "settings": {
+            "icon": "star",
+            "title": "Insider discounts",
+            "subtitle": "Members-only offers"
+          }
+        }
+      },
+      "block_order": [
+        "benefit_L3iERg",
+        "benefit_yzy4r7",
+        "benefit_hrheMY"
+      ],
+      "name": "Newsletter Hero",
+      "settings": {
+        "background_image": "shopify://shop_images/Email_Capture_Background.jpg",
+        "background_image_alt": "",
+        "card_bg_color": "#fefef8",
+        "card_max_width": 1100,
+        "eyebrow": "Join the community!",
+        "heading": "Stay Connected",
+        "body_text": "<p>Sign up for the latest arrivals, artisan stories and exclusive insider discounts — curated for those who appreciate the art of the handcrafted.</p>",
+        "cta_label": "15% off your first order",
+        "cta_link": "",
+        "cta_bg_color": "#3d4a38",
+        "cta_text_color": "#fefef8",
+        "klaviyo_list_id": "",
+        "email_placeholder": "Enter Your Email",
+        "success_message": "Thanks for subscribing!",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "section_id": ""
+      }
+    }
+  },
+  "order": [
+    "swatch-hero",
+    "three_steps_bEUDVr",
+    "hero_RXzQCC",
+    "swatch-product-grid",
+    "swatch-shoppable-image",
+    "media_carousel_mBkbYF",
+    "newsletter_hero_fKEmGw"
+  ]
+}

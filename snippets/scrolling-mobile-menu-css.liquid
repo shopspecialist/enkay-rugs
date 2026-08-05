@@ -1,0 +1,155 @@
+{%- assign id = section.id | replace: ' ', '_' | replace: '-', '_' -%}
+<!-- scrolling-mobile-menu styles -->
+<script>const $cro_id = `{{ id }}`;</script>
+<style id="{{ id }}-css">
+    :root{
+        --{{ id }}-mobileMenuHeight: {{ section.settings.height }}px;
+        --{{ id }}-mobileMenuNotActiveBottom: -{{ section.settings.height }}px;
+        --{{ id }}-mobileMenuBGColor: {{ section.settings.bg-color }};
+        --{{ id }}-mobileMenuFontColor: {{ section.settings.font-color }};
+        --{{ id }}-mobileMenuFontSize: {{ section.settings.font-size }}px !important;
+    }
+    [data-mobileMenu-inner="{{ id }}"] {
+        display: none;
+    }
+    [data-mobileMenu-inner="{{ id }}"].data-mobileMenu-inner-active {
+        display: none;
+    }
+    @media all and (max-width: 980px) {
+        body{
+            padding-bottom: var(--{{ id }}-mobileMenuHeight) !important;
+        }
+        [data-mobileMenu-inner="{{ id }}"] {
+            width: 100%;
+            height: var(--{{ id }}-mobileMenuHeight);
+            margin: 0;
+            padding: 0;
+            border-top: solid {{ section.settings.top-border-width }}px {{ section.settings.top-border-color }};
+            display: flex;
+            flex-direction: row;
+            align-items: stretch;
+            background-color: var(--{{ id }}-mobileMenuBGColor);
+            color: var(--{{ id }}-mobileMenuFontColor);
+            position: fixed;
+            left: 0;
+            bottom: var(--{{ id }}-mobileMenuNotActiveBottom);
+            opacity: 0;
+            overflow: hidden;
+            z-index: -1;
+            transition-delay: 1ms;
+            transition-duration: 200ms;
+            transition-property: all;
+            transition-timing-function: ease-in-out;
+        }
+        [data-mobileMenu-inner="{{ id }}"].data-mobileMenu-inner-active {
+            display: flex;
+            bottom: 0;
+            opacity: 1;
+            z-index: 9;
+        }
+        [data-mobileMenu-list="{{ id }}"]{
+            height: 100%;
+            margin: 0 auto;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            flex: 0 0 100%;
+            flex-direction: row;
+            justify-content: center;
+            align-items: stretch;
+        }
+        [data-mobileMenu-list-item="{{ id }}"]{
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex: 0 0 {% if section.blocks.size == 1 -%} 100%{% else -%} calc(100% / {{ section.blocks.size }}){%- endif -%};
+            justify-content: center;
+            font-size: var(--{{ id }}-mobileMenuFontSize);
+            font-weight: 400;
+            line-height: 1.2em;
+            color: var(--{{ id }}-mobileMenuFontColor);
+            cursor: pointer;
+            position: relative;
+        }
+        [data-mobileMenu-list-item="{{ id }}"]:after{
+            height: {{ section.settings.divider-border-height }}px;
+            content: '';
+            border-right: solid {{ section.settings.divider-border-width }}px {{ section.settings.divider-border-color }};
+            display: flex;
+            position: absolute;
+            top: 50%;
+            right: calc(-{{ section.settings.divider-border-width }}px / 2);
+            transform: translateY(-50%);
+        }
+        [data-mobileMenu-list-item="{{ id }}"]:last-child:after{
+            display: none;
+        }
+        [data-mobileMenu-link="{{ id }}"],
+        [data-mobileMenu-link="{{ id }}"]:visited,
+        [data-mobileMenu-link="{{ id }}"]:focus,
+        [data-mobileMenu-link="{{ id }}"]:hover{
+            height: 100%;
+            margin: 0;
+            padding: 3px;
+            display: flex;
+            flex: 0 0 100%;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: var(--{{ id }}-mobileMenuFontSize);
+            font-weight: 400;
+            line-height: 1.2em;
+            color: var(--{{ id }}-mobileMenuFontColor) !important;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        [data-mobileMenu-image-bx="{{ id }}"]{
+            width: 100%;
+            max-width: {{ section.settings.image-width }}px;
+            height: 100%;
+            max-height: {{ section.settings.image-height }}px;
+            margin: 2px 0 3px;
+            border: solid  {{ section.settings.image-border-width }}px {{ section.settings.image-border-color }};
+            {%- if section.settings.image-bubble -%}
+            border-radius: 100%;
+            {%- endif -%}
+            overflow: hidden;
+            display: flex;
+            flex: 0 0 auto;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        [data-mobileMenu-image-bx-img="{{ id }}"]{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        [data-mobileMenu-text="{{ id }}"]{
+            display: flex;
+            flex: 1 1 100%;
+            justify-content: center;
+            align-items: center;
+            color: var(--{{ id }}-mobileMenuFontColor) !important;
+            text-transform: capitalize;
+            font-weight: 700;
+            text-align: center;
+        }
+        [data-mobileMenu-image-bx="{{ id }}"] + [data-mobileMenu-text="{{ id }}"]{
+            align-items: flex-start;
+        }
+        {%- for block in section.blocks -%}
+            [data-mobileMenu-list="{{ id }}"] [data-mobilemenu-li-index="{{ forloop.index0 }}"] [data-mobileMenu-image-bx-img="{{ id }}"]{
+                transform: scale({{ block.settings.image-scale }});
+                left: {{ block.settings.image-left }}{{ block.settings.image-left-units }};
+                top: {{ block.settings.image-top }}{{ block.settings.image-top-units }};
+            }
+        {%- endfor -%}
+    }
+</style>
+<!-- end scrolling-mobile-menu styles -->

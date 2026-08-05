@@ -1,0 +1,492 @@
+<style>
+  .nh-section-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: {{ section.settings.padding_top }}px 20px {{ section.settings.padding_bottom }}px;
+    {%- if section.settings.background_image != blank -%}
+    background-image: url({{ section.settings.background_image | image_url: width: 2400 }});
+    background-size: cover;
+    background-position: center;
+    {%- else -%}
+    background-color: #e8e0d4;
+    {%- endif -%}
+  }
+  .nh-card-{{ section.id }} {
+    background-color: {{ section.settings.card_bg_color }};
+    border: 1px solid rgba(0,0,0,0.14);
+    max-width: {{ section.settings.card_max_width }}px;
+    width: 100%;
+    padding: 48px 56px;
+    display: flex;
+    gap: 60px;
+    align-items: center;
+    box-sizing: border-box;
+  }
+  .nh-left-{{ section.id }} {
+    flex: 0 0 44%;
+    min-width: 0;
+  }
+  .nh-right-{{ section.id }} {
+    flex: 1;
+    min-width: 0;
+  }
+  .nh-eyebrow-{{ section.id }} {
+    font-size: 13px;
+    color: #666;
+    margin: 0 0 8px;
+    letter-spacing: 0.01em;
+  }
+  .nh-heading-{{ section.id }} {
+    font-size: clamp(26px, 2.8vw, 40px);
+    font-weight: 400;
+    margin: 0 0 16px;
+    line-height: 1.15;
+    color: #1d1d1b;
+  }
+  .nh-body-{{ section.id }} {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #555;
+    margin: 0 0 28px;
+  }
+  .nh-body-{{ section.id }} p { margin: 0; }
+  .nh-cta-{{ section.id }} {
+    display: block;
+    background-color: {{ section.settings.cta_bg_color }};
+    color: {{ section.settings.cta_text_color }};
+    text-align: center;
+    padding: 15px 24px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: opacity 0.2s;
+  }
+  .nh-cta-{{ section.id }}:hover { opacity: 0.85; color: {{ section.settings.cta_text_color }}; }
+
+  /* Email form */
+  .nh-form-{{ section.id }} {
+    display: flex;
+    border: 1.5px solid #1d1d1b;
+    border-radius: 100px;
+    overflow: hidden;
+    background: #fff;
+    margin-bottom: 28px;
+  }
+  .nh-input-{{ section.id }} {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 14px 22px;
+    font-size: 14px;
+    color: #1d1d1b;
+    background: transparent;
+    font-family: inherit;
+    min-width: 0;
+  }
+  .nh-input-{{ section.id }}::placeholder { color: #aaa; }
+  .nh-submit-{{ section.id }} {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    color: #1d1d1b;
+    flex-shrink: 0;
+  }
+  .nh-submit-{{ section.id }}:hover { opacity: 0.6; }
+
+  /* Success */
+  .nh-success-{{ section.id }} {
+    display: none;
+    font-size: 14px;
+    color: #3d4a38;
+    padding: 14px 22px;
+    border: 1.5px solid #3d4a38;
+    border-radius: 100px;
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  /* Benefits */
+  .nh-benefits-{{ section.id }} {
+    display: flex;
+    gap: 8px;
+  }
+  .nh-benefit-{{ section.id }} {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 5px;
+  }
+  .nh-benefit-icon-{{ section.id }} {
+    width: 18px;
+    height: 18px;
+    color: #666;
+    display: block;
+    flex-shrink: 0;
+  }
+  .nh-benefit-title-{{ section.id }} {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1d1d1b;
+    margin: 0;
+    white-space: nowrap;
+  }
+  .nh-benefit-sub-{{ section.id }} {
+    font-size: 11px;
+    color: #999;
+    margin: 0;
+  }
+
+  @media (max-width: 768px) {
+    .nh-card-{{ section.id }} {
+      flex-direction: column;
+      padding: 32px 24px;
+      gap: 32px;
+    }
+    .nh-left-{{ section.id }} { flex: unset; width: 100%; }
+    .nh-benefits-{{ section.id }} { gap: 16px; }
+  }
+  @media (max-width: 420px) {
+    .nh-benefits-{{ section.id }} {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .nh-benefit-{{ section.id }} { flex: 0 0 45%; }
+  }
+</style>
+
+<div class="nh-section-{{ section.id }}" {% render "section-id" %}>
+  <div class="nh-card-{{ section.id }}">
+
+    {%- comment -%} Left column {%- endcomment -%}
+    <div class="nh-left-{{ section.id }}">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="nh-eyebrow-{{ section.id }}">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="nh-heading-{{ section.id }}">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.body_text != blank -%}
+        <div class="nh-body-{{ section.id }}">{{ section.settings.body_text }}</div>
+      {%- endif -%}
+      {%- if section.settings.cta_label != blank -%}
+        <a class="nh-cta-{{ section.id }}" href="{{ section.settings.cta_link | default: '#' }}">
+          {{ section.settings.cta_label }}
+        </a>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Right column {%- endcomment -%}
+    <div class="nh-right-{{ section.id }}">
+
+      {%- comment -%} Email form {%- endcomment -%}
+      {%- if section.settings.klaviyo_list_id != blank -%}
+        <form class="nh-form-{{ section.id }} klaviyo_embed_{{ section.settings.klaviyo_list_id }}"
+          id="nh-form-{{ section.id }}"
+          data-ajax-submit="//manage.kmail-lists.com/ajax/subscriptions/subscribe"
+          action="//manage.kmail-lists.com/subscriptions/subscribe"
+          method="GET" target="_blank">
+          <input type="hidden" name="g" value="{{ section.settings.klaviyo_list_id }}">
+          <input class="nh-input-{{ section.id }}" type="email" name="email"
+            placeholder="{{ section.settings.email_placeholder | default: 'Enter Your Email' }}"
+            required>
+          <button class="nh-submit-{{ section.id }}" type="submit" aria-label="Subscribe">
+            <svg width="18" height="14" viewBox="0 0 18 14" fill="none">
+              <path d="M1 7H17M11 1L17 7L11 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </form>
+        <div class="nh-success-{{ section.id }}" id="nh-success-{{ section.id }}">
+          {{ section.settings.success_message | default: 'Thanks for subscribing!' }}
+        </div>
+      {%- else -%}
+        {%- form 'customer' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="nh-form-{{ section.id }}">
+            <input class="nh-input-{{ section.id }}" type="email" name="contact[email]"
+              placeholder="{{ section.settings.email_placeholder | default: 'Enter Your Email' }}"
+              required>
+            <button class="nh-submit-{{ section.id }}" type="submit" aria-label="Subscribe">
+              <svg width="18" height="14" viewBox="0 0 18 14" fill="none">
+                <path d="M1 7H17M11 1L17 7L11 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        {%- endform -%}
+      {%- endif -%}
+
+      {%- comment -%} Benefit blocks {%- endcomment -%}
+      {%- if section.blocks.size > 0 -%}
+        <div class="nh-benefits-{{ section.id }}">
+          {%- for block in section.blocks -%}
+            <div class="nh-benefit-{{ section.id }}" {{ block.shopify_attributes }}>
+              {%- case block.settings.icon -%}
+                {%- when 'clock' -%}
+                  <svg class="nh-benefit-icon-{{ section.id }}" viewBox="0 0 20 20" fill="none">
+                    <circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.4"/>
+                    <path d="M10 6v4.5l2.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                  </svg>
+                {%- when 'check' -%}
+                  <svg class="nh-benefit-icon-{{ section.id }}" viewBox="0 0 20 20" fill="none">
+                    <circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.4"/>
+                    <path d="M6.5 10l2.5 2.5 4.5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                {%- when 'star' -%}
+                  <svg class="nh-benefit-icon-{{ section.id }}" viewBox="0 0 20 20" fill="none">
+                    <path d="M10 2l2.12 5.28L17.5 7.64l-3.75 3.64.88 5.14L10 13.77l-4.63 2.65.88-5.14L2.5 7.64l5.38-.36L10 2z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                  </svg>
+                {%- when 'tag' -%}
+                  <svg class="nh-benefit-icon-{{ section.id }}" viewBox="0 0 20 20" fill="none">
+                    <path d="M2.5 2.5h6.5l8.5 8.5-6.5 6.5-8.5-8.5V2.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                    <circle cx="6.5" cy="6.5" r="1" fill="currentColor"/>
+                  </svg>
+                {%- when 'heart' -%}
+                  <svg class="nh-benefit-icon-{{ section.id }}" viewBox="0 0 20 20" fill="none">
+                    <path d="M10 16.5S2.5 12 2.5 6.5A4 4 0 0110 4a4 4 0 017.5 2.5C17.5 12 10 16.5 10 16.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                  </svg>
+                {%- else -%}
+                  <svg class="nh-benefit-icon-{{ section.id }}" viewBox="0 0 20 20" fill="none">
+                    <circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.4"/>
+                    <path d="M10 9v5M10 6.5v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+              {%- endcase -%}
+              {%- if block.settings.title != blank -%}
+                <p class="nh-benefit-title-{{ section.id }}">{{ block.settings.title }}</p>
+              {%- endif -%}
+              {%- if block.settings.subtitle != blank -%}
+                <p class="nh-benefit-sub-{{ section.id }}">{{ block.settings.subtitle }}</p>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var listId = {{ section.settings.klaviyo_list_id | json }};
+  if (!listId) return;
+  var formId = 'nh-form-{{ section.id }}';
+  var successId = 'nh-success-{{ section.id }}';
+
+  function tryAttach() {
+    if (typeof KlaviyoSubscribe !== 'undefined') {
+      var form = document.getElementById(formId);
+      if (!form || form._nhInit) return;
+      form._nhInit = true;
+      KlaviyoSubscribe.attachToForms(form, {
+        hide_form_on_success: false,
+        success: function() {
+          var f = document.getElementById(formId);
+          var s = document.getElementById(successId);
+          if (f) f.style.display = 'none';
+          if (s) s.style.display = 'block';
+        }
+      });
+    } else {
+      setTimeout(tryAttach, 500);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', tryAttach);
+  } else {
+    tryAttach();
+  }
+  document.addEventListener('shopify:section:load', function() {
+    var form = document.getElementById(formId);
+    if (form) form._nhInit = false;
+    tryAttach();
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Newsletter Hero",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image"
+    },
+    {
+      "type": "text",
+      "id": "background_image_alt",
+      "label": "Background image alt text"
+    },
+    {
+      "type": "header",
+      "content": "Card"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card background color",
+      "default": "#FEFEF8"
+    },
+    {
+      "type": "range",
+      "id": "card_max_width",
+      "label": "Card max width",
+      "min": 600,
+      "max": 1400,
+      "step": 20,
+      "default": 1100,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Left column"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "Join the community!"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Stay Connected"
+    },
+    {
+      "type": "richtext",
+      "id": "body_text",
+      "label": "Body text",
+      "default": "<p>Sign up for the latest arrivals, artisan stories and exclusive insider discounts — curated for those who appreciate the art of the handcrafted.</p>"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA button label",
+      "default": "15% off your first order"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "CTA button link"
+    },
+    {
+      "type": "color",
+      "id": "cta_bg_color",
+      "label": "CTA background color",
+      "default": "#3d4a38"
+    },
+    {
+      "type": "color",
+      "id": "cta_text_color",
+      "label": "CTA text color",
+      "default": "#FEFEF8"
+    },
+    {
+      "type": "header",
+      "content": "Email form"
+    },
+    {
+      "type": "text",
+      "id": "klaviyo_list_id",
+      "label": "Klaviyo list ID",
+      "info": "Found in your Klaviyo list settings. Leave blank to use Shopify's built-in newsletter form."
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "Input placeholder",
+      "default": "Enter Your Email"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "Thanks for subscribing!"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0, "max": 120, "step": 4, "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0, "max": 120, "step": 4, "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "text",
+      "id": "section_id",
+      "label": "Section ID",
+      "info": "For anchor links. Lowercase, dashes only."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "clock",  "label": "Clock" },
+            { "value": "check",  "label": "Checkmark" },
+            { "value": "star",   "label": "Star" },
+            { "value": "tag",    "label": "Tag" },
+            { "value": "heart",  "label": "Heart" }
+          ],
+          "default": "check"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter Hero",
+      "settings": {
+        "eyebrow": "Join the community!",
+        "heading": "Stay Connected",
+        "body_text": "<p>Sign up for the latest arrivals, artisan stories and exclusive insider discounts — curated for those who appreciate the art of the handcrafted.</p>",
+        "cta_label": "15% off your first order"
+      },
+      "blocks": [
+        { "type": "benefit", "settings": { "icon": "clock",  "title": "Early access",     "subtitle": "New arrivals first" } },
+        { "type": "benefit", "settings": { "icon": "check",  "title": "Curated edits",    "subtitle": "Seasonal inspiration" } },
+        { "type": "benefit", "settings": { "icon": "star",   "title": "Insider discounts", "subtitle": "Members-only offers" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

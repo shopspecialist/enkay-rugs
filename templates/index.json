@@ -9,92 +9,254 @@
  */
 {
   "sections": {
+    "cro_hero_banner_djiFq7": {
+      "type": "cro-hero-banner",
+      "blocks": {
+        "hero_QdJW4p": {
+          "type": "hero",
+          "disabled": true,
+          "settings": {
+            "title": "Turn Everyday Rooms into Statement Spaces",
+            "desktop_title_font_size": 40,
+            "mobile_title_font_size": 25,
+            "headline_font_color": "#ffffff",
+            "subtitle": "<p>Artisan Made Rugs & Furniture That Bring Warmth, Style, and Impact to Your Home</p>",
+            "desktop_subtitle_font_size": 17,
+            "mobile_subtitle_font_size": 17,
+            "subtitle_font_color": "#ffffff",
+            "cta_label": "Explore our softest rugs",
+            "cta_link": "shopify://collections/new-arrivals",
+            "button_background_color": "#1d1d1b",
+            "button_border_color": "#1d1d1b",
+            "button_font_color": "#ffffff",
+            "desktop_button_font_size": 15,
+            "mobile_button_font_size": 15,
+            "desktop_height": 45,
+            "tablet_height": 90,
+            "mobile_height": 120,
+            "desktop_image": "shopify://shop_images/ek025-v3-desktop.webp",
+            "desktop_x_axis_position": -50,
+            "desktop_y_axis_position": -65,
+            "mobile_image": "shopify://shop_images/ek025-v3-mobile.webp",
+            "mobile_x_axis_position": -50,
+            "mobile_y_axis_position": -65,
+            "image_overlay_color": "#000000",
+            "image_overlay_opacity": 2
+          }
+        },
+        "hero_GCGHew": {
+          "type": "hero",
+          "settings": {
+            "title": "Inspired by Blue Skies",
+            "desktop_title_font_size": 40,
+            "mobile_title_font_size": 25,
+            "headline_font_color": "#ffffff",
+            "subtitle": "<p>Artisan made rugs that bring softness, serenity, and timeless design into every room.</p>",
+            "desktop_subtitle_font_size": 17,
+            "mobile_subtitle_font_size": 17,
+            "subtitle_font_color": "#ffffff",
+            "cta_label": "Explore the Collection",
+            "cta_link": "shopify://collections/blue",
+            "button_background_color": "#1d1d1b",
+            "button_border_color": "#1d1d1b",
+            "button_font_color": "#ffffff",
+            "desktop_button_font_size": 15,
+            "mobile_button_font_size": 15,
+            "desktop_height": 40,
+            "tablet_height": 90,
+            "mobile_height": 100,
+            "desktop_image": "shopify://shop_images/Enkay_HomePage_Carousel_Desktop_July26.jpg",
+            "desktop_x_axis_position": -50,
+            "desktop_y_axis_position": -50,
+            "mobile_image": "shopify://shop_images/Enkay_HomePage_Carousel_Mobile_July26.jpg",
+            "mobile_x_axis_position": -50,
+            "mobile_y_axis_position": -30,
+            "image_overlay_color": "#000000",
+            "image_overlay_opacity": 2
+          }
+        },
+        "hero_fDVFeb": {
+          "type": "hero",
+          "disabled": true,
+          "settings": {
+            "title": "Turn Everyday Rooms into Statement Spaces",
+            "desktop_title_font_size": 40,
+            "mobile_title_font_size": 25,
+            "headline_font_color": "#ffffff",
+            "subtitle": "<p>Artisan Made Rugs & Furniture That Bring Warmth, Style, and Impact to Your Home</p>",
+            "desktop_subtitle_font_size": 17,
+            "mobile_subtitle_font_size": 17,
+            "subtitle_font_color": "#ffffff",
+            "cta_label": "Explore our softest rugs",
+            "cta_link": "shopify://collections/new-arrivals",
+            "button_background_color": "#1d1d1b",
+            "button_border_color": "#1d1d1b",
+            "button_font_color": "#ffffff",
+            "desktop_button_font_size": 15,
+            "mobile_button_font_size": 15,
+            "desktop_height": 45,
+            "tablet_height": 90,
+            "mobile_height": 100,
+            "desktop_image": "shopify://shop_images/Enkay_HomePage_Carousel_Desktop_May25.jpg",
+            "desktop_x_axis_position": -50,
+            "desktop_y_axis_position": -50,
+            "mobile_image": "shopify://shop_images/Enkay_HomePage_Carousel_Mobile_May26.jpg",
+            "mobile_x_axis_position": -50,
+            "mobile_y_axis_position": -75,
+            "image_overlay_color": "#000000",
+            "image_overlay_opacity": 2
+          }
+        }
+      },
+      "block_order": [
+        "hero_QdJW4p",
+        "hero_GCGHew",
+        "hero_fDVFeb"
+      ],
+      "name": "CRO Hero Banner",
+      "settings": {}
+    },
     "1629733985a9459ca6": {
       "type": "hero",
       "blocks": {
         "0cbc7acc-0814-4c7e-8bf1-e383a0c7d148": {
           "type": "hero_slide",
+          "disabled": true,
           "settings": {
-            "mobile_background_image": "shopify://shop_images/Homepage_Bir_Mist_March_2025_Catalog_Mobile.jpg",
-            "background_image": "shopify://shop_images/Homepage_Bir_Mist_March_2025_Catalog_Desktop.jpg",
+            "mobile_background_image": "shopify://shop_images/Homepage_Hero_Aug_2025_MobileHand-Tufted.jpg",
+            "background_image": "shopify://shop_images/Homepage_Hero_Aug_2025_DesktopHand-Tufted.jpg",
             "video_url_text": "",
             "background_image_alt": "",
-            "title": "Woven for Spring, Crafted for Life.",
+            "title": "Beautifully Tufted",
             "title_color": "#000102",
             "body_text": "",
             "body_text_color": "#333133",
             "body_content_overlay_color": "rgba(0,0,0,0)",
             "body_content_opacity": 0,
-            "cta_label": "Shop Now",
-            "cta_link": "shopify://collections/all-rugs",
-            "text_position_vertical": "flex-end",
-            "text_vertical_offset": 5,
+            "cta_label": "Explore the New Collection",
+            "cta_link": "shopify://collections/hand-tufted-rugs",
+            "text_position_vertical": "flex-start",
+            "text_vertical_offset": 10,
             "text_position_horizontal": "center",
             "text_align": "center",
             "content_width": "100%",
-            "content_top_mobile": "-50%",
+            "content_top_mobile": "0",
             "content_below": false,
-            "overlay_color": "rgba(0,0,0,0)",
-            "overlay_opacity": 0
+            "overlay_color": "#fefef8",
+            "overlay_opacity": 0,
+            "mobile_text_position_vertical": "center",
+            "mobile_text_position_horizontal": "flex-start",
+            "mobile_overlay_color": "",
+            "mobile_overlay_opacity": 0,
+            "mobile_hide_content_bg": false
           }
         },
         "hero_slide_zPKPaJ": {
           "type": "hero_slide",
           "disabled": true,
           "settings": {
+            "mobile_background_image": "shopify://shop_images/Homepage_Hero_Oct_2025_MobileDMP.jpg",
+            "background_image": "shopify://shop_images/Homepage_Hero_Oct_2025_DesktopDMP.jpg",
             "video_url_text": "",
             "background_image_alt": "",
-            "title": "",
-            "title_color": "#333133",
+            "title": "Where They Always Curl Up",
+            "title_color": "#fefef8",
             "body_text": "",
             "body_text_color": "#333133",
             "body_content_overlay_color": "",
             "body_content_opacity": 0,
-            "cta_label": "",
-            "cta_link": "",
-            "text_position_vertical": "center",
-            "text_vertical_offset": 0,
+            "cta_label": "Explore Our Softest Rugs",
+            "cta_link": "shopify://collections/new-arrivals",
+            "text_position_vertical": "flex-start",
+            "text_vertical_offset": 10,
             "text_position_horizontal": "center",
             "text_align": "center",
             "content_width": "",
-            "content_top_mobile": "",
+            "content_top_mobile": "-7%",
             "content_below": false,
             "overlay_color": "",
-            "overlay_opacity": 0
+            "overlay_opacity": 0,
+            "mobile_text_position_vertical": "center",
+            "mobile_text_position_horizontal": "flex-start",
+            "mobile_overlay_color": "",
+            "mobile_overlay_opacity": 0,
+            "mobile_hide_content_bg": false
           }
         },
         "48043bac-62c9-4f99-8d8a-900173ed76af": {
           "type": "hero_slide",
           "disabled": true,
           "settings": {
+            "mobile_background_image": "shopify://shop_images/Holiday-Static-Image---Parvati_Edited.jpg",
+            "background_image": "shopify://shop_images/Holiday-Static-Image---Parvati_Edited.jpg",
             "video_url_text": "",
             "background_image_alt": "",
-            "title": "",
-            "title_color": "#333133",
+            "title": "Gather in Quiet Luxury",
+            "title_color": "#fefef8",
             "body_text": "",
             "body_text_color": "#333133",
             "body_content_overlay_color": "",
             "body_content_opacity": 0,
-            "cta_label": "",
-            "cta_link": "",
-            "text_position_vertical": "center",
-            "text_vertical_offset": 0,
+            "cta_label": "Explore Our Softest Rugs",
+            "cta_link": "shopify://collections/new-arrivals",
+            "text_position_vertical": "flex-start",
+            "text_vertical_offset": 10,
             "text_position_horizontal": "center",
             "text_align": "center",
             "content_width": "",
             "content_top_mobile": "",
             "content_below": false,
             "overlay_color": "",
-            "overlay_opacity": 0
+            "overlay_opacity": 0,
+            "mobile_text_position_vertical": "center",
+            "mobile_text_position_horizontal": "flex-start",
+            "mobile_overlay_color": "",
+            "mobile_overlay_opacity": 0,
+            "mobile_hide_content_bg": false
+          }
+        },
+        "hero_slide_wrqTUB": {
+          "type": "hero_slide",
+          "settings": {
+            "mobile_background_image": "shopify://shop_images/Homepage_Brandon_Osorio_Mobile.jpg",
+            "background_image": "shopify://shop_images/Homepage_Brandon_Osorio_Desktop.jpg",
+            "video_url_text": "",
+            "background_image_alt": "",
+            "title": "Rest in Quiet Luxury",
+            "title_color": "#fefef8",
+            "body_text": "",
+            "body_text_color": "#333133",
+            "body_content_overlay_color": "",
+            "body_content_opacity": 0,
+            "cta_label": "Explore Our Softest Rugs",
+            "cta_link": "shopify://collections/new-arrivals",
+            "text_position_vertical": "flex-start",
+            "text_vertical_offset": 10,
+            "text_position_horizontal": "center",
+            "text_align": "center",
+            "content_width": "",
+            "content_top_mobile": "",
+            "content_below": false,
+            "overlay_color": "",
+            "overlay_opacity": 0,
+            "mobile_text_position_vertical": "center",
+            "mobile_text_position_horizontal": "flex-start",
+            "mobile_overlay_color": "",
+            "mobile_overlay_opacity": 0,
+            "mobile_hide_content_bg": false
           }
         }
       },
       "block_order": [
         "0cbc7acc-0814-4c7e-8bf1-e383a0c7d148",
         "hero_slide_zPKPaJ",
-        "48043bac-62c9-4f99-8d8a-900173ed76af"
+        "48043bac-62c9-4f99-8d8a-900173ed76af",
+        "hero_slide_wrqTUB"
       ],
-      "custom_css": [],
+      "disabled": true,
+      "custom_css": [
+        ".hero__content[data-v-784d58a4] {background-color: transparent;}"
+      ],
       "settings": {
         "margin": 0,
         "padding": 70,
@@ -104,7 +266,6 @@
     },
     "brand_text_GUNE7E": {
       "type": "brand-text",
-      "disabled": true,
       "settings": {
         "brand_text": "Enkay offers luxury that lasts a lifetime: borne of the finest natural materials, our unique model brings handcrafted rugs and furniture directly from world class artisans to you.",
         "font_size": 25,
@@ -119,10 +280,11 @@
     },
     "brand_text_JmcNfR": {
       "type": "brand-text",
+      "disabled": true,
       "settings": {
-        "brand_text": "Spring Sale: Refresh Your Outdoors",
+        "brand_text": "Friends and Family Event - 20% Off",
         "font_size": 35,
-        "brand_copy": "<p>Celebrate the season with 20% OFF our collection of Outdoor Rugs from 4/18 to 4/30 using code: <strong>HELLOSPRING</strong> at checkout. <br/>Plus, enjoy free economy shipping on all outdoor furniture during the same dates. <br/><br/>It's the perfect time to refresh your outdoor space and prepare for summer.</p><p><a href=\"/collections/indoor-outdoor\" title=\"Indoor | Outdoor\">Shop Outdoor Rugs</a></p>",
+        "brand_copy": "<h5><strong>20% off</strong> artisan-crafted full priced rugs. <br/>Designed to bring warmth, texture, and lasting beauty to your home. <br/>Use code<strong> FNF26</strong> at checkout.<br/><br/><a href=\"https://www.enkay.com/discount/BFCM25?redirect=%2Fcollections%2Fsale-eligible\" title=\"BFCM25 - Link\">Shop Now</a></h5>",
         "bottom_left_text": "",
         "bottom_right_text": "",
         "padding_top": 20,
@@ -146,69 +308,47 @@
         "ek001-hide-on-mobile": false
       }
     },
-    "brand_text_a4riVw": {
-      "type": "brand-text",
-      "custom_css": [
-        "h2 {text-align: left;}",
-        "p {text-align: left;}",
-        "div {margin-bottom: -15px;}"
-      ],
-      "settings": {
-        "brand_text": "Enkay Inspired",
-        "font_size": 35,
-        "brand_copy": "<p>Explore a curated collection of rooms that have been brought to life by our network of style partners. Creativity is a universal language, and these beautiful spaces are a testament to that. Each one captures a unique mood and shows how truly transformative our rugs can be.</p>",
-        "bottom_left_text": "",
-        "bottom_right_text": "",
-        "padding_top": 40,
-        "padding_bottom": 0,
-        "section_id": "",
-        "ek001-hide-on-mobile": true
-      }
-    },
-    "featured_links_FWrrpq": {
-      "type": "featured-links",
+    "ek015_featured_links_6yFckk": {
+      "type": "ek015-featured-links",
       "blocks": {
-        "link_BiMmyE": {
+        "link_89XG3R": {
           "type": "link",
           "settings": {
-            "image": "shopify://shop_images/Jessi_Malay_Parvati.jpg",
-            "hover_image": "shopify://shop_images/Parvati_HS.jpg",
-            "cta_text": "SHOP PARVATI RUG",
-            "cta_url": "https://www.enkay.com/products/parvati?variant=40313136283843"
+            "image": "shopify://shop_images/ENKAY_Haskir_141944_040A7663_web.jpg",
+            "image_orientation": "portrait",
+            "hover_image": "shopify://shop_images/ENKAY_Haskir_141944_040A7663_web.jpg",
+            "hover_image_orientation": "portrait",
+            "cta_text": "Shop Haskir Rug",
+            "cta_url": "https://www.enkay.com/products/cmb01"
           }
         },
-        "link_tjHHz4": {
+        "link_yTUUH3": {
           "type": "link",
           "settings": {
-            "image": "shopify://shop_images/Alyson_Lord_Leru.jpg",
-            "hover_image": "shopify://shop_images/Leru_HS.jpg",
-            "cta_text": "SHOP LERU RUG",
-            "cta_url": "https://www.enkay.com/products/ade01?variant=42522742554819"
-          }
-        },
-        "link_tGFHkN": {
-          "type": "link",
-          "settings": {
-            "image": "shopify://shop_images/Joe_Henry_Baker_Brae_Moss.jpg",
-            "hover_image": "shopify://shop_images/Brae_Moss_HS.jpg",
-            "cta_text": "SHOP BRAE RUG | MOSS",
-            "cta_url": "https://www.enkay.com/products/ami01?variant=42522786267331"
+            "image": "shopify://shop_images/503ec3cd0d10--Image-3-Em-Henderso-520bc1.webp",
+            "image_orientation": "landscape",
+            "hover_image": "shopify://shop_images/503ec3cd0d10--Image-3-Em-Henderso-520bc1.webp",
+            "hover_image_orientation": "landscape",
+            "cta_text": "Shop Raksha Rug",
+            "cta_url": "https://www.enkay.com/products/raksha-rug"
           }
         }
       },
       "block_order": [
-        "link_BiMmyE",
-        "link_tjHHz4",
-        "link_tGFHkN"
+        "link_89XG3R",
+        "link_yTUUH3"
       ],
+      "name": "CRO Featured Links",
       "settings": {
-        "heading": "",
+        "heading": "Best Sellers",
         "padding_top": 35,
         "padding_bottom": 35,
         "margin_top": 0,
         "margin_bottom": 0,
         "section_id": "",
-        "ek001-hide-on-mobile": false
+        "ek001-hide-on-mobile": false,
+        "number_per_row": 2,
+        "number_per_row_mobile": "1"
       }
     },
     "59adb65c-5644-4282-aa1e-40fa5a64fcd8": {
@@ -233,6 +373,7 @@
     },
     "1628097683612ad7c8": {
       "type": "fifty-fifty",
+      "disabled": true,
       "settings": {
         "padding_top_desktop": 28,
         "padding_bottom_desktop": 28,
@@ -257,27 +398,131 @@
     },
     "fifty_fifty_CFU6BK": {
       "type": "fifty-fifty",
-      "disabled": true,
       "settings": {
         "padding_top_desktop": 52,
         "padding_bottom_desktop": 28,
         "padding_top_mobile": 28,
         "padding_bottom_mobile": 28,
         "delete_top_bottom_padding_on-text": false,
-        "desktop_image": "shopify://shop_images/Layout_1_2.jpg",
-        "mobile_image": "shopify://shop_images/Layout_1_2_2360403e-c309-4fa9-91be-ce6e4c194ba1.jpg",
+        "desktop_image": "shopify://shop_images/MaisonKO_LaurynBosstick_JeffJonesPhoto-1.jpg",
+        "mobile_image": "shopify://shop_images/MaisonKO_LaurynBosstick_JeffJonesPhoto-1.jpg",
         "video_url": "",
         "video_aspect_ratio": "embed--16x9",
         "media_width": "fifty-fifty__column--50",
         "media_aligment": "fifty-fifty__column--left",
-        "section_title": "<p>Meet Raksha</p>",
-        "body_copy": "<p>Experience the beauty of simplicity with our Raksha rug. Soft yet durable, Raksha is offered in 12 stunning colors that pair well with a variety of decors, adding a luxurious layer to any space.</p>",
-        "cta_text": "SHOP RAKSHA RUG",
-        "cta_url": "shopify://products/raksha-rug",
+        "section_title": "<p>Little Looms</p>",
+        "body_copy": "<p>Crafted with softness and simplicity in mind, our Little Looms collection brings gentle texture and calming design to children’s rooms and play spaces. These kid-friendly rugs offer a soothing foundation for imagination to grow—durable enough for everyday play, yet elegant enough to elevate the heart of your home.</p>",
+        "cta_text": "SHOP LITTLE LOOMS",
+        "cta_url": "shopify://collections/little-looms",
         "cta_button_class": "button--secondary",
         "outlined_box": false,
         "section_id": "",
         "ek001-hide-on-mobile": true
+      }
+    },
+    "d719a7fa-d2f5-4b5a-a5f5-61107c41e326": {
+      "type": "hero",
+      "blocks": {
+        "ae114abb-7200-4664-b142-f19767d9a6d9": {
+          "type": "hero_slide",
+          "settings": {
+            "video_url_text": "https://cdn.shopify.com/videos/c/o/v/dc8d83310d0744899cf25209bd8377dc.mp4",
+            "background_image_alt": "",
+            "title": "",
+            "title_color": "#333133",
+            "body_text": "",
+            "body_text_color": "#333133",
+            "body_content_overlay_color": "",
+            "body_content_opacity": 0,
+            "cta_label": "Shop Parvati",
+            "cta_link": "shopify://products/parvati",
+            "text_position_vertical": "flex-end",
+            "text_vertical_offset": 0,
+            "text_position_horizontal": "center",
+            "text_align": "center",
+            "content_width": "",
+            "content_top_mobile": "",
+            "content_below": false,
+            "overlay_color": "",
+            "overlay_opacity": 0,
+            "mobile_text_position_vertical": "center",
+            "mobile_text_position_horizontal": "flex-start",
+            "mobile_overlay_color": "",
+            "mobile_overlay_opacity": 0,
+            "mobile_hide_content_bg": false
+          }
+        }
+      },
+      "block_order": [
+        "ae114abb-7200-4664-b142-f19767d9a6d9"
+      ],
+      "settings": {
+        "margin": 0,
+        "padding": 80,
+        "section_id": "",
+        "ek001-hide-on-mobile": true
+      }
+    },
+    "brand_text_a4riVw": {
+      "type": "brand-text",
+      "custom_css": [
+        "h2 {text-align: left;}",
+        "p {text-align: left;}",
+        "div {margin-bottom: -15px;}"
+      ],
+      "settings": {
+        "brand_text": "Enkay Inspired",
+        "font_size": 35,
+        "brand_copy": "<p>Explore a curated collection of rooms that have been brought to life by our network of style partners. Creativity is a universal language, and these beautiful spaces are a testament to that. Each one captures a unique mood and shows how truly transformative our rugs can be.</p>",
+        "bottom_left_text": "",
+        "bottom_right_text": "",
+        "padding_top": 40,
+        "padding_bottom": 0,
+        "section_id": "",
+        "ek001-hide-on-mobile": true
+      }
+    },
+    "ek015_featured_links_eXiUL6": {
+      "type": "ek015-featured-links",
+      "blocks": {
+        "link_UcwFMN": {
+          "type": "link",
+          "settings": {
+            "image": "shopify://shop_images/Jessi_Malay_Parvati.jpg",
+            "image_orientation": "portrait",
+            "hover_image": "shopify://shop_images/Parvati_HS.jpg",
+            "hover_image_orientation": "portrait",
+            "cta_text": "SHOP PARVATI RUG",
+            "cta_url": "https://www.enkay.com/products/parvati?variant=40313136283843"
+          }
+        },
+        "link_QHKx9p": {
+          "type": "link",
+          "settings": {
+            "image": "shopify://shop_images/Alyson_Lord_Leru.jpg",
+            "image_orientation": "portrait",
+            "hover_image": "shopify://shop_images/Leru_HS.jpg",
+            "hover_image_orientation": "portrait",
+            "cta_text": "SHOP LERU RUG",
+            "cta_url": "https://www.enkay.com/products/ade01?variant=42522742554819"
+          }
+        }
+      },
+      "block_order": [
+        "link_UcwFMN",
+        "link_QHKx9p"
+      ],
+      "name": "CRO Featured Links",
+      "settings": {
+        "heading": "",
+        "padding_top": 35,
+        "padding_bottom": 35,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "section_id": "",
+        "ek001-hide-on-mobile": false,
+        "number_per_row": 2,
+        "number_per_row_mobile": "2"
       }
     },
     "brand_text_wbMcnD": {
@@ -459,44 +704,6 @@
         "ek001-hide-on-mobile": true
       }
     },
-    "d719a7fa-d2f5-4b5a-a5f5-61107c41e326": {
-      "type": "hero",
-      "blocks": {
-        "ae114abb-7200-4664-b142-f19767d9a6d9": {
-          "type": "hero_slide",
-          "settings": {
-            "video_url_text": "https://cdn.shopify.com/videos/c/o/v/dc8d83310d0744899cf25209bd8377dc.mp4",
-            "background_image_alt": "",
-            "title": "",
-            "title_color": "#333133",
-            "body_text": "",
-            "body_text_color": "#333133",
-            "body_content_overlay_color": "",
-            "body_content_opacity": 0,
-            "cta_label": "Shop Parvati",
-            "cta_link": "shopify://products/parvati",
-            "text_position_vertical": "flex-end",
-            "text_vertical_offset": 0,
-            "text_position_horizontal": "center",
-            "text_align": "center",
-            "content_width": "",
-            "content_top_mobile": "",
-            "content_below": false,
-            "overlay_color": "",
-            "overlay_opacity": 0
-          }
-        }
-      },
-      "block_order": [
-        "ae114abb-7200-4664-b142-f19767d9a6d9"
-      ],
-      "settings": {
-        "margin": 0,
-        "padding": 80,
-        "section_id": "",
-        "ek001-hide-on-mobile": true
-      }
-    },
     "5b4fae69-5994-4c4c-9e42-f2790a5a174f": {
       "type": "brand-text",
       "custom_css": [
@@ -584,18 +791,6 @@
         "outlined_box": false,
         "section_id": "",
         "ek001-hide-on-mobile": false
-      }
-    },
-    "1628097614ff3b7866": {
-      "type": "featured-collection",
-      "disabled": true,
-      "settings": {
-        "section_title": "Shop Our Best Sellers",
-        "featured_collection": "best-sellers-1",
-        "padding_top": 10,
-        "padding_bottom": 80,
-        "section_id": "sustainability",
-        "ek001-hide-on-mobile": true
       }
     },
     "1628097732e6badc44": {
@@ -730,25 +925,6 @@
         "show_pagination": true
       }
     },
-    "fifty_fifty_shopify_video_cdqaze": {
-      "type": "fifty-fifty-shopify-video",
-      "disabled": true,
-      "settings": {
-        "video_url": "https://cdn.shopify.com/videos/c/o/v/969c12f800f34bed987c4d101e5d5745.mp4",
-        "section_title": "<p>Empowering Women</p>",
-        "body_copy": "<p>Our foundation runs a host of programs, available not only to artisans, but their families and neighbors too. In this way, entire communities see their standard of living steadily enhanced with an impact that's felt for generations.</p>",
-        "cta_url": "",
-        "cta_text": "",
-        "cta_button_class": "button--primary",
-        "media_width": "50%",
-        "media_alignment": "left",
-        "padding_top_desktop": 28,
-        "padding_bottom_desktop": 28,
-        "padding_top_mobile": 28,
-        "padding_bottom_mobile": 28,
-        "outlined_box": true
-      }
-    },
     "162809795959a1b32e": {
       "type": "value-props",
       "blocks": {
@@ -818,29 +994,29 @@
     }
   },
   "order": [
+    "cro_hero_banner_djiFq7",
     "1629733985a9459ca6",
     "brand_text_GUNE7E",
     "brand_text_JmcNfR",
     "1628097605987301c6",
-    "brand_text_a4riVw",
-    "featured_links_FWrrpq",
+    "ek015_featured_links_6yFckk",
     "59adb65c-5644-4282-aa1e-40fa5a64fcd8",
     "1628097683612ad7c8",
     "fifty_fifty_CFU6BK",
+    "d719a7fa-d2f5-4b5a-a5f5-61107c41e326",
+    "brand_text_a4riVw",
+    "ek015_featured_links_eXiUL6",
     "brand_text_wbMcnD",
     "featured_links_TEqNHG",
     "brand_text_CUNNFU",
     "163951773555baf638",
     "1629207310392fa83f",
-    "d719a7fa-d2f5-4b5a-a5f5-61107c41e326",
     "5b4fae69-5994-4c4c-9e42-f2790a5a174f",
     "1628272210a8019890",
     "537e1228-b6c5-441b-a646-6baed276a4d5",
-    "1628097614ff3b7866",
     "1628097732e6badc44",
     "fifty_fifty_8wYGir",
     "in_the_press_iRAmnR",
-    "fifty_fifty_shopify_video_cdqaze",
     "162809795959a1b32e",
     "162809819066092b00"
   ]

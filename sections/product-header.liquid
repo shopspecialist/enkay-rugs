@@ -56,8 +56,30 @@
     if section.settings.ek003-redirect-to-checkout
       render 'ek003-redirct-to-checkout', section: section
     endif
+
+    if section.settings.ek013-show-simple-popup
+      render 'ek013-show-simple-popup'
+    endif
+
+    if section.settings.ek022-show-urgency-prop-desktop or section.settings.ek022-show-urgency-prop-mobile
+      render 'ek022-urgency-prop', section: section
+    endif
 -%}
-<script type="application/ld+json">
+
+<script>
+  window.ek013_currency_symbol = `{{ cart.currency.symbol }}`;
+  window.ek016_product_type = `{{ product.type }}`;
+</script>
+<script id="ek013-test-product" type="application/json">
+  {{ product_data | strip }}
+</script>
+{% if product_upsell != null %}
+  <script id="ek013-test-upsells" type="application/json">
+    {{ product_upsell | strip }}
+  </script>
+{% endif %}
+
+<script type="application/ld+json" id="product-json-data">
 {
   "@context": "https://schema.org",
   "@type": "Product",
@@ -79,8 +101,16 @@
         "priceCurrency": "USD",
         "price": {{ variant.price | divided_by: 100.0 }},
         "availability": "https://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
-        "url": {{ shop.url | append: variant.url | json }}
+        "url": {{ shop.url | append: variant.url | json }},
+        "vid": {{ variant.id }},
+        "stock_qty": {{ variant.inventory_quantity }},
+        "title":"{{ variant.title }}"
       }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ],
+  "options":[
+    {% for option in product.options %}
+      "{{ option }}"{% unless forloop.last %},{% endunless %}
     {% endfor %}
   ]
 }
@@ -98,6 +128,12 @@
       "type":"checkbox",
       "id":"ek003-redirect-to-checkout",
       "label":"Redirect to checkout page",
+      "default":false
+    },
+    {
+      "type":"checkbox",
+      "id":"ek013-show-simple-popup",
+      "label":"Show add product in simple popup",
       "default":false
     },
     {
@@ -122,6 +158,56 @@
       "label":"CSS selector",
       "default":".product-form .product-price .affirm-as-low-as",
       "info":"If left blank this will default back to \".product-form .product-price .affirm-as-low-as\""
+    },
+    {
+      "type":"header",
+      "content":"Urgency Prop - Displayed under Product Price"
+    },
+    {
+      "type":"checkbox",
+      "id":"ek022-show-urgency-prop-desktop",
+      "label":"Display on desktop",
+      "default":false
+    },
+    {
+      "type":"checkbox",
+      "id":"ek022-show-urgency-prop-mobile",
+      "label":"Display on mobile",
+      "default":false
+    },
+    {
+      "type":"text",
+      "id":"ek022-show-urgency-prop-label",
+      "label":"Content",
+      "default":"Limited Inventory - Act Fast!",
+      "info":"Example: Limited Inventory - Act Fast!"
+    },
+    {
+      "type":"image_picker",
+      "id":"ek022-show-urgency-prop-image",
+      "label":"Icon Image"
+    },
+    {
+      "type":"number",
+      "id":"ek022-show-urgency-prop-image-width",
+      "label":"Icon Image Width",
+      "default":25,
+      "info":"in pixels"
+    },
+    {
+      "type":"number",
+      "id":"ek022-show-urgency-prop-image-height",
+      "label":"Icon Image Height",
+      "default":25,
+      "info":"in pixels"
+    }
+  ],
+  "presets":[
+    {
+      "name": "Product Header",
+      "settings":{
+        "ek022-show-urgency-prop-image":"shopify:\/\/shop_images\/clock-54x54_2.png"
+      }
     }
   ]
 }

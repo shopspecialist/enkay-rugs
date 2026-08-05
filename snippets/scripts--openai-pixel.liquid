@@ -1,0 +1,112 @@
+{% comment %}
+  OpenAI Ads Measurement Pixel
+  Pixel ID: 3mptYQa8WoWwZhevwHgFe8
+  Events: page_viewed, contents_viewed, items_added, checkout_started
+  Note: order_created is fired via Shopify Admin > Settings > Checkout > Additional scripts
+{% endcomment %}
+
+<script>
+(function (w, d, s, u) {
+  if (w.oaiq) return;
+  var q = function () { q.q.push(arguments); };
+  q.q = [];
+  w.oaiq = q;
+  var js = d.createElement(s);
+  js.async = true;
+  js.src = u;
+  var f = d.getElementsByTagName(s)[0];
+  f.parentNode.insertBefore(js, f);
+})(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+
+oaiq("init", { pixelId: "3mptYQa8WoWwZhevwHgFe8" });
+
+/* ── page_viewed — every page ──────────────────────────────── */
+oaiq("measure", "page_viewed", {
+  type: "contents",
+  contents: [{
+    id: {{ request.path | json }},
+    name: {{ page_title | json }},
+    content_type: "page"
+  }]
+});
+
+/* ── contents_viewed — product pages only ─────────────────── */
+{%- if template.name == 'product' -%}
+oaiq("measure", "contents_viewed", {
+  type: "contents",
+  contents: [{
+    id: {{ product.variants.first.id | json }},
+    name: {{ product.title | json }},
+    content_type: "product",
+    amount: {{ product.price }},
+    currency: {{ shop.currency | json }}
+  }]
+});
+{%- endif -%}
+
+/* ── items_added — intercept /cart/add.js fetch calls ─────── */
+(function () {
+  var origFetch = window.fetch;
+  window.fetch = function (url, opts) {
+    var res = origFetch.apply(this, arguments);
+    if (typeof url === "string" && url.indexOf("/cart/add") !== -1) {
+      res.then(function (response) {
+        if (!response.ok) return;
+        response.clone().json().then(function (data) {
+          var items = Array.isArray(data.items) ? data.items : [data];
+          var contents = items.map(function (item) {
+            return {
+              id: String(item.variant_id || item.id),
+              name: item.title,
+              content_type: "product",
+              quantity: item.quantity,
+              amount: item.price,
+              currency: {{ shop.currency | json }}
+            };
+          });
+          var total = items.reduce(function (sum, item) {
+            return sum + item.price * item.quantity;
+          }, 0);
+          oaiq("measure", "items_added", {
+            type: "contents",
+            amount: total,
+            currency: {{ shop.currency | json }},
+            contents: contents
+          });
+        }).catch(function () {});
+      }).catch(function () {});
+    }
+    return res;
+  };
+})();
+
+/* ── checkout_started — checkout button click ─────────────── */
+document.addEventListener("click", function (e) {
+  var el = e.target.closest(
+    'a[href*="/checkout"], button[name="checkout"], input[name="checkout"], .cart__checkout, [data-checkout-url]'
+  );
+  if (!el) return;
+  fetch("/cart.js")
+    .then(function (r) { return r.json(); })
+    .then(function (cart) {
+      var contents = (cart.items || []).map(function (item) {
+        return {
+          id: String(item.variant_id),
+          name: item.title,
+          content_type: "product",
+          quantity: item.quantity,
+          amount: item.price,
+          currency: cart.currency
+        };
+      });
+      oaiq("measure", "checkout_started", {
+        type: "contents",
+        amount: cart.total_price,
+        currency: cart.currency,
+        contents: contents
+      });
+    })
+    .catch(function () {});
+}, true);
+
+</script>

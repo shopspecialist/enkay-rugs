@@ -1,0 +1,542 @@
+<style>
+    .cro-hero-banner-block{
+        width: 100%;
+        max-width: 100%;
+        margin: 0; 
+        padding: 0;
+        display: flex;
+        justify-content: center;
+    }
+
+    .cro-hero-banner{
+        height: auto;
+        max-height: max-content;
+        margin: 0;
+        padding: var(--cro-hero-banner-block-height-mobile, 120%) 0 0 0;
+        display: flex;
+        flex: 0 0 100%;
+        flex-wrap: wrap;
+        position: relative;
+        overflow: hidden;
+    }
+    .cro-hero-banner:after{
+        content: '';
+        width: 100%;
+        height: 100%;
+        background-color: var(--cro-hero-banner-block-image-overlay-color, #000);
+        opacity: var(--cro-hero-banner-block-image-overlay-opacity, .2);
+        z-index: 1;
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+
+    .cro-hero-banner-background-picture{
+        width: 100%;
+        height: auto;
+        margin: 0;
+        padding: var(--cro-hero-banner-block-height-mobile, 120%) 0 0 0;
+        display: flex;
+        flex: 0 0 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 0;
+    }
+    .cro-hero-banner-background-image{
+        width: auto;
+        max-width: unset;
+        height: calc(var(--cro-hero-banner-block-height-mobile, 120%) * 2);
+        max-height: calc(var(--cro-hero-banner-block-height-mobile, 120%) * 2);
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(var(--cro-hero-banner-mobile-x-axis-posistion, -50%), var(--cro-hero-banner-mobile-y-axis-posistion, -65%));
+    }
+
+    .cro-hero-banner-content-block{
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex: 0 0 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        justify-content: center;
+        align-items: center;
+        z-index: 2;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+    .cro-hero-banner-content-view{
+        width: max-content;
+        max-width: 100%;
+        height: max-content;
+        max-height: 100%;
+        margin: 0;
+        padding: 0 16px;
+        display: flex;
+        flex: 0 0 auto;
+        flex-direction: column;
+        gap: 15px;
+    }
+    .cro-hero-banner-headline{
+        width: 100%;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        display: block;
+        flex: 0 0 auto;
+        color: var(--cro-hero-banner-headline-color, #fff);
+        text-shadow: 0 0 15px #000;
+        font-weight: 700;
+        font-size: var(--cro-hero-banner-headline-mobile-font-size, 25px);
+        font-family: Rajdhani, sans-serif;
+        text-align: center;
+        line-height: 1;
+    }
+    .cro-hero-banner-content,
+    .cro-hero-banner-content > *{
+        width: 100%;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        display: block;
+        flex: 0 0 auto;
+        color:var(--cro-hero-banner-subheadline-color, #fff);
+        text-shadow: 0 0 15px #000;
+        font-size: var(--cro-hero-banner-subheadline-mobile-font-size, 16.96px);
+        font-weight: 600;
+        text-align: center;
+    }
+    .cro-hero-banner-cta-block{
+        width: 100%;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex: 0 0 auto;
+        justify-content: center;
+        gap: 16px;
+    }
+    .cro-hero-banner-cta-link,
+    .cro-hero-banner-cta-link:visited,
+    .cro-hero-banner-cta-link:focus,
+    .cro-hero-banner-cta-link:hover{
+        max-width: max-content;
+        margin: 0;
+        padding: 10px 2.5rem;
+        background-color: var(--cro-hero-banner-button-background-color, #1d1d1b);
+        border: solid 2px var(--cro-hero-banner-button-border-color, #1d1d1b);
+        display: flex;
+        flex: 1;
+        color: var(--cro-hero-banner-button-font-color, #fefef8);
+        font-family: "Neue Haas Grotesk Std 55", sans-serif !important;
+        font-size: var(--cro-hero-banner-button-mobile-font-size, 15px);
+        text-decoration: none;
+        text-transform: uppercase;
+        text-align: center;
+    }
+
+    @media all and (min-width: 500px) {  
+        .cro-hero-banner{
+            padding-top: var(--cro-hero-banner-block-height-tablet, 90%);
+        }
+        .cro-hero-banner-background-picture{
+            padding-top: var(--cro-hero-banner-block-height-tablet, 90%);
+        }
+        .cro-hero-banner-background-image{
+            height: calc(var(--cro-hero-banner-block-height-tablet, 90%) * 2.5);
+            max-height: calc(var(--cro-hero-banner-block-height-tablet, 90%) * 2.5);
+            transform: translate(var(--cro-hero-banner-desktop-x-axis-posistion, -50%), var(--cro-hero-banner-desktop-y-axis-posistion, -65%));
+        }
+        .cro-hero-banner-headline{
+            font-size: var(--cro-hero-banner-headline-desktop-font-size, 40px);
+        }
+        .cro-hero-banner-content,
+        .cro-hero-banner-content > *{
+            font-size: var(--cro-hero-banner-subheadline-desktop-font-size, 16.96px);
+        }
+        .cro-hero-banner-cta-link,
+        .cro-hero-banner-cta-link:visited,
+        .cro-hero-banner-cta-link:focus,
+        .cro-hero-banner-cta-link:hover{
+            font-size: var(--cro-hero-banner-button-desktop-font-size, 15px);
+        }
+    }
+    @media all and (min-width: 767px) {  
+        .cro-hero-banner{
+            padding-top: var(--cro-hero-banner-block-height-desktop, 45%);
+        }
+        .cro-hero-banner-background-picture{
+            padding-top: var(--cro-hero-banner-block-height-desktop, 45%);
+        }
+        .cro-hero-banner-background-image{
+            height: calc(var(--cro-hero-banner-block-height-desktop, 45%) * 3.5);
+            max-height: calc(var(--cro-hero-banner-block-height-desktop, 45%) * 3.5);
+            transform: translate(var(--cro-hero-banner-desktop-x-axis-posistion, -50%), var(--cro-hero-banner-desktop-y-axis-posistion, -65%));
+        }
+    }
+</style>
+
+{%- liquid
+  assign background_image = ''
+  assign background_image_mobile = ''
+  assign content = ''
+  assign headline = ''
+  assign subheadline = ''
+  assign has_cta = false
+  assign cta = ''
+  assign styles = ''
+-%}
+
+{%- for block in section.blocks -%}
+    {%- if forloop.first -%}
+
+        {%- capture styles -%}
+          style="--cro-hero-banner-block-height-mobile:{{ block.settings.mobile_height | default:'120' }}%;
+          --cro-hero-banner-block-height-tablet: {{ block.settings.tablet_height | default:'90' }}%;
+          --cro-hero-banner-block-height-desktop:{{ block.settings.desktop_height | default:'45' }}%;
+          --cro-hero-banner-block-image-overlay-color:{{ block.settings.image_overlay_color | default: '#000000' }};
+          --cro-hero-banner-block-image-overlay-opacity:{{ block.settings.image_overlay_opacity | divided_by: 10.0  }}"
+        {%- endcapture -%}
+
+        {%- if block.settings.mobile_image != nil -%}
+            {%- capture background_image_mobile -%}
+              <source srcset="{{ block.settings.mobile_image | image_url: width:500, height:500 }}" media="(max-width: 767px)">
+            {%- endcapture -%}
+        {%- endif -%}
+
+        {%- if block.settings.desktop_image != nil -%}
+            {%- capture background_image -%}
+                <picture class="cro-hero-banner-background-picture">
+                    {{ background_image_mobile }}
+                    <img class="cro-hero-banner-background-image" 
+                        src="{{ block.settings.desktop_image | image_url: width:2400, height:1200 }}" 
+                        alt="{{ block.settings.title | default:'hero background image' }}" 
+                        width="1200" 
+                        height="600"
+                        style="--cro-hero-banner-mobile-x-axis-posistion:{{ block.settings.mobile_x_axis_position | default: '-50' }}%;
+                        --cro-hero-banner-mobile-y-axis-posistion:{{ block.settings.mobile_y_axis_position | default: '-50' }}%;
+                        --cro-hero-banner-desktop-x-axis-posistion:{{ block.settings.desktop_x_axis_position | default: '-50' }}%;
+                        --cro-hero-banner-desktop-y-axis-posistion:{{ block.settings.desktop_y_axis_position | default: '-50' }}%;"
+                    >
+                </picture>
+            {%- endcapture -%}
+        {%- endif -%}
+
+        {%- unless block.settings.title == empty -%}
+            {%- capture headline -%}
+                <div class="cro-hero-banner-headline"
+                    style="--cro-hero-banner-headline-color:{{ block.settings.headline_font_color | default: '#ffffff' }};
+                    --cro-hero-banner-headline-mobile-font-size:{{ block.settings.mobile_title_font_size | default:25 }}px;
+                    --cro-hero-banner-headline-desktop-font-size:{{ block.settings.desktop_title_font_size | default:40 }}px;"
+                >
+                    {{ block.settings.title }}
+                </div>
+            {%- endcapture -%}
+        {%- endunless -%}
+
+        {%- unless block.settings.subtitle == empty -%}
+            {%- capture subheadline -%}
+                <div class="cro-hero-banner-content"
+                    style="--cro-hero-banner-subheadline-color:{{ block.settings.subtitle_font_color | default: '#ffffff' }};
+                    --cro-hero-banner-subheadline-mobile-font-size:{{ block.settings.mobile_subtitle_font_size | default:17 }}px;
+                    --cro-hero-banner-subheadline-desktop-font-size:{{ block.settings.desktop_subtitle_font_size | default:17 }}px;"
+                >
+                    {{ block.settings.subtitle }}
+                </div>
+            {%- endcapture -%}
+        {%- endunless -%}
+
+        {%- if block.settings.cta_link != nil and block.settings.cta_label != empty -%}
+            {%- assign has_cta = true -%}
+            {%- capture cta -%}
+                <div class="cro-hero-banner-cta-block">
+                    <a class="cro-hero-banner-cta-link-shop-all cro-hero-banner-cta-link" 
+                        href="{{ block.settings.cta_link }}"
+                        style="--cro-hero-banner-button-font-color:{{ block.settings.button_font_color | default: '#ffffff' }};
+                        --cro-hero-banner-button-border-color:{{ block.settings.button_border_color | default: '#1d1d1b' }};
+                        --cro-hero-banner-button-background-color:{{ block.settings.button_background_color | default: '#1d1d1b' }};
+                        --cro-hero-banner-button-desktop-font-size:{{ block.settings.desktop_button_font_size | default: 17 }}px;
+                        --cro-hero-banner-button-mobile-font-size:{{ block.settings.mobile_button_font_size | default: 17 }}px"
+                    >
+                        {{ block.settings.cta_label }}
+                    </a>
+                </div>
+            {%- endcapture -%}
+        {%- endif -%}
+
+        {% if headline != '' or subheadline != '' or has_cta %}
+            {%- capture content -%}
+                <div class="cro-hero-banner-content-block">
+                    <div class="cro-hero-banner-content-view">
+                        {{ headline }}
+                        {{ subheadline }}
+                        {{ cta }}
+                    </div>
+                </div>
+            {%- endcapture -%}
+        {%- endif -%}
+
+    {%- endif -%}
+{%- endfor -%}
+
+<cro-hero-banner-block class="cro-hero-banner-block">
+    <div class="cro-hero-banner" {{ styles }}>
+        {{ background_image }}
+        {{ content }}
+    </div>
+</cro-hero-banner-block>
+
+{% schema %}
+  {
+    "name": "CRO Hero Banner",
+    "class":"cro-hero-banner-section",
+    "settings": [
+        {
+            "type":"header",
+            "content":"Hero Banner"
+        },
+        {
+            "type":"paragraph",
+            "content":"Only displays the first active block"
+        }
+    ],
+    "blocks":[
+        {
+            "type":"hero",
+            "name":"Hero",
+            "settings":[
+                {
+                    "type":"header",
+                    "content":"Headline"
+                },
+                {
+                    "type":"text",
+                    "id":"title",
+                    "label":"Headline"
+                },
+                {
+                    "type":"number",
+                    "id":"desktop_title_font_size",
+                    "label":"Headline Desktop Font Size",
+                    "default":40
+                },
+                {
+                    "type":"number",
+                    "id":"mobile_title_font_size",
+                    "label":"Headline Mobile Font Size",
+                    "default":25
+                },
+                {
+                    "type":"color",
+                    "id":"headline_font_color",
+                    "label":"Headline Font Color",
+                    "default":"#ffffff"
+                },
+                {
+                    "type":"header",
+                    "content":"Sub-Headline"
+                },
+                {
+                    "type":"richtext",
+                    "id":"subtitle",
+                    "label":"Sub-Headline"
+                },
+                {
+                    "type":"number",
+                    "id":"desktop_subtitle_font_size",
+                    "label":"Sub-Headline Desktop Font Size",
+                    "default":17
+                },
+                {
+                    "type":"number",
+                    "id":"mobile_subtitle_font_size",
+                    "label":"Sub-Headline Mobile Font Size",
+                    "default":17
+                },
+                {
+                    "type":"color",
+                    "id":"subtitle_font_color",
+                    "label":"Sub-Headline Font Color",
+                    "default":"#ffffff"
+                },
+                {
+                    "type":"header",
+                    "content":"Call To Action Button"
+                },
+                {
+                    "type":"text",
+                    "id":"cta_label",
+                    "label":"Button"
+                },
+                {
+                    "type":"url",
+                    "id":"cta_link",
+                    "label":"Button Link"
+                },
+                {
+                    "type":"color",
+                    "id":"button_background_color",
+                    "label":"Button Background Color",
+                    "default":"#1d1d1b"
+                },
+                {
+                    "type":"color",
+                    "id":"button_border_color",
+                    "label":"Button Border Color",
+                    "default":"#1d1d1b"
+                },
+                {
+                    "type":"color",
+                    "id":"button_font_color",
+                    "label":"button Font Color",
+                    "default":"#ffffff"
+                },
+                {
+                    "type":"number",
+                    "id":"desktop_button_font_size",
+                    "label":"Button Desktop Font Size",
+                    "default":15
+                },
+                {
+                    "type":"number",
+                    "id":"mobile_button_font_size",
+                    "label":"Button Mobile Font Size",
+                    "default":15
+                },
+                {
+                    "type":"header",
+                    "content":"Banner Heights"
+                },
+                {
+                    "type":"range",
+                    "id":"desktop_height",
+                    "label":"Desktop Height",
+                    "max":100,
+                    "min":0,
+                    "step":5,
+                    "default":45,
+                    "unit":"%",
+                    "info":"For screen widths above 767 pixels"
+                },
+                {
+                    "type":"range",
+                    "id":"tablet_height",
+                    "label":"Tablet Height",
+                    "max":150,
+                    "min":0,
+                    "step":5,
+                    "default":90,
+                    "unit":"%",
+                    "info":"For screen widths between 500 pixels to 767 pixels"
+                },
+                {
+                    "type":"range",
+                    "id":"mobile_height",
+                    "label":"Mobile Height",
+                    "max":200,
+                    "min":0,
+                    "step":5,
+                    "default":120,
+                    "unit":"%",
+                    "info":"For screen widths less than 500 pixels"
+                },
+                {
+                    "type":"header",
+                    "content":"Desktop Image"
+                },
+                {
+                    "type":"image_picker",
+                    "id":"desktop_image",
+                    "label":"Desktop Image"
+                },
+                {
+                    "type":"range",
+                    "id":"desktop_x_axis_position",
+                    "label":"Desktop X Axis Position",
+                    "max":100,
+                    "min":-100,
+                    "step":5,
+                    "default":-50,
+                    "unit":"%",
+                    "info":"Image left and right posistion"
+                },
+                {
+                    "type":"range",
+                    "id":"desktop_y_axis_position",
+                    "label":"Desktop Y Axis Position",
+                    "max":100,
+                    "min":-100,
+                    "step":5,
+                    "default":-65,
+                    "unit":"%",
+                    "info":"Image up and down posistion"
+                },
+                {
+                    "type":"header",
+                    "content":"Mobile Image"
+                },
+                {
+                    "type":"image_picker",
+                    "id":"mobile_image",
+                    "label":"Mobile Image"
+                },
+                {
+                    "type":"range",
+                    "id":"mobile_x_axis_position",
+                    "label":"Mobile X Axis Position",
+                    "max":100,
+                    "min":-100,
+                    "step":5,
+                    "default":-50,
+                    "unit":"%",
+                    "info":"Image left and right posistion"
+                },
+                {
+                    "type":"range",
+                    "id":"mobile_y_axis_position",
+                    "label":"Mobile Y Axis Position",
+                    "max":100,
+                    "min":-100,
+                    "step":5,
+                    "default":-65,
+                    "unit":"%",
+                    "info":"Image up and down posistion"
+                },
+                {
+                    "type":"header",
+                    "content":"Image overlay styles"
+                },
+                {
+                    "type":"paragraph",
+                    "content":"To help text be more visible."
+                },
+                {
+                    "type":"color",
+                    "id":"image_overlay_color",
+                    "label":"Image Overlay Color",
+                    "default":"#000000"
+                },
+                {
+                    "type":"range",
+                    "id":"image_overlay_opacity",
+                    "label":"Image Overlay Opacity",
+                    "max":10,
+                    "min":0,
+                    "step":1,
+                    "default":2
+                }
+            ]
+        }
+    ],
+    "presets": [
+      {
+        "name": "CRO Hero Banner"
+      }
+    ]
+  }
+{% endschema %}

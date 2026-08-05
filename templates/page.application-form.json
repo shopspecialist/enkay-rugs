@@ -20,10 +20,7 @@
     "62571266-b2a9-4b09-902b-6474b7cc9ad2": {
       "type": "contact-form",
       "settings": {
-        "customer_service_heading": "Customer Service",
-        "customer_service_phone": "+1 (646) 558-9846",
-        "customer_service_email_text": "hi@enkay.com",
-        "customer_service_email_link": ""
+        "customer_service_email_text": "hi@enkay.com"
       }
     }
   },

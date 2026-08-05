@@ -59,10 +59,33 @@
 </hero>
 
 <style>
-  .hero__heading, .hero__cta {
+  .hero__heading, .hero__body-text, .hero__cta {
     position: relative;
     z-index: 2;
   }
+  #shopify-section-{{ section.id }} .hero {
+    margin-bottom: {{ section.settings.margin }}px !important;
+  }
+  #shopify-section-{{ section.id }} .hero__media {
+    display: block;
+  }
+  {%- for block in section.blocks -%}
+  @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} .hero__slide-overlay {
+      background-color: {{ block.settings.mobile_overlay_color | default: block.settings.overlay_color }} !important;
+      opacity: {{ block.settings.mobile_overlay_opacity }} !important;
+    }
+    #shopify-section-{{ section.id }} .hero__slide-container {
+      align-items: {{ block.settings.mobile_text_position_vertical | default: block.settings.text_position_vertical }} !important;
+      justify-content: {{ block.settings.mobile_text_position_horizontal | default: block.settings.text_position_horizontal }} !important;
+    }
+    {%- if block.settings.mobile_hide_content_bg -%}
+    #shopify-section-{{ section.id }} .hero__content {
+      background: transparent !important;
+    }
+    {%- endif -%}
+  }
+  {%- endfor -%}
 </style>
 {%- if section.settings.ek001-hide-on-mobile -%}
     <style>
@@ -316,6 +339,54 @@
             "max": 1,
             "step": 0.1,
             "default": 0
+          },
+          {
+            "type": "header",
+            "content": "Mobile overrides"
+          },
+          {
+            "type": "select",
+            "id": "mobile_text_position_vertical",
+            "label": "Mobile text vertical position",
+            "options": [
+              { "value": "flex-start", "label": "Top" },
+              { "value": "center",     "label": "Center" },
+              { "value": "flex-end",   "label": "Bottom" }
+            ],
+            "default": "center"
+          },
+          {
+            "type": "select",
+            "id": "mobile_text_position_horizontal",
+            "label": "Mobile text horizontal position",
+            "options": [
+              { "value": "flex-start", "label": "Left" },
+              { "value": "center",     "label": "Center" },
+              { "value": "flex-end",   "label": "Right" }
+            ],
+            "default": "flex-start"
+          },
+          {
+            "type": "color",
+            "id": "mobile_overlay_color",
+            "label": "Mobile overlay color",
+            "info": "Defaults to desktop overlay color if not set."
+          },
+          {
+            "type": "range",
+            "id": "mobile_overlay_opacity",
+            "label": "Mobile overlay opacity",
+            "min": 0,
+            "max": 1,
+            "step": 0.1,
+            "default": 0
+          },
+          {
+            "type": "checkbox",
+            "id": "mobile_hide_content_bg",
+            "label": "Remove mobile content background box",
+            "info": "Hides the light background box that appears behind the text on mobile.",
+            "default": false
           }
         ]
       }

@@ -1,0 +1,499 @@
+<!-- EK027 - Sticky add to cart on top of page - implementation -->
+
+{%- liquid
+    assign section_position = section.settings.ek027-position | default: 'bottom'
+    assign desktop_display = 'flex'
+    assign mobile_display = 'flex'
+    if section.settings.ek027-hide-cro-testing
+        assign desktop_display = 'none'
+        assign mobile_display = 'none'
+    else
+        if section.settings.ek027-hide-desktop
+            assign desktop_display = 'none'
+        endif
+        if section.settings.ek027-hide-mobile
+            assign mobile_display = 'none'
+        endif
+    endif
+-%}
+
+<style data-ek027-class="ek027-scrolling-atc-section-css">
+    .ek027-scrolling-atc-section{
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding:0;
+        display:block;
+        z-index: 99;
+    }
+    .ek027-scrolling-atc-section-position-bottom{
+        position: fixed;
+        bottom:0;
+        left:0;
+    }
+    .ek027-scrolling-atc-section-position-top{
+        position: fixed;
+        top:0;
+        left:0;
+    }
+    .ek027-scrolling-atc-section-position-header{
+        position: relative;
+        z-index:0;
+    }
+    .ek027-scrolling-atc-section-position-bottom .ek027-scrolling-atc-block{
+        position: absolute;
+        bottom:0;
+        left:0;
+        border-top: solid 1px #000;
+    }
+    .ek027-scrolling-atc-section-position-top .ek027-scrolling-atc-block{
+        position: absolute;
+        top:0;
+        left:0;
+        border-bottom: solid 1px #000;
+    }
+    .ek027-scrolling-atc-section-position-header .ek027-scrolling-atc-block{
+        position: relative;
+        border-bottom: solid 1px #000;
+    }
+    .ek027-scrolling-atc-block{
+        width: 100%;
+        height: 85px;
+        margin: 0;
+        padding: 0;
+        background-color: #fefef8;
+        display: var(--cro-ek027-scrolling-atc-block-display-mobile, 'flex');
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        transition-delay: 0ms;
+        transition-duration: 500ms;
+        transition-property: all;
+        transition-timing-function: cubic-bezier(0.075, 0.82, 0.165, 1);
+    }
+    .ek027-scrolling-atc-block.ek027-atc-button-inview{
+        height: 0;
+        transition-delay: 0ms;
+        transition-duration: 500ms;
+        transition-property: all;
+        transition-timing-function: cubic-bezier(0.075, 0.82, 0.165, 1);
+    }
+    .ek027-scrolling-atc{
+        max-width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0 1rem;
+        display: flex;
+        flex: 0 0 100%;
+        justify-content: space-between;
+        gap: 25px;
+    }
+    .ek027-scrolling-atc-product-name-block{
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex: 0 0 auto;
+        justify-content: flex-start;
+        align-items: center;
+    }
+    .ek027-scrolling-atc-product-options-block{
+        margin: 0;
+        padding: 0;
+        display: none;
+        flex: 1;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 15px;
+    }
+    .ek027-scrolling-atc-product-button-block{
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex: 0 0 auto;
+        justify-content: flex-end;
+        align-items: center;
+    }
+
+    .ek027-scrolling-atc-product-name{
+        font-family: Rajdhani, sans-serif;
+        font-weight: 500;
+        font-size: 24px;
+        line-height: 1;
+    }
+
+    .ek027-select-box{
+        margin: 0;
+        padding: 5px 10px 5px 5px;
+        background-color: #fefef8;
+        border: solid 1px #1d1d1b;
+        display: flex;
+        flex: 0 0 auto;
+        justify-content: center;
+        align-items: center;
+    }
+    select[data-ek027-select]{
+        margin: 0;
+        padding: 0;
+        background-color: transparent;
+        border: none;
+        display: flex;
+        flex: 0 0 auto;
+        justify-content: center;
+        align-items: center;
+        font-family: Rajdhani, sans-serif;
+        font-weight: 400;
+        font-size: 16px;
+        text-transform: uppercase;
+        line-height: 1;
+    }
+
+    .ek027-scrolling-atc-product-button{
+        margin: 0;
+        padding: 8px 16px;
+        background-color: #1d1d1b;
+        border: solid 1px #1d1d1b;
+        display: flex;
+        flex: 0 0 auto;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+        font-family: Rajdhani, sans-serif;
+        font-weight: 400;
+        font-size: 16px;
+        text-transform: uppercase;
+        line-height: 1;
+        color: #fefef8;
+    }
+    .ek027-scrolling-atc-product-button[disabled]{
+        pointer-events: none;
+        opacity: .5;
+    }
+    @media all and (min-width: 767px) {
+        .ek027-scrolling-atc-block{
+            display: var(--cro-ek027-scrolling-atc-block-display-desktop, 'flex');   
+        }
+        .ek027-scrolling-atc{
+            padding: 0 2.5rem;
+        }
+        .ek027-scrolling-atc-product-options-block{
+            display: flex;
+        }
+    }
+</style>
+
+{%- liquid
+    assign product_options = ''
+    assign selected_variant = product.selected_or_first_available_variant
+    assign selected_price = selected_variant.price | money
+-%}
+
+{%- for options in product.options_with_values -%}
+    {%- capture product_options -%}
+        {{ product_options }}
+        <div class="ek027-select-box">
+            <select data-ek027-select="{{ options.name }}" name="ek027-{{ options.name }}">
+                {%- for option in options.values -%}
+                    <option value="{{ option.name | escape }}" 
+                        data-ek027-select-label="{{ forloop.index0 }}" 
+                        data-ek027-available="{{ option.available }}"
+                    >
+                        {{ option.name }}
+                    </option>
+                {%- endfor -%}
+            </select>
+        </div>
+    {%- endcapture -%}
+{%- endfor -%}
+
+<div class="ek027-scrolling-atc-block"
+    style="--cro-ek027-scrolling-atc-block-display-desktop:{{ desktop_display }};--cro-ek027-scrolling-atc-block-display-mobile:{{ mobile_display }};"
+>
+    <div class="ek027-scrolling-atc">
+        <div class="ek027-scrolling-atc-product-name-block">
+            <span class="ek027-scrolling-atc-product-name">
+                {{ product.title }}
+            </span>
+        </div>
+
+        <div class="ek027-scrolling-atc-product-options-block">
+            {{ product_options }}
+        </div>
+
+        <div class="ek027-scrolling-atc-product-button-block">
+            <button type="button" class="ek027-scrolling-atc-product-button"{% unless selected_variant.available %} disabled{% endunless %}>
+                <span class="ek027-scrolling-atc-product-button-block-label">Add to Cart</span> 
+                <span>-</span> 
+                <span class="ek027-scrolling-atc-product-button-block-price">{{ selected_price | replace: '.00', '' }}</span>
+            </button>
+        </div>
+    </div>       
+</div>
+
+<script data-ek027-class="ek027-scrolling-atc-section-js">
+    (()=>{
+        const $section = document.currentScript.closest('.ek027-scrolling-atc-section');
+
+        class InViewObserverClass{
+            constructor(){}
+            add($selector, $callback = (entries, observe) =>{}, $root = document){
+                const $elems = $root.querySelectorAll($selector);
+                $elems.forEach(($elem)=>{
+                    const $inveiwObserver = new IntersectionObserver($callback, {
+                        root: null,
+                        threshold: 0.05,
+                    });
+                    $inveiwObserver.observe($elem);
+                });
+            }
+        }
+
+        const inview = new InViewObserverClass();
+
+        function hasNode($selector = `body`, $elem = document){
+            return ($elem.querySelectorAll($selector).length > 0) ? true : false;
+        }
+        function wait($selector = `body`, $resolve = () => {}, $reject = ()=>{}, $duration = 10, $delay = 2000, $elem = document){
+            let $hasElem = false;
+            let $interval = setInterval(() => {
+                if(hasNode($selector, $elem)){
+                    clearInterval($interval);
+                    $hasElem = true;
+                    const $nodes = $elem.querySelectorAll($selector);
+                    $resolve($nodes);
+                }
+            },$duration);
+            setTimeout(() => {
+                if(!$hasElem){
+                    clearInterval($interval);
+                    $reject();
+                }
+            }, $delay);
+        }
+        function addObserver($selector = `body`, $callback = ($mutationList, $observer)=>{}, $config = {attributes:true}, $elem = document){
+            wait($selector, ()=>{
+                const $node = $elem.querySelectorAll($selector);
+                $node.forEach(($s)=>{
+                    const $observer = new MutationObserver($callback);
+                    $observer.observe($s, $config);
+                });
+            });
+        }
+        function addVariationObservers(){
+            atcInViewObserver();
+            priceObserver();
+            atcStatusObserver();
+        }
+        function atcInViewObserver(){
+            inview.add(`.product-display__info .product-form__atc`,(entries)=>{
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        // The element is visible
+                        //console.log(`%cElement is in view`, 'color:#0f0;');
+                        $section.querySelector(`.ek027-scrolling-atc-block`).classList.add(`ek027-atc-button-inview`);
+                    } else {
+                        // The element is not visible
+                        //console.log(`%cElement is out of view`, 'color:#0f0;');
+                        $section.querySelector(`.ek027-scrolling-atc-block`).classList.remove(`ek027-atc-button-inview`);
+                    }
+                });
+            });
+        }
+        function priceObserver(){
+            addObserver(`.product-display__info .product-price__price`, ($mutationList)=>{
+                $mutationList.forEach(($mutation)=>{
+                    switch($mutation.type){
+                        case `characterData`:
+                            wait(`.ek027-scrolling-atc-product-button-block-price`,($price)=>{
+                                $price[0].innerHTML = $mutation.target.textContent.trim();
+                            },()=>{}, 10, 2000, $section);
+                            break;
+                        default:
+                            this.debug(`default change...`);
+                            break;
+                    }
+                });
+            },{childList:true, subtree:true, characterData:true});
+        }
+        function atcStatusObserver(){
+            addObserver(`.product-display__info .product-form__button-wrapper`, ($mutationList)=>{
+                $mutationList.forEach(($mutation)=>{
+                    switch($mutation.type){
+                        case `childList`:
+                            if($mutation.target.querySelector(`.product-form__submit`).classList.contains(`klaviyo-bis-trigger`) || $mutation.target.querySelector(`.product-form__submit`).hasAttribute(`disabled`)){
+                                wait(`.ek027-scrolling-atc-product-button`, ($btn)=>{
+                                    $btn[0].setAttribute(`disabled`, `disabled`);
+                                },()=>{},10, 2000, $section);
+                            }
+                            else{
+                                wait(`.ek027-scrolling-atc-product-button`, ($btn)=>{
+                                    $btn[0].removeAttribute(`disabled`);
+                                },()=>{}, 10, 2000, $section);
+                            }
+                            break;
+                        default:
+                            break;
+                    }
+                });
+
+            },{childList:true,subtree:true});
+        }
+        function addEvents(){
+            addOptionSelectionEvent();
+            addScrollingSelectEvent();
+            addScrollingATCEvent();
+        }
+        function addOptionSelectionEvent(){
+            wait(`[data-imp-ek027-target-label]`, ($labels)=>{
+                $labels.forEach(($label)=>{
+                    if(!$label.classList.contains(`ek027-imp-option-label-event`)){
+                        $label.classList.add(`ek027-imp-option-label-event`);
+                        $label.addEventListener(`click`, ($e)=>{
+                            const $this = ($e.target.nodeName.toLowerCase() === `label`) ? $e.target : $e.target.closest(`label`);
+                            const $optIndex = parseInt($this.getAttribute(`data-imp-ek027-target-label`));
+                            const $optRootIndex = $this.closest(`[data-imp-ek027-target]`).getAttribute(`data-imp-ek027-target`);
+                            wait(`[data-ek027-select="${$optRootIndex}"]`,($select)=>{
+                                if($select[0].selectedIndex !== $optIndex){
+                                    $select[0].selectedIndex = $optIndex;
+                                }
+                            },()=>{}, 10, 2000, $section);
+                        });
+                    }
+                });
+            });
+        }
+        function addScrollingSelectEvent(){
+            wait(`[data-ek027-select]`, ($selects)=>{
+                $selects.forEach(($select)=>{
+                    $select.addEventListener(`change`,($e)=>{
+                        $e.preventDefault();
+                        const $this = ($e.target.nodeName.toLowerCase() === `select`) ? $e.target : $e.target.closest(`select`);
+                        wait(`[data-imp-ek027-target="${$this.getAttribute(`data-ek027-select`)}"] [data-imp-ek027-target-label="${$this.options[$this.selectedIndex].getAttribute(`data-ek027-select-label`)}"]`, ($label)=>{
+                            $label[0].click();
+                        });
+                    });
+                });
+            }, ()=>{}, 10, 2000, $section);
+        }
+        function addScrollingATCEvent(){
+            wait(`.ek027-scrolling-atc-product-button`, ($btn)=>{
+                $btn[0].addEventListener(`click`,($e)=>{
+                    $e.preventDefault();
+                    wait(`.product-display__info .product-form__submit`,($atc)=>{
+                        if(!$atc[0].hasAttribute(`disabled`)){
+                            $atc[0].click();
+                        }
+                    });
+                });
+            },()=>{}, 10, 2000, $section);
+        }
+        function updateOptions(){
+            wait(`.product-display__info .product-form__options fieldset`,($options)=>{
+                $options.forEach(($option, $optionsCount)=>{
+                    $option.setAttribute(`data-imp-ek027-target`, $option.querySelector(`.option-select__legend--title`).textContent.replace(`:`,``).trim());
+                    $option.querySelectorAll(`label.option-select__label`).forEach(($label, $labelCount)=>{
+                        $label.setAttribute(`data-imp-ek027-target-label`, $labelCount);
+                    });
+                });
+            });
+        }
+        function updatePosition(){
+            switch(`{{ section_position }}`){
+                case `header`:
+                    wait(`.site-header-wrapper`,($header)=>{
+                        $header[0].appendChild($section);
+                        $section.classList.remove(`ek027-scrolling-atc-section-position-bottom`);
+                        $section.classList.remove(`ek027-scrolling-atc-section-position-top`);
+                        $section.classList.add(`ek027-scrolling-atc-section-position-header`);
+                    });
+                    break;
+                case `top`:
+                    $section.classList.remove(`ek027-scrolling-atc-section-position-header`);
+                    $section.classList.remove(`ek027-scrolling-atc-section-position-bottom`);
+                    $section.classList.add(`ek027-scrolling-atc-section-position-top`);
+                    break;
+                default:
+                    $section.classList.remove(`ek027-scrolling-atc-section-position-header`);
+                    $section.classList.remove(`ek027-scrolling-atc-section-position-top`);
+                    $section.classList.add(`ek027-scrolling-atc-section-position-bottom`);
+                    break;
+            }
+        }
+        function run(){
+            console.log(`dom loaded...`);
+            updatePosition();
+            updateOptions();
+            addVariationObservers();
+            addEvents();
+        }
+
+        window.addEventListener(`DOMContentLoaded`,()=>{
+            run();
+        });
+    })();
+</script>
+
+{% schema %}
+  {
+    "name": "Sticky Add To Cart",
+    "class":"ek027-scrolling-atc-section ek027-scrolling-atc-section-position-bottom",
+    "settings": [
+        {
+            "type":"header",
+            "content":"Visibility Options"
+        },
+        {
+            "type": "checkbox",
+            "id": "ek027-hide-desktop",
+            "label": "Hide on desktop",
+            "default": false
+        },
+        {
+            "type": "checkbox",
+            "id": "ek027-hide-mobile",
+            "label": "Hide on mobile",
+            "default": false
+        },
+        {
+            "type": "checkbox",
+            "id": "ek027-hide-cro-testing",
+            "label": "Hide for CRO Testing",
+            "default": false,
+            "info": "This setting overrides both the 'Hide on desktop' and 'Hide on mobile' display settings."
+        },
+        {
+            "type":"header",
+            "content":"Position Options"
+        },
+        {
+            "type":"select",
+            "id":"ek027-position",
+            "label":"Section Position",
+            "default":"bottom",
+            "options":[
+                {
+                    "value":"bottom",
+                    "label":"Bottom"
+                },
+                {
+                    "value":"top",
+                    "label":"Top"
+                },
+                {
+                    "value":"header",
+                    "label":"Header"
+                }
+            ]
+        }
+    ],
+    "enabled_on": {
+      "templates": ["product"],
+      "groups": ["custom.productSections"]
+    },
+    "presets": [
+      {
+        "name": "Sticky Add To Cart (CRO)"
+      }
+    ]
+  }
+{% endschema %}

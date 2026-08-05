@@ -227,6 +227,7 @@
           var n =
             e.getBoundingClientRect().top + window.scrollY - i.offsetHeight;
           window.scrollTo({ top: n, behavior: "smooth" });
+          //console.log(`%cScrollto action 1`,`background:#fff;color:#000;padding:5px;`);
         }
       }),
       (e.uniqueArray = function (t) {
@@ -2906,6 +2907,7 @@
             return [];
           },
         },
+        propsList: String
       },
       computed: (0, n.default)(
         {},
@@ -4961,6 +4963,7 @@
             if (null !== r) {
               var o = r.offsetTop;
               a.scrollTo({ top: o, behavior: "smooth" });
+              //console.log(`%cScrollto action 2`,`background:#fff;color:#000;padding:5px;`);
             }
           } else t.swiper.swiper.slideTo(n);
         });
@@ -4985,6 +4988,7 @@
             if (null !== r) {
               var o = r.offsetTop;
               a.scrollTo({ top: o, behavior: "smooth" });
+              //console.log(`%cScrollto action 3`,`background:#fff;color:#000;padding:5px;`);
             }
           }
         },
@@ -5561,6 +5565,7 @@
       },
       methods: {
         scrollToTop: function () {
+          //console.log(`%cScrollto action ??`,`background:#fff;color:#000;padding:5px;`);
           window.scrollTo(0, 0);
         },
         nextPage: function () {
@@ -6961,6 +6966,7 @@
         {},
         (0, a.mapState)({
           scrollTop: function (t) {
+            //console.log(`%cScrollto action ?`,`background:#fff;color:#000;padding:5px;`);
             return t.scroll.scrollTop;
           },
         }),
@@ -10643,6 +10649,24 @@
                                         },
                                         [t._v("Checkout")]
                                       ),
+                                      i(
+                                        "link",
+                                        {
+                                            domProps:{
+                                                rel:`stylesheet`,
+                                                href:`//www.enkay.com/cdn/shop/t/134/assets/ek018-cart-drawer-prop-values.css`
+                                            }
+                                        }
+                                      ),
+                                      i(
+                                        "div",
+                                        {
+                                            staticClass:"ek018-cart-drawer-props-block",
+                                            domProps:{
+                                                innerHTML: ek018CartDrawerPropsList((t.propsList !== '') ? t.propsList.split(',') : [])
+                                            }
+                                        }
+                                      )
                                     ],
                                     1
                                   ),
@@ -10763,7 +10787,7 @@
               i("div", { staticClass: "row" }, [
                 i("div", {
                   staticClass:
-                    "header-promo-bar__promo-content column small-12 large-6",
+                    "header-promo-bar__promo-content column small-12",
                   domProps: { innerHTML: t._s(t.promoBarText) },
                 }),
                 t.showAccountContent
@@ -20805,3 +20829,17 @@
     };
   },
 ]);
+
+function ek018CartDrawerPropsList($list = []){
+    let $html = ``;
+    if($list.length > 0){
+        $html = `${$html}<ul class="ek018-cart-drawer-props-list">`;
+
+        $list.forEach(($item)=>{
+            $html = `${$html}<li class="ek018-cart-drawer-props-list-item">${$item}</li>`;
+        });
+
+        $html = `${$html}</ul>`;
+    }
+    return $html;
+}

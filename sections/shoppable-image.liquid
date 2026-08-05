@@ -1,0 +1,723 @@
+<style>
+  .shoppable-image {
+    background-color: {{ section.settings.background_color }};
+    isolation: isolate;
+  }
+  .shoppable-image__inner {
+    max-width: {{ settings.max_width_container }}px;
+    margin: 0 auto;
+    padding: 0 20px 24px;
+  }
+  .shoppable-image__heading {
+    text-align: center;
+    margin: 0 0 24px;
+  }
+  .shoppable-image__container {
+    position: relative;
+    display: block;
+    width: 100%;
+    user-select: none;
+  }
+  /* Desktop/mobile container switching */
+  .shoppable-image__container--mobile { display: none; }
+  @media (max-width: 767px) {
+    .shoppable-image__container--desktop { display: none; }
+    .shoppable-image__container--mobile  { display: block; }
+  }
+
+  .shoppable-image__img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .shoppable-image__hotspot {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    cursor: pointer;
+  }
+  .shoppable-image__dot {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.95);
+    border: 2px solid rgba(0,0,0,0.15);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .shoppable-image__dot::before,
+  .shoppable-image__dot::after {
+    content: '';
+    position: absolute;
+    background: #222;
+    border-radius: 2px;
+    transition: background 0.15s;
+  }
+  .shoppable-image__dot::before { width: 12px; height: 2px; }
+  .shoppable-image__dot::after  { width: 2px;  height: 12px; }
+  .shoppable-image__hotspot:hover .shoppable-image__dot,
+  .shoppable-image__hotspot.is-active .shoppable-image__dot {
+    transform: scale(1.12);
+    background: #222;
+  }
+  .shoppable-image__hotspot:hover .shoppable-image__dot::before,
+  .shoppable-image__hotspot:hover .shoppable-image__dot::after,
+  .shoppable-image__hotspot.is-active .shoppable-image__dot::before,
+  .shoppable-image__hotspot.is-active .shoppable-image__dot::after {
+    background: #fff;
+  }
+  .shoppable-image__dot-ring {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.7);
+    animation: si-pulse 2.2s ease-out infinite;
+    pointer-events: none;
+  }
+  @keyframes si-pulse {
+    0%   { transform: translate(-50%,-50%) scale(1);   opacity: 0.9; }
+    100% { transform: translate(-50%,-50%) scale(2.4); opacity: 0; }
+  }
+
+  /* Popup — appended to body via JS, position:fixed */
+  .si-popup {
+    display: none;
+    position: fixed;
+    z-index: 99999;
+    width: 200px;
+    background: #fff;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.22);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .si-popup.is-visible { display: block; }
+  .si-popup__img { width: 100%; height: 120px; object-fit: cover; display: block; background: #f5f5f5; }
+  .si-popup__body { padding: 10px 12px 12px; }
+  .si-popup__title { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 3px; color: #222; line-height: 1.3; }
+  .si-popup__price { font-size: 11px; color: #555; margin: 0 0 8px; }
+  .si-popup__cta {
+    display: block; width: 100%; padding: 7px; box-sizing: border-box;
+    background: #222; color: #fff; text-align: center;
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; transition: background 0.2s;
+  }
+  .si-popup__cta:hover { background: #444; color: #fff; }
+
+  /* Empty hotspot (no product assigned) — editor only */
+  .shoppable-image__hotspot--empty .shoppable-image__dot {
+    background: rgba(255,255,255,0.5);
+    border: 2px dashed #999;
+    box-shadow: none;
+  }
+  .shoppable-image__hotspot--empty .shoppable-image__dot::before,
+  .shoppable-image__hotspot--empty .shoppable-image__dot::after {
+    background: #999;
+  }
+  .shoppable-image__hotspot--empty .shoppable-image__dot-ring { display: none; }
+
+  /* Editor drag badge */
+  .si-coord-badge {
+    position: absolute;
+    top: -36px; left: 50%;
+    transform: translateX(-50%);
+    background: #2563eb; color: #fff;
+    font-size: 11px; font-family: monospace;
+    padding: 4px 8px; border-radius: 3px;
+    pointer-events: none; white-space: nowrap;
+    display: none;
+  }
+  .si-coord-badge.is-visible { display: block; }
+
+  .si-saved-flash {
+    position: absolute;
+    bottom: 12px; left: 50%;
+    transform: translateX(-50%);
+    background: #1d4ed8; color: #fff;
+    font-size: 12px; font-family: monospace;
+    padding: 8px 16px; border-radius: 3px;
+    pointer-events: none; white-space: nowrap;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .si-saved-flash.is-visible { opacity: 1; }
+
+  .si-empty-placeholder {
+    width: 100%; aspect-ratio: 16/9;
+    background: #e8e8e8;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .si-empty-placeholder span { color: #999; font-size: 14px; }
+
+  @media (max-width: 767px) { .si-popup { width: 170px; } }
+
+  /* ─── Overlay text box ───────────────────────────────────── */
+  .si-overlay-box {
+    position: absolute;
+    z-index: 20;
+    box-sizing: border-box;
+  }
+  .si-overlay-box--left   { left: 40px; }
+  .si-overlay-box--right  { right: 40px; }
+  .si-overlay-box--center { left: 50%; transform: translateX(-50%); }
+  .si-overlay-box--top    { top: 40px; }
+  .si-overlay-box--middle { top: 50%; transform: translateY(-50%); }
+  .si-overlay-box--middle.si-overlay-box--center { transform: translate(-50%, -50%); }
+  .si-overlay-box--bottom { bottom: 40px; }
+
+  .si-overlay-box__title {
+    font-size: clamp(22px, 2.5vw, 40px);
+    font-weight: 400;
+    line-height: 1.15;
+    margin: 0 0 14px;
+  }
+  .si-overlay-box__body {
+    font-size: 13px;
+    line-height: 1.65;
+    margin: 0 0 20px;
+  }
+  .si-overlay-box__body p { margin: 0 0 6px; }
+  .si-overlay-box__body p:last-child { margin: 0; }
+  .si-overlay-box__cta {
+    display: inline-block;
+    padding: 12px 24px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid;
+    transition: opacity 0.2s;
+  }
+  .si-overlay-box__cta:hover { opacity: 0.75; }
+
+  @media (max-width: 767px) {
+    .si-overlay-box {
+      position: static;
+      transform: none !important;
+      width: 100% !important;
+      margin-top: 0;
+    }
+  }
+</style>
+
+{%- if section.settings.section_title != blank -%}
+  <div class="shoppable-image__inner">
+    <h2 class="shoppable-image__heading">{{ section.settings.section_title }}</h2>
+  </div>
+{%- endif -%}
+
+{%- comment -%} Resolve desktop vs mobile image {%- endcomment -%}
+{%- assign desktop_image = section.settings.image -%}
+{%- assign mobile_image  = section.settings.mobile_image | default: section.settings.image -%}
+
+<div class="shoppable-image" {% render "section-id" %} data-section-id="{{ section.id }}">
+
+  {%- comment -%}───────────── DESKTOP container ─────────────{%- endcomment -%}
+  <div
+    class="shoppable-image__container shoppable-image__container--desktop"
+    id="si-desktop-{{ section.id }}"
+    data-si-container="{{ section.id }}"
+    data-si-mode="desktop"
+  >
+    {%- if desktop_image != blank -%}
+      <img
+        class="shoppable-image__img"
+        id="si-desktop-img-{{ section.id }}"
+        src="{{ desktop_image | image_url: width: 1600 }}"
+        srcset="{{ desktop_image | image_url: width: 800 }} 800w, {{ desktop_image | image_url: width: 1200 }} 1200w, {{ desktop_image | image_url: width: 1600 }} 1600w"
+        alt="{{ section.settings.image_alt | escape }}"
+        width="{{ desktop_image.width }}"
+        height="{{ desktop_image.height }}"
+        loading="lazy"
+      >
+    {%- else -%}
+      <div class="si-empty-placeholder"><span>Add a lifestyle image in the theme editor</span></div>
+    {%- endif -%}
+
+    {%- if section.settings.box_title != blank or section.settings.box_body != blank -%}
+      {%- assign box_h = section.settings.box_horizontal -%}
+      {%- assign box_v = section.settings.box_vertical -%}
+      <div
+        class="si-overlay-box si-overlay-box--{{ box_h }} si-overlay-box--{{ box_v }}"
+        style="background-color:{{ section.settings.box_bg_color }};width:{{ section.settings.box_width }};padding:{{ section.settings.box_padding }}px;"
+      >
+        {%- if section.settings.box_title != blank -%}
+          <h2 class="si-overlay-box__title" style="color:{{ section.settings.box_title_color }};">{{ section.settings.box_title }}</h2>
+        {%- endif -%}
+        {%- if section.settings.box_body != blank -%}
+          <div class="si-overlay-box__body" style="color:{{ section.settings.box_text_color }};">{{ section.settings.box_body }}</div>
+        {%- endif -%}
+        {%- if section.settings.box_cta_label != blank and section.settings.box_cta_link != blank -%}
+          <a class="si-overlay-box__cta" href="{{ section.settings.box_cta_link }}"
+            style="color:{{ section.settings.box_cta_color }};border-color:{{ section.settings.box_cta_color }};">
+            {{ section.settings.box_cta_label }}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- for block in section.blocks -%}
+      {%- assign hp = all_products[block.settings.product] -%}
+      {%- assign pos = block.settings.position | default: '50,50' | split: ',' -%}
+      {%- assign hx = pos[0] | strip | plus: 0 -%}
+      {%- assign hy = pos[1] | strip | plus: 0 -%}
+      {%- unless hp == blank -%}
+        {%- assign himg = hp.featured_image -%}
+        {%- if block.settings.product_image != blank -%}{%- assign himg = block.settings.product_image -%}{%- endif -%}
+      {%- endunless -%}
+      {%- if hp != blank or request.design_mode -%}
+        <div
+          class="shoppable-image__hotspot{% if hp == blank %} shoppable-image__hotspot--empty{% endif %}"
+          style="left:{{ hx }}%;top:{{ hy }}%;"
+          data-si-section="{{ section.id }}"
+          data-si-mode="desktop"
+          {%- if hp != blank -%}
+          data-title="{{ hp.title | escape }}"
+          data-price="{{ hp.price | money }}"
+          {%- if hp.compare_at_price > hp.price -%}data-compare="{{ hp.compare_at_price | money }}"{%- endif -%}
+          data-url="{{ hp.url }}"
+          data-img="{%- if himg != blank -%}{{ himg | image_url: width: 400 }}{%- endif -%}"
+          data-img-alt="{{ hp.title | escape }}"
+          {%- endif -%}
+          {{ block.shopify_attributes }}
+        >
+          <div class="shoppable-image__dot"><div class="shoppable-image__dot-ring"></div></div>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+
+    <div class="si-saved-flash" id="si-flash-desktop-{{ section.id }}"></div>
+  </div>
+
+  {%- comment -%}───────────── MOBILE container ─────────────{%- endcomment -%}
+  <div
+    class="shoppable-image__container shoppable-image__container--mobile"
+    id="si-mobile-{{ section.id }}"
+    data-si-container="{{ section.id }}"
+    data-si-mode="mobile"
+  >
+    {%- if mobile_image != blank -%}
+      <img
+        class="shoppable-image__img"
+        id="si-mobile-img-{{ section.id }}"
+        src="{{ mobile_image | image_url: width: 900 }}"
+        srcset="{{ mobile_image | image_url: width: 600 }} 600w, {{ mobile_image | image_url: width: 900 }} 900w"
+        alt="{{ section.settings.mobile_image_alt | default: section.settings.image_alt | escape }}"
+        width="{{ mobile_image.width }}"
+        height="{{ mobile_image.height }}"
+        loading="lazy"
+      >
+    {%- else -%}
+      <div class="si-empty-placeholder"><span>Add a mobile image in the theme editor</span></div>
+    {%- endif -%}
+
+    {%- for block in section.blocks -%}
+      {%- assign hp = all_products[block.settings.product] -%}
+      {%- assign mob_pos_raw = block.settings.position_mobile | default: block.settings.position | default: '50,50' -%}
+      {%- assign mob_pos = mob_pos_raw | split: ',' -%}
+      {%- assign mx = mob_pos[0] | strip | plus: 0 -%}
+      {%- assign my = mob_pos[1] | strip | plus: 0 -%}
+      {%- unless hp == blank -%}
+        {%- assign himg = hp.featured_image -%}
+        {%- if block.settings.product_image != blank -%}{%- assign himg = block.settings.product_image -%}{%- endif -%}
+      {%- endunless -%}
+      {%- if hp != blank or request.design_mode -%}
+        <div
+          class="shoppable-image__hotspot{% if hp == blank %} shoppable-image__hotspot--empty{% endif %}"
+          style="left:{{ mx }}%;top:{{ my }}%;"
+          data-si-section="{{ section.id }}"
+          data-si-mode="mobile"
+          {%- if hp != blank -%}
+          data-title="{{ hp.title | escape }}"
+          data-price="{{ hp.price | money }}"
+          {%- if hp.compare_at_price > hp.price -%}data-compare="{{ hp.compare_at_price | money }}"{%- endif -%}
+          data-url="{{ hp.url }}"
+          data-img="{%- if himg != blank -%}{{ himg | image_url: width: 400 }}{%- endif -%}"
+          data-img-alt="{{ hp.title | escape }}"
+          {%- endif -%}
+          {{ block.shopify_attributes }}
+        >
+          <div class="shoppable-image__dot"><div class="shoppable-image__dot-ring"></div></div>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+
+    <div class="si-saved-flash" id="si-flash-mobile-{{ section.id }}"></div>
+  </div>
+
+</div>
+
+<script>
+(function() {
+  var SECTION_ID = '{{ section.id }}';
+  var isEditor   = !!(window.Shopify && window.Shopify.designMode);
+
+  /* ── Shared popup on <body> ─────────────────────────────────── */
+  var POPUP_ID = 'si-popup-' + SECTION_ID;
+  var popup = document.getElementById(POPUP_ID);
+  if (!popup) {
+    popup = document.createElement('div');
+    popup.className = 'si-popup';
+    popup.id = POPUP_ID;
+    popup.innerHTML =
+      '<img class="si-popup__img" src="" alt="" width="400" height="400">' +
+      '<div class="si-popup__body">' +
+        '<p class="si-popup__title"></p>' +
+        '<p class="si-popup__price"></p>' +
+        '<a class="si-popup__cta" href="#">View Product</a>' +
+      '</div>';
+    document.body.appendChild(popup);
+  }
+
+  var activeHotspot = null;
+
+  function showPopup(hotspot) {
+    var img   = popup.querySelector('.si-popup__img');
+    var title = popup.querySelector('.si-popup__title');
+    var price = popup.querySelector('.si-popup__price');
+    var cta   = popup.querySelector('.si-popup__cta');
+
+    var imgSrc   = hotspot.getAttribute('data-img') || '';
+    var imgAlt   = hotspot.getAttribute('data-img-alt') || '';
+    var titleTxt = hotspot.getAttribute('data-title') || '';
+    var priceTxt = hotspot.getAttribute('data-price') || '';
+    var compareTxt = hotspot.getAttribute('data-compare') || '';
+    var url      = hotspot.getAttribute('data-url') || '#';
+
+    if (img)   { img.src = imgSrc; img.alt = imgAlt; img.style.display = imgSrc ? '' : 'none'; }
+    if (title) { title.textContent = titleTxt; }
+    if (price) { price.innerHTML = compareTxt ? '<s>' + compareTxt + '</s>&nbsp;' + priceTxt : priceTxt; }
+    if (cta)   { cta.href = url; }
+
+    var rect  = hotspot.getBoundingClientRect();
+    var cx    = rect.left + rect.width / 2;
+    var below = rect.bottom + 8;
+    var above = rect.top - 8;
+    var popW  = 200;
+    var viewW = window.innerWidth;
+    var viewH = window.innerHeight;
+
+    var left = cx - popW / 2;
+    if (left + popW > viewW - 8) left = viewW - popW - 8;
+    if (left < 8) left = 8;
+
+    popup.style.left = left + 'px';
+    if (viewH - rect.bottom > 280) {
+      popup.style.top    = below + 'px';
+      popup.style.bottom = 'auto';
+    } else {
+      popup.style.top    = 'auto';
+      popup.style.bottom = (viewH - above) + 'px';
+    }
+    popup.classList.add('is-visible');
+  }
+
+  function hidePopup() {
+    popup.classList.remove('is-visible');
+    if (activeHotspot) { activeHotspot.classList.remove('is-active'); activeHotspot = null; }
+  }
+
+  /* ── Storefront clicks ─────────────────────────────────────── */
+  if (!isEditor) {
+    document.addEventListener('click', function(e) {
+      if (popup.contains(e.target)) return;
+      var hotspot = e.target.closest('[data-si-section="' + SECTION_ID + '"]');
+      if (!hotspot) { if (activeHotspot) hidePopup(); return; }
+      if (activeHotspot === hotspot) { hidePopup(); return; }
+      hidePopup();
+      activeHotspot = hotspot;
+      hotspot.classList.add('is-active');
+      showPopup(hotspot);
+    }, true);
+
+    window.addEventListener('scroll', function() { if (activeHotspot) showPopup(activeHotspot); }, { passive: true });
+    window.addEventListener('resize', function() { if (activeHotspot) showPopup(activeHotspot); }, { passive: true });
+    return;
+  }
+
+  /* ── Editor drag ────────────────────────────────────────────── */
+  var dragging = null;
+
+  function getImgRect(mode) {
+    var id = mode === 'mobile' ? 'si-mobile-img-' + SECTION_ID : 'si-desktop-img-' + SECTION_ID;
+    var el = document.getElementById(id);
+    /* fallback to container */
+    if (!el) {
+      var cid = mode === 'mobile' ? 'si-mobile-' + SECTION_ID : 'si-desktop-' + SECTION_ID;
+      el = document.getElementById(cid);
+    }
+    return el ? el.getBoundingClientRect() : document.body.getBoundingClientRect();
+  }
+
+  function clamp(v) { return Math.min(100, Math.max(0, v)); }
+
+  function initBadges() {
+    document.querySelectorAll('[data-si-section="' + SECTION_ID + '"]').forEach(function(h) {
+      h.style.cursor = 'grab';
+      if (!h.querySelector('.si-coord-badge')) {
+        var b = document.createElement('div');
+        b.className = 'si-coord-badge';
+        h.appendChild(b);
+      }
+    });
+  }
+
+  document.addEventListener('pointerdown', function(e) {
+    var hotspot = e.target.closest('[data-si-section="' + SECTION_ID + '"]');
+    if (!hotspot) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    var mode  = hotspot.getAttribute('data-si-mode') || 'desktop';
+    var badge = hotspot.querySelector('.si-coord-badge');
+    dragging  = { hotspot: hotspot, badge: badge, mode: mode };
+    hotspot.style.cursor = 'grabbing';
+    if (badge) badge.classList.add('is-visible');
+    moveDrag(e.clientX, e.clientY);
+  }, true);
+
+  document.addEventListener('pointermove', function(e) {
+    if (!dragging) return;
+    e.preventDefault();
+    moveDrag(e.clientX, e.clientY);
+  }, true);
+
+  document.addEventListener('pointerup', function(e) {
+    if (!dragging) return;
+    endDrag();
+  }, true);
+
+  function moveDrag(cx, cy) {
+    var rect = getImgRect(dragging.mode);
+    var x = clamp(((cx - rect.left) / rect.width)  * 100);
+    var y = clamp(((cy - rect.top)  / rect.height) * 100);
+    dragging.hotspot.style.left = x + '%';
+    dragging.hotspot.style.top  = y + '%';
+    if (dragging.badge) dragging.badge.textContent = Math.round(x) + ',' + Math.round(y);
+  }
+
+  function endDrag() {
+    var hotspot = dragging.hotspot;
+    var badge   = dragging.badge;
+    var mode    = dragging.mode;
+    dragging    = null;
+    hotspot.style.cursor = 'grab';
+    var fx = Math.round(parseFloat(hotspot.style.left));
+    var fy = Math.round(parseFloat(hotspot.style.top));
+    if (badge) badge.textContent = fx + ',' + fy;
+    var label = mode === 'mobile' ? 'Mobile' : 'Desktop';
+    var field = mode === 'mobile' ? 'Mobile position' : 'Desktop position';
+    var flashId = 'si-flash-' + mode + '-' + SECTION_ID;
+    var flash = document.getElementById(flashId);
+    if (flash) {
+      flash.textContent = label + ': ' + fx + ',' + fy + ' — paste into "' + field + '" field';
+      flash.classList.add('is-visible');
+      setTimeout(function() {
+        flash.classList.remove('is-visible');
+        if (badge) badge.classList.remove('is-visible');
+      }, 5000);
+    }
+  }
+
+  initBadges();
+  document.addEventListener('shopify:section:load', function(e) {
+    if (e.detail && e.detail.sectionId === SECTION_ID) initBadges();
+  });
+
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Shoppable Image",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section title",
+      "info": "Optional heading above the image"
+    },
+    {
+      "type": "header",
+      "content": "Desktop image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Desktop image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Desktop image alt text"
+    },
+    {
+      "type": "header",
+      "content": "Mobile image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile image",
+      "info": "If not set, the desktop image is used on mobile."
+    },
+    {
+      "type": "text",
+      "id": "mobile_image_alt",
+      "label": "Mobile image alt text"
+    },
+    {
+      "type": "header",
+      "content": "Section"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0, "max": 120, "step": 4, "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0, "max": 120, "step": 4, "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Text overlay box"
+    },
+    {
+      "type": "text",
+      "id": "box_title",
+      "label": "Title"
+    },
+    {
+      "type": "color",
+      "id": "box_title_color",
+      "label": "Title color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "richtext",
+      "id": "box_body",
+      "label": "Body text"
+    },
+    {
+      "type": "color",
+      "id": "box_text_color",
+      "label": "Body text color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "text",
+      "id": "box_cta_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "box_cta_link",
+      "label": "Button link"
+    },
+    {
+      "type": "color",
+      "id": "box_cta_color",
+      "label": "Button color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "box_bg_color",
+      "label": "Box background color",
+      "default": "#4a5c3a"
+    },
+    {
+      "type": "text",
+      "id": "box_width",
+      "label": "Box width",
+      "default": "42%",
+      "info": "Any CSS value — e.g. 42%, 480px. On mobile always full width."
+    },
+    {
+      "type": "range",
+      "id": "box_padding",
+      "label": "Box padding",
+      "min": 16, "max": 72, "step": 4, "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "select",
+      "id": "box_horizontal",
+      "label": "Horizontal position",
+      "options": [
+        { "value": "left",   "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right",  "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "box_vertical",
+      "label": "Vertical position",
+      "options": [
+        { "value": "top",    "label": "Top" },
+        { "value": "middle", "label": "Middle" },
+        { "value": "bottom", "label": "Bottom" }
+      ],
+      "default": "middle"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hotspot",
+      "name": "Hotspot",
+      "limit": 10,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "image_picker",
+          "id": "product_image",
+          "label": "Override product image",
+          "info": "Optional — uses product's featured image by default"
+        },
+        {
+          "type": "header",
+          "content": "Position"
+        },
+        {
+          "type": "text",
+          "id": "position",
+          "label": "Desktop position (x, y)",
+          "info": "Drag the dot on the desktop image to get coordinates, then paste here.",
+          "default": "50,50"
+        },
+        {
+          "type": "text",
+          "id": "position_mobile",
+          "label": "Mobile position (x, y)",
+          "info": "Drag the dot on the mobile image to get coordinates, then paste here. Falls back to desktop position if blank.",
+          "default": "50,50"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shoppable Image"
+    }
+  ]
+}
+{% endschema %}

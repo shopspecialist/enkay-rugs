@@ -1,0 +1,27 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "return-request-form": {
+      "type": "return-request-form",
+      "settings": {
+        "eyebrow": "Easy Returns",
+        "heading": "Start a Return",
+        "subtext": "Fill out the form below and our team will review your request within 1–2 business days.",
+        "cloudinary_cloud_name": "wgvntqn9",
+        "cloudinary_upload_preset": "enkay-returns",
+        "gorgias_email": "hello@enkay.com"
+      }
+    }
+  },
+  "order": [
+    "return-request-form"
+  ]
+}

@@ -10,7 +10,7 @@
 {
   "current": {
     "max_width_container": 1196,
-    "promo_bar_text": "<p>SPRING REFRESH | 20% OFF OUTDOOR RUGS | USE CODE: <a href=\"https://www.enkay.com/discount/HELLOSPRING?redirect=%2Fcollections%2Findoor-outdoor\" title=\"https://www.enkay.com/discount/HELLOSPRING?redirect=%2Fcollections%2Findoor-outdoor\">HELLOSPRING</a></p>",
+    "promo_bar_text": "<p>RUGS SHIP FREE</p>",
     "share_twitter": false,
     "social_twitter_link": "",
     "social_facebook_link": "https://www.facebook.com/enkayhomedecor",
@@ -23,7 +23,7 @@
     "variant_non_existent": "Not available",
     "rug_pad_upsell": "",
     "tooltip_message": "<p>The ECO rug mat is a mat made from recycled product that will protect your flooring and keep your new rug from sliding.</p>",
-    "tooltip_message2": "<p>Safe for skin and gentle on the environment, this protective coating makes caring for your rug effortless. Will ship in approximately 5-7 days. </p>",
+    "tooltip_message2": "<p>Safe for skin and gentle on the environment, this protective coating makes caring for your rug effortless. Will ship in 5 days or less. <a href=\"/pages/stain-resistant-coating\" target=\"_blank\" title=\"Stain Resistant Coating\">Learn More</a></p>",
     "pdp_external_link": "shopify://pages/buying-guide",
     "pdp_section_link": "guide",
     "pdp_external_link_text": "Buying Guide",
@@ -47,6 +47,10 @@
     "upsell_cart_product_01": "ajina-rug",
     "upsell_cart_product_02": "windcroft-rug",
     "upsell_cart_product_03": "assise-pillow",
+    "ek021_free_ship_on_rugs_msg": "You get FREE shipping!",
+    "ek023-show-urgency-prop-desktop": true,
+    "ek023-show-urgency-prop-mobile": true,
+    "ek023-show-urgency-prop-font-color": "#ba8e23",
     "favicon": "shopify://shop_images/Enkay_Master_Logotype_BLK.jpg",
     "ss_enable": true,
     "ss_site_id": "iwefs0",
@@ -65,7 +69,7 @@
       "header-promo-bar": {
         "type": "header-promo-bar",
         "settings": {
-          "promo_bar_text": "<p>SPRING REFRESH | 20% OFF OUTDOOR RUGS | USE CODE: <a href=\"https://www.enkay.com/discount/HELLOSPRING?redirect=%2Fcollections%2Findoor-outdoor\" title=\"https://www.enkay.com/discount/HELLOSPRING?redirect=%2Fcollections%2Findoor-outdoor\">HELLOSPRING</a></p>",
+          "promo_bar_text": "<p>MEMORIAL DAY SALE | 20% OFF RUGS | USE CODE: <a href=\"https://www.enkay.com/discount/MDW26\" title=\"https://www.enkay.com/discount/MDW26\">MDW26</a></p>",
           "promo_bar_background_color": "#000102",
           "promo_bar_text_color": "#fefef8",
           "promo_bar_link_hover_color": "#fefef8"
@@ -210,7 +214,7 @@
           "77f833c7-b9de-48f4-872a-d425cae959e8": {
             "type": "menu_item",
             "settings": {
-              "name": "About Us",
+              "name": "Stories",
               "url": "shopify://pages/about",
               "text_content_toggle": false,
               "text_content_heading": "",
@@ -479,6 +483,14 @@
       "product-faq": {
         "type": "product-faq",
         "settings": {}
+      },
+      "ek027-sticky-add-to-cart-section": {
+        "type": "ek027-sticky-add-to-cart-section",
+        "settings": {
+          "ek027-hide-desktop": false,
+          "ek027-hide-mobile": false,
+          "ek027-hide-cro-testing": false
+        }
       }
     },
     "content_for_index": [

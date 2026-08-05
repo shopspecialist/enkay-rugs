@@ -1,0 +1,124 @@
+<!-- ek024-search-cleanup.liquid -->
+<style id="ek024-implementation-cleanup-css">
+    .ek024-implementation-hide{
+        width: 0 !important;
+        max-width: 0 !important;
+        height: 0 !important;
+        max-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        display: none !important;
+    }
+    [data-cro-implementation-ek024] .header-search__content .header-search__heading{
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+    [data-cro-implementation-ek024] [ss-autocomplete]{
+        width: 100vw;
+        max-width: 1200px;
+        padding: 0 20px;
+        margin-left: 50%;
+        transform: translateX(-50%);
+        left: unset;
+        right: unset;
+    }
+    [data-cro-implementation-ek024] [ss-autocomplete] .ss-ac-container .ss-ac-terms .ss-list{
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow: auto;
+        scrollbar-width:none;
+        scroll-snap-type: x mandatory;
+    }
+    [data-cro-implementation-ek024] [ss-autocomplete] .ss-ac-container .ss-ac-terms .ss-list::-webkit-scrollbar{
+        width: 0;
+    }
+    [data-cro-implementation-ek024] [ss-autocomplete] .ss-ac-container .ss-ac-terms .ss-list .ss-list-option{
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+    }
+    [data-cro-implementation-ek024] [ss-autocomplete] .ss-ac-container .ss-ac-terms .ss-list .ss-list-option .ss-list-link{
+        padding-top: 0;
+        padding-bottom: 0;
+        font-size: 1.2rem;
+    }
+    [data-cro-implementation-ek024] [ss-autocomplete] .ss-ac-container .ss-ac-terms .ss-list .ss-list-option{
+        width: auto;
+        flex: 0 0 auto;
+    }
+    [data-cro-implementation-ek024] [ss-autocomplete] .ss-ac-item-container .ss-ac-item .product-tile__media{
+        width: 100%;
+        height: auto;
+        margin: 0 auto;
+        padding-top: 100%;
+        position: relative;
+        overflow: hidden;
+    }
+    [data-cro-implementation-ek024] [ss-autocomplete] .ss-ac-item-container .ss-ac-item .product-tile__media .product-tile__image{
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+    }    
+</style>
+<script id="ek024-implementation-cleanup-js">
+    (()=>{
+        const $search = `.ss-ac-item-container .ss-ac-item .product-tile__title`;
+        function hasNode($selector){
+            return (document.querySelectorAll($selector).length > 0) ? true : false;
+        }
+        function wait($selector, $resolve, $reject = ()=>{}, $duration = 10, $delay = 2000){
+            let $hasElem = false;
+            let $interval = setInterval(() => {
+                if(hasNode($selector)){
+                    clearInterval($interval);
+                    $hasElem = true;
+                    const $nodes = document.querySelectorAll($selector);
+                    $resolve($nodes);
+                }
+            },$duration);
+            setTimeout(() => {
+                if(!$hasElem){
+                    clearInterval($interval);
+                    $reject();
+                }
+            }, $delay);
+        }
+        function addObserver($selector, $callback = ($mutationList, $observer)=>{}, $config = {attributes:true, attributesOldValue: true, attributeFilter: ['class']}){
+            wait($selector, ()=>{
+                const $node = document.querySelectorAll($selector);
+                $node.forEach(($s)=>{
+                    const $observer = new MutationObserver($callback);
+                    $observer.observe($s, $config);
+                });
+            });
+        }
+        addObserver(`#shopify-section-header`,($mutationList)=>{
+            $mutationList.forEach(($mutation)=>{
+                switch($mutation.type){
+                    case `childList`:
+                        if($mutation.target.querySelectorAll($search).length > 0){
+                            setTimeout(()=>{
+                                $mutation.target.querySelectorAll($search).forEach(($item)=>{
+                                    const $text = $item.innerText.trim().toLowerCase();
+                                    if($text.includes(`custom`)){
+                                        $item.closest(`.ss-ac-item`).classList.add(`ek024-implementation-hide`);
+                                    }
+                                    else{
+                                        $item.closest(`.ss-ac-item`).classList.remove(`ek024-implementation-hide`);
+                                    }
+                                });
+                            },100);
+                        }
+                        break;
+                    default:
+                        break;
+                }
+            });
+        },{childList:true,subtree:true});
+    })();
+</script>
+<!-- end ek024-search-cleanup.liquid -->

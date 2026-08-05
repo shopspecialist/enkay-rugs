@@ -390,10 +390,7 @@
       "type": "contact-form",
       "settings": {
         "section_id": "contact-form",
-        "customer_service_heading": "Additional Design Support",
-        "customer_service_phone": "888-77-ENKAY",
-        "customer_service_email_text": "hello@enkay.com",
-        "customer_service_email_link": "mailto:hello@enkay.com?subject=Design%20Support%20Inquiry"
+        "customer_service_email_text": "hello@enkay.com"
       }
     }
   },

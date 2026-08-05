@@ -1,0 +1,244 @@
+<!-- Scrolling Mobile Menu {{ section.blocks.size }} -->
+{%- assign id = section.id | replace: ' ', '_' | replace: '-', '_' -%}
+
+{%- if section.blocks.size > 0 -%}
+    <div data-mobileMenu-inner="{{ id }}" class="data-mobileMenu-inner-active">
+        <ul data-mobileMenu-list="{{ id }}">
+            {%- for block in section.blocks -%}
+                <li data-mobileMenu-list-item="{{ id }}" data-mobilemenu-li-index="{{ forloop.index0 }}">
+                    <a href="{{ block.settings.url }}" data-mobileMenu-link="{{ id }}">
+                        {%- if block.settings.image != nil -%}
+                            <picture data-mobileMenu-image-bx="{{ id }}">
+                                <img src="{{ block.settings.image | image_url  }}" alt="{{ block.settings.title }}" width="{{ section.settings.image-width }}" height="{{ section.settings.image-height }}" data-mobileMenu-image-bx-img="{{ id }}">
+                            </picture>
+                        {%- endif -%}
+                        <span data-mobileMenu-text="{{ id }}">{{ block.settings.title }}</span>
+                    </a>
+                </li>
+            {%- endfor -%}
+        </ul>
+    </div>
+    {% render 'scrolling-mobile-menu-css', section: section %}
+{%- endif -%}
+
+{% schema %}
+  {
+    "name": "Scrolling Mobile Menu",
+    "settings": [
+        {
+            "type": "number",
+            "id": "height",
+            "label": "Height:",
+            "default": 85,
+            "info": "in pixels"
+        },
+        {
+            "type": "color",
+            "id": "bg-color",
+            "label": "Background color",
+            "default": "#000"
+        },
+        {
+            "type": "color",
+            "id": "top-border-color",
+            "label": "Top border color",
+            "default": "#000"
+        },
+        {
+            "type": "range",
+            "id": "top-border-width",
+            "label": "Top border width",
+            "min": 0,
+            "max": 5,
+            "step": 1,
+            "unit": "px",
+            "default": 1,
+            "info":"Set to 0 to remove the top border"
+        },
+        {
+            "type": "header",
+            "content": "Font Style Options:"
+        },
+        {
+            "type": "color",
+            "id": "font-color",
+            "label": "Color",
+            "default": "#fff"
+        },
+        {
+            "type": "range",
+            "id": "font-size",
+            "label": "Size:",
+            "min": 9,
+            "max": 18,
+            "step": 1,
+            "unit": "px",
+            "default": 16
+        },
+        {
+            "type": "header",
+            "content": "Image Options:"
+        },
+        {
+            "type": "range",
+            "id": "image-width",
+            "label": "Width",
+            "min": 25,
+            "max": 45,
+            "step": 1,
+            "default": 45
+        },
+        {
+            "type": "range",
+            "id": "image-height",
+            "label": "Height",
+            "min": 25,
+            "max": 45,
+            "step": 1,
+            "default": 45
+        },
+        {
+            "type": "color",
+            "id": "image-border-color",
+            "label": "Border color",
+            "default": "#e3e3e3"
+        },
+        {
+            "type": "range",
+            "id": "image-border-width",
+            "label": "Border width:",
+            "min": 0,
+            "max": 5,
+            "step": 1,
+            "unit": "px",
+            "default": 1,
+            "info":"Set to 0 to remove the border around the image"
+        },
+        {
+            "type":"checkbox",
+            "id":"image-bubble",
+            "label":"Image bubble (image in a border circle)",
+            "default":false
+        },
+        {
+            "type": "header",
+            "content": "Menu Items Divider Options:"
+        },
+        {
+            "type": "color",
+            "id": "divider-border-color",
+            "label": "Divider color",
+            "default": "#fff"
+        },
+        {
+            "type": "range",
+            "id": "divider-border-width",
+            "label": "Divider width",
+            "min": 0,
+            "max": 5,
+            "step": 1,
+            "unit": "px",
+            "default": 2,
+            "info":"Set to 0 to remove the dividers"
+        },
+        {
+            "type": "number",
+            "id": "divider-border-height",
+            "label": "Divider height:",
+            "default": 85,
+            "info": "in pixels"
+        }
+    ],
+    "max_blocks": 5,
+    "blocks":[
+        {
+            "type": "menu-item",
+            "name": "Menu Item",
+            "settings": [
+                {
+                    "type": "text",
+                    "id": "title",
+                    "label": "Menu Label:"
+                },
+                {
+                    "type": "url",
+                    "id": "url",
+                    "label": "Link URL:"
+                },
+                {
+                    "type": "image_picker",
+                    "id": "image",
+                    "label": "Image",
+                    "info": "Do not select an image to have no image display in the menu item."
+                },
+                {
+                    "type": "header",
+                    "content": "Image Options:"
+                },
+                {
+                    "type": "range",
+                    "id": "image-scale",
+                    "label": "Scale",
+                    "min": 0,
+                    "max": 2,
+                    "step": 0.1,
+                    "default": 1
+                },
+                {
+                    "type": "number",
+                    "id": "image-left",
+                    "label": "Left edge position",
+                    "default": 0
+                },
+                {
+                    "type":"select",
+                    "id":"image-left-units",
+                    "label":"Left edge position units",
+                    "default": "px",
+                    "options": [
+                        {
+                            "label":"PX",
+                            "value":"px"
+                        },
+                        {
+                            "label":"%",
+                            "value":"%"
+                        }
+                    ]
+                },
+                {
+                    "type": "number",
+                    "id": "image-top",
+                    "label": "Top edge position",
+                    "default": 0
+                },
+                {
+                    "type":"select",
+                    "id":"image-top-units",
+                    "label":"Left edge position units",
+                    "default": "px",
+                    "options": [
+                        {
+                            "label":"PX",
+                            "value":"px"
+                        },
+                        {
+                            "label":"%",
+                            "value":"%"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "presets": [
+      {
+        "category": "Footer",
+        "name": "Scrolling Mobile Menu"
+      }
+    ],
+    "enabled_on": {
+      "groups": ["footer"]
+    }
+  }
+{% endschema %}

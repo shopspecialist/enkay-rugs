@@ -1,0 +1,665 @@
+<style>
+    [cro013-product-added] .sidecart__drawer,
+    [cro013-product-added] .sidecart__overlay{
+        display: none !important;
+    }
+
+    cro013-popup-block{
+        margin:0;
+        padding:0;
+        display: flex;
+        position: fixed;
+        top: 0;
+        right: 0;
+        z-index: 999;
+    }
+    cro013-popup-overlay{
+        width: 100vw;
+        height: 100vh;
+        margin: 0;
+        padding: 0;
+        background-color: rgba(0,0,0,.3);
+        display: flex;
+        position: absolute;
+        top: 0;
+        left: 0;
+        transform: translateX(0);
+        z-index: 0;
+    }
+    [cro013-product-added="true"] cro013-popup-overlay{
+        transform: translateX(-100%);
+    }
+    cro013-popup-container{
+        width: 400px;
+        max-width: 100vw;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        background-color: #fff;
+        display: flex;
+        position: absolute;
+        top: 50px;
+        left: 0;
+        transform: translateX(0);
+        transition-duration: 200ms;
+        transition-property: all;
+        transition-timing-function: cubic-bezier(0.075, 0.82, 0.165, 1);
+        z-index: 1;
+    }
+    [cro013-product-added="true"] cro013-popup-container{
+        transform: translateX(calc(-100% - 50px));
+    }
+    @media all and (max-width: 550px) {
+        [cro013-product-added="true"] cro013-popup-container{
+            transform: translateX(calc(-100% - calc((100vw - 400px) / 2)));
+        }
+    }
+    @media all and (max-width: 400px) {
+        [cro013-product-added="true"] cro013-popup-container{
+            transform: translateX(-100%);
+        }
+    }
+
+    cro013-popup-inner{
+        max-width: 100%;
+        height: auto;
+        margin: 0;
+        padding: 10px;
+        display: flex;
+        flex: 0 0 100%;
+    }
+
+    .cro013-popup-content{
+        max-width: 100%;
+        height: auto;
+        margin: 0;
+        padding: 10px;
+        display: flex;
+        flex: 0 0 100%;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .cro013-popup-content-title{
+        width: 100%;
+        height: auto;
+        margin: 0;
+        padding: 0 20px 0 0;
+        display: flex;
+        flex: 0 0 auto;
+        position: relative;
+    }
+    .cro013-popup-content-view-cart,
+    .cro013-popup-content-view-cart:visited,
+    .cro013-popup-content-view-cart:focus,
+    .cro013-popup-content-view-cart:hover{
+        width: 100%;
+        height: 50px;
+        margin: 0;
+        padding: 0;
+        background-color: #1d1d1b;
+        border: solid 1px #1d1d1b;
+        display: flex;
+        flex: 0 0 50px;
+        justify-content: center;
+        align-items: center;
+        text-decoration: none;
+        text-transform: uppercase;
+        color: #fefef8;
+    }
+    .cro013-popup-content-checkout,
+    .cro013-popup-content-checkout:visited,
+    .cro013-popup-content-checkout:focus,
+    .cro013-popup-content-checkout:hover{
+        width: 100%;
+        height: 50px;
+        margin: 0;
+        padding: 0;
+        border: solid 1px #1d1d1b;
+        display: flex;
+        flex: 0 0 50px;
+        justify-content: center;
+        align-items: center;
+        text-decoration: none;
+        text-transform: uppercase;
+        color:#1d1d1b;
+    }
+    cro013-popup-close-btn{
+        width: 20px;
+        height: 20px;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex: 0 0 20px;
+        justify-content: center;
+        align-items: center;
+        position: absolute;
+        top: 50%;
+        right: 0;
+        transform: translateY(-50%);
+        font-size: 40px;
+        font-weight: 400;
+        cursor: pointer;
+    }
+
+    .affirm-as-low-as{
+        display: none;
+    }
+    .affirm-as-low-as:last-child{
+        display: block;
+    }
+    
+    .ek018-simple-popup-props-block{
+        width: 100%;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .ek018-simple-popup-props-list{
+        width: 100%;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        list-style: none;
+    }
+    .ek018-simple-popup-props-list-item{
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+    }
+    .ek018-simple-popup-props-list-item:before{
+        width: 5px;
+        height: 10px;
+        margin: 0;
+        padding: 0;
+        border-bottom: solid 2px #B8BD9E;
+        border-right: solid 2px #B8BD9E;
+        display: flex;
+        content: '';
+        transform: rotate(45deg);
+    }
+    ek021-freeshipping-msg-block{
+        display: none;
+    }
+    ek021-freeshipping-msg-block.active{
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        display: flex;
+    }
+    .ek021-freeshipping-msg{
+        max-width: 100%;
+        display: flex;
+        flex: 0 0 100%;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+    ek021-freeshipping-msg-block.active .ek021-freeshipping-msg:not(:empty){
+        padding: 10px;
+        background-color: #fefef8;
+        color: #000;
+        font-size: 16px;
+    }
+    {% if settings.ek023-show-urgency-prop-desktop or settings.ek023-show-urgency-prop-mobile %}
+        ek023-stock-msg-block{
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            margin: 0;
+            padding: 0;
+            display: {% if settings.ek023-show-urgency-prop-mobile  %}flex{% else %}none{% endif %};
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        .ek023-stock-msg{
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex: 0 0 auto;
+            align-items: center;
+            gap: 5px;
+            font-weight: 600;
+        }
+        .ek023-stock-msg:before{
+            content: '';
+            width: 10px;
+            height: 10px;
+            background-color: #000;
+            border-radius: 50%;
+            display: flex;
+            flex: 0 0 10px;
+        }
+        .ek023-stock-msg-warning{
+            color: {{ settings.ek023-show-urgency-prop-font-color | default: "#ba8e23" }};
+        }
+        .ek023-stock-msg-warning:before{
+            background-color: {{ settings.ek023-show-urgency-prop-font-color | default: "#ba8e23" }};
+        }
+        @media all and (min-width: 767px) { 
+            ek023-stock-msg-block{
+                display: {% if settings.ek023-show-urgency-prop-desktop  %}flex{% else %}none{% endif %};
+            }
+        }
+    {% endif %}
+</style>
+<script type="text/javascript">
+    /* Variation 11.0.0 */
+    function runExperiment_cro013(){
+        //Experiment base class  NOTE: try not to modify
+        class CROExperiment{
+            constructor($props = {debug: true}){
+                this.setDebug = (typeof($props.debug) !== 'undefined') ? $props.debug : true;
+                this.setProps($props);
+                this.getJQuery = new Promise(this.hasJQuery);
+                this.jQuery = null;
+                this.log = [];
+            }
+            setProps($props){
+                for(const $prop in $props){
+                    if($prop !== 'debug'){
+                        this[$prop] = $props[$prop];
+                    }
+                }
+            }
+            hasJQuery($resolve,$reject){
+                let $jQuery = false;
+                let $w = setInterval(() => {
+                    if(typeof(jQuery) !== 'undefined'){
+                        clearInterval($w);
+                        $jQuery = true;
+                        return $resolve(jQuery);
+                    }
+                    if(typeof(convert.$) !== 'undefined'){
+                        clearInterval($w);
+                        $jQuery = true;
+                        return $resolve(convert.$);
+                    }
+                }, 50);
+                setTimeout(() => {
+                    if(!$jQuery){
+                        clearInterval($w);
+                        return $reject(null);
+                    }
+                }, 2000);
+            }
+            hasNode($selector){
+                return (document.querySelectorAll($selector).length > 0) ? true : false;
+            }
+            debug($string, $styles = `color:#f00;backbround-color:#000`){
+                if(this.setDebug){
+                    console.log(`%c[QA ${this.slug || 'testId'} DEBUG] -> ${$string}`, $styles);
+                }
+            }
+            addToLog($string = ''){
+                const $date = new Date();
+                const $data = `${$date.getHours()}:${$date.getMinutes()}:${$date.getSeconds()}:${$date.getMilliseconds()}: ${$string}`;
+                this.log.push($data);
+            }
+            outputLog($styles = `color:#0f0;backbround-color:#000`){
+                this.log.forEach(($item)=>{
+                    this.debug($item, $styles);
+                });
+            }
+            addObserver($selector, $callback = ($mutationList, $observer)=>{}, $config = {attributes:true, attributesOldValue: true, attributeFilter: ['class']}){
+                this.wait($selector, ()=>{
+                    const $node = document.querySelectorAll($selector);
+                    $node.forEach(($s)=>{
+                        const $observer = new MutationObserver($callback);
+                        $observer.observe($s, $config);
+                    });
+                });
+            }
+            wait($selector, $resolve, $reject = ()=>{}, $duration = 10, $delay = 2000){
+                let $hasElem = false;
+                let $interval = setInterval(() => {
+                    if(this.hasNode($selector)){
+                        clearInterval($interval);
+                        $hasElem = true;
+                        const $node = (this.jQuery !== null) ? this.jQuery($selector) : document.querySelectorAll($selector);
+                        $resolve($node);
+                    }
+                },$duration);
+                setTimeout(() => {
+                    if(!$hasElem){
+                        clearInterval($interval);
+                        $reject();
+                    }
+                }, $delay);
+            }
+            run(){
+                this.addToLog('script version: 11.0.0');
+                this.addToLog(`Experiment: ${this.experiment || 'Experiment Name'}`);
+                this.addToLog(`${this.variation || 'Variation 1'}: ${this.variationTitle || 'Variation title'}`);
+                this.addToLog(`Version: ${this.version || 'v1.0.0'}`);
+                this.addToLog('running...');
+                this.wait('body', ($body)=>{
+                    $body[0].setAttribute('data-cro-test-' + (this.slug || 'testId'), this.version || 'v1.0.0');
+                    $body[0].setAttribute('data-cro-test-' + (this.slug || 'testId') + '-variation', this.versionIndex || '1');
+                });
+            }
+        }
+
+        //extra classes here if needed
+        class ShopifyCartAPI{
+            constructor($sessionTag = 'croCartSession'){
+                this.sessionTag = $sessionTag;
+            }
+            /**
+            * $data = object {items: [{id: NUMBER, quantity: NUMBER}]}
+            * $callBack = function ()=>{} what to do when the product is added to cart
+            * $redirect = boolean set true to redirect to another page like the cart page or checkout page
+            */
+            async add($data, $callBack, $redirect = false){
+                const $t = this;
+                if($data.items.length > 0){
+                    const $t = this;
+                    fetch('/cart/add.js', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type':'application/json',
+                            'Accept':'application/json'
+                        },
+                        body: JSON.stringify($data)
+                    }).then(()=>{
+                        $t.get(($r)=>{
+                            if($redirect){
+                                $callBack();
+                            }
+                            else{
+                                $callBack($r);
+                            }
+                        });
+                    });
+                }
+            }
+            async get($callBack){
+                const $t = this;
+                fetch('/cart.js').then(($res)=>{
+                    return $res.json();
+                }).then(($data)=>{
+                    window.sessionStorage.setItem($t.sessionTag, JSON.stringify($data));
+                    $callBack($data);
+                });
+            }
+            /**
+            * $data is a JSON value with key item and quantity example: {id: CART_ITEM_KEY, quantity: NUMBER}
+            * or
+            * $data is a JSON value with cart line item and quantity example: {line: LINE_NUMBER, quantity: NUMBER}
+            */
+            async update($data, $callBack){
+                const $t = this;
+                fetch('/cart/change.js', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type':'application/json',
+                        'Accept':'application/json'
+                    },
+                    body: JSON.stringify($data)
+                }).then(($res)=>{
+                    return $res.json();
+                }).then(($data)=>{
+                    window.sessionStorage.setItem($t.sessionTag, JSON.stringify($data));
+                    $callBack($data);
+                });
+            }
+            /** 
+            * $code is the active coupon code 
+            */
+            async coupon($code, $callback = ()=>{}){
+                fetch('/discount/' + $code).then(async ()=>{
+                    return fetch('/cart/update.js',{
+                        method: 'POST',
+                        headers: {
+                            'Content-Type':'application/json',
+                            'Accept':'application/json'
+                        },
+                        body: JSON.stringify({
+                            updates: {}
+                        })
+                    }).then(()=>{
+                            $callback();
+                        });
+                }).catch(($error)=>{
+                    console.error('Error ', $error);
+                });
+            }
+        }
+        class cro013PopupCloseBtn extends HTMLElement{
+            constructor(){
+                super();
+            }
+            connectedCallback(){
+                console.log('cro013-popup-close-btn added');
+                this.addEventListener('click',($e)=>{
+                    if(document.body.hasAttribute('cro013-product-added') && document.body.getAttribute('cro013-product-added') === 'true'){
+                        document.body.setAttribute('cro013-product-added', 'false');
+                    }
+                });
+            }
+        }
+        if(customElements.get('cro013-popup-close-btn') === undefined){
+            customElements.define('cro013-popup-close-btn', cro013PopupCloseBtn);
+        }
+        class cro013PopupOverlay extends HTMLElement{
+            constructor(){
+                super();
+            }
+            connectedCallback(){
+                console.log('cro013-popup-overlay added');
+                this.addEventListener('click',($e)=>{
+                    if(document.body.hasAttribute('cro013-product-added') && document.body.getAttribute('cro013-product-added') === 'true'){
+                        document.body.setAttribute('cro013-product-added', 'false');
+                    }
+                });
+            }
+        }
+        if(customElements.get('cro013-popup-overlay') === undefined){
+            customElements.define('cro013-popup-overlay', cro013PopupOverlay);
+        }
+
+        //Create Experiment Class that extends the base CROExperiment class - NOTE: Here is where to add functions need for the test experiment
+        class Experiment extends CROExperiment{
+            constructor($props){
+                super($props);
+            }
+            run(){
+                super.run();
+                this.getJQuery.then(($reponse)=>{
+                    this.addToLog('run experiment');
+                    this.jQuery = $reponse;
+                    this.start();
+                },($reponse)=>{
+                    this.addToLog('stop experiment');
+                    this.jQuery = $reponse;
+                });
+            }
+            start(){
+                const $t = this;
+                this.wait(this.atcBtn, ()=>{
+                    const $atcBtn = document.querySelector(this.atcBtn);
+                    $atcBtn.classList.add(`cro013-trigger`);
+                    $atcBtn.addEventListener('click', ()=>{
+                        $t.clickEvent();
+                    });
+                });
+                this.addObserver(`.product-form__atc`,($mutationList)=>{
+                    $mutationList.forEach(($mutation)=>{
+                        switch($mutation.type){
+                            case `childList`:
+                                if(!$mutation.target.querySelector(`.product-form__submit`).classList.contains(`klaviyo-bis-trigger`) && !$mutation.target.querySelector(`.product-form__submit`).classList.contains(`cro013-trigger`) ){
+                                    $mutation.target.querySelector(`.product-form__submit`).classList.add(`cro013-trigger`);
+                                    $mutation.target.querySelector(`.product-form__submit`).addEventListener(`click`,()=>{
+                                        $t.clickEvent();
+                                    });
+                                }
+                                break;
+                            case 'attributes':
+                                break;
+                            default:
+                                break;
+                        }
+                    });
+                },{attributes:true, childList:true, subtree:true});
+                this.wait(this.headerCartBtn, ()=>{
+                    const $btn = document.querySelector(this.headerCartBtn);
+                    $btn.addEventListener('click', ()=>{
+                        document.body.removeAttribute('cro013-product-added');
+                    });
+                });
+                this.wait('body', ()=>{
+                    if(!this.hasNode(`#${this.blocks.popup.id}`)){
+                        const $popup = this.addBlock(this.blocks.popup);
+                        const $overlay = this.addBlock(this.blocks.overlay);
+                        const $container = this.addBlock(this.blocks.container);
+                        const $inner = this.addBlock(this.blocks.inner);
+                        const $close = this.addBlock(this.blocks.closed);
+                        $inner.appendChild(this.addInnerPopup());
+                        $close.innerHTML = `&times;`;
+                        $container.appendChild($inner);
+                        $container.querySelector('.cro013-popup-content-title').appendChild($close);
+                        $popup.appendChild($container);
+                        $popup.appendChild($overlay);
+                        document.body.appendChild($popup);
+                    }
+                });
+            }
+
+            clickEvent(){
+                this.wait(this.atcBtnWrapper,()=>{
+                    const $wrapper = document.querySelector(this.atcBtnWrapper);
+                    const $txt = $wrapper.querySelector('button').innerText.trim().toLowerCase();
+                    if($txt === 'add to cart'){
+                        this.debug('add to cart');
+                        document.body.setAttribute('cro013-product-added','true')
+                        setTimeout(()=>{
+                            this.updatePopup();
+                        }, 500);
+                    }
+                });
+            }
+
+            addBlock($data){
+                const $block = document.createElement($data.tag);
+                $block.id = $data.id;
+                return $block;
+            }
+
+            addInnerPopup(){
+                const $o = document.createElement(`div`);
+                $o.classList.add(`cro013-popup-content`);
+                $o.innerHTML = `<div class="cro013-popup-content-title">
+                            Cart Updated (<span class="cro013-popup-cart-count"></span>)
+                        </div>
+                        <ek021-freeshipping-msg-block id="ek021-freeshipping-msg-block" class="cro-ek021-implementation">
+                            <div class="ek021-freeshipping-msg">${this.freeShipMsg.trim()}</div>
+                        </ek021-freeshipping-msg-block>
+                        {% if settings.ek023-show-urgency-prop-desktop or settings.ek023-show-urgency-prop-mobile %}
+                            <ek023-stock-msg-block id="ek023-stock-msg-block"><div class="ek023-stock-msg ek023-stock-msg-warning">{{ settings.ek023-show-urgency-prop-label | default: 'Low Stock' }}</div></ek023-stock-msg-block>
+                        {% endif %}
+                        <a href="#" class="cro013-popup-content-view-cart">View Cart</a>
+                        <a href="/checkout/" name="checkout" class="cro013-popup-content-checkout">Checkout $<span class="cro013-popup-cart-subtotal"></span></a>
+                        ${this.ek018SimplePopupPropsList((this.propValues !== '') ? this.propValues.split(',') : [] )}`;
+                $o.querySelector(`.cro013-popup-content-view-cart`).addEventListener(`click`, ()=>{
+                    document.body.removeAttribute('cro013-product-added');
+                });
+                return $o;
+            }
+            updatePopup(){
+                this.cart.get(($data)=>{
+                    document.querySelector('.cro013-popup-cart-count').innerHTML = $data.item_count;
+                    document.querySelector('.cro013-popup-cart-subtotal').innerHTML = ($data.items_subtotal_price * .01).toFixed(2).replace('.00','');
+                    if($data.item_count > 0){
+                        let $cartHasRugItem = false;
+                        $data.items.forEach(($item)=>{
+                            if($item.product_type.toLowerCase().includes(`rug`) && !$cartHasRugItem){
+                                $cartHasRugItem = true;
+                            }
+                        });
+                        if($cartHasRugItem){
+                            document.querySelector(`#ek021-freeshipping-msg-block`).classList.add(`active`);
+                        }
+                        else{
+                            document.querySelector(`#ek021-freeshipping-msg-block`).classList.remove(`active`);
+                        }
+                    }
+                    else{
+                        document.querySelector(`#ek021-freeshipping-msg-block`).classList.remove(`active`);
+                    }
+                });
+            }
+            ek018SimplePopupPropsList($list = []){
+                let $html = ``;
+                if($list.length > 0){
+                    $html = `${$html}<ul class="ek018-simple-popup-props-list">`;
+
+                    $list.forEach(($item)=>{
+                        $html = `${$html}<li class="ek018-simple-popup-props-list-item">${$item}</li>`;
+                    });
+
+                    $html = `${$html}</ul>`;
+                }
+                return $html;
+            }
+        }
+
+        //Experiment Props;
+        const $props = {
+            slug: 'cro013',
+            experiment: 'CRO013 - Add to Cart Test',
+            variation: 'Implementation 5',
+            variationTitle: 'Simple cart notification',
+            version: 'v1.0.0',
+            versionIndex: '5',
+            cart: new ShopifyCartAPI(),
+            drawer: '.sidecart',
+            sidecart__drawer:'.sidecart__drawer',
+            atcBtn: `.product-form .product-form__atc .product-form__submit`,
+            atcBtnWrapper: '.product-form .product-form__atc .product-form__button-wrapper',
+            headerCartBtn: `.button.button--icon.cart-link_button-cart-link`,
+            blocks:{
+                popup:{
+                    tag:'cro013-popup-block',
+                    id:'cro013-popup-block'
+                },
+                overlay:{
+                    tag:'cro013-popup-overlay',
+                    id:'cro013-popup-overlay'
+                },
+                container:{
+                    tag:'cro013-popup-container',
+                    id:'cro013-popup-container'
+                },
+                inner:{
+                    tag:'cro013-popup-inner',
+                    id:'cro013-popup-inner'
+                },
+                closed:{
+                    tag:'cro013-popup-close-btn',
+                    id:'cro013-popup-close-btn'
+                }
+            },
+            propValues: "{{ settings.ek018-prop-values | strip | default: "" }}",
+            freeShipMsg: `{{ settings.ek021_free_ship_on_rugs_msg | strip | default: "" }}`
+        };
+
+        //create new Experiment instant and run
+        const cro013_Experiment = new Experiment($props);
+        cro013_Experiment.run();
+        window.cro013_croDisplayLog = ()=>{cro013_Experiment.outputLog()};
+        //window.cro013_updatePopup = ()=>{cro013_Experiment.updatePopup()};
+    }
+    runExperiment_cro013();
+</script>

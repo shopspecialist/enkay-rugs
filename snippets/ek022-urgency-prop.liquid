@@ -1,0 +1,220 @@
+{% liquid
+  assign content = section.settings.ek022-show-urgency-prop-label | default: 'Limited Inventory - Act Fast!'
+  assign image_width = section.settings.ek022-show-urgency-prop-image-width | default: 25
+  assign image_height = section.settings.ek022-show-urgency-prop-image-height | default: 25
+  assign image_file = 'https://cdn.shopify.com/s/files/1/0559/5047/5459/files/clock-54x54_2.png?v=1765062008'
+  if section.settings.ek022-show-urgency-prop-image != nil
+    assign image_file = section.settings.ek022-show-urgency-prop-image | image_url: width: image_width, height: image_height
+  endif
+  assign is_visible_on_desktop = false
+  if section.settings.ek022-show-urgency-prop-desktop
+    assign is_visible_on_desktop = true
+  endif
+
+  assign is_visible_on_mobile = false
+  if section.settings.ek022-show-urgency-prop-mobile
+    assign is_visible_on_mobile = true
+  endif
+%}
+<style id="ek022-urgency-prop-css">
+    ek022-urgancy-msg-block{
+        width: 100%;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        display: {% if is_visible_on_mobile %}flex{% else %}none{% endif %};
+        align-items: center;
+    }
+    ek022-urgancy-msg-block + ek022-urgancy-msg-block{
+        display: none;
+    }
+    .ek022-urgancy-msg{
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex: 0 0 100%;
+        align-items: center;
+        gap: 5px;
+    }
+    .ek022-urgancy-msg-picture{
+        margin: 0;
+        padding: {{ image_height }}px 0 0 0;
+        display: flex;
+        flex: 0 0 {{ image_width }}px;
+        position: relative;
+    }
+    .ek022-urgancy-msg-image{
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+    .ek022-urgancy-msg-content-block{
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex: 1;
+        align-items: center;
+    }
+    .ek022-urgancy-msg-content{
+        margin: 0;
+        padding: 0;
+        display: block;
+        flex: 1;
+    }
+    @media all and (min-width: 767px) {  
+        ek022-urgancy-msg-block{
+            display: {% if is_visible_on_desktop %}flex{% else %}none{% endif %};
+        }
+    }
+</style>
+<script id="ek022-urgency-prop-js">
+    function runImplementation_ek022(){
+        //Experiment base class  NOTE: try not to modify
+        class CROExperiment{
+            constructor($props = {debug: true}){
+                this.setDebug = (typeof($props.debug) !== 'undefined') ? $props.debug : true;
+                this.setProps($props);
+                this.log = [];
+            }
+            setProps($props){
+                for(const $prop in $props){
+                    if($prop !== 'debug'){
+                        this[$prop] = $props[$prop];
+                    }
+                }
+            }
+            hasNode($selector){
+                return (document.querySelectorAll($selector).length > 0) ? true : false;
+            }
+            wait($selector, $resolve, $reject = ()=>{}, $duration = 10, $delay = 2000){
+                let $hasElem = false;
+                let $interval = setInterval(() => {
+                    if(this.hasNode($selector)){
+                        clearInterval($interval);
+                        $hasElem = true;
+                        const $nodes = document.querySelectorAll($selector);
+                        $resolve($nodes);
+                    }
+                },$duration);
+                setTimeout(() => {
+                    if(!$hasElem){
+                        clearInterval($interval);
+                        $reject();
+                    }
+                }, $delay);
+            }
+            getBasicBlock($data = {tag: `div`}){
+                const $keys = (this.isPlainObject($data)) ? Object.keys($data) : [];
+                let $block = document.createElement(`div`);
+                if($keys.length > 0 && $keys.includes(`tag`)){
+                    $block = document.createElement($data.tag);
+                    if(typeof $data.id !== 'undefined'){
+                        $block.id = $data.id;
+                    }
+                    if(typeof $data.classnames !== 'undefined' && Array.isArray($data.classnames)){
+                        $block.classList.add(...$data.classnames);
+                    }
+                    if(typeof $data.html !== 'undefined' && $data.html.trim() !== ''){
+                        $block.innerHTML = $data.html;
+                    }
+                }
+                return $block;
+            }
+            isPlainObject($data){
+                return typeof $data === 'object' && $data !== null && !Array.isArray($data) && $data.constructor === Object;
+            }
+            debug($string, $styles = `color:#f00;background-color:rgba(255,0,0,.1);border:solid 1px #f00;border-radius:5px;padding:5px;`){
+                if(this.setDebug){
+                    console.log(`%c[QA ${this.slug || 'testId'} DEBUG] -> ${$string}`, $styles);
+                }
+            }
+            addToLog($string = ''){
+                const $date = new Date();
+                const $data = `${$date.getHours()}:${$date.getMinutes()}:${$date.getSeconds()}:${$date.getMilliseconds()}: ${$string}`;
+                this.log.push($data);
+            }
+            outputLog($styles = `color:#0f0;background-color:rgba(0,255,0,.1);border:solid 1px #0f0;border-radius:5px;padding: 10px;`){
+                let $str = ``;
+                const $original_state = this.setDebug;
+                if(!$original_state){
+                    this.setDebug = true;
+                }
+                this.log.forEach(($item, $ic)=>{
+                    const $break = ($ic === this.log.length - 1) ? `` : `\n`
+                    $str = `${$str}${$item}${$break}`;
+                });
+                this.debug($str, $styles);
+                if(!$original_state){
+                    this.setDebug = false;
+                }
+            }
+            run(){
+                this.addToLog('Script version: 12.0.0');
+                this.addToLog(`Experiment: ${this.experiment || 'Experiment Name'}`);
+                this.addToLog(`${this.variation || 'Variation 1'}: ${this.variationTitle || 'Variation title'}`);
+                this.addToLog(`Version: ${this.version || 'v1.0.0'}`);
+                this.addToLog('Running...');
+            }
+        }
+
+        //Create Experiment Class that extends the base CROExperiment class - NOTE: Here is where to add functions need for the test experiment
+        class Experiment extends CROExperiment{
+            constructor($props){
+                super($props);
+                super.run();
+            }
+            run(){
+                this.addToLog(`Start of test variation code.`);
+                
+                if(!this.hasNode(`#${this.blocks.urgancy_msg.id}`)){
+                    this.wait(this.price, ($prices)=>{
+                        const $block = this.getBasicBlock(this.blocks.urgancy_msg);
+                        $block.innerHTML = `<div class="ek022-urgancy-msg">
+                            <picture class="ek022-urgancy-msg-picture">
+                                <img src="${this.blocks.urgancy_msg.image.src}" alt="${this.blocks.urgancy_msg.image.alt}" class="ek022-urgancy-msg-image" width="${this.blocks.urgancy_msg.image.width}" height="${this.blocks.urgancy_msg.image.height}" />
+                            </picture>
+                            <div class="ek022-urgancy-msg-content-block">
+                                <div class="ek022-urgancy-msg-content">${this.blocks.urgancy_msg.content}</div>
+                            </div>
+                        </div>`;
+                        $prices[0].appendChild($block);
+                    });
+                }
+            }
+        }
+
+        //Experiment Props;
+        const $props = {
+            slug: 'ek022',
+            experiment: 'EK002 - PDP Urgency Test',
+            variation: 'Variation 4',
+            variationTitle: `Add "Limited Inventory - Act Fast!"`,
+            version: 'v1.0.0',
+            versionIndex: '4',
+            variationID:1,
+            price: `.product-display__info .product-info-container .product-price`,
+            blocks:{
+                urgancy_msg:{
+                    tag: `ek022-urgancy-msg-block`,
+                    id: `ek022-urgancy-msg-block`,
+                    content:`{{ content }}`,
+                    image:{
+                        src:`{{ image_file }}`,
+                        alt:`{{ content }}`,
+                        width: {{ image_width }},
+                        height: {{ image_height }}
+                    }
+                }
+            }
+        };
+
+        //create new Experiment instant and run
+        const ek022_Implementation = new Experiment($props);
+        ek022_Implementation.run();
+        window.ek022_croDisplayLog = ()=>{ek022_Implementation.outputLog()};
+    }
+    runImplementation_ek022();    
+</script>

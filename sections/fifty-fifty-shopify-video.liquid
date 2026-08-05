@@ -1,0 +1,135 @@
+<!-- fifty-fifty-shopify-video.liquid -->
+<section class="fifty-fifty" style="padding-top: 28px; padding-bottom: 28px;">
+<div class="fifty-fifty__wrapper" style="max-width: 1196px;">
+  <div class="fifty-fifty__column fifty-fifty__column--media fifty-fifty__column--left fifty-fifty__column--50">
+      {% if section.settings.video_url %}
+      <video controls autoplay loop muted style="width: 100%; height: auto;">
+        <source src="{{ section.settings.video_url }}" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    {% endif %}
+    </div>
+  <div class="fifty-fifty__column fifty-fifty__column--copy"><h2 class="fifty-fifty__section-title">
+  {{ section.settings.section_title }}</h2>
+  <div>{{ section.settings.body_copy }}</div> 
+  {{ section.settings.cta_url }}
+  {{ section.settings.cta_text }}
+  </div>
+</div>
+</section>
+
+
+{% schema %}
+{
+  "name": "Fifty Fifty Shopify Video",
+  "settings": [
+    {
+      "type": "url",
+      "id": "video_url",
+      "label": "Video URL",
+      "info": "Enter a Shopify file URL. Ensure the video format is supported by most browsers (typically MP4)."
+    },
+    {
+      "type": "richtext",
+      "id": "section_title",
+      "label": "Section title"
+    },
+    {
+      "type": "richtext",
+      "id": "body_copy",
+      "label": "Body copy"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "CTA URL"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA Text"
+    },
+    {
+      "type": "select",
+      "id": "cta_button_class",
+      "label": "CTA Button Class",
+      "options": [
+        {"label": "Primary Button", "value": "button--primary"},
+        {"label": "Secondary Button", "value": "button--secondary"}
+      ]
+    },
+    {
+      "type": "select",
+      "id": "media_width",
+      "label": "Media Width",
+      "options": [
+        {"value": "50%", "label": "50%"},
+        {"value": "30%", "label": "30%"},
+        {"value": "20%", "label": "20%"}
+      ],
+      "default": "50%"
+    },
+    {
+      "type": "select",
+      "id": "media_alignment",
+      "label": "Media Alignment",
+      "options": [
+        {"value": "left", "label": "Left"},
+        {"value": "right", "label": "Right"}
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Padding Top Desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Padding Bottom Desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding Top Mobile",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding Bottom Mobile",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "outlined_box",
+      "label": "Outlined Box",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Fifty Fifty Shopify Video"
+    }
+  ]
+}
+{% endschema %}

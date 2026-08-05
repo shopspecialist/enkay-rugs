@@ -1,0 +1,23 @@
+{%- capture ingredients_with_details -%}
+  {%- include 'json--ingredients-for-product', product: product -%}
+{%- endcapture -%}
+
+<product-ingredients
+  title="{{ section.settings.title | escape }}"
+  :ingredients="{{ ingredients_with_details | escape }}"
+>
+</product-ingredients>
+
+{% schema %}
+  {
+    "name": "Product Ingredients",
+    "settings": [
+      {
+        "id": "title",
+        "label": "Title",
+        "type": "text",
+        "default": "Meet Your Herbs"
+      }
+    ]
+  }
+{% endschema %}

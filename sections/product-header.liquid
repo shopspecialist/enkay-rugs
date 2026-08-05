@@ -1,0 +1,128 @@
+{%- capture product_data -%}
+  {%- render 'json--product' product: product -%}
+{%- endcapture -%}
+
+{%- capture product_upsell -%}
+  {% if product.metafields.custom_fields.rug_pad_upsell != blank or settings.rug_pad_upsell != blank %}
+    {% render 'json--upsell-product', product: product %}
+  {% else %}
+    null
+  {% endif %}
+{%- endcapture -%}
+
+{% assign is_customizable = false %}
+{% for tag in product.tags %}
+  {% if tag == settings.customize_product_tag %}
+    {% assign is_customizable = true  %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
+<product-display
+  :is-customizable="{{ is_customizable }}"
+  :product="{{ product_data | escape | strip }}"
+  :upsell-product="{{ product_upsell | escape | strip }}"
+  shipping-message="{{ settings.shipping_message }}"
+  in-stock-message="{{ settings.in_stock_message }}"
+  out-of-stock-message="{{ settings.out_of_stock_message }}"
+  variant-non-existent="{{ settings.variant_non_existent }}"
+  upsell-tooltip-message="{{ settings.tooltip_message | escape | strip }}"
+  upsell-tooltip-message2="{{ settings.tooltip_message2 | escape | strip }}"
+  compare-page-link="{{ settings.compare_page_link }}"
+  main-color-tooltip="{{ section.settings.main_color_tooltip }}"
+  accent-color-tooltip="{{ section.settings.accent_color_tooltip }}"
+  custom-sizes-tooltip="{{ section.settings.custom_sizes_tooltip }}"
+  step-one-message="{{ section.settings.step_01_message }}"
+  step-two-message="{{ section.settings.step_02_message }}"
+  step-three-message="{{ section.settings.step_03_message }}"
+  add-to-compare-button-text="{{ settings.add_to_compare_button_text }}"
+  add-to-compare-button-text-disabled="{{ settings.add_to_compare_button_text_disabled }}"
+  max-width="{{ settings.max_width_container }}"
+>
+  <template slot="promo-image">
+    <div class="product-info__promo">
+      {% for image in product.metafields.accentuate.promotional_image %}
+        <img class="product-info__promo-img" v-lazy="'{{ image.src }}'" alt="{{ image.alt }}" />
+      {% endfor %}
+    </div>
+  </template>
+</product-display>
+
+{%- liquid 
+    if section.settings.ek002-affirm-desktop or section.settings.ek002-affirm-mobile
+        render 'ek002-affirm-css', section: section
+    endif
+
+    if section.settings.ek003-redirect-to-checkout
+      render 'ek003-redirct-to-checkout', section: section
+    endif
+-%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": {{ product.title | json }},
+  "description": {{ product.description | strip_html | json }},
+  "image": [
+    {{ product.images | map: "src" | json }}
+  ],
+  "brand": {
+    "@type": "Brand",
+    "name": "Enkay"
+  },
+  "sku": {{ product.selected_or_first_available_variant.sku | json }},
+  "offers": [
+    {% for variant in product.variants %}
+      {
+        "@type": "Offer",
+        "sku": {{ variant.sku | json }},
+        "priceCurrency": "USD",
+        "price": {{ variant.price | divided_by: 100.0 }},
+        "availability": "https://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
+        "url": {{ shop.url | append: variant.url | json }}
+      }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
+</script>
+
+{% schema %}
+{
+  "name": "Product Header",
+  "settings": [
+    {
+      "type":"header",
+      "content":"Add To Cart Button"
+    },
+    {
+      "type":"checkbox",
+      "id":"ek003-redirect-to-checkout",
+      "label":"Redirect to checkout page",
+      "default":false
+    },
+    {
+      "type": "header",
+      "content": "Affirm callout display options"
+    },
+    {
+      "type": "checkbox",
+      "id": "ek002-affirm-desktop",
+      "label": "Display on desktop",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "ek002-affirm-mobile",
+      "label": "Display on mobile",
+      "default": true
+    },
+    {
+      "type":"text",
+      "id":"ek002-affirm-css-selector",
+      "label":"CSS selector",
+      "default":".product-form .product-price .affirm-as-low-as",
+      "info":"If left blank this will default back to \".product-form .product-price .affirm-as-low-as\""
+    }
+  ]
+}
+{% endschema %}

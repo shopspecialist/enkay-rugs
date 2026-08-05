@@ -1,0 +1,83 @@
+{%- capture collections_array -%}
+[
+  {%- for block in section.blocks -%}
+    {
+      link: {{- block.settings.url | json -}},
+      buttonText: {{- block.settings.button_text | json -}},
+      title: {{- block.settings.title | json -}},
+      imageSrc: {{- block.settings.background_image | img_url: '400x' | json -}},
+      {%- if block.settings.background_image_desktop != blank -%}
+        desktopImageSrc: {{- block.settings.background_image_desktop | img_url: '400x' | json -}}
+      {%- endif -%}
+    }{%- unless forloop.last -%},{%- endunless -%}
+  {%- endfor -%}
+]
+{%- endcapture -%}
+
+<featured-collections
+  title={{- section.settings.title | json -}}
+  body={{- section.settings.body | json -}}
+  :collections="{{- collections_array | escape | strip -}}"
+>
+  {%- for block in section.blocks -%}
+    <a href="{{- block.settings.url -}}">{{- block.settings.title | escape }}</a>
+  {%- endfor -%}
+</featured-collections>
+
+{% schema %}
+  {
+    "name": "Collections Carousel",
+    "class": "featured-collections-section",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title"
+      },
+      {
+        "type": "textarea",
+        "id": "body",
+        "label": "Body"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "collection",
+        "name": "Link Tile",
+        "settings": [
+          {
+            "type": "url",
+            "id": "url",
+            "label": "Link"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "text",
+            "id": "button_text",
+            "label": "Button Text",
+            "default": "Shop All"
+          },
+          {
+            "type": "image_picker",
+            "id": "background_image",
+            "label": "Background Image"
+          },
+          {
+            "type": "image_picker",
+            "id": "background_image_desktop",
+            "label": "Desktop Background Image (Optional)"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Collection Carousel"
+      }
+    ]
+  }
+{% endschema %}

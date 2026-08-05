@@ -1,0 +1,75 @@
+{%- capture section_style -%}
+  {% if section.settings.padding_top != blank %}
+    padding-top: {{ section.settings.padding_top }}px;
+  {% endif %}
+
+  {% if section.settings.padding_bottom != blank %}
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  {% endif %}
+{%- endcapture -%}
+
+{% capture page_menu_data %}
+[
+  {%- for link in section.blocks -%}
+    {
+      linkName: {{- link.settings.link_name | json -}},
+      linkAnchor: {{- link.settings.link_anchor | strip | downcase | prepend: '#' | replace: ' ', '-' | json -}},
+    }{%- unless forloop.last -%},{%- endunless -%}
+  {%- endfor -%}
+]
+{% endcapture %}
+
+<page-menu :page-menu-data="{{- page_menu_data | escape | strip -}}" style="{{ section_style }}"></page-menu>
+
+{% schema %}
+{
+  "name": "Page Menu",
+  "class": "page-menu-section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 35
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 35
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu-anchor-link",
+      "name": "Menu anchor link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "link_name",
+          "label": "Link name"
+        },
+        {
+          "type": "text",
+          "id": "link_anchor",
+          "label": "Link anchor",
+          "info": "Enter section 'ID' to anchor to, ID should be all lowercase with no space, but dashes between words. Ex: our-story"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Page Menu"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,44 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "collection-header": {
+      "type": "collection-header",
+      "settings": {}
+    },
+    "collection-grid": {
+      "type": "collection-grid",
+      "blocks": {
+        "bf7d09e2-c485-4668-b9a0-ebc9c25ec91d": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "cta_title": "sdfasdfasdfasdf",
+            "cta_position": 4,
+            "cta_overlay_opacity": 0,
+            "cta_description": "",
+            "cta_btn_text": "",
+            "cta_btn_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "bf7d09e2-c485-4668-b9a0-ebc9c25ec91d"
+      ],
+      "settings": {
+        "filters": "size,color,material,pattern,region"
+      }
+    }
+  },
+  "order": [
+    "collection-header",
+    "collection-grid"
+  ]
+}

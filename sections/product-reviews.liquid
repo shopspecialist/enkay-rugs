@@ -1,0 +1,14 @@
+<section class="yotpo-reviews" id="product-reviews-section">
+  <h1 class="yotpo-reviews__title">Reviews</h1>
+  <product-review-summary
+    class="yotpo-reviews__star-summary"
+    :product-id="{{ product.id }}"
+  ></product-review-summary>
+  <div class="yotpo yotpo-main-widget container"
+    data-product-id="{{ product.id }}"
+    data-name="{{ product.title }}"
+    data-url="{{ shop.url }}{{ product.url }}"
+    data-image-url="{{ product.featured_image | product_img_url: "large" | replace: '?', '%3F' | replace: '&','%26'}}"
+    data-description="{{ product.description | escape }}">
+  </div>
+</section>

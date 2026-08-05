@@ -1,0 +1,76 @@
+<div class='spacer-section {{ section.settings.background_color }}'>
+  <div class='hide-on-mobile-down' style='height: {{ section.settings.height_desktop }}px; backgroundColor: {{ section.settings.background_color }}'></div>
+
+  <div class='hide-on-mobile-up' style='height: {{ section.settings.height_mobile }}px; backgroundColor: {{ section.settings.background_color_mobile }}'></div>
+</div>
+
+<style>
+  .hide-on-mobile-down {
+    display: block;
+  }
+
+  .hide-on-mobile-up {
+    display: none;
+  }
+
+  @media only screen and (max-width: 767px) {
+    .hide-on-mobile-down {
+      display: none;
+    }
+
+    .hide-on-mobile-up {
+      display: block;
+    }
+  }
+
+  .spacer-section {
+    width: 100%;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Spacer",
+  "class": "spacer",
+  "settings": [
+    {
+      "type": "range",
+      "id": "height_desktop",
+      "label": "height Desktop",
+      "min": 40,
+      "step": 4,
+      "max": 200,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "height_mobile",
+      "label": "height Mobile",
+      "min": 20,
+      "step": 4,
+      "max": 200,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#fefef8"
+    },
+    {
+      "type": "color",
+      "id": "background_color_mobile",
+      "label": "Background Color Mobile",
+      "default": "#fefef8"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Spacer",
+      "settings": {}
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,10 @@
+{%- assign collection = collections[collection_handle] -%}
+
+<carousel ref="productCarousel"
+  :arrows="$mq !== 'mobile'"
+  :infinite="$mq === 'mobile'"
+  :slides-to-show="featuredProductSlidesToShow">
+  {%- for product in collection.products -%}
+    <slide>{%- include 'product-tile', product: product -%}</slide>
+  {%- endfor -%}
+</carousel>

@@ -1,0 +1,89 @@
+<div class="image-grid" {% render "section-id" %}>
+  <div class="container">
+    {% if section.settings.section_title != blank %}
+      <h1 class="image-grid__section-title">{{ section.settings.section_title }}</h1>
+    {% endif %}
+    {% if section.settings.section_body != blank %}
+      <div class="image-grid__section-body">{{ section.settings.section_body }}</div>
+    {% endif %}
+  </div>
+  <div class="image-grid__items image-grid__items--grid container" v-if="!['mobile'].includes($mq)">
+    <div class="row">
+      {% for block in section.blocks %}
+        <div class="column medium-4">
+          {%- render 'image-grid-item', item: block -%}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="image-grid__items image-grid__items--slider" v-else>
+    <carousel name="item-grid-carousel">
+      {%- for block in section.blocks -%}
+        <swiper-slide key="image-grid-item-{{forloop.index}}">{%- render 'image-grid-item', item: block -%}</swiper-slide>
+      {%- endfor -%}
+    </carousel>
+  </div>
+  <div class="image-grid__button-wrapper">
+    <base-button href="{{ section.settings.cta_url }}" class="button--primary image-grid__cta">{{section.settings.cta_text}}</base-button>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Image Grid",
+    "settings": [
+      {
+        "type": "text",
+        "id": "section_id",
+        "label": "Section ID",
+        "info": "ID is used for custom style, to target for anchor link. ID should be all lowercase with no space, but dashes between words. Ex: our-story"
+      },
+      {
+        "type": "text",
+        "id": "section_title",
+        "label": "Section Title"
+      },
+      {
+        "type": "richtext",
+        "id": "section_body",
+        "label": "Body Text"
+      },
+      {
+        "type": "text",
+        "id": "cta_text",
+        "label": "CTA Text",
+        "default": "Title"
+      },
+      {
+        "type": "text",
+        "id": "cta_url",
+        "label": "CTA URL",
+        "default": "/"
+      }
+    ],
+    "blocks":[
+      {
+        "type": "item",
+        "name": "Grid Item",
+        "settings":[
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image",
+            "info": "Recommended Width: 400px"
+          },
+          {
+            "type": "text",
+            "id": "text",
+            "label": "Image Text"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Image Grid"
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,12 @@
+{% assign aspect_ratio = aspect_ratio | split: ':' %}
+{% assign aspect_ratio = aspect_ratio[0] | times: 1.0 | divided_by: aspect_ratio[1] %}
+
+{
+  "alt": {{ alt | json }},
+  "aspect_ratio": {{ aspect_ratio | json }},
+  "media_type": "image",
+  "preview_image": {
+    "src": {{ image | json }}
+  },
+  "src": {{ image | json }}
+}

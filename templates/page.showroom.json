@@ -1,0 +1,49 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "fifty_fifty_XJLt9C": {
+      "type": "fifty-fifty",
+      "settings": {
+        "padding_top_desktop": 28,
+        "padding_bottom_desktop": 0,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28,
+        "delete_top_bottom_padding_on-text": false,
+        "desktop_image": "shopify://shop_images/Enkay_showroom0356.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--50",
+        "media_aligment": "fifty-fifty__column--left",
+        "section_title": "<p>Visit our Showroom</p>",
+        "body_copy": "<p>Complete the form below to contact our team about scheduling an appointment to visit the showroom.<br/><br/>Enkay Home<br/>1800 Cherokee Pkwy<br/>Acworth, GA 30102</p>",
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--primary",
+        "outlined_box": false,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "contact-form": {
+      "type": "contact-form",
+      "settings": {
+        "customer_service_heading": "Customer Service",
+        "customer_service_phone": "",
+        "customer_service_email_text": "hello@enkay.com",
+        "customer_service_email_link": ""
+      }
+    }
+  },
+  "order": [
+    "fifty_fifty_XJLt9C",
+    "contact-form"
+  ]
+}

@@ -1,0 +1,469 @@
+{%- liquid 
+    assign section_id = section.id | replace: '-', '_'
+    assign block_size = 0
+    assign promo_blocks = '' 
+    assign block_styles = ''
+    for block in section.blocks
+        capture promo_blocks
+            echo promo_blocks
+            render 'ek005-promo-data', block: block
+        endcapture
+        capture block_styles
+            echo block_styles
+            render 'ek005-promo-styles', block: block
+        endcapture
+        assign block_size = block_size | plus: 1
+    endfor
+-%}
+{% if block_size > 0 %}
+    <script id="ek005-script-{{ section_id }}">
+        /* Variation 10.0.0 */
+        if(typeof($wait4jQuery_{{ section_id }}) === 'undefined'){
+            $wait4jQuery_{{ section_id }} = ($callback) => {
+                let $jQuery = false;
+                let $w = setInterval(() => {
+                    if(typeof(jQuery) !== 'undefined'){
+                        clearInterval($w);
+                        $jQuery = true;
+                        $callback();
+                    }
+                }, 50);
+                setTimeout(() => {
+                    if(!$jQuery){
+                        clearInterval($w);
+                        console.log('no jQuery found...');
+                    }
+                }, 60000);
+            };
+        }
+
+        $wait4jQuery_{{ section_id }}(() => {
+            class $cro_ek005_v1_class{
+                constructor($prop = {debug: true}){
+                    this.j = jQuery;
+                    this.setDebug = (typeof($prop.debug) !== 'undefined') ? $prop.debug : true;
+                    this.j('body').attr('data-cro-implementation-ek005', 'v1.0.0');
+                    this.j('body').attr('data-cro-implementation-variation-ek005', '5');
+                    this.blocks = [{{ promo_blocks | remove_last: ',' }}];
+                }
+                hasNode($s){
+                    return (this.j($s).length > 0) ? true : false;
+                }
+                debug($s){
+                    if(this.setDebug){
+                        console.log('[QA ek005(implementation) DEBUG] -> ' + $s);
+                    }
+                }
+                wait($s, $f, $ef = ()=>{}, $i = 50, $o = 60000){
+                    const $t = this;
+                    let $v = false;
+                    let $w = setInterval(() => {
+                        if($t.hasNode($s)){
+                            clearInterval($w);
+                            $v = true;
+                            const $n = $t.j($s);
+                            $f($n);
+                        }
+                    },$i);
+                    setTimeout(() => {
+                        if(!$v){
+                            clearInterval($w);
+                            $ef();
+                        }
+                    }, $o);
+                }
+                run(){
+                    const $t = this;
+                    $t.debug('running...');
+
+                    $t.blocks.forEach(($block)=>{
+                        const $endDate = $t.getCurrentDate($block.dates);
+                        if(!$t.hasNode('#ek005-msg-section-' + $block.id) && $endDate !== false){
+                            $t.wait('.product-info-container .product-form .product-price',($p)=>{
+                                const $b = $t.j('<ek005-msg-section-block id="ek005-msg-section-' + $block.id + '"></ek005-msg-section-block>');
+                                $b.append('<ek005-promo-msg>' + $block.msg + '</ek005-promo-msg> ');
+                                $b.append('<ek005-promo-end-msg-block><ek005-promo-end-msg>' + $block.endMsg + '</ek005-promo-end-msg></ek005-promo-end-msg-block>');
+                                $b.find('ek005-promo-end-msg-block').append($t.addSection($block,$endDate));
+                                if($block.link !== ''){
+                                    const $link = $t.j('<a href="' + $block.link + '"></a>');
+                                    $link.append($b);
+                                    $p.after($link);
+                                }
+                                else{
+                                    $p.after($b);
+                                }
+                            });
+                        }
+                    });
+                    $t.addStyles();
+                }
+                getCurrentDate($dates){
+                    const $date = new Date();
+                    let $return = false;
+                    if($date.getTime() > $dates.start.getTime() && $date.getTime() <= $dates.end.getTime()){
+                        $return = $dates.end;
+                    }
+                    return $return;
+                }
+                addSection($block,$endDate){
+                    const $o = this.j('<ek005-countdown-container id="ek005-countdown-container-' + $block.id + '"></ek005-countdown-container>');
+                    const $endTime = {
+                        year: $endDate.getFullYear(),
+                        month: $endDate.getMonth(),
+                        day: $endDate.getDate(),
+                        hours: $endDate.getHours(),
+                        minutes: $endDate.getMinutes(),
+                        seconds: $endDate.getSeconds()
+                    };
+                    $o.append('<ek005-countdown-block data-wrapper-class="#ek005-msg-section-' + $block.id + '" data-end-time="' + JSON.stringify($endTime).replace(/\"/g,'\'') + '"></ek005-countdown-block>');
+                    return $o;
+                }
+                addStyles(){
+                    const $style = document.createElement('style');
+                    $style.innerText = `{{ block_styles }}`;
+                    document.body.appendChild($style);
+                }
+            }
+
+            class ek005CountdownBlock extends HTMLElement{
+                static observedAttributes = ['data-end-time'];
+                constructor(){
+                    super();
+                    this.dates = {
+                        current: '',
+                        end: ''
+                    };
+                }
+                connectedCallback(){
+                    console.log('ek005-countdown-block added');
+                }
+                attributeChangedCallback(name, oldValue, newValue){
+                    //console.log('attribute ' + name + ' has changed from ' + oldValue + ' to ' + newValue);
+                    switch(name){
+                        case 'data-end-time':
+                            this.create(JSON.parse(newValue.replace(/\'/g, '\"')));
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            
+                each($data, $callback){
+                    for(let $c = 0; $c < $data.length; $c++){
+                        $callback($data[$c], $c);
+                    }
+                }
+                setCurrentDate(){
+                    this.dates.current = new Date();
+                }
+                setEndDate($data){
+                    this.dates.end = new Date($data.year, $data.month, $data.day, $data.hours, $data.minutes, $data.seconds);
+                }
+                getDays(){
+                    const $e = this.dates.end.getTime() - this.dates.current.getTime();
+                    const $c = Math.floor($e / (24 * 60 * 60 * 1000));
+                    return ($c < 10 && $c >= 0) ? '0' + $c : $c;
+                }
+                getHours(){
+                    const $e = this.dates.end.getTime() - this.dates.current.getTime();
+                    const $d = Math.floor($e / (24 * 60 * 60 * 1000));
+                    const $h = Math.floor( ($e - $d * (24 * 60 * 60 * 1000)) / (60 * 60 * 1000));
+                    return ($h < 10) ? '0' + $h : $h;
+                }
+                getMinutes(){
+                    const $e = this.dates.end.getTime() - this.dates.current.getTime();
+                    const $d = Math.floor($e / (24 * 60 * 60 * 1000));
+                    const $h = Math.floor(($e - $d * (24 * 60 * 60 * 1000)) / (60 * 60 * 1000));
+                    const $m = Math.floor(($e - $d * (24 * 60 * 60 * 1000) - $h * (60 * 60 * 1000)) / 60000);
+                    return ($m < 10) ? '0' + $m : $m;
+                }
+                getSeconds(){
+                    const $e = this.dates.end.getTime() - this.dates.current.getTime();
+                    const $d = Math.floor($e / (24 * 60 * 60 * 1000));
+                    const $h = Math.floor(($e - $d * (24 * 60 * 60 * 1000)) / (60 * 60 * 1000));
+                    const $m = Math.floor(($e - $d * (24 * 60 * 60 * 1000) - $h * (60 * 60 * 1000)) / 60000);
+                    const $s = Math.floor(($e - $d * (24 * 60 * 60 * 1000) - $h * (60 * 60 * 1000) - $m * (60000)) / 1000);
+                    return ($s < 10) ? '0' + $s : $s;
+                }
+                create($endTime){
+                    const $c = [
+                        'days',
+                        'hours',
+                        'minutes',
+                        'seconds'
+                    ];
+                    const $w = document.createElement('div');
+                    $w.setAttribute('data-countdown-wrap','wrapper');
+                    this.each($c, ($a, $b)=>{
+                        const $d = document.createElement('div');
+                        const $s = document.createElement('span');
+                        $d.setAttribute('data-countdown-wrap-' + $a, $b);
+                        $s.setAttribute('data-countdown-' + $a, $b);
+                        $d.appendChild($s);
+                        $w.appendChild($d);
+                    });
+                    this.appendChild($w);
+            
+                    this.setCurrentDate();
+                    this.setEndDate($endTime);
+                    this.start();
+                }
+                start(){
+                    const $t = this;
+                    $t.update();
+                    let $timer = setInterval(()=>{
+                        $t.setCurrentDate();
+                        const $time = $t.update();
+                        if(!$time){
+                            clearInterval($timer);
+                        }
+                    }, 1000);
+                }
+                update(){
+                    let $value = true;
+                    if(this.dates.end.getTime() > this.dates.current.getTime()){
+                        this.querySelector('[data-countdown-days]').innerHTML = this.getDays();
+                        this.querySelector('[data-countdown-hours]').innerHTML = this.getHours();
+                        this.querySelector('[data-countdown-minutes]').innerHTML = this.getMinutes();
+                        this.querySelector('[data-countdown-seconds]').innerHTML = this.getSeconds();
+                    }
+                    else{
+                        this.style.display = 'none';
+                        if(this.getAttribute('data-wrapper-class') !== null){
+                            const $attr = this.getAttribute('data-wrapper-class');
+                            let $has = false;
+                            let $interval = setInterval(()=>{
+                                if(this.closest($attr) !== null){
+                                    clearInterval($interval);
+                                    $has = true;
+                                    this.closest($attr).style.display = 'none';
+                                }
+                            }, 50);
+                            setTimeout(()=>{
+                                if(!$has){clearInterval($interval);}
+                            }, 1000);
+                        }
+                        $value = false;
+                    }
+                    return $value;
+                }
+            }
+            if(customElements.get('ek005-countdown-block') === undefined){
+                customElements.define('ek005-countdown-block', ek005CountdownBlock);
+            }
+
+            const $cro_ek005_v1 = new $cro_ek005_v1_class();
+            customElements.whenDefined('ek005-countdown-block').then(()=>{
+                $cro_ek005_v1.debug('custom element <ek005-countdown-block> is ready');
+                $cro_ek005_v1.run();
+            });
+        });
+    </script>
+{% endif %}
+{% schema %}
+  {
+    "name": "Product Promo Countdown",
+    "settings": [],
+    "blocks":[
+        {
+            "type":"ad003-promo-block",
+            "name":"Promo Block",
+            "settings":[
+                {
+                    "type":"text",
+                    "id":"msg",
+                    "label":"Promo message",
+                    "default":"Promo message"
+                },
+                {
+                    "type":"text",
+                    "id":"countdown-msg",
+                    "label":"Countdown message",
+                    "default":"Ends in:"
+                },
+                {
+                    "type":"url",
+                    "id":"url",
+                    "label":"Banner link"
+                },
+                {
+                    "type":"header",
+                    "content":"Start date and time"
+                },
+                {
+                    "type":"number",
+                    "id":"start-year",
+                    "label":"Year",
+                    "default":2024
+                },
+                {
+                    "type":"range",
+                    "id":"start-month",
+                    "label":"Month",
+                    "min":1,
+                    "max":12,
+                    "step":1,
+                    "default":1
+                },
+                {
+                    "type":"range",
+                    "id":"start-day",
+                    "label":"Date",
+                    "min":1,
+                    "max":31,
+                    "step":1,
+                    "default":1
+                },
+                {
+                    "type":"range",
+                    "id":"start-hours",
+                    "label":"Hour",
+                    "min":0,
+                    "max":23,
+                    "step":1,
+                    "default":0
+                },
+                {
+                    "type":"range",
+                    "id":"start-minutes",
+                    "label":"Minutes",
+                    "min":0,
+                    "max":59,
+                    "step":1,
+                    "default":0
+                },
+                {
+                    "type":"range",
+                    "id":"start-seconds",
+                    "label":"Seconds",
+                    "min":0,
+                    "max":59,
+                    "step":1,
+                    "default":0
+                },
+                {
+                    "type":"header",
+                    "content":"End date and time"
+                },
+                {
+                    "type":"number",
+                    "id":"end-year",
+                    "label":"Year",
+                    "default":2024
+                },
+                {
+                    "type":"range",
+                    "id":"end-month",
+                    "label":"Month",
+                    "min":1,
+                    "max":12,
+                    "step":1,
+                    "default":1
+                },
+                {
+                    "type":"range",
+                    "id":"end-day",
+                    "label":"Date",
+                    "min":1,
+                    "max":31,
+                    "step":1,
+                    "default":1
+                },
+                {
+                    "type":"range",
+                    "id":"end-hours",
+                    "label":"Hour",
+                    "min":0,
+                    "max":23,
+                    "step":1,
+                    "default":23
+                },
+                {
+                    "type":"range",
+                    "id":"end-minutes",
+                    "label":"Minutes",
+                    "min":0,
+                    "max":59,
+                    "step":1,
+                    "default":59
+                },
+                {
+                    "type":"range",
+                    "id":"end-seconds",
+                    "label":"Seconds",
+                    "min":0,
+                    "max":59,
+                    "step":1,
+                    "default":59
+                },
+                {
+                    "type":"header",
+                    "content":"Product pages to display on."
+                },
+                {
+                    "type":"collection_list",
+                    "id":"collection-list",
+                    "label":"Select collection(s)",
+                    "info":"Leave blank if to display on all product pages or to use the product list"
+                },
+                {
+                    "type":"product_list",
+                    "id":"product-list",
+                    "label":"Select product(s)",
+                    "info":"Leave blank if to display on all product pages"
+                },
+                {
+                    "type":"header",
+                    "content":"CSS Styles"
+                },
+                {
+                    "type":"color",
+                    "id":"bg-color",
+                    "label":"Background color",
+                    "default":"#000"
+                },
+                {
+                    "type":"color",
+                    "id":"font-color",
+                    "label":"Font color",
+                    "default":"#fff"
+                },
+                {
+                    "type":"range",
+                    "id":"font-size",
+                    "label":"Font size",
+                    "min":9,
+                    "max":50,
+                    "step":1,
+                    "default":16,
+                    "unit":"px"
+                },
+                {
+                    "type":"number",
+                    "id":"margin-top",
+                    "label":"Margin top",
+                    "default":0,
+                    "info":"in pixels"
+                },
+                {
+                    "type":"number",
+                    "id":"margin-bottom",
+                    "label":"Margin bottom",
+                    "default":20,
+                    "info":"in pixels"
+                }
+            ]
+        }
+    ],
+    "enabled_on": {
+      "templates": ["product"],
+      "groups": ["custom.promos"]
+    },
+
+    "presets": [
+      {
+        "name": "Product Promo Countdown"
+      }
+    ]
+  }
+{% endschema %}

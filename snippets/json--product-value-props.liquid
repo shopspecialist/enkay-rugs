@@ -1,0 +1,10 @@
+"value_props":  [
+  {% for item in product.metafields.custom_fields["additional_info_value_props"] %}
+    {
+      {% assign title_key = "title_" | append: i %}
+      {% assign image_key = "image_" | append: i %}
+      "title": {{ item["title"] | json }},
+      "image": "{{ item["image"] | escape }}"
+    }{%- unless forloop.last -%},{%- endunless -%}
+  {% endfor %}
+],

@@ -1,0 +1,33 @@
+<ul class="pagination">
+  <li class="pagination__item pagination__item--prev">
+    <base-button
+      class="pagination__button"
+      href="{{ paginate.previous.url }}"
+      label="Previous Page"
+      icon="caret-left"
+      icon-size="18px"
+      {% unless paginate.previous %}:disabled="true"{% endunless %}>
+    </base-button>
+  </li>
+
+  {%- for part in paginate.parts -%}
+    {%- if part.title == paginate.current_page -%}
+    <li class="pagination__item">
+      <span class="u-sr-only">page</span>Page {{ part.title }}
+      <span class="u-sr-only">page</span>of
+      <span class="u-sr-only">page</span>{{paginate.pages}}
+    </li>
+    {%- endif -%}
+  {%- endfor -%}
+
+    <li class="pagination__item pagination__item--next">
+      <base-button
+        class="pagination__button"
+        href="{{ paginate.next.url }}"
+        label="Next Page"
+        icon="caret-right"
+        icon-size="18px"
+        {% unless paginate.next %}:disabled="true"{% endunless %}>
+      </base-button>
+    </li>
+</ul>

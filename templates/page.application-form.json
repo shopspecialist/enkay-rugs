@@ -1,0 +1,34 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "design-application": {
+      "type": "design-application",
+      "settings": {
+        "desktop_image": "shopify://shop_images/LivingRoon_1_1.png",
+        "mobile_image": "shopify://shop_images/LivingRoon_1_1.png",
+        "form_html": ""
+      }
+    },
+    "62571266-b2a9-4b09-902b-6474b7cc9ad2": {
+      "type": "contact-form",
+      "settings": {
+        "customer_service_heading": "Customer Service",
+        "customer_service_phone": "+1 (646) 558-9846",
+        "customer_service_email_text": "hi@enkay.com",
+        "customer_service_email_link": ""
+      }
+    }
+  },
+  "order": [
+    "design-application",
+    "62571266-b2a9-4b09-902b-6474b7cc9ad2"
+  ]
+}

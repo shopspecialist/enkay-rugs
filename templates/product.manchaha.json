@@ -1,0 +1,294 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "header": {
+      "type": "product-header",
+      "settings": {
+        "ek003-redirect-to-checkout": true,
+        "ek002-affirm-desktop": false,
+        "ek002-affirm-mobile": true,
+        "ek002-affirm-css-selector": ".product-form .product-price .affirm-as-low-as"
+      }
+    },
+    "specifications": {
+      "type": "product-specifications",
+      "disabled": true,
+      "settings": {}
+    },
+    "e1022fdb-349b-40fd-991b-799be72abbaf": {
+      "type": "spacer",
+      "disabled": true,
+      "settings": {
+        "height_desktop": 40,
+        "height_mobile": 20,
+        "background_color": "#fefef8",
+        "background_color_mobile": "#fefef8"
+      }
+    },
+    "d032c240-f5b9-4c40-8d38-fbbe2c4cc724": {
+      "type": "fifty-fifty",
+      "disabled": true,
+      "settings": {
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 0,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28,
+        "delete_top_bottom_padding_on-text": true,
+        "desktop_image": "shopify://shop_images/Enkay_web_illustrations_homepage_3_To_the_trade_c859a829-4442-48ac-a38b-b9d7dfc058d4.jpg",
+        "mobile_image": "shopify://shop_images/Enkay_web_illustrations_homepage_3_To_the_trade_c859a829-4442-48ac-a38b-b9d7dfc058d4.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--15",
+        "media_aligment": "fifty-fifty__column--left",
+        "section_title": "<p>Interested in a Custom Size or Shape?</p>",
+        "body_copy": "<p>Send us a message and we can discuss your needs</p>",
+        "cta_text": "Inquire Now",
+        "cta_url": "shopify://pages/custom-rug-contact",
+        "cta_button_class": "button--primary",
+        "outlined_box": false,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "1630011470657b93a4": {
+      "type": "product-fifty-fifty-slider",
+      "settings": {}
+    },
+    "spacer_iUJfNC": {
+      "type": "spacer",
+      "settings": {
+        "height_desktop": 100,
+        "height_mobile": 20,
+        "background_color": "#fefef8",
+        "background_color_mobile": "#fefef8"
+      }
+    },
+    "d3ed5c27-d7b5-44f8-b471-162f8911e13a": {
+      "type": "faq-header",
+      "disabled": true,
+      "settings": {
+        "header_title": "Buying Guide",
+        "section_id": ""
+      }
+    },
+    "32daef6a-cd0f-49c7-89bf-39e695078f8d": {
+      "type": "guide-accordion",
+      "blocks": {
+        "99c584f5-a433-4999-b0cc-c5ba7fe053ab": {
+          "type": "Rooms",
+          "settings": {
+            "title": "Living Rooms",
+            "description": "<p>In a living room, rugs often serve as the focal point. It’s important to consider your placement here so that furniture doesn’t feel crowded, and these are a few simple rules of thumb.</p>",
+            "image__one": "shopify://shop_images/Livingroom5x8_500x_bd4bda40-528b-4640-8a81-76b5a6982584.png",
+            "image__one-title": "6 x 9",
+            "image__one-description": "<p>The ideal spot for smaller rugs is centered under your coffee table to anchor the space. If you have occasional chairs, everything will look most balanced if they are at least partially on the rug<br/>too.</p><p> </p>",
+            "image__two": "shopify://shop_images/Livingroom8x10_500x_6ca2a07b-38ee-4534-b8a7-90ac15b1b3bd.png",
+            "image__two-title": "8 x 10",
+            "image__two-description": "<p>If you’re working with an intermediate size rug, you’ll achieve the right proportions with your couch and occasional chairs all part-way on so that no pieces of furniture feel left out.</p>",
+            "image__three": "shopify://shop_images/Livingroom9x12_500x_1dec2ef9-8acf-4316-8a9b-75af492cc4ea.png",
+            "image__three-title": "9 x 12",
+            "image__three-description": "<p>A large rug is best to help define the area as a whole. Here, you should place all furniture fully on the rug, with a generous amount of free space to spare. </p>"
+          }
+        },
+        "b4830b0e-f817-4e1b-8748-ff1abfff8358": {
+          "type": "Rooms",
+          "settings": {
+            "title": "Dining Rooms",
+            "description": "<p>In the dining room, your aim is to create a sense of balance between the rug and table and ensure there's enough space for your chairs. To achieve this, you'll want to allow for at least two feet behind each one when pulled out. </p>",
+            "image__one": "shopify://shop_images/Diningroom8x10_500x_08cfac59-633d-4776-8644-46768f5b64c5.png",
+            "image__one-title": "8 x 10",
+            "image__one-description": "<p>Round tables and rectangular rugs can definitely go together, and for a six-seater you can consider the more compact proportions of an 8 x 10 as a starting point.</p>",
+            "image__two": "shopify://shop_images/Diningroom9x12_500x_29284cb7-fe2b-428b-a928-ea4e97d92b1e.png",
+            "image__two-title": "9 x 12",
+            "image__two-description": "<p>With an eight-seater table, you’ll need to aim for a 9 x 12 rug to make sure your chairs have sufficient room.</p>",
+            "image__three": "shopify://shop_images/Diningroom10x14_500x_1602248d-24c9-485b-b158-4aa725ad3c13.png",
+            "image__three-title": "10 x 14",
+            "image__three-description": "<p>Moving up to a ten-seater, consider a 10 x 14 rug to achieve the right spacing. This depends on the size of your table, of course, so when in doubt, follow the two-feet rule and you’ll be all set.</p>"
+          }
+        },
+        "3a282aea-3da2-4c91-953b-857d7968e80f": {
+          "type": "Rooms",
+          "settings": {
+            "title": "Bedrooms",
+            "description": "<p>Choosing the right rug in a bedroom can be daunting because there are plenty of variables when it comes to bed sizes and furniture placement. It's easy to pick the right one with some guidance, however.</p>",
+            "image__one": "shopify://shop_images/Bedroom5x8_500x_8cf5aab6-8191-437d-970e-246e03a5021c.png",
+            "image__one-title": "6 x 9",
+            "image__one-description": "<p>For a single bed, a 6 x 9 is usually<br/>sufficient. There’s no need to place the rug all the way under the bed in this set-up. Start at around half or three-quarters and allow for some space at the foot for balance.</p>",
+            "image__two": "shopify://shop_images/Bedroom8x10_500x_08ef07da-3e2c-44e3-bb32-33a130d5fcc6.png",
+            "image__two-title": "8 x 10",
+            "image__two-description": "<p>For a double or queen-size bed, you’ll want to move up a rug size. You can follow the same guidelines as above or lay it all the way under the bed and any side-tables. Remember to leave that breathing<br/>room at the foot too.</p>",
+            "image__three": "shopify://shop_images/Bedroom9x12_500x_cdbcefb4-ef6c-4edc-a095-f04134e70710.png",
+            "image__three-title": "10 x 14",
+            "image__three-description": "<p>Moving up to a king-size bed or larger, consider at least a 10 x 14 rug. This also works for a queen if you want to allow for even more space on either side to create a luxurious look.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "99c584f5-a433-4999-b0cc-c5ba7fe053ab",
+        "b4830b0e-f817-4e1b-8748-ff1abfff8358",
+        "3a282aea-3da2-4c91-953b-857d7968e80f"
+      ],
+      "settings": {
+        "section_title": "Size And Placement",
+        "section_description": "Start by measuring your room to determine its area, paying close attention to constraints like door openings, any places where walls jut out, and your ideal furniture arrangement. Most designers recommend leaving two feet of bare floor between the rug and walls to keep a space from feeling overwhelmed, but feel free to bend this rule in smaller spaces or according to your personal preference. We’ve provided some inspiration below to guide you as you choose the right rug for each room in your home.",
+        "section_id": "guide"
+      }
+    },
+    "1639581404d222ef71": {
+      "type": "faq-header",
+      "settings": {
+        "header_title": "Cleaning And Care Guide",
+        "section_id": ""
+      }
+    },
+    "1639581439a878270f": {
+      "type": "faq-accordion",
+      "blocks": {
+        "ffaba579-c1da-4870-8ae3-6ab4fe8d25f8": {
+          "type": "FAQ",
+          "settings": {
+            "question": "General Recommendations",
+            "answer": "<p>—Loose fibers, known as sprouts, are common in handmade rugs and may be trimmed with scissors.<br/>—As with all fine fibers, fading may occur over time, especially if your rug is placed in direct sunlight.</p><p>—Rotate your rug every six months to prevent uneven fading and wear.<br/>—Moisture can damage fine rugs. Blot—don’t rub—when spills occur.<br/>—Vacuum regularly to remove surface dirt.<br/>—When needed, have your rug professionally cleaned by experts skilled in the care of handmade rugs.</p>"
+          }
+        },
+        "ea0faf08-3650-4adf-a62d-6039a9ee84ce": {
+          "type": "FAQ",
+          "settings": {
+            "question": "Vacuuming Guide",
+            "answer": "<p>—Before vacuums, brooms were used to sweep fine rugs (and they still work well, especially on a rug’s edges or fringe).</p><p>—Canister vacuums are ideal for the care of handcrafted rugs as their hand-held cleaning attachments use suction to clean without the help of beater bar, or rotating brush, which may loosen the fibers of fine rugs.</p><p>—Should your vacuum have a bare floor setting, use that setting to raise the rotating brush as you care for handmade rug, avoiding the rug’s edges and fringe when possible.</p>"
+          }
+        },
+        "62af5c55-4be1-410e-9e5a-dcb00f816984": {
+          "type": "FAQ",
+          "settings": {
+            "question": "Cleaning Guide",
+            "answer": "<p>The following is a general recommendation. Be sure to check any specific requirements for your rug before cleaning:<br/>—Blot, don’t rub, when spills occur and clean with a small amount of mild soap followed by a solution made from equal parts white vinegar and cold or lukewarm water.</p><p>—Do not use hot water or oxygen cleaners on your rug. Remove any remaining moisture with dry towels.<br/>—For best results, we recommend periodic professional cleaning by an expert skilled in the care of handmade rugs.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "ffaba579-c1da-4870-8ae3-6ab4fe8d25f8",
+        "ea0faf08-3650-4adf-a62d-6039a9ee84ce",
+        "62af5c55-4be1-410e-9e5a-dcb00f816984"
+      ],
+      "settings": {
+        "section_title": "",
+        "section_id": ""
+      }
+    },
+    "1630011493293aa6bd": {
+      "type": "product-faq",
+      "settings": {}
+    },
+    "162767064924379790": {
+      "type": "featured-collection",
+      "settings": {
+        "section_title": "Explore More",
+        "featured_collection": "isparta-collection",
+        "padding_top": 55,
+        "padding_bottom": 35,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "162879643546826685": {
+      "type": "value-props",
+      "blocks": {
+        "91b19b5f-5ec5-4e23-823d-e53ed9b6e045": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/1_Free_shipping.jpg",
+            "value_title": "<p>Free Shipping</p>",
+            "value_description": "<p>No extra costs to consider</p>",
+            "value_cta_text": "",
+            "value_cta_url": "shopify://pages/enkay-shipping-and-returns"
+          }
+        },
+        "0f92a665-02a6-41a1-8665-f4e51ebc03f2": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/2_To_the_trade.jpg",
+            "value_title": "<p>To The Trade</p>",
+            "value_description": "<p>Sign up for our trade program</p>",
+            "value_cta_text": "",
+            "value_cta_url": ""
+          }
+        },
+        "d5b03812-a2e7-4bc3-9083-7698a48c9540": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/3_Design_Advice.jpg",
+            "value_title": "<p>Design Advice</p>",
+            "value_description": "<p>Our experts are here to help</p>",
+            "value_cta_text": "",
+            "value_cta_url": ""
+          }
+        },
+        "ca1071a1-eda0-4c0e-bd34-33de54c13f45": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/Minimal_shedding.jpg",
+            "value_title": "<p>Rug Swatch</p>",
+            "value_description": "<p>Large swatches available</p>",
+            "value_cta_text": "",
+            "value_cta_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "91b19b5f-5ec5-4e23-823d-e53ed9b6e045",
+        "0f92a665-02a6-41a1-8665-f4e51ebc03f2",
+        "d5b03812-a2e7-4bc3-9083-7698a48c9540",
+        "ca1071a1-eda0-4c0e-bd34-33de54c13f45"
+      ],
+      "settings": {
+        "section_title": "Our services",
+        "padding_top": 35,
+        "padding_bottom": 35,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "reviews": {
+      "type": "product-reviews",
+      "settings": {}
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "Product Recommendations",
+        "sub_heading": ""
+      }
+    },
+    "1630442702806a20dc": {
+      "type": "content-blocks",
+      "settings": {}
+    }
+  },
+  "order": [
+    "header",
+    "specifications",
+    "e1022fdb-349b-40fd-991b-799be72abbaf",
+    "d032c240-f5b9-4c40-8d38-fbbe2c4cc724",
+    "1630011470657b93a4",
+    "spacer_iUJfNC",
+    "d3ed5c27-d7b5-44f8-b471-162f8911e13a",
+    "32daef6a-cd0f-49c7-89bf-39e695078f8d",
+    "1639581404d222ef71",
+    "1639581439a878270f",
+    "1630011493293aa6bd",
+    "162767064924379790",
+    "162879643546826685",
+    "reviews",
+    "recommendations",
+    "1630442702806a20dc"
+  ]
+}

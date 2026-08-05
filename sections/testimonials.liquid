@@ -1,0 +1,75 @@
+{%- capture quotes -%}
+[
+  {%- for quote in section.blocks -%}
+  {
+    "name": {{ quote.settings.name | json }},
+    "city": {{ quote.settings.city | json }},
+    "profileImage": {{ quote.settings.profile_image | img_url: '300x' | json}},
+    "featuredImage": {
+      "src": {{ quote.settings.featured_image | img_url: '450x' | json }},
+      "alt": {{ quote.settings.featured_image.alt | json }}
+    },
+    "quote": {{ quote.settings.quote | json }}
+  },
+  {%- endfor -%}
+]
+{%- endcapture -%}
+
+<testimonials
+  headline="{{ section.settings.headline }}"
+  :quotes="{{ quotes | escape }}"
+></testimonials>
+
+{% schema %}
+{
+  "name": "testimonials",
+  "settings": [
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Real Testimonials. From Real People"
+    }
+  ],
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        },
+        {
+          "type": "text",
+          "id": "city",
+          "label": "City"
+        },
+        {
+          "type": "image_picker",
+          "id": "profile_image",
+          "label": "Profile Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "featured_image",
+          "label": "Featured Image"
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "category": "promotional",
+      "name": "Testimonials"
+    }
+  ]
+}
+{% endschema %}

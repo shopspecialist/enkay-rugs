@@ -1,0 +1,61 @@
+
+<script type="text/javascript" async src="https://static.klaviyo.com/onsite/js/klaviyo.js?company_id={{settings.klaviyo_api_key}}"></script>
+<script>
+  var _learnq = _learnq || [];
+  _learnq.push(['identify', {
+    '$email' : '{{ customer.email }}'
+  }]);
+</script>
+<script type="text/javascript" src="//www.klaviyo.com/media/js/public/klaviyo_subscribe.js"></script>
+<script type="text/javascript">
+  KlaviyoSubscribe.attachToForms('#email_signup', {
+    hide_form_on_success: true,
+    extra_properties: {
+      $source: '$embed',
+      $method_type: "Klaviyo Form",
+      $method_id: 'embed'
+    }
+  });
+</script>
+
+
+{% if template.name == 'product' %}
+  <script src="https://a.klaviyo.com/media/js/onsite/onsite.js"></script>
+  <script>
+    var klaviyo = klaviyo || [];
+      klaviyo.init({
+        account: "WcFeTD",
+        list: 'WCdkRv',
+        platform: "shopify"
+      });
+      klaviyo.enable("backinstock",{
+      trigger: {
+        product_page_text: "Notify Me When Available",
+        product_page_class: "btn",
+        product_page_text_align: "center",
+        product_page_margin: "0px",
+        replace_anchor: false
+      },
+      modal: {
+      headline: "{product_name}",
+      body_content: "Register to receive a notification when this item comes back in stock.",
+      email_field_label: "Email",
+      button_label: "Notify me when available",
+      subscription_success_label: "You're in! We'll let you know when it's back.",
+      footer_content: '',
+      additional_styles: "@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap');",
+      drop_background_color: "#000",
+      background_color: "#fefef8",
+      text_color: "#1d1d1b",
+      button_text_color: "#fff",
+      button_background_color: "#1d1d1b",
+      close_button_color: "#1d1d1b",
+      error_background_color: "#fcd6d7",
+      error_text_color: "#c53e2d",
+      success_background_color: "#d3efcd",
+      success_text_color: "#1d1d1b",
+      font_family: "'Rajdhani'"
+      }
+    });
+  </script>
+{%- endif -%}

@@ -1,0 +1,75 @@
+{%- capture fifty_fifty_data -%}
+  {
+    sectionTitle: {{- section.settings.section_title | json -}},
+    sectionBody: {{- section.settings.section_body | json -}},
+    sliderAlignment: {{- section.settings.slider_aligment | json -}},
+    sliderImages: [
+      {%- for images in section.blocks -%}
+        {
+          image: {{- images.settings.slider_image | img_url: '900x' | json -}},
+          imageAlt: {{- images.settings.slider_image.alt | json -}},
+        }{%- unless forloop.last -%},{%- endunless -%}
+      {%- endfor -%}
+    ]
+  }
+{%- endcapture -%}
+
+<fifty-fifty-slider :fifty-fifty-data="{{ fifty_fifty_data | escape | strip }}" {% render "section-id" %}>
+
+{% schema %}
+  {
+    "name": "Fifty Fifty Slider",
+    "settings": [
+      {
+        "type": "richtext",
+        "id": "section_title",
+        "label": "Section title"
+      },
+      {
+        "type": "richtext",
+        "id": "section_body",
+        "label": "Section body"
+      },
+      {
+        "type": "select",
+        "id": "slider_aligment",
+        "label": "Slider alignment",
+        "options": [
+          {
+            "value": "fifty-fifty-slider__column--left",
+            "label": "Left align"
+          },
+          {
+            "value": "fifty-fifty-slider__column--right",
+            "label": "Right align"
+          }
+        ],
+        "default": "fifty-fifty-slider__column--left"
+      },
+      {
+        "type": "text",
+        "id": "section_id",
+        "label": "Section ID",
+        "info": "ID is used for custom style, to target for anchor link. ID should be all lowercase with no space, but dashes between words. Ex: our-story"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "slider-image",
+        "name": "Slider Image",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "slider_image",
+            "label": "Slider image"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Fifty Fifty Slider"
+      }
+    ]
+  }
+{% endschema %}

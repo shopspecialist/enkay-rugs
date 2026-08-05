@@ -1,0 +1,29 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "blog-template": {
+      "type": "blog-template",
+      "settings": {
+        "desktop_image": "shopify://shop_images/Enkay_Website_Blog_Tiles_13.jpg",
+        "mobile_image": "shopify://shop_images/Enkay_Website_Blog_Tiles_14.jpg",
+        "featured_desktop_image": "shopify://shop_images/March_Blog_13.jpg",
+        "featured_mobile_image": "shopify://shop_images/March_Blog_13.jpg",
+        "article_title": "Rug Styling Tips with Natalie Papier",
+        "article_text": "Interior Designer and Founder of Home EC., Natalie Papier, recognizes the impact a statement rug can have on a space. “Rugs in a space are so important,” Natalie says. “They define seating areas, add warmth to a room, ground a space and add another textural quality.”",
+        "article_url": "shopify://blogs/news/rug-styling-tips-with-natalie-papier",
+        "article_btn": "Read More"
+      }
+    }
+  },
+  "order": [
+    "blog-template"
+  ]
+}

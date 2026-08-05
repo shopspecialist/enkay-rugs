@@ -1,0 +1,9 @@
+{% if product.metafields["info"]["story_name"] != blank %}
+  <div class="custom-field custom-field__story-name custom-field__type--single-line-text-field">
+    <h3 class="custom-field--title">Story Name</h3>
+    <div class="custom-field--value">
+      {{ product.metafields["info"]["story_name"] }}
+
+    </div>
+  </div>
+{% endif %}

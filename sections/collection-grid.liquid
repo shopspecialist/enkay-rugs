@@ -1,0 +1,181 @@
+{% if settings.ss_enable %}
+    <!-- if ss_enable is checked, show this -->
+
+  
+  {%- comment -%}
+    Only for gated collection, if the collection is gated a modal from klaviyo is call and it cannot be close until submitted
+  {%- endcomment -%}
+  {% if template.suffix contains 'gated' and template.name == 'collection' %}
+    <modal-slot :is-visible="true" :show-close="false">
+      <div class="klaviyo-form-REUDpp"></div>  
+    </modal-slot>
+  {% endif %}
+    {%- liquid 
+        assign showColorSwatch = 'false'
+        if section.settings.ek004-show-color-swatch
+            assign showColorSwatch = 'true'
+        endif
+        assign showCompareIcon = 'false'
+        if section.settings.ek004-show-compare-icon
+            assign showCompareIcon = 'true'
+        endif
+    -%}
+    {%- if showCompareIcon == 'false' or showColorSwatch == 'false' -%}
+        <style>
+            {%- if showColorSwatch == 'false' -%}
+                .collection-grid__grid .ss-item .swatch-wrapper{
+                    display: none !important;
+                }
+            {%- endif -%}
+            {%- if showCompareIcon == 'false' -%}
+                .collection-grid__grid .ss-item .product-tile__button-compare{
+                    display: none !important;
+                }
+            {%- endif -%}
+        </style>
+    {%- endif -%}
+  <div data-v-2c62687c id="searchspring-content" class="collection-grid" data-show-colors-swatch="{{ showColorSwatch }}" data-show-compare-icon="{{ showCompareIcon }}"></div>
+  {% else %}
+  {%- assign collection_cta = blank -%}
+  {%- for block in section.blocks -%}
+    {%- if block.settings.collection == collection.handle -%}
+      {%- capture cta_data -%}
+        {%- if block.settings.cta_title -%}
+          {
+            "type": "cta",
+            "position": {{ block.settings.cta_position }},
+            "title": "{{ block.settings.cta_title | escape }}",
+            "description": "{{ block.settings.cta_description | escape }}",
+            "btnText": "{{ block.settings.cta_btn_text | escape }}",
+            "btnUrl": "{{ block.settings.cta_btn_link }}",
+            "backgroundImage": "{%- if block.settings.cta_background_image -%}{{ block.settings.cta_background_image | img_url: '725x' }}{%- endif -%}",
+            "overlayOpacity": "{{ block.settings.cta_overlay_opacity | escape }}"
+          }
+        {%- endif -%}
+      {%- endcapture -%}
+      {%- assign collection_cta = cta_data -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+  
+  {% assign file_url = '' | file_url | split: '?' %}
+  
+  {% capture filter_groups %}
+    {% assign filters_group_list = section.settings.filters | split: ',' %}
+    [
+      {% for filter_group in filters_group_list %}
+        {{ filter_group | json }}{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  {% endcapture %}
+  
+  <collection-grid
+    collection-handle="{{ collection.handle }}"
+    :tile-color="'{{ settings.product_image_background_color }}'"
+    :products-per-page="{{ settings.collection_pagination_count | json }}"
+    :filter-group-list="{{ filter_groups | escape }}"
+    filter-swatch-base-url="{{ file_url[0] }}"
+    filter-swatch-version-id="{{ file_url[1] }}"
+    {% if collection_cta != blank %}
+      :cta="{{ collection_cta | escape }}"
+    {% endif %}
+    >
+      {%- for product in collection.products -%}
+        <h2>{{ product.title }}</h2>
+        <a href="{{ product.url }}">Shop Now</a>
+      {%- endfor -%}
+  </collection-grid>
+  {% endif %}
+  
+  {% schema %}
+    {
+      "name": "Collection Grid",
+      "settings": [
+        {
+          "type": "text",
+          "id": "filters",
+          "label": "Filters",
+          "default": "size,color",
+          "info": "List of filter categories, lowercase, separated by commas only"
+        },
+        {
+            "type":"checkbox",
+            "id":"ek004-show-color-swatch",
+            "label":"Show items' color swatches",
+            "default":true
+        },
+        {
+            "type":"checkbox",
+            "id":"ek004-show-compare-icon",
+            "label":"Show items' compare icon",
+            "default":true
+        }
+      ],
+      "blocks": [
+        {
+          "type": "collection",
+          "name": "Collection",
+          "settings": [
+            {
+              "type": "collection",
+              "id": "collection",
+              "label": "Collection"
+            },
+            {
+              "type": "header",
+              "content": "Interstitial Tile"
+            },
+            {
+              "type": "text",
+              "id": "cta_title",
+              "label": "Title"
+            },
+            {
+              "type": "image_picker",
+              "id": "cta_background_image",
+              "label": "Background Image"
+            },
+            {
+              "type": "range",
+              "id": "cta_position",
+              "label": "Position",
+              "min": 1,
+              "max": 20,
+              "step": 1,
+              "default": 4
+            },
+            {
+              "type": "range",
+              "id": "cta_overlay_opacity",
+              "label": "Overlay Opacity",
+              "min": 0,
+              "max": 1,
+              "step": 0.1,
+              "default": 0
+            },
+            {
+              "type": "textarea",
+              "id": "cta_description",
+              "label": "Description"
+            },
+            {
+              "type": "text",
+              "id": "cta_btn_text",
+              "label": "Button Text"
+            },
+            {
+              "type": "url",
+              "id": "cta_btn_link",
+              "label": "Button Link"
+            }
+          ]
+        }
+      ],
+      "presets": [
+        {
+          "name": "Collection Grid"
+        }
+      ]
+    }
+  {% endschema %}
+  

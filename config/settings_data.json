@@ -1,0 +1,498 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "current": {
+    "max_width_container": 1196,
+    "promo_bar_text": "<p>SPRING REFRESH | 20% OFF OUTDOOR RUGS | USE CODE: <a href=\"https://www.enkay.com/discount/HELLOSPRING?redirect=%2Fcollections%2Findoor-outdoor\" title=\"https://www.enkay.com/discount/HELLOSPRING?redirect=%2Fcollections%2Findoor-outdoor\">HELLOSPRING</a></p>",
+    "share_twitter": false,
+    "social_twitter_link": "",
+    "social_facebook_link": "https://www.facebook.com/enkayhomedecor",
+    "social_pinterest_link": "https://www.pinterest.com/EnkayHome/_saved/",
+    "social_instagram_link": "https://www.instagram.com/enkay.home/",
+    "collection_pagination_count": 9,
+    "shipping_message": "Rugs Ship Free",
+    "in_stock_message": "Ships in 3 - 5 days",
+    "out_of_stock_message": "",
+    "variant_non_existent": "Not available",
+    "rug_pad_upsell": "",
+    "tooltip_message": "<p>The ECO rug mat is a mat made from recycled product that will protect your flooring and keep your new rug from sliding.</p>",
+    "tooltip_message2": "<p>Safe for skin and gentle on the environment, this protective coating makes caring for your rug effortless. Will ship in approximately 5-7 days. </p>",
+    "pdp_external_link": "shopify://pages/buying-guide",
+    "pdp_section_link": "guide",
+    "pdp_external_link_text": "Buying Guide",
+    "customize_product_tag": "customize",
+    "origins_colors": "Stone, Ivory",
+    "depths_colors": "Mist, Ocean",
+    "yotpo_app_key": "c4hnEGpPGmj9kGgQsDiIMEik6lwxUffG2CCiRju4",
+    "section_title": "Stay Connected",
+    "body_copy": "<p>Receive 15% off your first order! Sign up for the latest news, launches and insider discounts.</p>",
+    "klaviyo_list_id": "WCdkRv",
+    "klaviyo_success_message": "Thank you for signing up to our newsletter!",
+    "email_placeholder": "Enter Your Email",
+    "klaviyo_api_key": "WcFeTD",
+    "cart_promo_message": "<p>*Shipping calculated at checkout</p>",
+    "empty_cart_message": "Your Cart is Empty",
+    "empty_cart_cta_text": "Shop Rugs",
+    "empty_cart_cta_url": "shopify://collections/all-rugs",
+    "empty_cart_secondary_cta_text": "Shop Pillows and Throws",
+    "empty_cart_secondary_cta_url": "shopify://collections/pillows-throws",
+    "sidecart_upsell_header_text": "Best Sellers",
+    "upsell_cart_product_01": "ajina-rug",
+    "upsell_cart_product_02": "windcroft-rug",
+    "upsell_cart_product_03": "assise-pillow",
+    "favicon": "shopify://shop_images/Enkay_Master_Logotype_BLK.jpg",
+    "ss_enable": true,
+    "ss_site_id": "iwefs0",
+    "multipass_header": "Welcome to Enkay",
+    "multipass_message": "Prefer to shop Enkay.com directly? Then set your Enkay password here and next time you can log in directly from enkay.com",
+    "multipass_ctacopy": "Continue Shopping",
+    "multipass_ctaurl": "/",
+    "compare_page_link": "shopify://pages/compare-enkay-rugs",
+    "add_to_compare_button_text": "Add To Compare",
+    "checkout_logo_image": "shopify://shop_images/Enkay_Master_Logotype_Black.png",
+    "checkout_logo_size": "large",
+    "checkout_body_background_color": "#fefef8",
+    "checkout_input_background_color_mode": "transparent",
+    "checkout_sidebar_background_color": "#fefef8",
+    "sections": {
+      "header-promo-bar": {
+        "type": "header-promo-bar",
+        "settings": {
+          "promo_bar_text": "<p>SPRING REFRESH | 20% OFF OUTDOOR RUGS | USE CODE: <a href=\"https://www.enkay.com/discount/HELLOSPRING?redirect=%2Fcollections%2Findoor-outdoor\" title=\"https://www.enkay.com/discount/HELLOSPRING?redirect=%2Fcollections%2Findoor-outdoor\">HELLOSPRING</a></p>",
+          "promo_bar_background_color": "#000102",
+          "promo_bar_text_color": "#fefef8",
+          "promo_bar_link_hover_color": "#fefef8"
+        }
+      },
+      "header": {
+        "type": "header",
+        "blocks": {
+          "c936bc28-e8a0-4ad1-bc7f-d18980e63d58": {
+            "type": "menu_item",
+            "settings": {
+              "name": "Shop All",
+              "url": "shopify://collections/shop-all",
+              "text_content_toggle": false,
+              "text_content_heading": "",
+              "text_content_body": "",
+              "text_content_cta_url": "",
+              "text_content_cta_text": "",
+              "link_list": "shop-all-1",
+              "tile_1_link": "",
+              "tile_1_heading": "",
+              "tile_1_text": "",
+              "tile_2_link": "",
+              "tile_2_heading": "",
+              "tile_2_text": "",
+              "tile_3_link": "",
+              "tile_3_heading": "",
+              "tile_3_text": ""
+            }
+          },
+          "171fbbb9-c93e-4156-a966-668f340986fc": {
+            "type": "menu_item",
+            "settings": {
+              "name": "Rugs",
+              "url": "shopify://collections/all-rugs",
+              "text_content_toggle": false,
+              "text_content_heading": "",
+              "text_content_body": "",
+              "text_content_cta_url": "",
+              "text_content_cta_text": "",
+              "link_list": "rugs-evan",
+              "tile_1_link": "",
+              "tile_1_heading": "",
+              "tile_1_text": "",
+              "tile_2_link": "",
+              "tile_2_heading": "",
+              "tile_2_text": "",
+              "tile_3_link": "",
+              "tile_3_heading": "",
+              "tile_3_text": ""
+            }
+          },
+          "9923c6bb-236f-4308-b1a9-7fa0f7a8b12e": {
+            "type": "menu_item",
+            "settings": {
+              "name": "Furniture",
+              "url": "shopify://collections/furniture",
+              "text_content_toggle": false,
+              "text_content_heading": "",
+              "text_content_body": "",
+              "text_content_cta_url": "",
+              "text_content_cta_text": "",
+              "link_list": "furniture-evan",
+              "tile_1_link": "",
+              "tile_1_heading": "",
+              "tile_1_text": "",
+              "tile_2_link": "",
+              "tile_2_heading": "",
+              "tile_2_text": "",
+              "tile_3_link": "",
+              "tile_3_heading": "",
+              "tile_3_text": ""
+            }
+          },
+          "89d8a331-6207-4269-99af-4ffdebfe6bde": {
+            "type": "menu_item",
+            "settings": {
+              "name": "Pillows & Decor",
+              "url": "shopify://collections/accessories",
+              "text_content_toggle": false,
+              "text_content_heading": "",
+              "text_content_body": "",
+              "text_content_cta_url": "",
+              "text_content_cta_text": "",
+              "link_list": "pillows-and-accessories",
+              "tile_1_link": "",
+              "tile_1_heading": "",
+              "tile_1_text": "",
+              "tile_2_link": "",
+              "tile_2_heading": "",
+              "tile_2_text": "",
+              "tile_3_link": "",
+              "tile_3_heading": "",
+              "tile_3_text": ""
+            }
+          },
+          "menu_item_bExd3M": {
+            "type": "menu_item",
+            "settings": {
+              "name": "Design Quiz",
+              "url": "shopify://pages/rug-quiz",
+              "text_content_toggle": false,
+              "text_content_heading": "",
+              "text_content_body": "",
+              "text_content_cta_url": "",
+              "text_content_cta_text": "",
+              "link_list": "",
+              "tile_1_link": "",
+              "tile_1_heading": "",
+              "tile_1_text": "",
+              "tile_2_link": "",
+              "tile_2_heading": "",
+              "tile_2_text": "",
+              "tile_3_link": "",
+              "tile_3_heading": "",
+              "tile_3_text": ""
+            }
+          },
+          "menu_item_EgX7zb": {
+            "type": "menu_item",
+            "disabled": true,
+            "settings": {
+              "name": "Design Quiz",
+              "url": "shopify://pages/rug-quiz",
+              "text_content_toggle": false,
+              "text_content_heading": "",
+              "text_content_body": "",
+              "text_content_cta_url": "",
+              "text_content_cta_text": "",
+              "link_list": "",
+              "tile_1_link": "",
+              "tile_1_heading": "",
+              "tile_1_text": "",
+              "tile_2_link": "",
+              "tile_2_heading": "",
+              "tile_2_text": "",
+              "tile_3_link": "",
+              "tile_3_heading": "",
+              "tile_3_text": ""
+            }
+          },
+          "77f833c7-b9de-48f4-872a-d425cae959e8": {
+            "type": "menu_item",
+            "settings": {
+              "name": "About Us",
+              "url": "shopify://pages/about",
+              "text_content_toggle": false,
+              "text_content_heading": "",
+              "text_content_body": "",
+              "text_content_cta_url": "",
+              "text_content_cta_text": "",
+              "link_list": "about-us-evan",
+              "tile_1_link": "",
+              "tile_1_heading": "",
+              "tile_1_text": "",
+              "tile_2_link": "",
+              "tile_2_heading": "",
+              "tile_2_text": "",
+              "tile_3_link": "",
+              "tile_3_heading": "",
+              "tile_3_text": ""
+            }
+          }
+        },
+        "block_order": [
+          "c936bc28-e8a0-4ad1-bc7f-d18980e63d58",
+          "171fbbb9-c93e-4156-a966-668f340986fc",
+          "9923c6bb-236f-4308-b1a9-7fa0f7a8b12e",
+          "89d8a331-6207-4269-99af-4ffdebfe6bde",
+          "menu_item_bExd3M",
+          "menu_item_EgX7zb",
+          "77f833c7-b9de-48f4-872a-d425cae959e8"
+        ],
+        "settings": {
+          "suggested_searches": "",
+          "contact_info_area": "<p><a href=\"tel:+16495589846\">1</a>800 Cherokee Parkway</p><p>Acworth, GA   30102</p>"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "blocks": {
+          "d7dbbeeb-00c1-4678-bb75-de089cab50e2": {
+            "type": "social",
+            "settings": {
+              "title": "twitter"
+            }
+          },
+          "a097f6d9-faee-44ae-9491-0874de80de74": {
+            "type": "social",
+            "settings": {
+              "title": "facebook"
+            }
+          },
+          "b3b65a8d-b291-457c-ae49-fae725be93c7": {
+            "type": "social",
+            "settings": {
+              "title": "instagram"
+            }
+          },
+          "645a5a76-e85b-4a6b-91d0-e9b4c3d4e7b4": {
+            "type": "social",
+            "settings": {
+              "title": "pinterest"
+            }
+          },
+          "e5dd3a81-d487-4fec-a327-8163a3da0987": {
+            "type": "social",
+            "settings": {
+              "title": "tumblr"
+            }
+          },
+          "4bee337b-5874-4387-af0f-33d37a41d0ae": {
+            "type": "social",
+            "settings": {
+              "title": "twitter"
+            }
+          }
+        },
+        "block_order": [
+          "d7dbbeeb-00c1-4678-bb75-de089cab50e2",
+          "a097f6d9-faee-44ae-9491-0874de80de74",
+          "b3b65a8d-b291-457c-ae49-fae725be93c7",
+          "645a5a76-e85b-4a6b-91d0-e9b4c3d4e7b4",
+          "e5dd3a81-d487-4fec-a327-8163a3da0987",
+          "4bee337b-5874-4387-af0f-33d37a41d0ae"
+        ],
+        "settings": {
+          "social_links_heading": "Follow Us",
+          "featured_image_1": "shopify://shop_images/1_7I1A4491-square.jpg",
+          "featured_image_2": "shopify://shop_images/2_040A8064.jpg",
+          "featured_image_3": "shopify://shop_images/3_040A7585-edit-square.jpg",
+          "featured_image_4": "shopify://shop_images/040A1809_square_crop.jpg",
+          "featured_image_5": "shopify://shop_images/5_7I1A5258-square.jpg",
+          "linklist_1": "footer",
+          "linklist_2": "footer-menu-information",
+          "contact_heading": "Contact",
+          "contact_line_1": "",
+          "contact_line_2": "",
+          "email": "hello@enkay.com",
+          "headline": "Stay In Touch",
+          "message": "",
+          "phone": "",
+          "klaviyo_list_id": "WCdkRv",
+          "klaviyo_sigup_message": "Sign up to our newsletter",
+          "klaviyo_success_message": "Thank you for signing up to our newsletter!",
+          "email_placeholder": "Enter Your Email",
+          "privacy_policy": "shopify://pages/privacy-policy",
+          "terms_and_conditions": "shopify://pages/terms-and-conditions",
+          "additional_link": "",
+          "additional_link_text": ""
+        }
+      },
+      "1623789776b0d74af3": {
+        "type": "brand-text",
+        "settings": {
+          "brand_text": "This is a statement about the brand. it will be Educational and mention key branding directives and value props !!!!!",
+          "bottom_left_text": "<p>Consciously connected home</p><p>decor from around the world. !!!!!</p>",
+          "bottom_right_text": "<p>We care about our vision and !!!!!</p><p>we invite you to <a href=\"/collections\" title=\"All collections\">learn more</a></p>",
+          "padding_top": 0,
+          "padding_bottom": 0
+        }
+      },
+      "16237912361c2f7b00": {
+        "type": "fifty-fifty",
+        "settings": {
+          "desktop_image": "shopify://shop_images/homepage-desktop.png",
+          "mobile_image": "shopify://shop_images/homepage-desktop.png",
+          "video_url": "",
+          "video_aspect_ratio": "embed--16x9",
+          "media_width": "fifty-fifty__column--50",
+          "media_aligment": "fifty-fifty__column--left",
+          "section_title": "<p>Section Title</p>",
+          "body_copy": "<p>Aliquam suscipit suscipit efficitur. Nulla facilisi. Mauris sed elit non metus elementum tempus ut condimentum lorem. Cras interdum in nisi vulputate ullamcorper. Integer pulvinar, urna ut maximus maximus, lorem justo interdum justo, in sodales nibh.</p>",
+          "cta_text": "Read More",
+          "cta_url": "shopify://collections",
+          "cta_button_class": "button--secondary"
+        }
+      },
+      "162379236564bad54b": {
+        "type": "newsletter",
+        "settings": {
+          "padding_top": 35,
+          "padding_bottom": 35
+        }
+      },
+      "1625845285c97f6e8a": {
+        "type": "value-props",
+        "blocks": {
+          "ed47883b-4aeb-465e-9b5b-8a1c5cee3c6f": {
+            "type": "value_prop",
+            "settings": {
+              "value_image": "shopify://shop_images/0513-AD-SEGU-09_256x256_c73815bb-dacc-4c6a-88ce-bfa3e66fb270.jpg",
+              "value_title": "<p>Prop value</p>",
+              "value_description": "<p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>",
+              "value_cta_text": "learn more",
+              "value_cta_url": "shopify://collections"
+            }
+          },
+          "b1bcd0cd-9518-4513-9638-d684b5943ea5": {
+            "type": "value_prop",
+            "settings": {
+              "value_image": "shopify://shop_images/Screen_Shot_2021-06-14_at_5.00.31_PM.png",
+              "value_title": "<p>Prop TItle</p>",
+              "value_description": "<p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>",
+              "value_cta_text": "learn more",
+              "value_cta_url": "shopify://collections"
+            }
+          },
+          "68509d7f-fce5-4178-ae20-10fc8aad0671": {
+            "type": "value_prop",
+            "settings": {
+              "value_image": "shopify://shop_images/Screen_Shot_2021-06-14_at_5.00.31_PM.png",
+              "value_title": "<p>Prop Title</p>",
+              "value_description": "<p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>",
+              "value_cta_text": "Learn more",
+              "value_cta_url": "shopify://collections"
+            }
+          },
+          "54a4e3ca-fb38-470c-99ce-78fd077cd707": {
+            "type": "value_prop",
+            "settings": {
+              "value_image": "shopify://shop_images/Screen_Shot_2021-06-14_at_5.00.31_PM.png",
+              "value_title": "",
+              "value_description": "",
+              "value_cta_text": "",
+              "value_cta_url": ""
+            }
+          }
+        },
+        "block_order": [
+          "ed47883b-4aeb-465e-9b5b-8a1c5cee3c6f",
+          "b1bcd0cd-9518-4513-9638-d684b5943ea5",
+          "68509d7f-fce5-4178-ae20-10fc8aad0671",
+          "54a4e3ca-fb38-470c-99ce-78fd077cd707"
+        ],
+        "settings": {
+          "section_title": "Our services",
+          "padding_top": 0,
+          "padding_bottom": 0
+        }
+      },
+      "16258453011046f5fe": {
+        "type": "featured-collection",
+        "settings": {
+          "section_title": "Product you will love",
+          "featured_collection": "frontpage",
+          "padding_top": 0,
+          "padding_bottom": 0
+        }
+      },
+      "162635256194e5cadd": {
+        "type": "featured-links",
+        "blocks": {
+          "7ee651c7-bc96-4401-9413-65db2d998f52": {
+            "type": "link",
+            "settings": {
+              "image": "shopify://shop_images/Screen_Shot_2021-06-10_at_2.12.11_PM.png",
+              "hover_image": "shopify://shop_images/Screen_Shot_2021-06-10_at_2.11.53_PM.png",
+              "cta_text": "Title",
+              "cta_url": "/"
+            }
+          },
+          "5c58caa1-a603-4ab8-a91b-5773a2178a83": {
+            "type": "link",
+            "settings": {
+              "image": "shopify://shop_images/Screen_Shot_2021-06-10_at_2.11.53_PM.png",
+              "cta_text": "Title",
+              "cta_url": "/"
+            }
+          },
+          "a1cca460-73c7-4b28-a895-d9947fd05e56": {
+            "type": "link",
+            "settings": {
+              "image": "shopify://shop_images/Screen_Shot_2021-06-10_at_2.12.11_PM.png",
+              "cta_text": "Title",
+              "cta_url": "/"
+            }
+          },
+          "10bc42ce-3cc8-44f2-8ed8-967933f5b31b": {
+            "type": "link",
+            "settings": {
+              "image": "shopify://shop_images/homepage-desktop.png",
+              "cta_text": "Title",
+              "cta_url": "/"
+            }
+          }
+        },
+        "block_order": [
+          "7ee651c7-bc96-4401-9413-65db2d998f52",
+          "5c58caa1-a603-4ab8-a91b-5773a2178a83",
+          "a1cca460-73c7-4b28-a895-d9947fd05e56",
+          "10bc42ce-3cc8-44f2-8ed8-967933f5b31b"
+        ],
+        "settings": {
+          "heading": "Explore the Origins Collection!!!!",
+          "padding_top": 0,
+          "padding_bottom": 0,
+          "margin_top": 40,
+          "margin_bottom": 45
+        }
+      },
+      "product-header": {
+        "type": "product-header",
+        "settings": {
+          "ek003-redirect-to-checkout": true,
+          "ek002-affirm-desktop": false,
+          "ek002-affirm-mobile": true,
+          "ek002-affirm-css-selector": ".product-form .product-price .affirm-as-low-as"
+        }
+      },
+      "product-faq": {
+        "type": "product-faq",
+        "settings": {}
+      }
+    },
+    "content_for_index": [
+      "1623789776b0d74af3",
+      "16237912361c2f7b00",
+      "162379236564bad54b",
+      "1625845285c97f6e8a",
+      "16258453011046f5fe",
+      "162635256194e5cadd"
+    ]
+  },
+  "platform_customizations": {
+    "custom_css": [
+      "ek003-buynow-button[disabled],ek003-buynow-button:disabled {display: none !important;}"
+    ]
+  }
+}

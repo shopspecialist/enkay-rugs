@@ -1,0 +1,30 @@
+{% if shop.metafields["custom_fields"]["parent_repeater"] != blank %}
+  <div class="custom-field custom-field__parent-repeater custom-field__type--field-collection-json">
+    <h3 class="custom-field--title">Parent Repeater</h3>
+    <div class="custom-field--value">
+      {% for item in shop.metafields["custom_fields"]["parent_repeater"] %}
+        <div class="fc-item fc-index--{{ forloop.index0 }}">
+           {% if item["title"] != blank %}
+             <div class="fc-field field__title field-type--text">
+               <h4 class="custom-field--title">Title</h4>
+               <div class="custom-field--value">
+                 {{ item["title"] }}
+               </div>
+             </div>
+           {% endif %}
+           {% if item["child_repeater"] != blank %}
+             <div class="fc-field field__child-repeater field-type--field-collection-json">
+               <h4 class="custom-field--title">Child Repeater</h4>
+               <div class="custom-field--value">
+                 {% for child_repeater_item in item["child_repeater"] %}
+                   <div class="child-fc-item">
+                   </div>
+                 {% endfor %}
+               </div>
+             </div>
+           {% endif %}
+         </div>
+       {% endfor %}
+    </div>
+  </div>
+{% endif %}

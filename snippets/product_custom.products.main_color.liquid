@@ -1,0 +1,6 @@
+
+<ul>
+{% for item in product.metafields["product_custom"]["main_color"].value %}
+<li><span class="metafield-single-line-text-field">{{ item }}</span></li>
+{% endfor %}
+</ul>

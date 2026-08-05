@@ -1,0 +1,6 @@
+
+<ul>
+{% for item in product.metafields["custom_fields"]["new_rug_pad_upsell"].value %}
+<li><a href="{{ item.url }}" class="metafield-product_reference">{{ item.title }}</a></li>
+{% endfor %}
+</ul>

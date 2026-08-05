@@ -1,0 +1,68 @@
+{% capture media_object %}
+  {% render 'json--video-media-object',
+    video_url: section.settings.video_url,
+    image: section.settings.preview_image,
+    alt: section.settings.background_image_alt,
+    aspect_ratio: section.settings.video_aspect_ratio
+  %}
+{% endcapture %}
+
+<div class="video-section">
+  <media
+    :media="{{ media_object | escape | strip }}"
+    :autoplay="{{ section.settings.autoplay }}"
+    :loop="{{ section.settings.loop }}"
+  >
+  </media>
+</div>
+
+{% schema %}
+  {
+    "name": "Video",
+    "settings": [
+      {
+        "type": "url",
+        "id": "video_url",
+        "label": "Video Url",
+        "info": "Should be a shopify file url, vimeo video url or a youtube embed url ('https://www.youtube.com/embed/VIDEO_ID'), not an embed code."
+      },
+      {
+        "type": "text",
+        "id": "video_alt",
+        "label": "Video alt text",
+        "info": "Alternative text for use with screen readers to describe the content of the video."
+      },
+      {
+        "type": "text",
+        "id": "video_aspect_ratio",
+        "label": "Video Aspect Ratio",
+        "info": "This should be expressed as a ratio such as 16:9 or 4:3, representing width and height, respectively",
+        "default": "16:9"
+      },
+      {
+        "type": "image_picker",
+        "id": "preview_image",
+        "label": "Preview Image",
+        "info": "A preview image to display before the video is played"
+      },
+      {
+        "type": "checkbox",
+        "id": "autoplay",
+        "label": "Autoplay",
+        "default": false,
+        "info": "Videos on autoplay will be automatically muted"
+      },
+      {
+        "type": "checkbox",
+        "id": "loop",
+        "label": "Loop",
+        "info": "Play video on a loop"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Video"
+      }
+    ]
+  }
+{% endschema %}

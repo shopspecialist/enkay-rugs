@@ -1,0 +1,11 @@
+{%- liquid
+
+  assign rug_pad_upsell = all_products[settings.rug_pad_upsell]
+
+  if product.metafields.custom_fields.rug_pad_upsell != blank
+    assign rug_pad_upsell = all_products[product.metafields.custom_fields.rug_pad_upsell]
+  endif
+
+  render 'json--product', product: rug_pad_upsell
+
+-%}

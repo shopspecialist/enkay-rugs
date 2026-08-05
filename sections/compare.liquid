@@ -1,0 +1,77 @@
+<compare-products
+    heading="{{ section.settings.compare_heading }}"
+    description="{{ section.settings.compare_description }}"
+    header-link="{{ section.settings.compare_header_link }}"
+    header-link-text="{{ section.settings.compare_header_link_text }}"
+    empty-slot-heading="{{ section.settings.empty_slot_heading }}"
+    empty-slot-description="{{ section.settings.empty_slot_description }}"
+    empty-slot-link="{{ section.settings.empty_slot_link }}"
+    empty-slot-link-text="{{ section.settings.empty_slot_compare_link_text }}"
+    in-stock-message="{{ settings.in_stock_message }}"
+    out-of-stock-message="{{ settings.out_of_stock_message }}"
+    upsell-tooltip-message="{{ settings.tooltip_message | escape | strip }}"
+    upsell-tooltip-message2="{{ settings.tooltip_message2 | escape | strip }}"
+    main-color-tooltip="{{ section.settings.main_color_tooltip }}"
+    accent-color-tooltip="{{ section.settings.accent_color_tooltip }}"
+    custom-sizes-tooltip="{{ section.settings.custom_sizes_tooltip }}"
+></compare-products>
+
+{% schema %}
+{
+  "name": "Compare",
+  "settings": [
+    {
+      "type": "text",
+      "id": "compare_heading",
+      "label": "Compare Heading",
+      "default": "Compare Rugs"
+    },
+    {
+      "type": "text",
+      "id": "compare_description",
+      "label": "Compare Description"
+    },
+    {
+      "type": "url",
+      "id": "compare_header_link",
+      "label": "Header Link"
+    },
+    {
+      "type": "text",
+      "id": "compare_header_link_text",
+      "label": "Header Link Text"
+    },
+    {
+      "type": "header",
+      "content": "Empty Slot"
+    },
+    {
+      "type": "text",
+      "id": "empty_slot_heading",
+      "label": "Slot Empty Heading",
+      "default": "Slot Empty"
+    },
+    {
+      "type": "text",
+      "id": "empty_slot_description",
+      "label": "Slot Empty Description"
+    },
+    {
+      "type": "url",
+      "id": "empty_slot_link",
+      "label": "Slot Empty link"
+    },
+    {
+      "type": "text",
+      "id": "empty_slot_compare_link_text",
+      "label": "Slot Empty link text",
+      "default": "add rug to compare"
+    }
+  ],
+  "presets": [
+    {
+      "name": "compare"
+    }
+  ]
+}
+{% endschema %}

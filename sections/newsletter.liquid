@@ -1,0 +1,70 @@
+{%- capture section_style -%}
+{% if section.settings.padding_top != blank %}
+  padding-top: {{ section.settings.padding_top }}px;
+{% endif %}
+
+{% if section.settings.padding_bottom != blank %}
+  padding-bottom: {{ section.settings.padding_bottom }}px;
+{% endif %}
+{%- endcapture -%}
+
+<section class="newsletter" style="{{ section_style }}" {% render "section-id" %}>
+  <div class="newsletter__wrapper">
+    <div class="newsletter__column newsletter__copy">
+      {% if settings.section_title != blank %}
+        <h3 class="newsletter__title">{{  settings.section_title | escape }}</h3>
+      {% endif %}
+
+      {% if settings.body_copy != blank %}
+        {{ settings.body_copy | escape_html }}
+      {% endif %}
+    </div>
+
+    <div class="newsletter__column">
+      <klaviyo-form
+        list-id="{{ settings.klaviyo_list_id }}"
+        message="{{ settings.klaviyo_success_message }}"
+        placeholder="{{ settings.email_placeholder }}"
+      ></klaviyo-form>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+  {
+    "name": "Newsletter",
+    "settings": [
+      {
+        "type": "range",
+        "id": "padding_top",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "px",
+        "label": "Padding top",
+        "default": 35
+      },
+      {
+        "type": "range",
+        "id": "padding_bottom",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "px",
+        "label": "Padding bottom",
+        "default": 35
+      },
+      {
+        "type": "text",
+        "id": "section_id",
+        "label": "Section ID",
+        "info": "ID is used for custom style, to target for anchor link. ID should be all lowercase with no space, but dashes between words. Ex: our-story"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Newsletter"
+      }
+    ]
+  }
+{% endschema %}

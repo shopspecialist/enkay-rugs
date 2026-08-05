@@ -1,0 +1,114 @@
+{%- capture slider_options -%}
+{
+  "preloadImages": false,
+  "watchSlidesVisibility": true,
+  "centeredSlides": false,
+  "slidesPerView": 3,
+  "spaceBetween": 20,
+  "loop": false,
+  "pagination": {
+    "el": "carousel__pagination",
+    "type": "fraction"
+  },
+  breakpoints: {
+    640: {
+      slidesPerView: 1,
+      "spaceBetween": 20
+    }
+  }
+}
+{%- endcapture -%}
+
+<div {% render "section-id" %} class="three-columns-video">
+  <div style="max-width: {{ section.settings.max_width_container }}px" class="three-columns-video__wrapper container">
+    <div class="row">
+      {% for block in section.blocks %}
+        <div class="column medium-4">
+          <div class="three-columns-video__item">
+            {% if block.settings.video_url != blank %}
+              {% if forloop.first %}
+                <!-- First video with autoplay and controls. Will rewind to start after finishing. -->
+                <video id="first-video" style="width: 100%;" autoplay muted playsinline controls>
+  <source src="{{ block.settings.video_url }}" type="video/mp4">
+</video>
+<script>
+  window.addEventListener('DOMContentLoaded', (event) => {
+    var videos = document.querySelectorAll('.three-columns-video video'); // Select all videos in the section
+
+    videos.forEach(function(video) {
+      video.addEventListener('ended', function() {
+        // Reset the video to the start
+        this.currentTime = 0;
+
+        // Reload the video to show the first frame
+        this.load();
+
+        // Show player controls without playing
+        this.pause(); // Ensure the video is paused
+        this.controls = true; // Display controls if they were previously hidden
+      });
+    });
+  });
+</script>
+              {% else %}
+          <!-- Remaining videos with manual play and controls, using 'poster' attribute -->
+          <video style="width: 100%;" controls playsinline poster="{{ block.settings.image | img_url: '800x' }}">
+            <source src="{{ block.settings.video_url }}" type="video/mp4">
+          </video>
+        {% endif %}
+            {% else %}
+              <img src="{{ block.settings.image | img_url: '800x' }}" alt="{{ block.settings.image_alt }}" style="width: 100%;">
+            {% endif %}
+            <div class="three-columns-video__text">
+              {{ block.settings.text | richtext }}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Three Columns - Video",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_id",
+      "label": "Section ID",
+      "info": "ID is used for custom style, to target for anchor link. ID should be all lowercase with no space, but dashes between words. Ex: our-story"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Recommended Width: 400px"
+        },
+        {
+          "type": "text",
+          "id": "video_url",
+          "label": "Video URL",
+          "info": "Paste the Shopify-hosted video URL here. Leave blank to use the image."
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Body Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Three Columns - Video"
+    }
+  ]
+}
+{% endschema %}

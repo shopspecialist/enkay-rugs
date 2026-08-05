@@ -1,0 +1,46 @@
+<div class="design-application container">
+  <picture class="design-application__image">
+    <source media="(min-width:768px)" srcset="{{ section.settings.desktop_image | img_url: '1400x'}}">
+    <source srcset="{{ section.settings.mobile_image | img_url: '768x' }}">
+    <img src="{{ section.settings.desktop_image | img_url: '1400x' }}" alt="{{ section.settings.desktop_image.alt }}">
+  </picture>
+  <div class="design-application__form-wrapper">
+    <div class="design-application__form">
+      {{ section.settings.form_html }}
+    </div>
+    <div class="design-application__sign-in">
+      Already have an account? <a href="/account">Sign in Here!</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  var myIframe = document.getElementById('righttop');
+  myIframe.addEventListener("load", function() {
+    this.contentWindow.document.notesform.ID_client.value = Client;
+  });
+  myIframe.src = 'timesheet_notes.php';
+</script>
+
+{% schema %}
+  {
+    "name": "Design Application",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "desktop_image",
+        "label": "Desktop Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "mobile_image",
+        "label": "Mobile Image"
+      },
+      {
+        "type": "html",
+        "id": "form_html",
+        "label": "Form Html"
+      }
+    ]
+  }
+{% endschema %}

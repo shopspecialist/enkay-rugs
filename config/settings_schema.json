@@ -1,0 +1,492 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "base-theme",
+    "theme_version": "1.0.0",
+    "theme_author": "Shopify",
+    "theme_documentation_url": "https://stacks.bvaccel.com/books/clients/chapter/base-theme",
+    "theme_support_url": "https://stacks.bvaccel.com/books/clients/chapter/base-theme"
+  },
+  {
+    "name": "Website Customization",
+    "settings": [
+      {
+        "id": "max_width_container",
+        "type": "range",
+        "min": 1196,
+        "max": 1636,
+        "step": 20,
+        "unit": "px",
+        "label": "Website Max Width for container",
+        "default": 1196
+      }
+    ]
+  },
+  {
+    "name": "Promo Bar",
+    "settings": [
+      {
+        "id": "promo_bar_text",
+        "type": "richtext",
+        "label": "Promo Bar Text",
+        "default": "<p>FREE SHIPPING | FREE RETURNS</p>"
+      },
+      {
+        "id": "promo_bar_background_color",
+        "type": "color",
+        "label": "Promo Bar Background Color",
+        "default": "#000102"
+      },
+      {
+        "id": "promo_bar_text_color",
+        "type": "color",
+        "label": "Promo Bar Text Color",
+        "default": "#FEFEF8"
+      },
+      {
+        "id": "promo_bar_link_hover_color",
+        "type": "color",
+        "label": "Promo Bar Link Hover Color",
+        "default": "#FEFEF8"
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Social sharing image"
+      },
+      {
+        "type": "image_picker",
+        "id": "share_image",
+        "label": "Image",
+        "info": "Shown when sharing a link on social media. [Learn more](https://help.shopify.com/manual/using-themes/troubleshooting/showing-social-media-thumbnail-images/) about image thumbnails."
+      },
+      {
+        "type": "header",
+        "content": "Social sharing options"
+      },
+      {
+        "type": "checkbox",
+        "id": "social_sharing_blog",
+        "label": "Enable sharing for blog articles",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "share_facebook",
+        "label": "Share on Facebook",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "share_twitter",
+        "label": "Tweet on Twitter",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "share_pinterest",
+        "label": "Pin on Pinterest",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Social Media Links"
+      },
+      {
+        "type": "text",
+        "id": "social_twitter_link",
+        "label": "Twitter link"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook_link",
+        "label": "Facebook link"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest_link",
+        "label": "Pinterest link"
+      },
+      {
+        "type": "text",
+        "id": "social_instagram_link",
+        "label": "Instagram link"
+      },
+      {
+        "type": "text",
+        "id": "social_snapchat_link",
+        "label": "Snapchat link"
+      },
+      {
+        "type": "text",
+        "id": "social_tumblr_link",
+        "label": "Tumblr link"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube_link",
+        "label": "Youtube link"
+      },
+      {
+        "type": "text",
+        "id": "social_vimeo_link",
+        "label": "Vimeo link"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok_link",
+        "label": "TikTok link"
+      }
+    ]
+  },
+  {
+    "name": "Products",
+    "settings": [
+      {
+        "type": "number",
+        "id": "collection_pagination_count",
+        "label": "Pagination Count",
+        "default": 24,
+        "info": "Determines the number of products to show per page on collection and search."
+      },
+      {
+        "type": "text",
+        "id": "shipping_message",
+        "label": "Shipping Message",
+        "info": "Set a shipping/returns/delivery message for customers"
+      },
+      {
+        "type": "text",
+        "id": "in_stock_message",
+        "label": "In Stock Message",
+        "info": "Message to display when the product is in stock. Displays globally for all products. Can be overridden individually in product metafields",
+        "default": "Ships in 5 - 10 days"
+      },
+      {
+        "type": "text",
+        "id": "out_of_stock_message",
+        "label": "Out of Stock Message",
+        "info": "Message to display when the product is in stock. Displays globally for all products. Can be overridden individually in product metafields",
+        "default": "Available January 2020"
+      },
+      {
+        "type": "text",
+        "id": "variant_non_existent",
+        "label": "Variant non Existent Message",
+        "info": "Message to display when the product is non existent and isn't in the variant list",
+        "default": "Not available"
+      },
+      {
+        "type": "product",
+        "id": "rug_pad_upsell",
+        "label": "Rug Pad Product Upsell",
+        "info": "Choose a rug product to be upsold on all product pages. Can be overridden individually in product metafields"
+      },
+      {
+        "type": "richtext",
+        "id": "tooltip_message",
+        "label": "Upsell Tooltip",
+        "info": "Tooltip message for 1st Rug Pad Upsell"
+      },
+      {
+        "type": "richtext",
+        "id": "tooltip_message2",
+        "label": "Upsell Tooltip 2",
+        "info": "Tooltip message for 2nd Rug Pad Upsell"
+      },
+      {
+        "type": "url",
+        "id": "pdp_external_link",
+        "label": "Product Display External Link",
+        "info": "Link to display above size swatches."
+      },
+      {
+        "type": "text",
+        "id": "pdp_section_link",
+        "label": "Product Display Section Link",
+        "info": "Link to display above size swatches, links to section on PDP."
+      },
+      {
+        "type": "text",
+        "id": "pdp_external_link_text",
+        "label": "Product Display Exteranal Link Text"
+      },
+      {
+        "type": "text",
+        "id": "customize_product_tag",
+        "label": "Customize Product Tag",
+        "default": "Customize",
+        "info": "The tag that will be added to the product to mark it as customizable"
+      },
+      {
+        "type": "text",
+        "id": "origins_colors",
+        "label": "Origins Colors",
+        "info": "Introduce the colors that belong to the Origins collection sepparated by commas, e.g. Blue,Green,Red,Yellow"
+      },
+      {
+        "type": "text",
+        "id": "depths_colors",
+        "label": "Depths Colors",
+        "info": "Introduce the colors that belong to the Depths collection sepparated by commas, e.g. Blue,Green,Red,Yellow"
+      }
+    ]
+  },
+  {
+    "name": "Login/Signup",
+    "settings": [
+      {
+        "type": "text",
+        "id": "message_login",
+        "label": "Message Login page"
+      },
+      {
+        "type": "text",
+        "id": "message_register",
+        "label": "Message Signup page"
+      }
+    ]
+  },
+  {
+    "name": "Yotpo Settings",
+    "settings": [
+      {
+        "type": "text",
+        "id": "yotpo_app_key",
+        "label": "Yotpo App Key",
+        "info": "App key is used for 'Review Widget': https://settings.yotpo.com/#/general_settings"
+      }
+    ]
+  },
+  {
+    "name": "Klaviyo Signup",
+    "settings": [
+      {
+        "type": "text",
+        "id": "section_title",
+        "label": "Section title",
+        "info": "Get News & Updates"
+      },
+      {
+        "type": "richtext",
+        "id": "body_copy",
+        "label": "Body copy"
+      },
+      {
+        "type": "text",
+        "id": "klaviyo_list_id",
+        "label": "Klaviyo List ID",
+        "info": "Navigate to your Klaviyo dashboard, select the desired list from 'Lists & Segments', click 'Settings'."
+      },
+      {
+        "type": "text",
+        "id": "klaviyo_sigup_message",
+        "label": "Signup Message",
+        "info": "Appears above email signup text input",
+        "default": "Sign up for our newsletter!"
+      },
+      {
+        "type": "text",
+        "id": "klaviyo_success_message",
+        "label": "Success Message",
+        "default": "Thank you for signing up for our newsletter!"
+      },
+      {
+        "type": "text",
+        "id": "email_placeholder",
+        "label": "Email Placeholder",
+        "default": "Enter your Email"
+      },
+      {
+        "type": "text",
+        "id": "klaviyo_api_key",
+        "label": "Public API Key",
+        "info": "Key is used for PopUp subscription form: https://www.klaviyo.com/account#api-keys-tab"
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "text",
+        "id": "continue_shopping_text",
+        "label": "Continue Shopping Button Text",
+        "default": "Continue Shopping",
+        "info": "Default is `Continue Shopping`"
+      },
+      {
+        "type": "url",
+        "id": "continue_shopping_url",
+        "label": "Continue Shopping Button Text",
+        "default": "/"
+      },
+      {
+        "type": "richtext",
+        "id": "cart_promo_message",
+        "label": "Cart Promo Messaging",
+        "info": "Displays under the cart subtotal."
+      },
+      {
+        "type": "text",
+        "id": "empty_cart_message",
+        "label": "Empty Cart Message"
+      },
+      {
+        "type": "text",
+        "id": "empty_cart_cta_text",
+        "label": "Empty Cart CTA Text 01",
+        "default": "Shop Rugs",
+        "info": "Default is `Shop Rugs`"
+      },
+      {
+        "type": "url",
+        "id": "empty_cart_cta_url",
+        "label": "Empty Cart CTA URL 01"
+      },
+      {
+        "type": "text",
+        "id": "empty_cart_secondary_cta_text",
+        "label": "Secondary Empty Cart CTA Text",
+        "default": "Shop Pillows & Throws",
+        "info": "Default is `Shop Pillows & Throws`"
+      },
+      {
+        "type": "url",
+        "id": "empty_cart_secondary_cta_url",
+        "label": "Secondary Empty Cart CTA URL"
+      },
+      {
+        "type": "header",
+        "content": "Sidecart Upsell"
+      },
+      {
+        "type": "text",
+        "id": "sidecart_upsell_header_text",
+        "label": "Sidecart Upsell Header Text",
+        "default": "Best Sellers",
+        "info": "Default is `Best Sellers`"
+      },
+      {
+        "type": "product",
+        "id": "upsell_cart_product_01",
+        "label": "Upsell Product 01",
+        "info": "First Product to display in the sidecart upsell section"
+      },
+      {
+        "type": "product",
+        "id": "upsell_cart_product_02",
+        "label": "Upsell Product 02",
+        "info": "Second Product to display in the sidecart upsell section"
+      },
+      {
+        "type": "product",
+        "id": "upsell_cart_product_03",
+        "label": "Upsell Product 03",
+        "info": "Third Product to display in the sidecart upsell section"
+      }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon image",
+        "info": "Will be scaled down to 32 x 32px"
+      }
+    ]
+  },
+  {
+    "name": "Searchspring",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "ss_enable",
+        "label": "Enable Searchspring",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "ss_search_only",
+        "label": "Search only",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "ss_site_id",
+        "label": "Site ID",
+        "default": "iwefs0"
+      },
+      {
+        "type": "text",
+        "id": "ss_collection_handle",
+        "label": "Search collection handle",
+        "default": "shop"
+      }
+    ]
+  },
+  {
+    "name": "Multipass Modal",
+    "settings": [
+      {
+        "type": "text",
+        "id": "multipass_header",
+        "label": "Multipass Modal Header",
+        "default": "Multipass Modal Header"
+      },
+      {
+        "type": "text",
+        "id": "multipass_message",
+        "label": "Multipass Modal Message",
+        "default": "Multipass Modal Message"
+      },
+      {
+        "type": "text",
+        "id": "multipass_ctacopy",
+        "label": "Multipass Modal CTA Copy",
+        "default": "Keep Shopping"
+      },
+      {
+        "type": "url",
+        "id": "multipass_ctaurl",
+        "label": "Multipass Modal CTA URL"
+      }
+    ]
+  },
+  {
+    "name": "Compare Products",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_compare_icon_collection_page",
+        "label": "Show Compare Icon on collection pages",
+        "default": false
+      },
+      {
+        "type": "url",
+        "id": "compare_page_link",
+        "label": "Link to compare page"
+      },
+      {
+        "type": "text",
+        "id": "add_to_compare_button_text",
+        "label": "Add To Compare Button Text",
+        "default": "Add To Compare",
+        "info": "Default is 'Add To Compare'"
+      },
+      {
+        "type": "text",
+        "id": "add_to_compare_button_text_disabled",
+        "label": "Add To Compare Button Disabled",
+        "default": "Compare Products",
+        "info": "Default is 'Compare Products'"
+      }
+    ]
+  }
+]

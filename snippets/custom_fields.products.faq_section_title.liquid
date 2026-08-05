@@ -1,0 +1,9 @@
+{% if product.metafields["custom_fields"]["faq_section_title"] != blank %}
+  <div class="custom-field custom-field__faq-section-title custom-field__type--text">
+    <h3 class="custom-field--title">FAQ Section Title</h3>
+    <div class="custom-field--value">
+      {{ product.metafields["custom_fields"]["faq_section_title"] }}
+
+    </div>
+  </div>
+{% endif %}

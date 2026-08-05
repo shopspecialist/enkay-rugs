@@ -1,0 +1,410 @@
+{%- liquid
+    assign section_id = section.id | replace: '-', '_'
+-%}
+{%- unless customer.tags contains 'wholesale' or customer.b2b? -%}
+    <!-- section id: {{ section_id }} -->
+    <style>
+        ek003-buynow-button{
+            width: 100%;
+            height: auto;
+            margin: 0;
+            padding: 1rem 2.5rem;
+            background-color: #1d1d1b;
+            border: solid 1px #1d1d1b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fefef8;
+            font-size: 1.06rem;
+            line-height: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0;
+            cursor: pointer;
+        }
+        ek003-buynow-button[disabled],
+        ek003-buynow-button:disabled{
+            cursor:not-allowed;
+            pointer-events: none;
+            display: none;
+        }
+        [data-ek003-observer=".button"] .button{
+            display: none;
+        }
+        [data-ek003-observer=".button"] .button.klaviyo-bis-trigger{
+            display: block !important;
+        }
+        [data-ek003-observer=".button"] .button.button--disabled + ek003-buynow-button[disabled],
+        [data-ek003-observer=".button"] .button.button--disabled + ek003-buynow-button:disabled{
+            background-color: #979391;
+            display: flex;
+            color: #1d1d1b;
+        }
+        [data-cro-test-ek003] .product-form{
+            margin-bottom: 0;
+        }
+        [data-cro-test-ek003] .product-form__atc{
+            height: auto;
+        }
+        [data-cro-test-ek003] .product-form__atc .quantity-input--product-form{
+            height: 55px;
+        }
+    </style>
+    <script>
+        if(typeof($wait4jQuery_{{ section_id }}) === 'undefined'){
+            $wait4jQuery_{{ section_id }} = ($callback) => {
+                let $jQuery = false;
+                let $w = setInterval(() => {
+                    if(typeof(jQuery) !== 'undefined'){
+                        clearInterval($w);
+                        $jQuery = true;
+                        $callback();
+                    }
+                }, 50);
+                setTimeout(() => {
+                    if(!$jQuery){
+                        clearInterval($w);
+                        console.log('no jQuery found...');
+                    }
+                }, 5000);
+            };
+        }
+        $wait4jQuery_{{ section_id }}(()=>{
+            console.log('jQuery loaded...');
+            class $cro_ek003_v1_class{
+                constructor($prop = {debug: true}){
+                    this.j = jQuery;
+                    this.setDebug = (typeof($prop.debug) !== 'undefined') ? $prop.debug : true;
+                    this.j('body').attr('data-cro-implementation-ek003', 'v1.0.0');
+                    this.j('body').attr('data-cro-implementation-variation-ek003', '2');
+                }
+                hasNode($s){
+                    return (this.j($s).length > 0) ? true : false;
+                }
+                debug($s){
+                    if(this.setDebug){
+                        console.log('[QA ek003 DEBUG] -> ' + $s);
+                    }
+                }
+                wait($s, $f, $ef = ()=>{}, $i = 50, $o = 60000){
+                    const $t = this;
+                    let $v = false;
+                    let $w = setInterval(() => {
+                        if($t.hasNode($s)){
+                            clearInterval($w);
+                            $v = true;
+                            const $n = $t.j($s);
+                            $f($n);
+                        }
+                    },$i);
+                    setTimeout(() => {
+                        if(!$v){
+                            clearInterval($w);
+                            $ef();
+                        }
+                    }, $o);
+                }
+                addObserver($selector, $callback = ($mutationList, $observer)=>{}, $config = {attributes:true, attributesOldValue: true, attributeFilter: ['class']}){
+                    this.wait($selector, ()=>{
+                        const $node = document.querySelectorAll($selector);
+                        $node.forEach(($s)=>{
+                            const $observer = new MutationObserver($callback);
+                            $observer.observe($s, $config);
+                        });
+                    });
+                }
+                run(){
+                    const $t = this;
+                    $t.debug('running...');
+                    //$t.debug(JSON.stringify(window._learnq));
+                    const $learnq = JSON.stringify(window._learnq);
+                    //$t.debug($learnq);
+                    const $data = {{ product | json }};
+                    $t.wait('.product-form__button-wrapper .button', ($btn)=>{
+                        $t.addNewButton($btn, $data, JSON.parse($learnq));
+                    });
+                }
+                addNewButton($btn, $data, $learnq){
+                    const $t = this;
+                    const $o = $t.j('<ek003-buynow-button id="ek003-{{ section_id | replace: '_', '-' }}" class="btn">Add to cart</ek003-buynow-button>');
+                
+                    //$t.debug(typeof($learnq));
+                    //$t.debug(JSON.stringify($learnq));
+                    $o.prop('product', $data);
+                    if($btn.hasClass('klaviyo-bis-trigger') || $btn.hasClass('button--disabled')){
+                        $o.prop('disabled', true);
+                        $o.attr('disabled', 'disabled');
+                    }
+                    $o.on('click', function(){
+                        //$learnq.push(['track', 'Added to Cart', item]);
+                        //$t.debug('[qa] _learnq: ' + JSON.stringify($learnq));
+                        //window._learnq = $learnq;
+                        // window._learnq.push(['track', 'Added to Cart', item]);
+                        //$t.debug('[qa] _learnq: ' + JSON.stringify(window._learnq));
+                    });
+                    $btn.after($o);
+                    $btn.closest('.product-form__button-wrapper').attr('data-ek003-observer', '.button');
+                    $t.addObserver('.product-form__button-wrapper',($mutationList)=>{
+                        $mutationList.forEach(($mutation)=>{
+                            switch($mutation.type){
+                                case 'attributes':
+                                    switch($mutation.target.nodeName.toLowerCase()){
+                                        case 'button':
+                                            if($mutation.target.disabled || $mutation.target.classList.contains('button--disabled') || $mutation.target.classList.contains('klaviyo-bis-trigger')){
+                                                $o.prop('disabled', true);
+                                                $o.attr('disabled', 'disabled');
+                                                if($mutation.target.classList.contains('button--disabled')){
+                                                    $o.html($mutation.target.innerText);
+                                                }
+                                            }
+                                            else{
+                                                $o.prop('disabled', false);
+                                                $o.removeAttr('disabled');
+                                                $o.html('Add to cart');
+                                            }
+                                            break;
+                                        default:
+                                            break;
+                                    }
+                                    break;
+                                default:
+                                    if($mutation.target.nodeName.toLowerCase() !== 'ek003-buynow-button'){
+                                        if($mutation.target.querySelector('.button').classList.contains('klaviyo-bis-trigger') || $mutation.target.querySelector('.button').disabled || $mutation.target.querySelector('.button').classList.contains('button--disabled')){
+                                            $o.prop('disabled', true);
+                                            $o.attr('disabled', 'disabled');
+                                            if($mutation.target.querySelector('.button').classList.contains('button--disabled')){
+                                                $o.html($mutation.target.querySelector('.button').innerText);
+                                            }
+                                        }
+                                        else{
+                                            $o.prop('disabled', false);
+                                            $o.removeAttr('disabled');
+                                            $o.html('Add to cart');
+                                        }
+                                    }
+                                    break;
+                            }
+                        });
+                    },{attributes:true, subtree:true, childList:true});
+                    if($data.type.toLowerCase() === 'rugs'){
+                        const $upsellData = {{ all_products.rug-pad | json }};
+                        $o.prop('productUpsell', $upsellData);
+                    }
+                }
+            }
+        
+            class $croShopifyCartClass{
+                constructor($sessionTag = 'croCartSession'){
+                    this.sessionTag = $sessionTag;
+                }
+                /**
+                * $data = object {items: [{id: NUMBER, quantity: NUMBER}]}
+                * $callBack = function ()=>{} what to do when the product is added to cart
+                * $redirect = boolean set true to redirect to another page like the cart page or checkout page
+                */
+                async add($data, $callBack, $redirect = false){
+                    const $t = this;
+                    if($data.items.length > 0){
+                        const $t = this;
+                        fetch('/cart/add.json', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type':'application/json',
+                                'Accept':'application/json'
+                            },
+                            body: JSON.stringify($data)
+                        }).then(()=>{
+                            $t.get(($r)=>{
+                                if($redirect){
+                                    $callBack();
+                                }
+                                else{
+                                    $callBack($r);
+                                }
+                            });
+                        });
+                    }
+                }
+                async get($callBack){
+                    const $t = this;
+                    fetch('/cart.json').then(($res)=>{
+                        return $res.json();
+                    }).then(($data)=>{
+                        window.sessionStorage.setItem($t.sessionTag, JSON.stringify($data));
+
+                        // Add the 50% tariff fee to the cart
+                        const total = $data.total_price;
+                        const tariffFee = total * 0.50;
+                        // Add a custom line item for the tariff
+                        $data.items.push({
+                            title: "Tariff Fee",
+                            price: tariffFee,
+                            quantity: 1
+                        });
+
+                        // Save the updated cart with the tariff fee
+                        $callBack($data);
+                    });
+                }
+                /**
+                * $data is a JSON value with key item and quantity example: {id: CART_ITEM_KEY, quantity: NUMBER}
+                * or
+                * $data is a JSON value with cart line item and quantity example: {line: LINE_NUMBER, quantity: NUMBER}
+                */
+                async update($data, $callBack){
+                    const $t = this;
+                    fetch('/cart/change.json', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type':'application/json',
+                            'Accept':'application/json'
+                        },
+                        body: JSON.stringify($data)
+                    }).then(($res)=>{
+                        return $res.json();
+                    }).then(($data)=>{
+                        window.sessionStorage.setItem($t.sessionTag, JSON.stringify($data));
+                        $callBack($data);
+                    });
+                }
+            }
+            class buynowButton extends HTMLElement{
+                constructor(){
+                    super();
+                    this.cart = new $croShopifyCartClass('ek003-cart-session');
+                    this.product = {};
+                    this.productUpsell = {};
+                }
+                connectedCallback(){
+                    console.log('ek003-buynow-button added');
+                    this.addAction()
+                }
+                addAction(){
+                    this.addEventListener('click', function($e){
+                        $e.preventDefault();
+                        // debugger;
+                        const $variant = this.getSelectedProduct($e.target)
+                        console.log($variant);
+                        const $product = parseInt($variant && $variant.id ? $variant.id : -1);
+                        const $qty = parseInt($e.target.closest('form').querySelector('[id*="quantity_"]').value);
+                        if($product !== -1 && $qty > 0){
+
+                          let $upsell2_title = '';
+                          const $gid = new Date().getTime();
+                          try{
+                            if(window.upsell && ($e.target.closest('form').querySelectorAll('.product-form__rug-upsell [name="upsell-checkbox"]').length > 1)){
+                              $upsell2_title = $e.target.closest('form').querySelectorAll('.product-form__rug-upsell [name="upsell-checkbox"]')[1].value;
+                            }
+                          }catch(err){
+                            console.log("JustError: ", err)
+                          }
+                          
+                            let $data = {
+                                items:[
+                                    {id:$product, quantity:$qty}
+                                ]
+                            };
+                          
+                          if(window.upsell && $upsell2_title){
+                            $data = {
+                                items:[
+                                    {id:$product, quantity:$qty, properties: {"With": $upsell2_title, "_WithId": window.upsell, _gId: $gid} }
+                                ]
+                            };
+                            
+                          }
+                            if($e.target.closest('form').querySelectorAll('.product-form__rug-upsell').length > 0){
+                                const $upsell = $e.target.closest('form').querySelectorAll('.product-form__rug-upsell');
+                                const $upsellId = this.getUpsell($upsell[0].querySelector('[name="upsell-checkbox"]'), $product);
+                                
+                                if($upsellId !== -1){
+                                    $data.items.unshift({id:$upsellId, quantity:$qty, properties: {"From": $variant.title || $product , "_FromId": $product, _gId: $gid}});
+                                }
+
+                                if(window.upsell){
+                                    $data.items.unshift({id:window.upsell, quantity:$qty, properties: {"RugName": $variant.title || $product, "_VariantId": $product, _gId: $gid}});
+                                }
+                            }
+                            this.cart.add($data, ()=>{
+                                setTimeout(()=>{
+                                    window.location.href = '/checkout';
+                                }, 1000);
+                            }, true);
+                        }
+                    });
+                }
+                getSelectedProduct($target){
+                    if(Object.keys(this.product).length > 0){
+                        const $selectedOptions = [];
+                        this.product.options.forEach(($option)=>{
+                            const $opt = $target.closest('form').querySelectorAll('input#' + $option);
+                            $opt.forEach(($o)=>{
+                                if($o.checked || $o.closest('label').classList.contains('is-selected')){
+                                    $selectedOptions.push($o.value);
+                                }
+                            });
+                        });
+                        let $vid = {id:-1, title:''};
+                        this.product.variants.forEach(($variant)=>{
+                            switch($selectedOptions.length){
+                                case 1:
+                                    if($variant.options[0] === $selectedOptions[0]){
+                                        $vid = $variant;
+                                    }
+                                    break;
+                                case 2:
+                                    if($variant.options[0] === $selectedOptions[0] && $variant.options[1] === $selectedOptions[1]){
+                                        $vid = $variant;
+                                    }
+                                    break;
+                                case 3:
+                                    if($variant.options[0] === $selectedOptions[0] && $variant.options[1] === $selectedOptions[1] && $variant.options[2] === $selectedOptions[2]){
+                                        $vid = $variant;
+                                    }
+                                    break;
+                                default:
+                                    break;
+                            }
+                        });
+                      try{
+                        $vid['title'] = this.product.title + " ("+ $vid.title + ")";
+                        cactch(err){
+                          console.log("JustError: ", err);
+                        }
+                        return $vid;
+                    }
+                    else{
+                        return null;
+                    }
+                }
+                getUpsell($upsellOption, $selectedProductId){
+                    let $val = -1;
+                    const $selectedProductOptions = [];
+                    if($upsellOption.checked){
+                        this.product.variants.forEach(($variant)=>{
+                            if($variant.id === $selectedProductId){
+                                $variant.options.forEach(($opt)=>{
+                                    $selectedProductOptions.push($opt);
+                                });
+                            }
+                        });
+                        this.productUpsell.variants.forEach(($upsellVariant)=>{
+                            if($upsellVariant.options[0].toLowerCase() === $selectedProductOptions[0].toLowerCase()){
+                                $val = $upsellVariant.id;
+                            }
+                        });
+                    }
+                    return $val;
+                }
+            }
+            if(customElements.get('ek003-buynow-button') === undefined){
+                customElements.define('ek003-buynow-button', buynowButton);
+            }
+            
+            const $cro_ek003_v1 = new $cro_ek003_v1_class();
+            customElements.whenDefined('ek003-buynow-button').then(()=>{
+                $cro_ek003_v1.debug('custom element <ek003-buynow-button> is ready');
+                $cro_ek003_v1.run();
+            });
+        });
+    </script>
+{%- endunless -%}

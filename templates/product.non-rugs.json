@@ -1,0 +1,174 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "header": {
+      "type": "product-header",
+      "settings": {
+        "ek003-redirect-to-checkout": true,
+        "ek002-affirm-desktop": false,
+        "ek002-affirm-mobile": true,
+        "ek002-affirm-css-selector": ".product-form .product-price .affirm-as-low-as"
+      }
+    },
+    "specifications": {
+      "type": "product-specifications",
+      "disabled": true,
+      "settings": {}
+    },
+    "1630011470657b93a4": {
+      "type": "product-fifty-fifty-slider",
+      "settings": {}
+    },
+    "1639581404d222ef71": {
+      "type": "faq-header",
+      "settings": {
+        "header_title": "Cleaning And Care Guide",
+        "section_id": ""
+      }
+    },
+    "1639581439a878270f": {
+      "type": "faq-accordion",
+      "blocks": {
+        "ffaba579-c1da-4870-8ae3-6ab4fe8d25f8": {
+          "type": "FAQ",
+          "settings": {
+            "question": "General Recommendations",
+            "answer": "<p>—Loose fibers, known as sprouts, are common in handmade rugs and may be trimmed with scissors.<br/>—As with all fine fibers, fading may occur over time, especially if your rug is placed in direct sunlight.</p><p>—Rotate your rug every six months to prevent uneven fading and wear.<br/>—Moisture can damage fine rugs. Blot—don’t rub—when spills occur.<br/>—Vacuum regularly to remove surface dirt.<br/>—When needed, have your rug professionally cleaned by experts skilled in the care of handmade rugs.</p>"
+          }
+        },
+        "ea0faf08-3650-4adf-a62d-6039a9ee84ce": {
+          "type": "FAQ",
+          "settings": {
+            "question": "Vacuuming Guide",
+            "answer": "<p>—Before vacuums, brooms were used to sweep fine rugs (and they still work well, especially on a rug’s edges or fringe).</p><p>—Canister vacuums are ideal for the care of handcrafted rugs as their hand-held cleaning attachments use suction to clean without the help of beater bar, or rotating brush, which may loosen the fibers of fine rugs.</p><p>—Should your vacuum have a bare floor setting, use that setting to raise the rotating brush as you care for handmade rug, avoiding the rug’s edges and fringe when possible.</p>"
+          }
+        },
+        "62af5c55-4be1-410e-9e5a-dcb00f816984": {
+          "type": "FAQ",
+          "settings": {
+            "question": "Cleaning Guide",
+            "answer": "<p>The following is a general recommendation. Be sure to check any specific requirements for your rug before cleaning:<br/>—Blot, don’t rub, when spills occur and clean with a small amount of mild soap followed by a solution made from equal parts white vinegar and cold or lukewarm water.</p><p>—Do not use hot water or oxygen cleaners on your rug. Remove any remaining moisture with dry towels.<br/>—For best results, we recommend periodic professional cleaning by an expert skilled in the care of handmade rugs.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "ffaba579-c1da-4870-8ae3-6ab4fe8d25f8",
+        "ea0faf08-3650-4adf-a62d-6039a9ee84ce",
+        "62af5c55-4be1-410e-9e5a-dcb00f816984"
+      ],
+      "settings": {
+        "section_title": "",
+        "section_id": ""
+      }
+    },
+    "1630011493293aa6bd": {
+      "type": "product-faq",
+      "settings": {}
+    },
+    "162767064924379790": {
+      "type": "featured-collection",
+      "settings": {
+        "section_title": "Explore More",
+        "featured_collection": "isparta-collection",
+        "padding_top": 55,
+        "padding_bottom": 35,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "162879643546826685": {
+      "type": "value-props",
+      "blocks": {
+        "91b19b5f-5ec5-4e23-823d-e53ed9b6e045": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/1_Free_shipping.jpg",
+            "value_title": "<p>Free Shipping</p>",
+            "value_description": "<p>No extra costs to consider</p>",
+            "value_cta_text": "",
+            "value_cta_url": "shopify://pages/enkay-shipping-and-returns"
+          }
+        },
+        "0f92a665-02a6-41a1-8665-f4e51ebc03f2": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/2_To_the_trade.jpg",
+            "value_title": "<p>To The Trade</p>",
+            "value_description": "<p>Sign up for our trade program</p>",
+            "value_cta_text": "",
+            "value_cta_url": ""
+          }
+        },
+        "d5b03812-a2e7-4bc3-9083-7698a48c9540": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/3_Design_Advice.jpg",
+            "value_title": "<p>Design Advice</p>",
+            "value_description": "<p>Our experts are here to help</p>",
+            "value_cta_text": "",
+            "value_cta_url": ""
+          }
+        },
+        "ca1071a1-eda0-4c0e-bd34-33de54c13f45": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/Minimal_shedding.jpg",
+            "value_title": "<p>Rug Swatch</p>",
+            "value_description": "<p>Large swatches available</p>",
+            "value_cta_text": "",
+            "value_cta_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "91b19b5f-5ec5-4e23-823d-e53ed9b6e045",
+        "0f92a665-02a6-41a1-8665-f4e51ebc03f2",
+        "d5b03812-a2e7-4bc3-9083-7698a48c9540",
+        "ca1071a1-eda0-4c0e-bd34-33de54c13f45"
+      ],
+      "settings": {
+        "section_title": "Our services",
+        "padding_top": 35,
+        "padding_bottom": 35,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "reviews": {
+      "type": "product-reviews",
+      "settings": {}
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "Product Recommendations",
+        "sub_heading": ""
+      }
+    },
+    "1630442702806a20dc": {
+      "type": "content-blocks",
+      "settings": {}
+    }
+  },
+  "order": [
+    "header",
+    "specifications",
+    "1630011470657b93a4",
+    "1639581404d222ef71",
+    "1639581439a878270f",
+    "1630011493293aa6bd",
+    "162767064924379790",
+    "162879643546826685",
+    "reviews",
+    "recommendations",
+    "1630442702806a20dc"
+  ]
+}

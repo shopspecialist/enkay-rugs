@@ -1,0 +1,13 @@
+{% for option in product_options %}
+  {% assign index = forloop.index0 %}
+  {% if option == 'Color' %}
+    {% assign color = variant_options[index] %}
+  {% endif %}
+  {% if option == 'Size' %}
+    {% assign size = variant_options[index] | remove: "'" | remove: '"' %}
+  {% endif %}
+{% endfor %}
+{%- assign color_swatch_url = 'color_' | append: color | replace: '/','-' | replace: ' ','' | downcase | append: '_swatch_30x.jpg' | file_url -%}
+{%- assign size_swatch_url = 'size_' | append: size | replace: '/','-' | replace: ' ','' | downcase | append: '_swatch_130x.jpg' | file_url -%}
+"color_swatch": {{ color_swatch_url | json }},
+"size_swatch": {{ size_swatch_url | json }}

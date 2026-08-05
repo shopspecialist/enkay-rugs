@@ -1,0 +1,484 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "16293830812a200419": {
+      "type": "page-menu",
+      "blocks": {
+        "8dcd163e-b78f-43ba-8631-6ccfcb9e8b78": {
+          "type": "menu-anchor-link",
+          "settings": {
+            "link_name": "Size and Placement",
+            "link_anchor": "placement"
+          }
+        },
+        "8563b955-2786-46b3-86b9-8b906b28eb9a": {
+          "type": "menu-anchor-link",
+          "settings": {
+            "link_name": "Rug Care",
+            "link_anchor": "rug-care"
+          }
+        },
+        "85cca37a-9a1e-4524-83b9-2c52923eab63": {
+          "type": "menu-anchor-link",
+          "settings": {
+            "link_name": "Design Support",
+            "link_anchor": "design"
+          }
+        }
+      },
+      "block_order": [
+        "8dcd163e-b78f-43ba-8631-6ccfcb9e8b78",
+        "8563b955-2786-46b3-86b9-8b906b28eb9a",
+        "85cca37a-9a1e-4524-83b9-2c52923eab63"
+      ],
+      "disabled": true,
+      "settings": {
+        "padding_top": 35,
+        "padding_bottom": 35
+      }
+    },
+    "163033830190bb57a5": {
+      "type": "brand-text",
+      "settings": {
+        "brand_text": "Buying Guide",
+        "font_size": 35,
+        "brand_copy": "<p>A little guidance goes a long way to help you choose the rug that's best for you. Whether you  need advice on picking the ideal size or color, or want to know how to care for your purchase once it’s in your home, you’ve come to the right place. As always, if there's anything else you need, you can also get in touch using the contact form below.</p>",
+        "bottom_left_text": "",
+        "bottom_right_text": "",
+        "padding_top": 35,
+        "padding_bottom": 20,
+        "section_id": "placement",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "69ebbed2-77ad-4616-8266-00e71085e634": {
+      "type": "guide-accordion",
+      "blocks": {
+        "6e75c90e-775a-4683-a60f-7bf9041fb607": {
+          "type": "Rooms",
+          "settings": {
+            "title": "Living Rooms",
+            "description": "<p>In a living room, rugs often serve as the focal point. It’s important to consider your placement here so that furniture doesn’t feel crowded, and these are a few simple rules of thumb.</p>",
+            "image__one": "shopify://shop_images/Livingroom5x8.jpg",
+            "image__one-title": "6 x 9",
+            "image__one-description": "<p>The ideal spot for smaller rugs is centered under your coffee table to anchor the space. If you have occasional chairs, everything will look most balanced if they are at least partially on the rug, too.</p>",
+            "image__two": "shopify://shop_images/Livingroom8x10_2.jpg",
+            "image__two-title": "8 x 10",
+            "image__two-description": "<p>If you’re working with an intermediate size rug, you’ll achieve the right proportions with your couch and occasional chairs all part-way on so that no pieces of furniture feel left out.</p>",
+            "image__three": "shopify://shop_images/Livingroom9x12_2.jpg",
+            "image__three-title": "9 x 12",
+            "image__three-description": "<p>A large rug is best to help define the area as a whole. Here, you should place all furniture fully on the rug, with a generous amount of free space to spare. </p>"
+          }
+        },
+        "985bcf55-787f-4e50-8147-f36d8b5a34d3": {
+          "type": "Rooms",
+          "settings": {
+            "title": "Dining Rooms",
+            "description": "<p>In the dining room, your aim is to create a sense of balance between the rug and table and ensure there's enough space for your chairs. To achieve this, you'll want to allow for at least two feet behind each one when pulled out. </p>",
+            "image__one": "shopify://shop_images/Diningroom8x10.jpg",
+            "image__one-title": "8 x 10",
+            "image__one-description": "<p>Round tables and rectangular rugs can definitely go together, and for a six-seater you can consider the more compact proportions of an 8 x 10 as a starting point.</p>",
+            "image__two": "shopify://shop_images/Diningroom9x12.jpg",
+            "image__two-title": "9 x 12",
+            "image__two-description": "<p>With an eight-seater table, you’ll need to aim for a 9 x 12 rug to make sure your chairs have sufficient room.</p>",
+            "image__three": "shopify://shop_images/Diningroom10x14.jpg",
+            "image__three-title": "10 x 14",
+            "image__three-description": "<p>Moving up to a ten-seater, consider a 10 x 14 rug to achieve the right spacing. This depends on the size of your table, of course, so when in doubt, follow the two-feet rule and you’ll be all set.</p>"
+          }
+        },
+        "b209694a-fe1c-4c0a-abb7-cf6e6e740091": {
+          "type": "Rooms",
+          "settings": {
+            "title": "Bedrooms",
+            "description": "<p>Choosing the right rug in a bedroom can be daunting because there are plenty of variables when it comes to bed sizes and furniture placement. It's easy to pick the right one with some guidance, however.</p>",
+            "image__one": "shopify://shop_images/Bedroom5x8.jpg",
+            "image__one-title": "6 x 9",
+            "image__one-description": "<p>For a single bed, a 6 x 9 is usually<br/>sufficient. There’s no need to place the rug all the way under the bed in this set-up. Start at around half or three-quarters and allow for some space at the foot for balance.</p>",
+            "image__two": "shopify://shop_images/Bedroom8x10.jpg",
+            "image__two-title": "8 x 10",
+            "image__two-description": "<p>For a double or queen-size bed, you’ll want to move up a rug size. You can follow the same guidelines as above or lay it all the way under the bed and any side-tables. Remember to leave that breathing room at the foot too.</p>",
+            "image__three": "shopify://shop_images/Bedroom9x12.jpg",
+            "image__three-title": "10 x 14",
+            "image__three-description": "<p>Moving up to a king-size bed or larger, consider at least a 10 x 14 rug. This also works for a queen if you want to allow for even more space on either side to create a luxurious look.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "6e75c90e-775a-4683-a60f-7bf9041fb607",
+        "985bcf55-787f-4e50-8147-f36d8b5a34d3",
+        "b209694a-fe1c-4c0a-abb7-cf6e6e740091"
+      ],
+      "settings": {
+        "section_title": "Size and Placement",
+        "section_description": "Start by measuring your room to determine its area, paying close attention to constraints like door openings, any places where walls jut out, and your ideal furniture arrangement. Most designers recommend leaving two feet of bare floor between the rug and walls to keep a space from feeling overwhelmed, but feel free to bend this rule in smaller spaces or according to your personal preference. We’ve provided some inspiration below to guide you as you choose the right rug for each room in your home.",
+        "section_id": ""
+      }
+    },
+    "1630338306015a2825": {
+      "type": "brand-text",
+      "disabled": true,
+      "settings": {
+        "brand_text": "Living Rooms",
+        "font_size": 35,
+        "brand_copy": "<p>Couches may be placed on, partially on, or near your rug.<br/></p><p>Occasional chairs are ideally placed on rugs, but let your heart be your guide.</p>",
+        "bottom_left_text": "",
+        "bottom_right_text": "",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "section_id": "our-materials",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "163033717344de21ab": {
+      "type": "three-columns",
+      "blocks": {
+        "76e0309e-33fd-4e3e-b6d6-5c849145a296": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Livingroom5x8.jpg",
+            "link": "",
+            "text": "<p>6 x 9</p>"
+          }
+        },
+        "e1bc0eac-8888-429b-aa20-585a05165316": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Livingroom8x10.jpg",
+            "link": "",
+            "text": "<p>8 x 10</p>"
+          }
+        },
+        "21e75123-ad8d-486b-94c6-bd310e9dc15a": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Livingroom9x12.jpg",
+            "link": "",
+            "text": "<p>9 x 12</p>"
+          }
+        }
+      },
+      "block_order": [
+        "76e0309e-33fd-4e3e-b6d6-5c849145a296",
+        "e1bc0eac-8888-429b-aa20-585a05165316",
+        "21e75123-ad8d-486b-94c6-bd310e9dc15a"
+      ],
+      "disabled": true,
+      "settings": {
+        "section_id": ""
+      }
+    },
+    "1630338578f5633cdc": {
+      "type": "brand-text",
+      "disabled": true,
+      "settings": {
+        "brand_text": "Dining Rooms",
+        "font_size": 35,
+        "brand_copy": "<p>Dining chairs should sit on your rug, even when the chairs are pulled out. Allowing two to four feet on each side of each chair will ensure they stay on your rug at all times.<br/>Rectangular tables often look best with rectangular rugs. Round tables work well with round or rectangular rugs.</p>",
+        "bottom_left_text": "",
+        "bottom_right_text": "",
+        "padding_top": 35,
+        "padding_bottom": 0,
+        "section_id": "our-techniques",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "163033756199a2249f": {
+      "type": "three-columns",
+      "blocks": {
+        "0c059989-665a-4e4f-9f95-b1f326829b9c": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Diningroom8x10.jpg",
+            "link": "",
+            "text": "<p>8 x 10</p>"
+          }
+        },
+        "887501db-e4e3-417d-85f5-9bca14ca01fe": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Diningroom9x12.jpg",
+            "link": "",
+            "text": "<p>9 x 12</p>"
+          }
+        },
+        "663c492a-7064-4a7c-bb86-9c3ebeab1702": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Diningroom10x14.jpg",
+            "link": "",
+            "text": "<p>10 x 14</p>"
+          }
+        }
+      },
+      "block_order": [
+        "0c059989-665a-4e4f-9f95-b1f326829b9c",
+        "887501db-e4e3-417d-85f5-9bca14ca01fe",
+        "663c492a-7064-4a7c-bb86-9c3ebeab1702"
+      ],
+      "disabled": true,
+      "settings": {
+        "section_id": ""
+      }
+    },
+    "1629731839cc82812e": {
+      "type": "brand-text",
+      "disabled": true,
+      "settings": {
+        "brand_text": "Bedrooms",
+        "font_size": 35,
+        "brand_copy": "<p>Choose a rug that’s large enough to accommodate your bed and bedside furniture. If that’s not possible, select a rug that fills the desired space at the foot of your bed while extending at least halfway under your bed.</p>",
+        "bottom_left_text": "",
+        "bottom_right_text": "",
+        "padding_top": 35,
+        "padding_bottom": 0,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "1630337761b6fa66bc": {
+      "type": "three-columns",
+      "blocks": {
+        "39e79f0f-c64e-4e46-8cf1-79feeedab6ed": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Bedroom5x8.jpg",
+            "link": "",
+            "text": "<p>6 x 9</p>"
+          }
+        },
+        "a2e8b96c-74f7-4fb7-8b98-f9194b82605f": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Bedroom8x10.jpg",
+            "link": "",
+            "text": "<p>8 x 10</p>"
+          }
+        },
+        "e9fbb65a-60cd-4684-8b99-381f16180089": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Bedroom9x12.jpg",
+            "link": "",
+            "text": "<p>10 x 14</p>"
+          }
+        }
+      },
+      "block_order": [
+        "39e79f0f-c64e-4e46-8cf1-79feeedab6ed",
+        "a2e8b96c-74f7-4fb7-8b98-f9194b82605f",
+        "e9fbb65a-60cd-4684-8b99-381f16180089"
+      ],
+      "disabled": true,
+      "settings": {
+        "section_id": ""
+      }
+    },
+    "1630342846d46c7998": {
+      "type": "faq-accordion",
+      "blocks": {
+        "2e94160b-a0c7-436b-81fd-7d515a5866f1": {
+          "type": "FAQ",
+          "settings": {
+            "question": "Unpacking Guidelines",
+            "answer": "<p>1. Clear furniture from your space so you can unpack and position your rug easily.<br/>2. Move your folded rug to the center of the space and open it, repositioning it as desired.<br/>3. Reposition the rug as needed.<br/>4. Creases are normal and will disappear within a few days. Rolling the rug into a cylinder for 1-2 days will speed up crease removal.</p>"
+          }
+        },
+        "b5983c6a-de2f-4f8c-9558-11e66143e71d": {
+          "type": "FAQ",
+          "settings": {
+            "question": "Rug Pads",
+            "answer": "<p>Rug pads are highly recommended. They not only minimize wear and extend the life of your rug, but they make the rug feel softer underfoot. Particularly beneficial when used with rugs on hard floors, they create a luxurious experience when used beneath rugs on carpeted surfaces. We’ve selected exactly the right size pad to go with each Enkay rug. Just click “Add Rug Pad” at the same time you select your rug to add the correct size pad to your cart before checking out.<br/></p><p><em>Why use a rug pad?</em></p><p>- Rug pads keep your rug in place</p><p>-  Rug pads extend the life of your rug. They provide a physical buffer between your rug and the floor, preventing wear</p><p>- Rug pads add cushion and insulation, making a rug feel softer and cozier underfoot.</p>"
+          }
+        },
+        "265e0f78-f735-444b-9678-599dcddc37cd": {
+          "type": "FAQ",
+          "settings": {
+            "question": "Returns",
+            "answer": "<p>At Enkay, we take immense pride in the craftsmanship of our rugs, ensuring each one is a unique and high-quality piece. However, if you need to make a return, we offer a 30-day return policy from the date you receive your rug. The rug must be returned in its original condition and packaging (or equivalent).<br/><br/><strong>Please note:</strong><br/></p><ul><li>Custom and one-of-a-kind rugs are final sale and cannot be returned.<br/></li><li>Rugs treated with our Stain Resistant Coating are final sale, except in cases of damage or quality defects.<br/></li><li>Swatches are final sale and yours to keep. You will receive a credit for the cost of your swatch purchase, up to $100, which can be applied towards a full-size rug purchase.<br/><br/></li></ul><p><strong>Return Process:</strong></p><ol><li>Send an email to hello@enkay.com with your order number and reason for return. Please include any relevant photos.</li><li>We will email you a prepaid return shipping label.</li><li>Print and attach the label to the original packaging and drop the rug off at the local carrier store listed on the label.</li><li>Once we receive and inspect the returned rug, we will issue a refund to your original form of payment, minus any applicable restocking fees.</li></ol><p><strong>Restocking Fees:</strong></p><ul><li>A 15% restocking fee applies for oversized rugs (e.g., all rugs, ottomans, etc.).</li></ul><p></p><p><strong>For Returns from Hawaii, Alaska, or Puerto Rico:</strong></p><ul><li>Customers are responsible for return shipping costs. Please contact hello@enkay.com for the return shipping address and further instructions.</li></ul><p><strong>Exceptions:</strong><br/>For hygienic reasons, we cannot accept returns on unsealed rug pads or pillow inserts unless there is a product defect. Photos may be required to process claims for these items.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "2e94160b-a0c7-436b-81fd-7d515a5866f1",
+        "b5983c6a-de2f-4f8c-9558-11e66143e71d",
+        "265e0f78-f735-444b-9678-599dcddc37cd"
+      ],
+      "settings": {
+        "section_title": "Unpacking Guide",
+        "section_id": ""
+      }
+    },
+    "1630343804e655403b": {
+      "type": "brand-text",
+      "settings": {
+        "brand_text": "Rug Care",
+        "font_size": 35,
+        "brand_copy": "<p>With proper care, a quality Enkay design will be a part of your home for many years. Here are some basic guidelines to follow to keep your rug looking beautiful.</p>",
+        "bottom_left_text": "",
+        "bottom_right_text": "",
+        "padding_top": 35,
+        "padding_bottom": 35,
+        "section_id": "rug-care",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "16303441654b1a6434": {
+      "type": "faq-accordion",
+      "blocks": {
+        "52b57c64-bddd-4f06-b454-4c94918324a7": {
+          "type": "FAQ",
+          "settings": {
+            "question": "General Recommendations",
+            "answer": "<p>—Loose fibers, known as  sprouts, are common in handmade rugs and may be trimmed with scissors.  <br/>—As with all fine fibers, fading may occur over time, especially if your rug is placed in direct sunlight.</p><p>—Rotate your rug every six months to prevent uneven fading and wear. <br/>—Moisture can damage fine rugs. Blot—don’t rub—when spills occur.   <br/>—Vacuum regularly to remove surface dirt.  <br/>—When needed, have your rug professionally cleaned by experts skilled in the care of handmade rugs.  </p>"
+          }
+        },
+        "9b0e0575-2720-4f51-82ed-a6d34718f971": {
+          "type": "FAQ",
+          "settings": {
+            "question": "Vacuuming Guide",
+            "answer": "<p>—Before vacuums, brooms were used to sweep fine rugs (and they still work well, especially on a rug’s edges or fringe). </p><p>—Canister vacuums are ideal for the care of handcrafted rugs as their hand-held cleaning attachments use suction to clean without the help of beater bar, or rotating brush, which may loosen the fibers of fine rugs. </p><p>—Should your vacuum have a bare floor setting, use that setting to raise the rotating brush as you care for handmade rug, avoiding the rug’s edges and fringe when possible.  </p>"
+          }
+        },
+        "0dd845cd-b962-4fed-aba6-506d09a1b416": {
+          "type": "FAQ",
+          "settings": {
+            "question": "Cleaning Guide",
+            "answer": "<p>The following is a general recommendation. Be sure to check any specific requirements for your rug before cleaning: <br/>—Blot, don’t rub, when spills occur and clean with a small amount of mild soap followed by a solution made from equal parts white vinegar and cold or lukewarm water. </p><p>—Do not use hot water or oxygen cleaners on your rug. Remove any remaining moisture with dry towels.  <br/>—For best results, we recommend periodic professional cleaning by an expert skilled in the care of handmade rugs.  <br/></p>"
+          }
+        }
+      },
+      "block_order": [
+        "52b57c64-bddd-4f06-b454-4c94918324a7",
+        "9b0e0575-2720-4f51-82ed-a6d34718f971",
+        "0dd845cd-b962-4fed-aba6-506d09a1b416"
+      ],
+      "settings": {
+        "section_title": "",
+        "section_id": ""
+      }
+    },
+    "1629730350878e5fac": {
+      "type": "brand-text",
+      "settings": {
+        "brand_text": "Design Support",
+        "font_size": 35,
+        "brand_copy": "<p>There’s a rug for almost every room in any home… but how do you choose? Picking a design is more of an art than a science, but here are some answers to common questions we get asked to help guide your decision.</p>",
+        "bottom_left_text": "",
+        "bottom_right_text": "",
+        "padding_top": 35,
+        "padding_bottom": 35,
+        "section_id": "design",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "1629730531107e4821": {
+      "type": "faq-accordion",
+      "blocks": {
+        "a13fad97-684d-4d30-b6c5-848efb79e6ec": {
+          "type": "FAQ",
+          "settings": {
+            "question": "Can I order a swatch?",
+            "answer": "<p>Yes! The best way to be sure that you love the pattern and color is to order a swatch. Our generously-sized, 18\"x18\" swatches may be purchased by adding them to your cart in the same way you’d order one of our rugs. Click on “Swatch” from any of our rug pages to add a swatch to your cart<br/></p>"
+          }
+        },
+        "0960de6e-1fbb-4c7f-9430-822b7214ea8c": {
+          "type": "FAQ",
+          "settings": {
+            "question": "How do I know the color on the website will match my rug?",
+            "answer": "<p>We do our best to make sure rug colors are represented accurately. However, there may be subtle variations in color due to the uniqueness of the natural fibers we use, or, if dyes are used, variations in dye lots.<br/><br/>Additionally, though we take care to ensure our photos match the actual color of our rugs as seen in natural daylight, lighting conditions in your home may differ. This is particularly the case with fibers that possess a natural sheen, which may look different in brighter lighting conditions<br/><br/>For rugs with a higher pile, colors may appear more or less intense in different lighting conditions. Some general advice is that if you view a rug with the pile angled towards you, the rug will appear lighter. If you view a rug with pile angled away from you, the colors will appear more saturated. <br/><br/>Finally, color variations may be the result of your screen’s color, contrast, and brightness. We highly recommend you purchase a physical rug sample before making your final decision should you have any concern about matching your rug to other items in your room.<br/></p><p><br/>We are always happy to work with you to help you find the Enkay rug of your dreams. Email us at <strong>hello@enkay.com</strong> and let us know how we can be of  service</p>"
+          }
+        },
+        "d34dd63a-4a80-4cee-8bc2-1a350657501e": {
+          "type": "FAQ",
+          "settings": {
+            "question": "How do I know what style of rug is right for me?",
+            "answer": "<p>Think about the impression you’d like to create with the rug. Rugs shape a room’s personality. They can complement or harmonize with an existing style (for example, a modern rug in a modern room) or can create statement-making contrast (for example, a traditional rug in a modern room). </p>"
+          }
+        },
+        "c7b04a28-2a07-4d0e-9652-5372636ce4f2": {
+          "type": "FAQ",
+          "settings": {
+            "question": "Should I choose a neutral or patterned rug?",
+            "answer": "<p>A neutral rug can draw other elements of a room together while a strong design can add interest to a neutral space. Remember that texture can create as much of a statement as pattern.</p>"
+          }
+        },
+        "8ff5719c-b891-4f07-b4d9-9330db9832f4": {
+          "type": "FAQ",
+          "settings": {
+            "question": "How big should my rug be?",
+            "answer": "<p>The larger the space, the larger the rug should be. You may also want to consider layering rugs to add visual impact to larger spaces.</p>"
+          }
+        },
+        "dccf04a8-57a9-4a43-8a69-2611b5502863": {
+          "type": "FAQ",
+          "settings": {
+            "question": "Should I choose a low or high pile?",
+            "answer": "<p>When trying to choose between a plush rug or one with a lower pile, consider the how your room is used. On each rug page, you’ll find a section called “Special Features” that will tell you the type of traffic each Enkay rug is designed to handle. High-traffic rooms call for high-traffic rugs. The plushest rugs are best in rooms with lighter traffic.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "a13fad97-684d-4d30-b6c5-848efb79e6ec",
+        "0960de6e-1fbb-4c7f-9430-822b7214ea8c",
+        "d34dd63a-4a80-4cee-8bc2-1a350657501e",
+        "c7b04a28-2a07-4d0e-9652-5372636ce4f2",
+        "8ff5719c-b891-4f07-b4d9-9330db9832f4",
+        "dccf04a8-57a9-4a43-8a69-2611b5502863"
+      ],
+      "settings": {
+        "section_title": "",
+        "section_id": ""
+      }
+    },
+    "1634310060fc94050e": {
+      "type": "brand-text",
+      "settings": {
+        "brand_text": "Determining the right color",
+        "font_size": 35,
+        "brand_copy": "<p>We do our best to make sure rug colors are represented accurately. However, there may be subtle variations in color due to the uniqueness of the natural fibers we use, or, if dyes are used, variations in dye lots.<br/><br/>Additionally, though we take care to ensure our photos match the actual color of our rugs as seen in natural daylight, lighting conditions in your home may differ. This is particularly the case with fibers that possess a natural sheen, which may look different in brighter lighting conditions.<br/><br/>For rugs with a higher pile, colors may appear more or less intense in different lighting conditions. Some general advice is that if you view a rug with the pile angled towards you, the rug will appear lighter. If you view a rug with pile angled away from you, the colors will appear more saturated.<br/><br/>Finally, color variations may be the result of your screen’s color, contrast, and brightness. We highly recommend you purchase a physical rug sample before making your final decision should you have any concern about matching your rug to other items in your room.<br/><br/>We are always happy to work with you to help you find the Enkay rug of your dreams. Email us at <a href=\"mailto:hello@enkay.com\" title=\"mailto:hello@enkay.com\">hello@enkay.com</a> and let us know how we can be of service.</p>",
+        "bottom_left_text": "",
+        "bottom_right_text": "",
+        "padding_top": 55,
+        "padding_bottom": 15,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "1632838853bf9b3b0d": {
+      "type": "contact-form",
+      "settings": {
+        "section_id": "contact-form",
+        "customer_service_heading": "Additional Design Support",
+        "customer_service_phone": "",
+        "customer_service_email_text": "hello@enkay.com",
+        "customer_service_email_link": ""
+      }
+    }
+  },
+  "order": [
+    "16293830812a200419",
+    "163033830190bb57a5",
+    "69ebbed2-77ad-4616-8266-00e71085e634",
+    "1630338306015a2825",
+    "163033717344de21ab",
+    "1630338578f5633cdc",
+    "163033756199a2249f",
+    "1629731839cc82812e",
+    "1630337761b6fa66bc",
+    "1630342846d46c7998",
+    "1630343804e655403b",
+    "16303441654b1a6434",
+    "1629730350878e5fac",
+    "1629730531107e4821",
+    "1634310060fc94050e",
+    "1632838853bf9b3b0d"
+  ]
+}

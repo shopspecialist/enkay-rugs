@@ -1,0 +1,9 @@
+{%- if customer -%}
+  {% capture bannershow_ %}<div class="sw_test"></div>{% endcapture %}
+  {{ bannershow_ }}
+{%- else -%}
+{% capture bannershow_ %}
+  <div style="margin-bottom:20px; position: relative;background: #fff5eb;padding: 15px;border-radius: 5px;border: 1px solid #ffdeb3;"><div class="_1fragemkh _1fragemir"><div><div role="status" class="sdr03s1 _1fragemnt _1fragemnp _1fragemnx _1fragemnl _1fragemb4 _1fragemdm _1fragem8m _1fragemg4 _1fragemir _1fragemkn sdr03s6 sdr03s2"><div class="sdr03sb"><h2 class="n8k95w1 _1fragemir n8k95w4" style=" font-weight: 500; margin-bottom: 10px; font-size: 16px; ">Log in to receive swatch credit</h2></div><div class="sdr03sa" style=" color: #373737!important; "><div class="_16s97g75a"></div><span class="_19gi7yt0 _19gi7ytl _1fragemkv">Create an account or log in to automatically receive swatch credit toward the future purchase of a full size rug</span></div><div class="sdr03se"></div></div></div></div></div>
+{% endcapture %}
+{{ bannershow_ }}
+{%- endif -%}

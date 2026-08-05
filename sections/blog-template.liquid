@@ -1,0 +1,149 @@
+{%- paginate blog.articles by 6 -%}
+  <div class='blog'>
+    <div class='blog__top-section'>
+      <div class='blog__billboard'>
+        <div class='blog-banner'>
+          {% if section.settings.desktop_image != blank %}
+            <picture class='blog-banner__image'>
+              <source media='(min-width:768px)' srcset='{{section.settings.desktop_image | img_url: '1400x'}}'>
+              <source srcset='{{section.settings.mobile_image | img_url: '768x'}}'>
+              <img src='{{section.settings.desktop_image | img_url: '1400x'}}' alt='banner-image'>
+            </picture>
+          {% endif %}
+        </div>
+      </div>
+      <div class='blog__heading'>
+        <p class='blog__pre-heading'>Our Blog</p>
+        <h1 class='u-text-center blog__title'>
+          {%- if current_tags -%}
+            {{ blog.title | link_to: blog.url }}
+          {%- else -%}
+            {{ blog.title }}
+          {%- endif -%}
+        </h1>
+      </div>
+    </div>
+
+    <div class='blog__grid'>
+      {% if section.settings.featured_desktop_image != blank %}
+        <div class='blog__featured-post'>
+          {% if section.settings.featured_desktop_image != blank %}
+            <div class='blog__featured-post-image'>
+              <picture>
+                <source media='(min-width:1200px)' srcset='{{section.settings.featured_desktop_image | img_url: '1400x'}}'>
+                <source media='(min-width:375px)' srcset='{{section.settings.featured_mobile_image | img_url: '375x'}}'>
+                <img src='{{section.settings.featured_desktop_image | img_url: '1400x'}}' alt='{{section.settings.featured_desktop_image.alt | escape}}'>
+              </picture>
+            </div>
+          {% endif %}
+
+          <div class='blog__featured-post-text'>
+            {% if section.settings.article_title != blank %}
+              <h3>{{ section.settings.article_title }}</h3>
+            {% endif %}
+            {% if section.settings.article_text != blank %}
+              <p>{{ section.settings.article_text }}</p>
+            {% endif %}
+            {% if section.settings.article_url != blank %}
+              <div class='blog__featured--button-wrapper'>
+                <base-button href='{{section.settings.article_url}}' class='button--primary blog__featured-post-cta'>{{ section.settings.article_btn }}</base-button>
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      {% endif %}
+
+      <div class='row small-up-1 medium-up-3 blog__posts'>
+        {%- for article in blog.articles -%}
+          <div class='column'>
+            <div class='blog__post'>
+              {%- if article.image -%}
+                <a class='blog__post-thumbnail' href='{{ article.url }}'>
+                  <img class='blog__post-image' src='{{ article.image | image_url: width: 702, height: 878, crop: 'center' }}' alt='{{ article.img.alt }}'>
+                </a>
+              {%- endif -%}
+
+              <div class='blog__post-wrapper'>
+                <h3 class='blog__post-title heading heading--4'>
+                  <a class='link--unstyled' href='{{ article.url }}'>{{ article.title }}</a>
+                </h3>
+
+                <div class='blog__post-excerpt'>
+                  {%- if article.excerpt.size > 0 -%}
+                    {{ article.excerpt }}
+                  {%- else -%}
+                    <p>{{ article.content | strip_html | truncatewords: 10 }}</p>
+                  {%- endif -%}
+                </div>
+
+                <a href='{{ article.url }}' class='blog__post-link'>{{ 'blogs.article.learn_more' | t }}</a>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+    <div class='blog__pagination'>
+      {%- if paginate.pages > 1 -%}
+        {%- include 'pagination' -%}
+      {%- endif -%}
+    </div>
+  </div>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Blog Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Please select desktop image",
+      "info": "1440 * 400 px .png/.jpg recommends"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Please select mobile image",
+      "info": "375 * 400 px .png/.jpg recommends"
+    },
+    {
+      "type": "header",
+      "content": "Featured Blog"
+    },
+    {
+      "type": "image_picker",
+      "id": "featured_desktop_image",
+      "label": "Please select desktop image",
+      "info": "530 * 517 px .png/.jpg recommends"
+    },
+    {
+      "type": "image_picker",
+      "id": "featured_mobile_image",
+      "label": "Please select mobile image",
+      "info": "315 * 390 px .png/.jpg recommends"
+    },
+    {
+      "type": "text",
+      "id": "article_title",
+      "label": "please enter featured article title"
+    },
+    {
+      "type": "text",
+      "id": "article_text",
+      "label": "Please enter article body text"
+    },
+    {
+      "type": "url",
+      "id": "article_url",
+      "label": "Please enter article url"
+    },
+    {
+      "type": "text",
+      "id": "article_btn",
+      "label": "Please enter cta text",
+      "default": "Read More"
+    }
+  ]
+}
+{% endschema %}

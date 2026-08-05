@@ -1,0 +1,77 @@
+{%- capture social_images -%}
+[
+  {%- for social_image in section.blocks -%}
+    {
+      "src": "{{ social_image.settings.social_image | img_url: '300x' }}",
+      "alt": "{{ social_image.settings.social_image.alt | escape }}"
+    },
+  {%- endfor -%}
+]
+{%- endcapture -%}
+
+<follow-us
+  headline="{{ section.settings.headline | escape }}"
+  :extra-top-padding="{{ section.settings.extra_top_padding }}"
+  social-link-text="{{ section.settings.social_link_text | escape }}"
+  social-link-url="{{ section.settings.social_link_url }}"
+  :social-images="{{ social_images | escape }}"
+  :use-instafeed-app={{ section.settings.use_instafeed_app | json }}
+></follow-us>
+
+{% schema %}
+{
+  "name": "Social Media Promo",
+  "settings": [
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline"
+    },
+    {
+      "type": "text",
+      "id": "social_link_text",
+      "label": "Social Link Text",
+      "default": "Follow Us"
+    },
+    {
+      "type": "url",
+      "id": "social_link_url",
+      "label": "Social Link URL"
+    },
+    {
+      "type": "checkbox",
+      "id": "extra_top_padding",
+      "label": "Extra Top Padding",
+      "default": false,
+      "info": "Use this if the section above has overlapping content."
+    },
+    {
+      "type": "checkbox",
+      "id": "use_instafeed_app",
+      "label": "Use Instafeed App",
+      "default": true,
+      "info": "Check this box to have this section pull images directly from isntagram via the Instafeed app. This will override an images you add in this section."
+    }
+  ],
+  "max_blocks": 5,
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "social_image",
+          "label": "Social Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "category": "promotional",
+      "name": "Follow Us"
+    }
+  ]
+}
+{% endschema %}

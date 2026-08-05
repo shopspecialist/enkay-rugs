@@ -1,0 +1,51 @@
+{% if product.metafields["custom_fields"]["product_value_prop"] != blank %}
+  <div class="custom-field custom-field__product-value-prop custom-field__type--field-collection-json">
+    <h3 class="custom-field--title">Product Value Prop</h3>
+    <div class="custom-field--value">
+      {% for item in product.metafields["custom_fields"]["product_value_prop"] %}
+        <div class="fc-item fc-index--{{ forloop.index0 }}">
+           {% if item["image"] != blank %}
+             <div class="fc-field field__image field-type--image">
+               <h4 class="custom-field--title">Image</h4>
+               <div class="custom-field--value">
+                 {{ item["image"] }}
+               </div>
+             </div>
+           {% endif %}
+           {% if item["title"] != blank %}
+             <div class="fc-field field__title field-type--text">
+               <h4 class="custom-field--title">Title</h4>
+               <div class="custom-field--value">
+                 {{ item["title"] }}
+               </div>
+             </div>
+           {% endif %}
+           {% if item["body"] != blank %}
+             <div class="fc-field field__body field-type--text">
+               <h4 class="custom-field--title">Body</h4>
+               <div class="custom-field--value">
+                 {{ item["body"] }}
+               </div>
+             </div>
+           {% endif %}
+           {% if item["link_text"] != blank %}
+             <div class="fc-field field__link-text field-type--text">
+               <h4 class="custom-field--title">Link Text</h4>
+               <div class="custom-field--value">
+                 {{ item["link_text"] }}
+               </div>
+             </div>
+           {% endif %}
+           {% if item["link_url"] != blank %}
+             <div class="fc-field field__link-url field-type--url">
+               <h4 class="custom-field--title">Link URL</h4>
+               <div class="custom-field--value">
+                 {{ item["link_url"] }}
+               </div>
+             </div>
+           {% endif %}
+         </div>
+       {% endfor %}
+    </div>
+  </div>
+{% endif %}

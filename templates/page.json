@@ -1,0 +1,90 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "1630086453728fe56f": {
+      "type": "faq-accordion",
+      "disabled": true,
+      "blocks": {
+        "142536ce-bae5-4159-ba14-e45f07644816": {
+          "type": "FAQ",
+          "settings": {
+            "question": "SHIPPING POLICY",
+            "answer": "<p><strong>Domestic Shipping:</strong><br/>Enkay is pleased to offer complimentary shipping on all orders in the contiguous United States.<br/><br/>Currently, we do not offer free shipping to Alaska, Hawaii and Puerto Rico. Shipping costs will vary depending on the size and weight of your order. <strong>Note</strong>: The best way to determine shipping costs would be to add the items to your cart and our system will automatically estimate the shipping costs based on destination.<br/><br/><strong>International Shipping:</strong><br/>We currently do not offer international shipping.<br/><br/><strong>Free Standard Shipping FAQ’s:</strong><br/>We ship all orders from our warehouse in Acworth, GA. Swatch and Pillow orders are generally processed within 2-4 days and Rugs are processed within 7-14 days. <br/><br/>Once shipped, your order should arrive within 2-7 business days if you reside within the contiguous US. Shipments. Shipping times will vary depending on your state.<br/><br/>Alaska, Hawaii, and Puerto Rico orders may take up to 10 business days to arrive.<br/><br/><strong>Expedited Shipping FAQ’s:</strong><br/>We also offer expedited shipping. At checkout, you will be able to select from standard shipping (free) or one of the expedited shipping options. The rates will vary depending on the size and weight of your package.<br/><br/>For expedited shipping we prioritize your order and do our best to process it in within a 24-hour time frame. When estimating your product arrival date, please consider the processing time in addition to the actual shipping time. For example, if you choose overnight shipping, your rug should arrive in 2-3 business days from the time of your order.<br/><br/> </p>"
+          }
+        },
+        "e2e2d93a-132e-4ef6-8985-2bed5c6c4386": {
+          "type": "FAQ",
+          "settings": {
+            "question": "RETURNS",
+            "answer": "<p>We make one of a kind, beautiful products and fully stand behind their quality. However, if you need to make a return, we offer a 60-day return policy from the date you receive your order for a full refund minus a $50 restocking fee.</p><p></p><p>The item must be returned in its original condition and packaging (or equivalent packaging).</p><p></p><p><span style=\"text-decoration:underline\"><strong> To initiate a return:</strong></span></p><p>1) Please send us an email at <a href=\"mailto:hello@enkay.com\">hello@enkay.com</a> with your order number and reason for return along with any photos that can be included.</p><p>2) Once approved, we will email you a shipping label.</p><p>3) Please print and attach the label to the original packaging and drop it off at your local carrier store that is mentioned on the label.</p><p>4) Once the returned shipment is received and inspected at ENKAY, a refund, minus a $50 restocking fee will be issued to your original form of payment. </p><p>The restocking fee is only applicable to rugs. </p><p></p><p></p><p><strong>If you are returning a rug from Hawaii, Alaska or Puerto Rico:</strong></p><p>Please reach out to <a href=\"mailto:hello@enkay.com\">hello@enkay.com</a> so we can provide the return shipping address and further instructions.</p><p></p><p><strong>For hygienic reasons we cannot accept returns on unsealed rug pads, pillow inserts or throws, unless there is a product defect.</strong></p>"
+          }
+        },
+        "0e3d8f90-cb40-4260-88a1-6d2222f50de1": {
+          "type": "FAQ",
+          "settings": {
+            "question": "BACKORDERS",
+            "answer": "<p>If an item you ordered is on backorder, it will be noted on your email receipt. Posted shipping dates are estimates and backorders may be shipped up to 2 weeks before or after the posted date. Backorders are charged when your order is placed but may be canceled at any time prior to shipping for a full refund.</p>"
+          }
+        },
+        "1bb40edc-eb6d-4868-9a8f-d2ccb0af361d": {
+          "type": "FAQ",
+          "settings": {
+            "question": "CANCELLATIONS",
+            "answer": "<p>All cancellation requests must be submitted in writing <a href=\"mailto:hello@enkay.com\">hello@enkay.com</a>. </p><p>A cancellation is confirmed only when Enkay responds and confirms that the order has been cancelled. </p><p>If a cancellation request is made after shipment of an order, the cancellation will be treated as a return. Please refer to the return steps above to initiate a return.</p>"
+          }
+        },
+        "ec82cb15-92f9-4906-86d7-429c439593fd": {
+          "type": "FAQ",
+          "settings": {
+            "question": "CONTACT US",
+            "answer": "<p>Should you have any questions, or need additional help, please contact our Customer Experience team. You can also reach us by email at <a href=\"mailto:hello@enkay.com\">hello@enkay.com</a> or by phone M-F 9am – 5pm EST at 888-77-ENKAY.<br/><br/></p>"
+          }
+        },
+        "d57a2208-9fea-4b8b-bcd9-ec129259ba8d": {
+          "type": "FAQ",
+          "settings": {
+            "question": "",
+            "answer": ""
+          }
+        },
+        "fce84f19-c1f4-45d7-9bf1-b6d53ff0a8b8": {
+          "type": "FAQ",
+          "disabled": true,
+          "settings": {
+            "question": "",
+            "answer": ""
+          }
+        }
+      },
+      "block_order": [
+        "142536ce-bae5-4159-ba14-e45f07644816",
+        "e2e2d93a-132e-4ef6-8985-2bed5c6c4386",
+        "0e3d8f90-cb40-4260-88a1-6d2222f50de1",
+        "1bb40edc-eb6d-4868-9a8f-d2ccb0af361d",
+        "ec82cb15-92f9-4906-86d7-429c439593fd",
+        "d57a2208-9fea-4b8b-bcd9-ec129259ba8d",
+        "fce84f19-c1f4-45d7-9bf1-b6d53ff0a8b8"
+      ],
+      "settings": {
+        "section_title": "Shipping and Returns",
+        "section_id": ""
+      }
+    },
+    "page-main": {
+      "type": "page-main",
+      "settings": {}
+    }
+  },
+  "order": [
+    "1630086453728fe56f",
+    "page-main"
+  ]
+}

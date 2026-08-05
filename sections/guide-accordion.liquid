@@ -1,0 +1,142 @@
+{%- capture guide_accordion_data -%}
+  {
+    "sectionTitle": {{ section.settings.section_title | escape | json }},
+    "sectionDescription": {{ section.settings.section_description | escape | json }},
+    "points": [
+      {% for block in section.blocks %}
+        {
+          "title": {{ block.settings.title | json }},
+          "description": {{ block.settings.description | json }},
+          "images" : [
+            {
+              "image": {{ block.settings.image__one | json }},
+              "title": {{ block.settings.image__one-title | json }},
+              "description": {{ block.settings.image__one-description | json }},
+            },
+            {
+              "image": {{ block.settings.image__two | json }},
+              "title": {{ block.settings.image__two-title | json }},
+              "description": {{ block.settings.image__two-description | json }},
+            },
+            {
+              "image": {{ block.settings.image__three | json }},
+              "title": {{ block.settings.image__three-title | json }},
+              "description": {{ block.settings.image__three-description | json }},
+            }
+          ]
+
+        }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  }
+{%- endcapture -%}
+
+<guide-accordion :guide-accordion-data="{{ guide_accordion_data | escape | strip }}" {% render "section-id" %}>
+
+{% schema %}
+  {
+    "name": "Buying Guide Accordion",
+    "settings": [
+      {
+        "type": "text",
+        "id": "section_title",
+        "label": "Section Title"
+      },
+      {
+        "type": "text",
+        "id": "section_description",
+        "label": "Section Description"
+      },
+      {
+        "type": "text",
+        "id": "section_id",
+        "label": "Section ID",
+        "info": "ID is used for custom style, to target for anchor link. ID should be all lowercase with no space, but dashes between words. Ex: our-story"
+      }
+    ],
+    "blocks":[
+      {
+        "type": "Rooms",
+        "name": "Rooms",
+        "limit": 3,
+        "settings":[
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "richtext",
+            "id": "description",
+            "label": "Description"
+          },
+          {
+            "type": "header",
+            "content": "First Image"
+          },
+          {
+            "type": "image_picker",
+            "id": "image__one",
+            "label": "Image",
+            "info": "Image max height must be 167px"
+          },
+          {
+            "type": "text",
+            "id": "image__one-title",
+            "label": "Image Title"
+          },
+          {
+            "type": "richtext",
+            "id": "image__one-description",
+            "label": "Image Description"
+          },
+          {
+            "type": "header",
+            "content": "Second Image"
+          },
+          {
+            "type": "image_picker",
+            "id": "image__two",
+            "label": "Image",
+            "info": "Image max height must be 167px"
+          },
+          {
+            "type": "text",
+            "id": "image__two-title",
+            "label": "Image Title"
+          },
+          {
+            "type": "richtext",
+            "id": "image__two-description",
+            "label": "Image Description"
+          },
+          {
+            "type": "header",
+            "content": "Third Image"
+          },
+          {
+            "type": "image_picker",
+            "id": "image__three",
+            "label": "Image",
+            "info": "Image max height must be 167px"
+          },
+          {
+            "type": "text",
+            "id": "image__three-title",
+            "label": "Image Title"
+          },
+          {
+            "type": "richtext",
+            "id": "image__three-description",
+            "label": "Image Description"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Buying Guide Accordion"
+      }
+    ]
+  }
+{% endschema %}

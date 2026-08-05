@@ -1,0 +1,41 @@
+{%- if settings.promo_bar_text != blank or section.settings.promo_bar_book_appointment_link_text != blank -%}
+  <header-promo-bar
+    promo-bar-text="{{ settings.promo_bar_text | escape }}"
+    promo-bar-background-color="{{ settings.promo_bar_background_color }}"
+    promo-bar-text-color="{{ settings.promo_bar_text_color }}"
+    promo-bar-link-hover-color="{{ settings.promo_bar_link_hover_color }}"
+    :logged-in="{% if customer %}true{% else %}false{% endif %}"
+  ></header-promo-bar>
+{%- endif -%}
+
+{% schema %}
+  {
+    "name": "Promo Bar",
+    "settings": [
+      {
+        "id": "promo_bar_text",
+        "type": "richtext",
+        "label": "Promo Bar Text",
+        "default": "<p>Promotion Banner Text Here <a href='#'>Optional Link</a></p>"
+      },
+      {
+        "id": "promo_bar_background_color",
+        "type": "color",
+        "label": "Promo Bar Background Color",
+        "default": "#9FB8DA"
+      },
+      {
+        "id": "promo_bar_text_color",
+        "type": "color",
+        "label": "Promo Bar Text Color",
+        "default": "#333133"
+      },
+      {
+        "id": "promo_bar_link_hover_color",
+        "type": "color",
+        "label": "Promo Bar Link Hover Color",
+        "default": "#706E70"
+      }
+    ]
+  }
+{% endschema %}

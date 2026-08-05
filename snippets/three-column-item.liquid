@@ -1,0 +1,13 @@
+{% assign link = item.settings.link %}
+<div class="three-column-item">
+  {% if link %}
+    <a href="{{ link }}">
+      <img src="{{ item.settings.image | img_url: '400x' }}" alt="{{ item.settings.image.alt }}" />
+    </a>
+  {% else %}
+    <img src="{{ item.settings.image | img_url: '400x' }}" alt="{{ item.settings.image.alt }}" />
+  {% endif %}
+  <div class="three-column-item__text">
+    {{ item.settings.text }}
+  </div>
+</div>

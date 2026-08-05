@@ -1,0 +1,334 @@
+{%- comment -%}
+************************************
+Digioh Product Recommendation Template
+
+This template renders a list of products from a Digioh Product Recommendation Quiz
+
+Possible places to edit tagged with "DIGIOH-OPTION"
+
+URL Parameters:
+  products : comma separated list of product handles
+  show_hero : if set to 'true' will show the hero section, defaults to 'false'
+  rowlen : the number of products to show per row, defaults to 3
+  max_products : the maximum number of products to show, default to 12
+  hide_oos : hide products that are out of stock, defaults to false
+  add_to_cart : add to cart, with option selection, default to true
+
+Required Snippets: 
+  card-product.liquid (included in default theme)
+************************************
+{%- endcomment -%}
+
+{%- comment -%} Include Required CSS {%- endcomment -%}
+{% style %}
+  .compare-products__header{
+        padding: 51px 0 37px 0 !important;
+  }
+      .compare-products__content { 
+        max-width: 100% !important;
+    }
+.featured-collection__header{
+  padding-bottom: 3.25rem !important;
+}
+{% endstyle %}
+{%- comment -%}
+************************************
+SECTION: Template Variables 
+************************************
+{%- endcomment -%}
+{% assign queryString = '' %}
+{% assign product_handles = "" | split: ',' %} {% comment %} product_handles the products to display, in order {% endcomment %}
+{% assign show_hero = false %} {% comment %} show_hero Show the first recommended product on a single line {% endcomment %}
+{% assign rowlen = 3 %} {% comment %} rowlen sets default number of products to display per row, aliased to rowlen {% endcomment %}
+{% assign max_products = 12 %} {% comment %} max_products maximum  number of products to render {% endcomment %}
+{% assign hide_oos = false %}  {% comment %} hide_oos if true will skip displaying products that are not currently available (out of stock) {% endcomment %}
+{% assign add_to_cart = true %}     {% comment %} enable quick add on product item, defaults to true {% endcomment %}
+{% assign my_custom_param = '' %}     {% comment %} debug used to display debug info. see SECTION: Set custom variables {% endcomment %}
+{% assign rug_size = '' %}
+{% assign debug = false %}     {% comment %} debug used to display debug info {% endcomment %}
+{%- comment -%}
+************************************
+END SECTION:Template Variables 
+************************************
+{%- endcomment -%}
+
+{%- comment -%}
+************************************
+SECTION: Url Parsing 
+************************************
+{%- endcomment -%}
+
+{%- comment -%} Capture the content for header containing the tracking data {%- endcomment -%}
+{%- capture contentForQuerystring -%}{{ content_for_header }}{%- endcapture -%}
+
+{% comment %} Use string splitting to pull the value from content_for_header and apply some string clean up {% endcomment %}
+{%- assign pageUrl = contentForQuerystring
+  | split: '"pageurl":"'
+  | last
+  | split: '"'
+  | first
+  | split: '.myshopify.com'
+  | last
+  | replace: '\/', '/'
+  | replace: '%20', ' '
+  | replace: '\u0026', '&'
+-%}
+{% assign debug = false %}
+{%- for i in (1..1) -%}
+  {%- comment -%} If the string doesn't contain a ? then we have no querystring. Go no further {%- endcomment -%}
+  {%- unless pageUrl contains '?' -%}{% break %}{%- endunless -%}
+
+  {%- comment -%} Split the url at the ? to get all values after it {%- endcomment -%}
+  {%- assign pageQuerystring = pageUrl | split: '?' | last -%}
+  {%- assign parts = pageQuerystring | split: '&' -%}
+  {% assign queryString = parts %}
+  {%- for part in parts -%}
+    {%- assign keyAndValue = part | split: '=' -%}
+    {%- if keyAndValue.size > 1 -%}
+
+      {% comment %} Set Template Variables {% endcomment %}
+      {%- if keyAndValue[0] == 'show_hero' and keyAndValue[1] == 'true' -%}
+        {%- assign show_hero = true  -%}
+      {%- endif -%}
+      {%- if keyAndValue[0] == 'hide_oos' and keyAndValue[1] == 'true' -%}
+        {%- assign hide_oos = true -%}
+      {%- endif -%}
+      {%- if keyAndValue[0] == 'add_to_cart' -%}
+        {%- if keyAndValue[1] == 'true' -%}
+          {%- assign add_to_cart = true -%}
+        {%- endif -%}
+        {%- if keyAndValue[1] == 'false' -%}
+          {%- assign add_to_cart = false -%}
+        {%- endif -%}
+      {%- endif -%}
+      {%- if keyAndValue[0] == 'rowlen' or keyAndValue[0] == 'rowlenN' -%}
+        {%- assign rowlen = keyAndValue[1] | plus: 0  -%}
+      {%- endif -%}
+      {%- if keyAndValue[0] == 'max_products' -%}
+        {%- assign max_products = keyAndValue[1] | plus: 0 -%}
+      {%- endif -%}
+      {% if keyAndValue[0] == 'products' %}
+        {% assign product_handles = keyAndValue[1] | url_decode | split: ',' %}
+      {%- endif -%}
+      {% if keyAndValue[0] == 'size' %}
+        {% assign rug_size = keyAndValue[1] | url_decode %}
+      {%- endif -%}
+      {% if keyAndValue[0] == 'debug' %}
+        {% assign debug = true %}
+      {%- endif -%}
+
+      {%- comment -%}
+      ************************************
+      SECTION: Set custom params
+      ************************************
+      {%- endcomment -%}
+
+      {%- if keyAndValue[0] == 'my_custom_param' -%}
+        {%- assign my_custom_param = keyAndValue[1] | url_decode | strip_html -%}
+      {%- endif -%}
+
+      {%- comment -%}
+      ************************************
+      END SECTION: Set custom params
+      ************************************
+      {%- endcomment -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+
+
+{%- comment -%}
+************************************
+END SECTION: Url Parsing 
+************************************
+{%- endcomment -%}
+<script>
+  const product_handles = {{ product_handles | json }}
+  const product_handles_array = JSON.stringify(product_handles);
+  localStorage.setItem("enkay_compare_products", product_handles_array);
+</script>
+<div class="container" style="max-width: 1196px;">
+<compare-products
+    heading="Here are the recommendations for you!!"
+    description="{{ section.settings.compare_description }}"
+    header-link="{{ section.settings.compare_header_link }}"
+    header-link-text="{{ section.settings.compare_header_link_text }}"
+    empty-slot-heading="{{ section.settings.empty_slot_heading }}"
+    empty-slot-description="{{ section.settings.empty_slot_description }}"
+    empty-slot-link="{{ section.settings.empty_slot_link }}"
+    empty-slot-link-text="{{ section.settings.empty_slot_compare_link_text }}"
+    in-stock-message="{{ settings.in_stock_message }}"
+    out-of-stock-message="{{ settings.out_of_stock_message }}"
+    upsell-tooltip-message="{{ settings.tooltip_message | escape | strip }}"
+    upsell-tooltip-message2="{{ settings.tooltip_message2 | escape | strip }}"
+    main-color-tooltip="{{ section.settings.main_color_tooltip }}"
+    accent-color-tooltip="{{ section.settings.accent_color_tooltip }}"
+    custom-sizes-tooltip="{{ section.settings.custom_sizes_tooltip }}"
+></compare-products>
+</div>
+{% comment %}
+<div class="container" style="max-width: 1196px;"><h2 class="brand-text__hero brand-text__hero--desktop" style="font-size: 35px;">Here are the recommendations for you!! </h2> <h2 class="brand-text__hero brand-text__hero--mobile">Here are the recommendations for you!! </h2></div>{% endcomment %}
+{% assign products_rendered_count = 0 %} {% comment %} local counter to keep track of how many products we have shown {% endcomment %}
+{% assign products_rendered_in_row = 0 %} {% comment %} local counter to keep track of how many products we have shown for this row {% endcomment %}
+{% assign current_row = 1 %} {% comment %} local counter to keep track of the current row {% endcomment %}
+{% if current_row == 1 and show_hero == true %}
+  {% assign product = all_products[product_handles[0]] %}
+  {% assign selected_variant = '' %}
+  {%- for variant in product.variants -%}
+    {% assign variant_title = variant.title | split: ' /' | first %}
+    {% if variant_title == rug_size %}
+      {% assign selected_variant = variant %}
+    {% endif %}
+  {% endfor %}
+  {%- capture product_data -%}
+    {%- render 'digioh-json--product', product: product, current_variant: selected_variant -%}
+  {%- endcapture -%}
+  
+  {%- capture product_upsell -%}
+    {% if product.metafields.custom_fields.rug_pad_upsell != blank %}
+      {% render 'json--upsell-product', product: product %}
+    {% else %}
+      null
+    {% endif %}
+  {%- endcapture -%}
+  
+  {% assign is_customizable = false %}
+  {% for tag in product.tags %}
+    {% if tag == settings.customize_product_tag %}
+      {% assign is_customizable = true  %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+  {% comment %}
+  <product-display
+    :is-customizable="{{ is_customizable }}"
+    :product="{{ product_data | escape | strip }}"
+    :upsell-product="{{ product_upsell | escape | strip }}"
+    shipping-message="{{ settings.shipping_message }}"
+    in-stock-message="{{ settings.in_stock_message }}"
+    out-of-stock-message="{{ settings.out_of_stock_message }}"
+    variant-non-existent="{{ settings.variant_non_existent }}"
+    upsell-tooltip-message="{{ settings.tooltip_message }}"
+    upsell-tooltip-message2="{{ settings.tooltip_message2 }}"
+    compare-page-link="{{ settings.compare_page_link }}"
+    main-color-tooltip="{{ section.settings.main_color_tooltip }}"
+    accent-color-tooltip="{{ section.settings.accent_color_tooltip }}"
+    custom-sizes-tooltip="{{ section.settings.custom_sizes_tooltip }}"
+    step-one-message="{{ section.settings.step_01_message }}"
+    step-two-message="{{ section.settings.step_02_message }}"
+    step-three-message="{{ section.settings.step_03_message }}"
+    add-to-compare-button-text="{{ settings.add_to_compare_button_text }}"
+    add-to-compare-button-text-disabled="{{ settings.add_to_compare_button_text_disabled }}"
+    max-width="{{ settings.max_width_container }}"
+  >
+    <template slot="promo-image">
+      <div class="product-info__promo">
+        {% for image in product.metafields.accentuate.promotional_image %}
+          <img class="product-info__promo-img" v-lazy="'{{ image.src }}'" alt="{{ image.alt }}" />
+        {% endfor %}
+      </div>
+    </template>
+  </product-display>
+  {% endcomment %}
+{% endif %}
+{% comment %}
+<div class="container" style="max-width: 1196px;"><h2 class="brand-text__hero brand-text__hero--desktop" style="font-size: 35px;">You may Like </h2> <h2 class="brand-text__hero brand-text__hero--mobile">You may Like </h2></div>{% endcomment %}
+{%- capture featured_collection -%}
+  {
+    products: [
+{%- for product_handle in product_handles -%}
+
+    {% assign product = all_products[product_handle] %}
+
+    {% comment %} Check if we should skip this product because it is out of stock {% endcomment %}
+
+    {% if forloop.index == 1 and show_hero == true %} 
+      {% continue %}
+    {% endif %}
+    {% if hide_oos == true %}
+      {% if product.selected_or_first_available_variant.available == false %}
+        {% continue %}
+      {% endif %}
+      {% comment %} loop over variants to see if any have quantity > 0 {% endcomment %}
+      {% assign quantityFound = false %}
+      {% for variant in product.variants %}
+        {% if variant.available and variant.inventory_quantity > 0 %}
+            {% assign quantityFound = true %}
+        {% endif %}
+      {% endfor %}
+      {% if quantityFound == false %}
+        {% continue %}
+      {% endif %}
+    {% endif %}
+ 
+    {% comment %} Render an individual product {% endcomment %}
+
+        {% assign current_variant = product.selected_or_first_available_variant %}
+        {%- render 'digioh-json--product', product: product, order: forloop.index, current_variant: current_variant -%}{%- unless forloop.last -%},{%- endunless -%}
+    
+
+    {%- comment -%}
+    ************************************
+    SUB SECTION: Check New Row
+    ************************************
+    {%- endcomment -%}
+  
+    {% assign products_rendered_count = products_rendered_count | plus: 1 %} {% comment %} Increase rendered count {% endcomment %}
+    {% assign products_rendered_in_row = products_rendered_in_row | plus: 1 %} {% comment %} Increase rendered count {% endcomment %}
+
+    
+    {% comment %} Determine if we are at the max products to display {% endcomment %}
+    {%if products_rendered_count >= max_products %}
+      {% break %}
+    {% endif %}
+
+    {% comment %} Determine if we need to start a new row {% endcomment %}
+    {% assign need_new_row = false %}
+    {% if current_row == 1 and show_hero == true %}
+       {% assign need_new_row = true %}
+    {% endif %}
+    {% if products_rendered_in_row >= rowlen %}
+       {% assign need_new_row = true %}
+    {% endif %}
+    
+    {% if need_new_row == true %}
+      {% assign products_rendered_in_row = 0 %} {% assign current_row = current_row | plus: 1 %} {% assign need_new_row = false %}  {% comment %} reset for new row {% endcomment %}
+    {% endif %}
+
+    {%- comment -%}
+    ************************************
+    END SUB SECTION: Check New Row
+    ************************************
+    {%- endcomment -%}
+    
+  {%- endfor -%}
+        
+]
+  }
+{%- endcapture -%}
+{% comment %}
+<section class="featured-collection" style="{{ section_style }}" {% render "section-id" %}>
+  <div class="featured-collection__wrapper" data-compare-page-link="{{ settings.compare_page_link }}">
+    <featured-collection
+      section-title="{{ section.settings.section_title | escape }}"
+      :featured-products="{{ featured_collection | escape | strip }}"
+      compare-page-link="{{ settings.compare_page_link }}"
+    />
+  </div>
+</section>
+{% endcomment %}
+<script>
+  setTimeout(() => {
+    const originalString = "{{ rug_size }}";
+    let rug_size = originalString.replace(/[\\"']/g, '\\$&').replace(/\u0000/g, '\\0');
+     const label = document.querySelector('.option-select__label[aria-label="'+rug_size+'"]');
+            
+    if (label) {
+        // Add a two-second delay before clicking the element
+            label.click();
+    } else {
+        console.log('Label with aria-label "'+rug_size+'" not found.');
+    }
+  }, 4000);
+</script>
+

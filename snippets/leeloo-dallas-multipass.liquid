@@ -1,0 +1,21 @@
+{%- capture settings -%}
+  {
+    "header": "{{- settings.multipass_header | escape | replace: '"', '\"' -}}",
+    "message": "{{- settings.multipass_message | escape | replace: '"', '\"' -}}",
+    "cta_copy": "{{- settings.multipass_ctacopy | escape | replace: '"', '\"' -}}",
+    "cta_url": "{{- settings.multipass_ctaurl | escape | replace: '"', '\"' -}}",
+    {% if customer %}
+      {% assign is_wholesale = false %}
+      {% if customer.tags contains "wholesale" %}
+        {% assign is_wholesale = true %}
+      {% endif %}
+      "is_wholesale": {{ is_wholesale }},
+      "customer_logged_in": true
+    {% else %}
+      "is_wholesale": false,
+      "customer_logged_in": false
+    {% endif %}
+
+  }
+{%- endcapture -%}
+<leeloo-dallas-multipass :settings="{{- settings | escape -}}"></leeloo-dallas-multipass>

@@ -1,0 +1,105 @@
+{%- capture section_style -%}
+  {% if section.settings.padding_top != blank %}
+    padding-top: {{ section.settings.padding_top }}px;
+  {% endif %}
+
+  {% if section.settings.padding_bottom != blank %}
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  {% endif %}
+{%- endcapture -%}
+
+{% assign _collection = section.settings.featured_collection %}
+
+{% if product and product.metafields.custom_fields["featured_collection"] %}
+  {% assign _collection = product.metafields.custom_fields["featured_collection"] %}
+{% endif %}
+
+{%- capture featured_collection -%}
+  {
+    products: [
+      {% for product in collections[_collection].products limit: section.settings.amount  %}
+        {%- render 'json--product', product: product, order: forloop.index -%}{%- unless forloop.last -%},{%- endunless -%}
+      {% endfor %}
+    ]
+  }
+{%- endcapture -%}
+
+<section class="featured-collection" style="{{ section_style }}" {% render "section-id" %} data-section-id="{{ section.id }}">
+  <div class="featured-collection__wrapper" data-compare-page-link="{{ settings.compare_page_link }}">
+    <featured-collection
+      section-title="{{ section.settings.section_title | escape }}"
+      :featured-products="{{ featured_collection | escape | strip }}"
+      compare-page-link="{{ settings.compare_page_link }}"
+    />
+  </div>
+</section>
+{%- if section.settings.ek001-hide-on-mobile -%}
+    <style>
+        @media all and (max-width: 767px) {  
+            [data-section-id="{{ section.id }}"]{
+                height: 0 !important;
+                display: none !important;
+                overflow: hidden !important;
+                visibility: hidden !important;
+                opacity: 0 !important;
+            }
+        }
+    </style>
+{%- endif -%}
+
+{% schema %}
+  {
+    "name": "Featured Collection",
+    "settings": [
+      {
+        "type": "text",
+        "id": "section_title",
+        "label": "Section title",
+        "placeholder": "Products you will love"
+      },
+      {
+        "type": "collection",
+        "id": "featured_collection",
+        "label": "Featured Collection",
+        "info": "Choose a collection to feature in the carousel. Use product metafields to display a unique collection per product page"
+      },
+      {
+        "type": "range",
+        "id": "padding_top",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "px",
+        "label": "Padding top",
+        "default": 35
+      },
+      {
+        "type": "range",
+        "id": "padding_bottom",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "unit": "px",
+        "label": "Padding bottom",
+        "default": 35
+      },
+      {
+        "type": "text",
+        "id": "section_id",
+        "label": "Section ID",
+        "info": "ID is used for custom style, to target for anchor link. ID should be all lowercase with no space, but dashes between words. Ex: our-story"
+      },
+      {
+          "type":"checkbox",
+          "id":"ek001-hide-on-mobile",
+          "label":"Hide on mobile",
+          "default":false
+      }
+    ],
+    "presets": [
+      {
+        "name": "Featured Collection"
+      }
+    ]
+  }
+{% endschema %}

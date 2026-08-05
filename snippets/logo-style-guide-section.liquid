@@ -1,0 +1,22 @@
+<div class="page-layout__section">
+  <div class="container">
+    <h2 class="heading heading--divider">Logo</h2>
+    <div style="display:flex">
+      <div style="padding: 16px">
+        <h3>Black Logo:</h3>
+        <h4>As an img tag:</h4>
+        {{ 'logo-black.svg' | asset_url | img_tag }}
+        <h4>As an inline SVG included as a snippet</h4>
+        {%- include 'logo', fill_color: '#000' -%}
+      </div>
+
+      <div style="padding: 16px; background: #000; color: #fff;">
+        <h3>White Logo:</h3>
+        <h4>As an img tag:</h4>
+        {{ 'logo-white.svg' | asset_url | img_tag }}
+        <h4>As an inline SVG included as a snippet</h4>
+        {%- include 'logo', fill_color: '#fff' -%}
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+<div class="featured-link">
+  <a class="featured-link__image-wrapper" href="{{ block.settings.cta_url }}">
+    <img class="featured-link__image" src="{{ block.settings.image | img_url: '800x'}}" alt="{{ block.settings.image.alt }}" class="product-tile__image">
+    {% if block.settings.hover_image != blank %}
+      <img class="featured-link__image featured-link__image--hover" src="{{ block.settings.hover_image | img_url: '800x'}}" alt="{{ block.settings.image.alt }}" class="product-tile__image">
+    {% endif %}
+  </a>
+  <base-button class="button--secondary featured-link__button" href="{{ block.settings.cta_url }}">{{ block.settings.cta_text }}</base-button>
+</div>

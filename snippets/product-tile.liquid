@@ -1,0 +1,11 @@
+
+{%- capture product_json -%}
+  {%- include 'json--product' -%}
+{%- endcapture -%}
+
+<product-tile
+  :product="{{ product_json | escape }}"
+  :tile-color="'{{ settings.product_image_background_color }}'"
+  compare-page-link="{{ settings.compare_page_link }}"
+  >
+</product-tile>

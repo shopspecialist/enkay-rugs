@@ -1,0 +1,26 @@
+{%- assign root_and_stem =  product.metafields.accentuate.roots_and_stems -%}
+{%- assign flower_and_fruit = product.metafields.accentuate.flowers_fruits_and_seeds -%}
+{%- assign branch_and_leaf = product.metafields.accentuate.branches_and_leaves -%}
+{%- assign mushroom = product.metafields.accentuate.mushrooms -%}
+
+{%- assign root_and_stem_ingredients = root_and_stem | split: '|'  -%}
+{%- assign flower_and_fruit_ingredients = flower_and_fruit | split: '|'  -%}
+{%- assign branch_and_leaf_ingredients = branch_and_leaf | split: '|' -%}
+{%- assign mushroom_ingredients = mushroom | split: '|'  -%}
+
+{%- assign ingredients = root_and_stem_ingredients  -%}
+{%- assign ingredients = ingredients | concat: flower_and_fruit_ingredients  -%}
+{%- assign ingredients = ingredients | concat: branch_and_leaf_ingredients -%}
+{%- assign ingredients = ingredients | concat: mushroom_ingredients  -%}
+
+[
+  {%- for ingredient in ingredients -%}
+    {
+      "title": {{ articles[ingredient].title | replace: "*", "" | json }},
+      "benefit": {{ articles[ingredient].metafields.accentuate.ingredient_benefit | json }},
+      "content": {{ articles[ingredient].content | json }},
+      "image": {{ articles[ingredient].metafields.accentuate.featured_image | json }},
+      "image_alt": {{ articles[ingredient].metafields.accentuate.featured_image.alt | json }}
+    }{%- unless forloop.last -%},{%- endunless -%}
+  {%- endfor -%}
+]

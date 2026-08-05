@@ -1,0 +1,36 @@
+<div class="page-layout__section">
+  <div class="container">
+    <h2 class="heading heading--divider">Accordions and Tabs</h2>
+    <div class="row">
+      <div class="column small-12 medium-6" style="margin-bottom: 40px">
+        <h3>Accordion</h3>
+        <accordion-group>
+          {%- for i in (1..4) -%}
+            <accordion
+              heading="This is accordion heading {{ forloop.index }}"
+              active-icon="minus"
+              inactive-icon="plus">
+              This is accordion content {{ forloop.index }}"
+            </accordion>
+        {%- endfor -%}
+        </accordion-group>
+      </div>
+
+      <div class="column small-12 medium-6">
+        <h3>Tabs</h3>
+        <tabs>
+          {%- for i in (1..3) -%}
+            <tab
+              heading="This is tab heading {{ forloop.index }}"
+              :selected="{{ forloop.first }}">
+                This is tab content {{ forloop.index }}
+                <p>
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque commodo ex vel suscipit lobortis. Quisque sollicitudin nulla at turpis varius, non vulputate purus maximus. Duis ullamcorper cursus felis, porta scelerisque ligula varius nec. Nullam id ante sodales dui finibus volutpat. Phasellus eu ligula at urna elementum mollis. Donec porta nisi eu metus lobortis, a rutrum arcu ullamcorper.
+                </p>
+            </tab>
+          {%- endfor -%}
+        </tabs>
+      </div>
+    </div>
+  </div>
+</div>

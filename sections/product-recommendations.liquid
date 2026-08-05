@@ -1,0 +1,40 @@
+{%- capture product_data -%}
+  {%- include 'json--product' product: product -%}
+{%- endcapture -%}
+
+<section class="product-recommendations__wrapper">
+  <product-recommendations section-title="{{section.settings.heading | escape}}" :product="{{ product_data | escape | strip }}" />
+  <base-button
+    class="button--blue product-recommendations__show-all-button"
+    v-if="['mobile'].includes($mq)"
+    href="/collections/{{section.settings.collection}}"
+  >Shop All</base-button>
+</section>
+
+{% schema %}
+  {
+    "name": "Product Recommendations",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Content"
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Product Recommendations"
+      },
+      {
+        "type": "text",
+        "id": "sub_heading",
+        "label": "Subheading"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Product Recommendations"
+      }
+    ]
+  }
+{% endschema %}

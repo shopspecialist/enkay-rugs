@@ -1,0 +1,311 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page-main": {
+      "type": "page-main",
+      "disabled": true,
+      "settings": {}
+    },
+    "brand_text_y4zdx8": {
+      "type": "brand-text",
+      "settings": {
+        "brand_text": "Enkay Inspired",
+        "font_size": 45,
+        "brand_copy": "<p>Explore a curated collection of rooms that have been brought to life by our network of style partners. Creativity is a universal language, and these beautiful spaces are a testament to that. Each one captures a unique mood and shows how truly transformative our rugs can be. Click on a photo to find out more about the featured design and make it your own.</p>",
+        "bottom_left_text": "",
+        "bottom_right_text": "",
+        "padding_top": 35,
+        "padding_bottom": 0,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "three_columns_GqTwhk": {
+      "type": "three-columns",
+      "blocks": {
+        "column_Kr7cEJ": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Alyson_Lord.jpg",
+            "link": "shopify://products/ade01",
+            "text": "<p><strong>Nostalgic Modernism | Leru Rug</strong><br/>Beauty and wellness entrepreneur Alyson Lord’s East Los Angeles townhouse blends minimal modernism with California cool, highlighted by the Leru Rug. Her design features textured neutrals and vintage Mid Century pieces, creating an inviting and eclectic space.</p>"
+          }
+        },
+        "column_FeTmhe": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Erin_Fetherston.jpg",
+            "link": "shopify://products/dosha-rug",
+            "text": "<p><strong>Cozy Haven | Dosha Rug</strong><br/>Renowned designer Erin Fetherston's earthy modern style shines through in her choice of the Dosha Rug in Alabaster. This soft and textured rug not only adds warmth but also stands up to high traffic, making it a perfect addition to any cozy haven.</p>"
+          }
+        },
+        "column_NgAChm": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Christine_Espinal.jpg",
+            "link": "shopify://products/lazuli-rug",
+            "text": "<p><strong>Spanish Revival Charm | Lazuli Rug</strong><br/>Spatial designer Christine Espinal’s Spanish revival haven in Los Angeles beautifully balances minimalism with warmth. Her home, featuring the Lazuli Rug, showcases her love for unique details and inspiration drawn from travel, art, and nature.</p>"
+          }
+        },
+        "column_zU44Pt": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Emily_Henderson.jpg",
+            "link": "shopify://products/raksha-rug",
+            "text": "<p><strong>Inviting Family Retreat | Raksha Rug</strong><br/>Stylist and New York Times bestselling author Emily Henderson's family/TV room in the Pacific Northwest exudes cozy charm. Featuring the Raksha Rug, this dark and inviting space is perfect for family gatherings and relaxing moments.</p>"
+          }
+        },
+        "column_KanRDB": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Amy_Pigliacampo.jpg",
+            "link": "shopify://products/nava-rug",
+            "text": "<p><strong>Sustainable Subtraction | Nava Rug</strong><br/>Interior designer Amy Pigliacampo’s philosophy centers on thoughtful subtraction and sustainability. Her projects, including those featuring Enkay's Nava Rug, emphasize locally sourced, vintage, and ethically made pieces to create cohesive and environmentally conscious spaces.</p>"
+          }
+        },
+        "column_8CXQFV": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Georgia_Gibbs.jpg",
+            "link": "shopify://products/jarga",
+            "text": "<p><strong>Holistic Harmony | Jarga Rug<br/></strong>Clinical herbalist Georgia Gibbs creates a serene and nurturing space with the Jarga Rug. Her home reflects her journey of healing and passion for Traditional Chinese Medicine, offering a sanctuary for wellness and self-discovery.</p>"
+          }
+        },
+        "column_7YUNEk": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Jessi_Malay.jpg",
+            "link": "shopify://products/parvati",
+            "text": "<p><strong>Scandinavian Serenity</strong><br/>Founder of Haven Namai, Jessi Malay, brings Scandinavian design to life with the Parvati Rug. This family-friendly, plush rug provides the perfect foundation of comfort for every home, supporting life's little steps with its handmade softness.</p>"
+          }
+        },
+        "column_7PNkqe": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Jessica_Terminella.jpg",
+            "link": "shopify://products/udaya",
+            "text": "<p><strong>Modern Entryway Elegance<br/></strong>Designer Jessica Terminella’s fresh and modern style is showcased beautifully in her mudroom with the Udaya Rug. This rug adds the perfect mix of texture and style, making every entry a captivating statement.</p>"
+          }
+        },
+        "column_nXke4R": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Joanna_Halpin.jpg",
+            "link": "shopify://products/raksha-rug",
+            "text": "<p><strong>Zen Retreat</strong><br/>Photographer and model Joanna Halpin’s mid-century home in Garrison, New York, reflects her love for refined Japanese design. Featuring the Raksha Rug, her space is a serene blend of timeless style and intimate rituals, creating a calming retreat from the city's hustle and bustle.</p>"
+          }
+        },
+        "column_6BQby9": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Joe_Henry_Baker.jpg",
+            "link": "shopify://products/ami01",
+            "text": "<p><strong>Artistic Sanctuary</strong><br/>Multidisciplinary artist Joe Henry Baker’s Brooklyn loft is a testament to his love for abstract art and natural inspiration. Featuring the Brae Rug in Moss, the space balances bold colors and inviting warmth, mirroring Joe's artistic process and personal connections to nature.</p>"
+          }
+        },
+        "column_HMgiwm": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Liz_Kamarul.jpg",
+            "link": "shopify://products/raksha-rug",
+            "text": "<p><strong>Eclectic Elegance</strong><br/>Artist Liz Kamarul’s dynamic and ever-evolving interiors beautifully showcase the Raksha Rug in marigold. The rich hues and organic textures of the rug add depth and warmth, perfectly complementing her eclectic style.</p>"
+          }
+        },
+        "column_dDGPmG": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Manoj_Dias.jpg",
+            "link": "shopify://products/narmada-rug",
+            "text": "<p><strong>Mindful Sanctuary</strong><br/>Writer and meditation teacher Manoj Dias infuses his home with the calming presence of the Narmada Rug. Drawing inspiration from his cultural roots and the aesthetics of mid-century modern design, Manoj creates a space that embodies tranquility and soulful character.</p>"
+          }
+        },
+        "column_VfNrpj": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Marta_Mae.jpg",
+            "link": "shopify://products/ade01",
+            "text": "<p><strong>Eclectic Beach Retreat</strong><br/>Creative entrepreneur Marta Mae Freedman’s oceanfront Malibu home embodies her eclectic collector-style, featuring the cozy Leru Rug. This space, filled with vintage touches and personal memories, creates a warm and inviting atmosphere perfect for relaxation and hosting loved ones.</p>"
+          }
+        },
+        "column_3MFLKX": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Candice_Marie.jpg",
+            "link": "shopify://products/hinoki-rug",
+            "text": "<p><strong>Family Wellness Haven</strong><br/>Candice Marie’s home blends wellness and motherhood, perfectly highlighted by the Hinoki Rug. Handcrafted from 100% ethically-sourced wool, this rug provides a cozy foundation for those precious family moments, combining comfort and sustainability.</p>"
+          }
+        },
+        "column_4AJxzp": {
+          "type": "column",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Metahaiku.jpg",
+            "link": "shopify://products/parvati",
+            "text": "<p><strong>Minimalist Haven</strong><br/>Interiors duo Amy Mazius and Davy Greenbery of Metahaiku have created a unique and evolving space in their Los Angeles studio home. Featuring the Parvati Rug and Mandia floor pillow, their design blends Japanese minimalism with Scandinavian quirks, emphasizing comfort and natural materials.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "column_Kr7cEJ",
+        "column_FeTmhe",
+        "column_NgAChm",
+        "column_zU44Pt",
+        "column_KanRDB",
+        "column_8CXQFV",
+        "column_7YUNEk",
+        "column_7PNkqe",
+        "column_nXke4R",
+        "column_6BQby9",
+        "column_HMgiwm",
+        "column_dDGPmG",
+        "column_VfNrpj",
+        "column_3MFLKX",
+        "column_4AJxzp"
+      ],
+      "settings": {
+        "section_id": ""
+      }
+    },
+    "fifty_fifty_P9UeRA": {
+      "type": "fifty-fifty",
+      "settings": {
+        "padding_top_desktop": 28,
+        "padding_bottom_desktop": 28,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28,
+        "delete_top_bottom_padding_on-text": false,
+        "desktop_image": "shopify://shop_images/Jessi_Malay.jpg",
+        "mobile_image": "shopify://shop_images/Jessi_Malay.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--50",
+        "media_aligment": "fifty-fifty__column--left",
+        "section_title": "<p>Scandinavian Serenity</p>",
+        "body_copy": "<p>Founder of Haven Namai, Jessi Malay, brings Scandinavian design to life with the Parvati Rug. This family-friendly, plush rug provides the perfect foundation of comfort for every home, supporting life's little steps with its handmade softness.</p>",
+        "cta_text": "SHOP PARVATI RUG",
+        "cta_url": "shopify://products/parvati",
+        "cta_button_class": "button--secondary",
+        "outlined_box": false,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "three_columns_BYXfnV": {
+      "type": "three-columns",
+      "blocks": {
+        "column_83cDwd": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Jessica_Terminella.jpg",
+            "link": "shopify://products/udaya",
+            "text": "<p><strong>Modern Entryway Elegance | Udaya Rug<br/></strong>Designer Jessica Terminella’s fresh and modern style is showcased beautifully in her mudroom with the Sabha Rug. This rug adds the perfect mix of texture and style, making every entry a captivating statement.</p>"
+          }
+        },
+        "column_HqHQVd": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Joanna_Halpin.jpg",
+            "link": "shopify://products/raksha-rug",
+            "text": "<p><strong>Zen Retreat | Raksha Rug</strong><br/>Photographer and model Joanna Halpin’s mid-century home in Garrison, New York, reflects her love for refined Japanese design. Featuring the Raksha Rug, her space is a serene blend of timeless style and intimate rituals, creating a calming retreat from the city's hustle and bustle.</p>"
+          }
+        },
+        "column_kCyynU": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Joe_Henry_Baker.jpg",
+            "link": "shopify://products/ami01",
+            "text": "<p><strong>Artistic Sanctuary | Brae Rug</strong><br/>Multidisciplinary artist Joe Henry Baker’s Brooklyn loft is a testament to his love for abstract art and natural inspiration. Featuring the Brae Rug in Moss, the space balances bold colors and inviting warmth, mirroring Joe's artistic process and personal connections to nature.</p>"
+          }
+        },
+        "column_3WVx9Q": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Liz_Kamarul.jpg",
+            "link": "shopify://products/raksha-rug",
+            "text": "<p><strong>Eclectic Elegance | Raksha Rug</strong><br/>Artist Liz Kamarul’s dynamic and ever-evolving interiors beautifully showcase the Raksha Rug in marigold. The rich hues and organic textures of the rug add depth and warmth, perfectly complementing her eclectic style.</p>"
+          }
+        },
+        "column_xqGmVg": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Manoj_Dias.jpg",
+            "link": "shopify://products/narmada-rug",
+            "text": "<p><strong>Mindful Sanctuary | Narmada Rug</strong><br/>Writer and meditation teacher Manoj Dias infuses his home with the calming presence of the Narmada Rug. Drawing inspiration from his cultural roots and the aesthetics of mid-century modern design, Manoj creates a space that embodies tranquility and soulful character.</p>"
+          }
+        },
+        "column_QKcUq4": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Marta_Mae.jpg",
+            "link": "shopify://products/ade01",
+            "text": "<p><strong>Eclectic Beach Retreat | Leru Rug</strong><br/>Creative entrepreneur Marta Mae Freedman’s oceanfront Malibu home embodies her eclectic collector-style, featuring the cozy Leru Rug. This space, filled with vintage touches and personal memories, creates a warm and inviting atmosphere perfect for relaxation and hosting loved ones.</p>"
+          }
+        },
+        "column_LNPMnG": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Candice_Marie.jpg",
+            "link": "shopify://products/hinoki-rug",
+            "text": "<p><strong>Family Wellness Haven | Hinoki Rug</strong><br/>Candice Marie’s home blends wellness and motherhood, perfectly highlighted by the Hinoki Rug. Handcrafted from 100% ethically-sourced wool, this rug provides a cozy foundation for those precious family moments, combining comfort and sustainability.</p>"
+          }
+        },
+        "column_RBrnqG": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Metahaiku.jpg",
+            "link": "shopify://products/parvati",
+            "text": "<p><strong>Minimalist Haven | Parvati Rug</strong><br/>Interiors duo Amy Mazius and Davy Greenbery of Metahaiku have created a unique and evolving space in their Los Angeles studio home. Featuring the Parvati Rug and Mandia floor pillow, their design blends Japanese minimalism with Scandinavian quirks, emphasizing comfort and natural materials.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "column_83cDwd",
+        "column_HqHQVd",
+        "column_kCyynU",
+        "column_3WVx9Q",
+        "column_xqGmVg",
+        "column_QKcUq4",
+        "column_LNPMnG",
+        "column_RBrnqG"
+      ],
+      "settings": {
+        "section_id": ""
+      }
+    },
+    "featured_collection_qHEMBp": {
+      "type": "featured-collection",
+      "settings": {
+        "section_title": "Browse New Arrivals",
+        "featured_collection": "new-arrivals",
+        "padding_top": 35,
+        "padding_bottom": 35,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    }
+  },
+  "order": [
+    "page-main",
+    "brand_text_y4zdx8",
+    "three_columns_GqTwhk",
+    "fifty_fifty_P9UeRA",
+    "three_columns_BYXfnV",
+    "featured_collection_qHEMBp"
+  ]
+}

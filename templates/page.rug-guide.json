@@ -1,0 +1,565 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "16293830812a200419": {
+      "type": "page-menu",
+      "blocks": {
+        "8dcd163e-b78f-43ba-8631-6ccfcb9e8b78": {
+          "type": "menu-anchor-link",
+          "settings": {
+            "link_name": "Our Philosophy",
+            "link_anchor": "our-philosophy"
+          }
+        },
+        "8563b955-2786-46b3-86b9-8b906b28eb9a": {
+          "type": "menu-anchor-link",
+          "settings": {
+            "link_name": "Our Process",
+            "link_anchor": "our-process"
+          }
+        },
+        "3c62ce54-8ae6-443a-a3ab-0ffd464ca48b": {
+          "type": "menu-anchor-link",
+          "settings": {
+            "link_name": "Our Materials & Techniques",
+            "link_anchor": "our-materials"
+          }
+        },
+        "230e4bbd-8c33-4686-b5e0-ad2bb26ec52c": {
+          "type": "menu-anchor-link",
+          "disabled": true,
+          "settings": {
+            "link_name": "Our Techniques",
+            "link_anchor": "our-techniques"
+          }
+        }
+      },
+      "block_order": [
+        "8dcd163e-b78f-43ba-8631-6ccfcb9e8b78",
+        "8563b955-2786-46b3-86b9-8b906b28eb9a",
+        "3c62ce54-8ae6-443a-a3ab-0ffd464ca48b",
+        "230e4bbd-8c33-4686-b5e0-ad2bb26ec52c"
+      ],
+      "disabled": true,
+      "settings": {
+        "padding_top": 35,
+        "padding_bottom": 35
+      }
+    },
+    "16303449166f00b63f": {
+      "type": "brand-text",
+      "disabled": true,
+      "settings": {
+        "brand_text": "The Meaning of “Handcrafted for Life”",
+        "font_size": 30,
+        "brand_copy": "<p>The Art and Artisans Behind Our Handcrafted Rugs</p>",
+        "bottom_left_text": "",
+        "bottom_right_text": "",
+        "padding_top": 35,
+        "padding_bottom": 0,
+        "section_id": ""
+      }
+    },
+    "16303449619189895b": {
+      "type": "brand-text",
+      "settings": {
+        "brand_text": "Our philosophy",
+        "font_size": 30,
+        "brand_copy": "<p>At Enkay we seek to make it possible for everyone to appreciate the beauty of a handcrafted rug. We also seek to honor and reward the artisans who make them. Our work is inspired by N.K. Chaudhary, whose transformative business model elevated profits, wages, and dignity by creating a direct link between world-class materials, makers and markets.</p>",
+        "bottom_left_text": "",
+        "bottom_right_text": "",
+        "padding_top": 30,
+        "padding_bottom": 10,
+        "section_id": "our-philosophy"
+      }
+    },
+    "16297243327c023a1e": {
+      "type": "fifty-fifty",
+      "settings": {
+        "padding_top_desktop": 28,
+        "padding_bottom_desktop": 28,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28,
+        "delete_top_bottom_padding_on-text": false,
+        "desktop_image": "shopify://shop_images/7I1A4471-960x672_72d295ef-0b2f-491c-a898-329c480affc5.jpg",
+        "mobile_image": "shopify://shop_images/7I1A4471-960x672_72d295ef-0b2f-491c-a898-329c480affc5.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--40",
+        "media_aligment": "fifty-fifty__column--left",
+        "section_title": "<p>The art of handcrafting</p>",
+        "body_copy": "<p>Many people are familiar with the idea of weaving. Fewer are familiar with the other steps involved in creating an heirloom-quality rug, steps including combing, carding, spinning, and finishing (to name a few). Fine rug making is complex and labor-intensive, which is why most rugs today are made by machines. But for a rug to be truly hand-crafted, each process must be carried out by human hands. It’s not that we don’t <em>like</em> technology. It’s just that after almost 50 years in the business, we haven’t found a machine-made rug that looks or lasts like the ones we craft by hand. From preparing the raw wool or jute to become yarn, to weaving the design and binding the edges, each Enkay rug is the product of more than 90 skilled artisans working together to create a piece of art that’s crafted to last a lifetime.</p>",
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--primary",
+        "outlined_box": false,
+        "section_id": ""
+      }
+    },
+    "1636574857299c6419": {
+      "type": "fifty-fifty",
+      "settings": {
+        "padding_top_desktop": 28,
+        "padding_bottom_desktop": 28,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28,
+        "delete_top_bottom_padding_on-text": false,
+        "desktop_image": "shopify://shop_images/Rug_guide-Story-Pooja.jpg",
+        "mobile_image": "shopify://shop_images/Rug_guide-Story-Pooja.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--40",
+        "media_aligment": "fifty-fifty__column--right",
+        "section_title": "<p>The impact of artisanship</p>",
+        "body_copy": "<p>What Pooja wants more than anything is to become a <em>Bunkar Sakhi, </em>literally, a “weaver’s companion”.<em> </em>Bunkar Sakhis are talented craftswomen who act as grassroots mobilizers, quality control supervisors, and mentors within the artisan community. Pooja weaves every day (as she’s done since she was a little girl, when she learned by watching her mother), and with her earnings, she not only supports her family, but takes classes as well. “Weaving is not a job for me,” says Pooja. “It is a part of my soul and a livelihood for my family.” </p><p> </p><p>At Enkay, we believe in not only knowing the special skills of our artisans, but also their names, the villages they call home, and the stories of how they learned their craft. As you explore the world of Enkay, you’ll find profiles like Pooja’s under the product details of each rug and accessory we make.</p>",
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--primary",
+        "outlined_box": false,
+        "section_id": ""
+      }
+    },
+    "163033830190bb57a5": {
+      "type": "brand-text",
+      "settings": {
+        "brand_text": "The hand crafting process",
+        "font_size": 30,
+        "brand_copy": "<p>When you buy from us, you are guaranteed that every step in the process of making our rugs is carried out by a world-class artisan who’s dedicated themselves to mastering a single aspect of handcrafting. While hand-weaving and hand-knotting are the most noted steps in the making of handcrafted rugs, they are not the only steps in the process. Before it makes its way to you, each rug is worked on by 90 different artisans, each one a specialist in a specific aspect of rug-making.</p>",
+        "bottom_left_text": "",
+        "bottom_right_text": "",
+        "padding_top": 70,
+        "padding_bottom": 0,
+        "section_id": "our-process"
+      }
+    },
+    "7e7e88dd-bff2-4480-a457-c53bb44475d0": {
+      "type": "three-columns-video",
+      "blocks": {
+        "a5d943be-a289-4796-8b02-564d2b8b4a6d": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/1_Sourcing_materials_1.jpg",
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/4f547fb976ee44bdb9a2c91c144115e1.mp4",
+            "text": "<p>1. Sourcing</p><p>The pursuit of finer fibers has created a market that rewards less ethical practices. When you buy from Enkay, you are guaranteed the responsible sourcing of raw materials. We believe as Gandhi did, that “There is no beauty in the finest cloth if it makes hunger and unhappiness.”</p>"
+          }
+        },
+        "623d8481-462d-4622-bfd7-68488c72e83f": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/2_Carding.jpg",
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/d41f9940037e4f5fbad4bdc26c0c0afb.mp4",
+            "text": "<p>2. Carding</p><p>Brushing raw wool between two bristled pads known as <em>carders</em> aligns the naturally wavy fibers and prepares them for spinning into yarn.</p>"
+          }
+        },
+        "5e71ad0f-8119-4328-b4d6-0b8cdba8be36": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/3_Spinning.jpg",
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/ca65f20ba1ec43c0a41b84b2a26ca611.mp4",
+            "text": "<p>3. Spinning</p><p>Using a spinning wheel, spinners known as <em>katwaris</em> add small bits of carded wool to each other with a deft twist. This twist causes the surface of the wool fibers to lock together, creating a yarn.</p>"
+          }
+        },
+        "5c9da85e-8f43-4fa8-8768-ec4deaec2e14": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/4_Dyeing.jpg",
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/c0b3a3704bd6464794431e226112633b.mp4",
+            "text": "<p>4. Dyeing</p><p>Finished yarn is wound into bundles called <em>hanks</em> and then arranged on a frame that’s lowered into eco-friendly dye. When the hank is the correct shade, it’s placed in the sun to dry.</p>"
+          }
+        },
+        "70ad71cf-0b42-4da4-89bc-938498565c9b": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/6_Weaving.jpg",
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/0a0915c53a0048cdbc210d00f66d42b4.mp4",
+            "text": "<p>5. Weaving</p><p>After an artisan is matched with a rug in the style most aligned to their skills, a rug map and the yarn needed to create a specific rug is delivered to their doorstep so they can bring the design to life.</p>"
+          }
+        },
+        "a9730050-ff16-436e-a0c7-72ee0dab2d0f": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/7_Finishing.jpg",
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/708b09a8e1444beea8889951ffcd64c4.mp4",
+            "text": "<p>6. Finishing</p><p>Finishing is a process made up of 18 separate steps. During finishing, every detail of the rug is scrutinized. Knots are counted and checked for size, patterns are checked, pile is sheared and trimmed, and bindings are completed. Final cleanings and inspection ensure that each Enkay rug is ready to begin its journey to your home.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "a5d943be-a289-4796-8b02-564d2b8b4a6d",
+        "623d8481-462d-4622-bfd7-68488c72e83f",
+        "5e71ad0f-8119-4328-b4d6-0b8cdba8be36",
+        "5c9da85e-8f43-4fa8-8768-ec4deaec2e14",
+        "70ad71cf-0b42-4da4-89bc-938498565c9b",
+        "a9730050-ff16-436e-a0c7-72ee0dab2d0f"
+      ],
+      "settings": {
+        "section_id": ""
+      }
+    },
+    "163033717344de21ab": {
+      "type": "three-columns",
+      "blocks": {
+        "76e0309e-33fd-4e3e-b6d6-5c849145a296": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/1_Sourcing_materials_1.jpg",
+            "text": "<p>1. Sourcing</p><p>The pursuit of finer fibers has created a market that rewards less ethical practices. When you buy from Enkay, you are guaranteed the responsible sourcing of raw materials. We believe as Gandhi did, that “There is no beauty in the finest cloth if it makes hunger and unhappiness.”</p>"
+          }
+        },
+        "e1bc0eac-8888-429b-aa20-585a05165316": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/2_Carding.jpg",
+            "text": "<p>2. Carding</p><p>Brushing raw wool between two bristled pads known as <em>carders</em> aligns the naturally wavy fibers and prepares them for spinning into yarn.</p>"
+          }
+        },
+        "21e75123-ad8d-486b-94c6-bd310e9dc15a": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/3_Spinning.jpg",
+            "text": "<p>3. Spinning</p><p>Using a spinning wheel, spinners known as <em>katwaris</em> add small bits of carded wool to each other with a deft twist. This twist causes the surface of the wool fibers to lock together, creating a yarn.</p>"
+          }
+        },
+        "faeb997c-66e7-4779-97f2-8dd0e61dbb13": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/4_Dyeing.jpg",
+            "text": "<p>4. Dyeing</p><p>Finished yarn is wound into bundles called <em>hanks</em> and then arranged on a frame that’s lowered into eco-friendly dye. When the hank is the correct shade, it’s placed in the sun to dry.</p>"
+          }
+        },
+        "6d6a9331-954d-4dc4-84f9-9384cda225e8": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/5_Maps.jpg",
+            "text": "<p>5. Design mapping</p><p>Each rug’s design is laid out on large sheets of paper that act as maps for our artisans. Color changes and weaving techniques are plotted on a grid so that weavers can faithfully render Enkay’s designs in wool and jute.</p><p></p>"
+          }
+        },
+        "f30eda31-a121-44fa-8bae-1a1ea0972d38": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/6_Weaving.jpg",
+            "text": "<p>6. Weaving</p><p>After an artisan is matched with a rug in the style most aligned to their skills, a rug map and the yarn needed to create a specific rug is delivered to their doorstep so they can bring the design to life.</p>"
+          }
+        },
+        "95a8680c-367e-4c13-a419-1b9827e4ff29": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/7_Finishing.jpg",
+            "text": "<p>7. Finishing</p><p>Finishing is a process made up of 18 separate steps. During finishing, every detail of the rug is scrutinized. Knots are counted and checked for size, patterns are checked, pile is sheared and trimmed, and bindings are completed. Final cleanings and inspection ensure that each Enkay rug is ready to begin its journey to your home.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "76e0309e-33fd-4e3e-b6d6-5c849145a296",
+        "e1bc0eac-8888-429b-aa20-585a05165316",
+        "21e75123-ad8d-486b-94c6-bd310e9dc15a",
+        "faeb997c-66e7-4779-97f2-8dd0e61dbb13",
+        "6d6a9331-954d-4dc4-84f9-9384cda225e8",
+        "f30eda31-a121-44fa-8bae-1a1ea0972d38",
+        "95a8680c-367e-4c13-a419-1b9827e4ff29"
+      ],
+      "disabled": true,
+      "settings": {
+        "section_id": ""
+      }
+    },
+    "1630338306015a2825": {
+      "type": "brand-text",
+      "settings": {
+        "brand_text": "Our Materials",
+        "font_size": 30,
+        "brand_copy": "<p>Luster, longevity and rich, saturated color begin with the finest wools, hand-selected at auction from growers in 18 countries throughout the world. Before spinning, these wool varietals are blended by master spinners to bring out the finest characteristics of each individual wool. After spinning, each yarn is organically dyed and dried in the sun, as the best yarns have been for centuries. Our standards for jute are no different; we start with the best hand-chosen fibers, and spin them using time-tested methods. Whether woven from wool or jute, each Enkay creation is made from the finest, responsibly sourced materials.</p>",
+        "bottom_left_text": "",
+        "bottom_right_text": "",
+        "padding_top": 70,
+        "padding_bottom": 10,
+        "section_id": "our-materials"
+      }
+    },
+    "1629726922515bf80d": {
+      "type": "value-props",
+      "blocks": {
+        "a9924a46-6a56-4ae0-aa7c-3997f1803390": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/Minimal_shedding.jpg",
+            "value_title": "",
+            "value_description": "<p>Character and texture that <br/>synthetics can’t match</p>",
+            "value_cta_text": "",
+            "value_cta_url": ""
+          }
+        },
+        "f6697836-3ce7-43d2-bc49-c3d931929de8": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/Enkay_web_illustrations_rug_guide_1_Low_environmental_impact.jpg",
+            "value_title": "",
+            "value_description": "<p>Kind to animals <br/>and the environment</p>",
+            "value_cta_text": "",
+            "value_cta_url": ""
+          }
+        },
+        "3bde12d1-5f2c-4bf8-ae2c-5a77f3e70004": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/Naturally_lustrous.jpg",
+            "value_title": "",
+            "value_description": "<p>Naturally stain-resistant<br/>and durable</p>",
+            "value_cta_text": "",
+            "value_cta_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "a9924a46-6a56-4ae0-aa7c-3997f1803390",
+        "f6697836-3ce7-43d2-bc49-c3d931929de8",
+        "3bde12d1-5f2c-4bf8-ae2c-5a77f3e70004"
+      ],
+      "settings": {
+        "section_title": "Why choose ethically-sourced natural fibers?",
+        "padding_top": 50,
+        "padding_bottom": 45,
+        "section_id": ""
+      }
+    },
+    "16297279213aa1b06c": {
+      "type": "fifty-fifty",
+      "settings": {
+        "padding_top_desktop": 28,
+        "padding_bottom_desktop": 28,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28,
+        "delete_top_bottom_padding_on-text": false,
+        "desktop_image": "shopify://shop_images/About_wool.jpg",
+        "mobile_image": "shopify://shop_images/About_wool.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--40",
+        "media_aligment": "fifty-fifty__column--left",
+        "section_title": "<p>About Wool</p>",
+        "body_copy": "<p>Fine wools are judged by their length, strength, color, diameter and <em>curvature</em> - the waviness that gives great wools their texture and ability to spring back into shape. We use fine Afghan, New Zealand and Indian wools in our rugs, selecting the perfect wool for each rug to play up the special qualities of its design. By using only the highest quality, responsibly-sourced wools, we create rugs with natural luster, durability and minimal shedding.</p><p> </p><p>Why choose wool?</p><p>- Soft, yet durable</p><p>- Naturally water, dirt and stain resistant</p><p>- Eco-friendly production</p><p>- Natural insulator</p>",
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--primary",
+        "outlined_box": false,
+        "section_id": "about-wool"
+      }
+    },
+    "16297282394d48c361": {
+      "type": "fifty-fifty",
+      "settings": {
+        "padding_top_desktop": 28,
+        "padding_bottom_desktop": 28,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28,
+        "delete_top_bottom_padding_on-text": false,
+        "desktop_image": "shopify://shop_images/About_jute.jpg",
+        "mobile_image": "shopify://shop_images/About_jute.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--40",
+        "media_aligment": "fifty-fifty__column--right",
+        "section_title": "<p>About Jute</p>",
+        "body_copy": "<p>Jute is a durable, renewable fiber that comes from the stem of the jute plant. Requiring remarkably little care or pesticides, jute is a hardy plant that is ready to harvest in about four months. When spun finely, jute fibers create smooth, naturally lustrous yarns.</p><p> </p><p>Why choose jute?</p><p>- Strong and durable</p><p>- Eco-friendly production</p><p>- Naturally textured</p><p>- Easy to clean</p>",
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--primary",
+        "outlined_box": false,
+        "section_id": "about-jute"
+      }
+    },
+    "1630338578f5633cdc": {
+      "type": "brand-text",
+      "settings": {
+        "brand_text": "Construction Techniques",
+        "font_size": 30,
+        "brand_copy": "<p>Depending on the design, Enkay rugs may be either hand-knotted or hand-loomed. Both techniques produce beautiful rugs, but each provides a different character to the finished product.</p>",
+        "bottom_left_text": "",
+        "bottom_right_text": "",
+        "padding_top": 75,
+        "padding_bottom": 10,
+        "section_id": "our-techniques"
+      }
+    },
+    "1629729316099baf66": {
+      "type": "value-props",
+      "blocks": {
+        "616433da-c042-45d2-be51-3b67e123425b": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/Minimal_shedding.jpg",
+            "value_title": "",
+            "value_description": "<p>No two rugs are exactly alike, each a one-of-a-kind creation</p>",
+            "value_cta_text": "",
+            "value_cta_url": ""
+          }
+        },
+        "45ca1cd9-fc73-4075-8c7a-af23734a7d49": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/4_Compassion_counts_24c8a48f-14b2-4de8-9163-f933b7106e60.jpg",
+            "value_title": "",
+            "value_description": "<p>Supports communities of makers and the survival of their craft</p>",
+            "value_cta_text": "",
+            "value_cta_url": ""
+          }
+        },
+        "77fc22b1-cadb-49ac-a9a0-414f5e44c307": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/Days_to_make.jpg",
+            "value_title": "",
+            "value_description": "<p>No rug looks or lasts like one that’s made by hand</p>",
+            "value_cta_text": "",
+            "value_cta_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "616433da-c042-45d2-be51-3b67e123425b",
+        "45ca1cd9-fc73-4075-8c7a-af23734a7d49",
+        "77fc22b1-cadb-49ac-a9a0-414f5e44c307"
+      ],
+      "settings": {
+        "section_title": "Why choose handmade?",
+        "padding_top": 75,
+        "padding_bottom": 35,
+        "section_id": ""
+      }
+    },
+    "162972932102f34c16": {
+      "type": "fifty-fifty",
+      "settings": {
+        "padding_top_desktop": 28,
+        "padding_bottom_desktop": 28,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28,
+        "delete_top_bottom_padding_on-text": false,
+        "desktop_image": "shopify://shop_images/3_Crafted_by_hand.jpg",
+        "mobile_image": "shopify://shop_images/3_Crafted_by_hand.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--40",
+        "media_aligment": "fifty-fifty__column--left",
+        "section_title": "<p>Hand-Knotted</p>",
+        "body_copy": "<p>Hand-knotting is a skill that has been passed down from artisan to apprentice for centuries. To ensure our artisans don’t have to travel to find work, we set up looms in artisans’ home villages, keeping families intact for the months it takes to complete a hand-knotted rug. Weavers create the rugs by hand-tying upwards of one million knots per rug, working collaboratively on larger rugs. Some villages are legendary for their artisans’ skill with particular knotting techniques, which is why we seek the skills of these artisans to craft designs that require specialized talents.</p>",
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--primary",
+        "outlined_box": false,
+        "section_id": ""
+      }
+    },
+    "162973025416c691d0": {
+      "type": "fifty-fifty",
+      "settings": {
+        "padding_top_desktop": 28,
+        "padding_bottom_desktop": 28,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28,
+        "delete_top_bottom_padding_on-text": false,
+        "desktop_image": "shopify://shop_images/Hand-loomed.jpg",
+        "mobile_image": "shopify://shop_images/Hand-loomed.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--40",
+        "media_aligment": "fifty-fifty__column--right",
+        "section_title": "<p>Hand-Loomed</p>",
+        "body_copy": "<p>Hand-loomed rugs are created with the help of a wood and metal piece called a shuttle that a weaver moves rhythmically back and forth across the loom in an east-west direction, building up the weft of the rug row by row. Hand-looming is less labor-intensive than hand-knotting, with each rug taking about two months to weave, depending on the design. This technique is most often used for one-color rugs, or designs with large fields of the same color, as the shuttle yarn must change each time the design employs a new color.</p>",
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--primary",
+        "outlined_box": false,
+        "section_id": ""
+      }
+    },
+    "77374bef-e7ce-40de-8e91-a71971b600dd": {
+      "type": "brand-text",
+      "settings": {
+        "brand_text": "Tools of the Trade",
+        "font_size": 30,
+        "brand_copy": "",
+        "bottom_left_text": "",
+        "bottom_right_text": "",
+        "padding_top": 35,
+        "padding_bottom": 35,
+        "section_id": ""
+      }
+    },
+    "1636575669e0aab3d7": {
+      "type": "fifty-fifty",
+      "settings": {
+        "padding_top_desktop": 28,
+        "padding_bottom_desktop": 28,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28,
+        "delete_top_bottom_padding_on-text": false,
+        "desktop_image": "shopify://shop_images/Rug_guide-Story-Panja.jpg",
+        "mobile_image": "shopify://shop_images/Rug_guide-Story-Panja.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--40",
+        "media_aligment": "fifty-fifty__column--left",
+        "section_title": "<p>Tools of the trade: Panja</p>",
+        "body_copy": "<p>The <em>panja </em>is a specialized comb designed to slip between the warp yarns (the yarns that run in the north-south direction on a loom) that allows weavers to ensure that each row of weft yarns (the yarns that run east-west) is pushed down tightly onto the row below it. The tight, even rows produced with the help of the <em>panja</em> makes for a stable rug that can last for generations.</p>",
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--primary",
+        "outlined_box": false,
+        "section_id": ""
+      }
+    },
+    "16365751614801d413": {
+      "type": "fifty-fifty",
+      "settings": {
+        "padding_top_desktop": 28,
+        "padding_bottom_desktop": 28,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28,
+        "delete_top_bottom_padding_on-text": false,
+        "desktop_image": "shopify://shop_images/Rug_guide-Story-Churi.jpg",
+        "mobile_image": "shopify://shop_images/Rug_guide-Story-Churi.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--40",
+        "media_aligment": "fifty-fifty__column--right",
+        "section_title": "<p>Tools of the trade: Churi</p>",
+        "body_copy": "<p>Razor sharp near the hilt and blunt toward the tip, a <em>churi </em>is a curved knife that weavers use to trim yarns after tying each knot. The shape and varied sharpness of the knife allow the weaver to cut yarns without damaging the rug’s warp. Warp yarns are the yarns that run in the north-south direction of a rug and play a key role in its stability and durability.</p>",
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--primary",
+        "outlined_box": false,
+        "section_id": ""
+      }
+    }
+  },
+  "order": [
+    "16293830812a200419",
+    "16303449166f00b63f",
+    "16303449619189895b",
+    "16297243327c023a1e",
+    "1636574857299c6419",
+    "163033830190bb57a5",
+    "7e7e88dd-bff2-4480-a457-c53bb44475d0",
+    "163033717344de21ab",
+    "1630338306015a2825",
+    "1629726922515bf80d",
+    "16297279213aa1b06c",
+    "16297282394d48c361",
+    "1630338578f5633cdc",
+    "1629729316099baf66",
+    "162972932102f34c16",
+    "162973025416c691d0",
+    "77374bef-e7ce-40de-8e91-a71971b600dd",
+    "1636575669e0aab3d7",
+    "16365751614801d413"
+  ]
+}

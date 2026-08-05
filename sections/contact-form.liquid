@@ -1,0 +1,109 @@
+<div id="{{ section.settings.section_id | escape }}" class="contact-form-section">
+  <contact-informations
+    heading="{{ section.settings.customer_service_heading | escape }}"
+    phone="{{ section.settings.customer_service_phone | escape }}"
+    email="{{ section.settings.customer_service_email_text | escape }}"
+    link="{{ section.settings.customer_service_email_link | escape }}"
+    ></contact-informations>
+    <div class="contact-form__container">
+    {%- form 'contact' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="form-success">{{ 'contact.form.post_success' | t }}</p>
+      {%- endif -%}
+      {{ form.errors | default_errors }}
+      <div class="text-input contact-form__input">
+        <label class="u-sr-only" for="ContactFormName">{{ 'contact.form.name' | t }}</label>
+        <input
+          class="text-input__input"
+          type="text"
+          name="contact[name]"
+          id="ContactFormName"
+          placeholder="{{ 'contact.form.name' | t }}"
+          value="{% if form[name] %}{{ form[name] }}{% elsif customer %}{{ customer.name }}{% endif %}">
+      </div>
+      <div class="text-input contact-form__input">
+        <label class="u-sr-only" for="ContactFormEmail">{{ 'contact.form.email' | t }}</label>
+        <input
+          class="text-input__input"
+          type="email"
+          name="contact[email]"
+          id="ContactFormEmail"
+          placeholder="{{ 'contact.form.email' | t }}"
+          value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+          spellcheck="false"
+          autocomplete="off"
+          autocapitalize="off">
+      </div>
+      <div class="text-input contact-form__input">
+        <label class="u-sr-only" for="ContactFormPhone">{{ 'contact.form.phone' | t }}</label>
+        <input
+          class="text-input__input"
+          type="tel"
+          name="contact[phone]"
+          id="ContactFormPhone"
+          placeholder="{{ 'contact.form.phone' | t }}"
+          value="{% if form[phone] %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
+          pattern="[0-9\-]*">
+      </div>
+      <div class="text-input contact-form__input">
+        <label class="u-sr-only" for="ContactFormMessage">{{ 'contact.form.message' | t }}</label>
+        <textarea rows="10"
+          name="contact[body]"
+          id="ContactFormMessage"
+          class="text-input__input"
+          placeholder="{{ 'contact.form.message' | t }}">
+          {%- if form.body -%}
+            {{- form.body -}}
+          {%- endif -%}
+        </textarea>
+      </div>
+      <base-button class="button--full-width" type="submit">{{ 'contact.form.send' | t }}</base-button>
+    {%- endform -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Contact Form",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_id",
+      "label": "Section ID",
+      "default": "contact-form",
+      "info": "Set a custom section ID for anchor links. Example: 'contact-form'"
+    },
+    {
+      "type": "text",
+      "id": "customer_service_heading",
+      "label": "Customer Service Heading",
+      "default": "Customer Service",
+      "info": "Default is 'Customer Service'"
+    },
+    {
+      "type": "text",
+      "id": "customer_service_phone",
+      "label": "Customer Service Number",
+      "default": "+1 (646) 558-9846",
+      "info": "Default is '+1 (646) 558-9846'"
+    },
+    {
+      "type": "text",
+      "id": "customer_service_email_text",
+      "label": "Customer Service Email",
+      "default": "hi@enkay.com",
+      "info": "Default is 'hi@enkay.com'"
+    },
+    {
+      "type": "url",
+      "id": "customer_service_email_link",
+      "label": "Customer Service Email Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact Form"
+    }
+  ]
+}
+{% endschema %}

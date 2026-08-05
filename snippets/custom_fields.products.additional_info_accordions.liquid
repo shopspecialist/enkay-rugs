@@ -1,0 +1,27 @@
+{% if product.metafields["custom_fields"]["additional_info_accordions"] != blank %}
+  <div class="custom-field custom-field__additional-info-accordions custom-field__type--field-collection-json">
+    <h3 class="custom-field--title">Additional Info Accordions</h3>
+    <div class="custom-field--value">
+      {% for item in product.metafields["custom_fields"]["additional_info_accordions"] %}
+        <div class="fc-item fc-index--{{ forloop.index0 }}">
+           {% if item["accordion_heading"] != blank %}
+             <div class="fc-field field__accordion-heading field-type--text">
+               <h4 class="custom-field--title">Accordion Heading</h4>
+               <div class="custom-field--value">
+                 {{ item["accordion_heading"] }}
+               </div>
+             </div>
+           {% endif %}
+           {% if item["accordion_content"] != blank %}
+             <div class="fc-field field__accordion-content field-type--html">
+               <h4 class="custom-field--title">Accordion Content</h4>
+               <div class="custom-field--value">
+                 {{ item["accordion_content"] }}
+               </div>
+             </div>
+           {% endif %}
+         </div>
+       {% endfor %}
+    </div>
+  </div>
+{% endif %}

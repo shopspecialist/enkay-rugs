@@ -1,0 +1,218 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "faq-header": {
+      "type": "faq-header",
+      "settings": {
+        "header_title": "FAQ",
+        "section_id": ""
+      }
+    },
+    "faq-accordion": {
+      "type": "faq-accordion",
+      "blocks": {
+        "0deee242-33f3-4569-a152-70a47ee8a592": {
+          "type": "FAQ",
+          "settings": {
+            "question": "What’s the difference between handwoven and machine-made?",
+            "answer": "<p>All of our rugs are entirely handwoven. They are individually produced on traditional looms that are hand-powered by artisans. No mechanical assistance is used during the weaving process<br/><br/>We believe the natural variation that is evident in the rugs from the individual weaving process gives our rugs their distinctiveness, thus creating a unique, one-of-a-kind, piece of art. Machine-made rugs are more likely to appear ‘perfect’, due to the uniformity of the stitching but will lack unique character. And, because machine-made rugs can be made quickly, they are generally cheaper—but also have shorter lifespans and thus, create a far lesser value.</p>"
+          }
+        },
+        "5afdb0ba-ab27-4637-9923-27cfdec811c5": {
+          "type": "FAQ",
+          "settings": {
+            "question": "What are the differences in hand woven techniques, hand-knotted vs. hand-loomed?",
+            "answer": "<p>Hand-knotted<strong> </strong>refers to a process in which individual knots are hand tied on a vertical loom, one row at a time.  The average hand-knotted rug takes approximately 240 days to make. <br/><br/>Hand-loomed<strong> </strong>are made on hand-operated looms where weavers use a rod to shoot the fibers vertically across the length of the rug.<br/><br/>For more detailed information on ENKAY’s hand-knotted and hand-loomed construction please refer to our Rug Guide.</p>"
+          }
+        },
+        "4ad6e96b-bfb9-416c-8045-94032e3f5a6c": {
+          "type": "FAQ",
+          "settings": {
+            "question": "Why are natural fibers important?",
+            "answer": "<p>There is no one better than Mother Nature to create a fiber that is sustainable, and as practical as it is beautiful.  Natural fibers possess subtle, unique variations and have a rich, tactile, sensory feel that you won’t find with manmade materials.  They provide you with a luxurious look and feel that will revitalize any living space.<br/><br/>The natural fibers we carefully source are also incredibly durable, and wool is naturally water, dirt and stain resistant. </p>"
+          }
+        },
+        "f5cf9017-93ce-44e6-be20-f2b8093214b9": {
+          "type": "FAQ",
+          "settings": {
+            "question": "Are your rugs organic or non-toxic?",
+            "answer": "<p>All of our products that are hand-knotted or hand-woven with all naturally dyed wools or undyed natural fibers are non-toxic. </p>"
+          }
+        },
+        "ff6efb57-7cd9-4dfd-91bb-7b9fa9ccff1a": {
+          "type": "FAQ",
+          "disabled": true,
+          "settings": {
+            "question": "Can I use my rug outside?",
+            "answer": "<p>Our rugs have not been treated or designed for outside use.  Direct sunlight is one of the most damaging factors to natural fibers, so exposure to the outside elements will dramatically reduce the lifespan of your rug.</p>"
+          }
+        },
+        "8b654a20-0766-46e3-979d-b95275b0462f": {
+          "type": "FAQ",
+          "settings": {
+            "question": "Is there a warranty on your rugs?",
+            "answer": "<p>Every ENKAY rug is warranted against manufacturing defects for one (1) year from original purchase date. ENKAY may replace or repair at its discretion without charge.  Claims for damage arising from negligence or improper cleaning will not be accepted. The price of the product as charged to Customer will be ENKAY’s maximum liability on any claim. Please contact customer service by email at hello@enkay.com or by phone at 888-77-ENKAY for further information regarding the product warranty.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "0deee242-33f3-4569-a152-70a47ee8a592",
+        "5afdb0ba-ab27-4637-9923-27cfdec811c5",
+        "4ad6e96b-bfb9-416c-8045-94032e3f5a6c",
+        "f5cf9017-93ce-44e6-be20-f2b8093214b9",
+        "ff6efb57-7cd9-4dfd-91bb-7b9fa9ccff1a",
+        "8b654a20-0766-46e3-979d-b95275b0462f"
+      ],
+      "settings": {
+        "section_title": "About Our Rugs",
+        "section_id": ""
+      }
+    },
+    "a8405fb7-768c-4da2-bc96-0c9e19083f27": {
+      "type": "brand-text",
+      "settings": {
+        "brand_text": "",
+        "font_size": 45,
+        "brand_copy": "",
+        "bottom_left_text": "",
+        "bottom_right_text": "",
+        "padding_top": 35,
+        "padding_bottom": 35,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "16282770260cf5fd52": {
+      "type": "faq-accordion",
+      "blocks": {
+        "356b0d41-8864-43ce-a1a9-299b648a0923": {
+          "type": "FAQ",
+          "settings": {
+            "question": "How can I be sure that the color of the rug in photos will be the same in person?",
+            "answer": "<p>We do our best to make sure rug colors are represented as accurately as possible. That said, handmade rugs are one-of-a-kind pieces of functional art.  Since each one is unique, there can be subtle variations in color due to the uniqueness of the natural fibers used or if dyed, the variations in dye lots. <br/><br/>Additionally, the photos that we take of our rugs are color corrected to match the actual color of the rug as seen in person in natural daylight.  Keep in mind the if the lighting conditions in your home are different than natural daylight, the colors will appear slightly different from what is on the website. This is particularly the case with fibers that possess a natural sheen, which become much more evident under brighter lighting conditions.<br/><br/>For rugs with a higher pile, colors may seem more or less intense depending on your viewing location.  If you are viewing where the pile is angled towards you, the rug will appear lighter, and if you are viewing the rug from the other end where the pile is oriented away from you, the colors will appear slightly more saturated. The effect becomes more pronounced as the pile height increases. <br/><br/>Finally, colors can vary from screen to screen.  There may be slight variations in what you see on your computer depending on the screen’s color, contrast, and brightness.  If you are concerned about matching your rug to a specific color, we recommend that you purchase a physical rug sample before making your final decision.<br/><br/> And of course, if you are struggling in determining what is the right color rug for your home, we are happy to work with you to get you the color that you had envisioned in your home.  Email us with the details at hello@enkay.com and we can help you determine the best rug to fit your needs.</p>"
+          }
+        },
+        "0f867bce-c6cc-406a-b78f-2393debe2cc4": {
+          "type": "FAQ",
+          "settings": {
+            "question": "How do I choose the right size rug for my room?",
+            "answer": "<p>One size does not fit all in the rug world.  Choosing the right size rug depends on how you want the room or space to feel.  Our general “two foot” rule can help as a guideline.  Measure your room and just subtract two feet from each side. If this doesn’t line up with standard rug sizes, pick the size that’s closest. If you’d like to show off more of your hardwood flooring, take the smaller size. If you’d like to open up the space a bit, go larger. <br/><br/>For more detailed information on choosing the right size, visit our Buying Guide. </p>"
+          }
+        },
+        "888896ea-a6b3-45dc-a280-75e441e5af1e": {
+          "type": "FAQ",
+          "settings": {
+            "question": "Which rugs are best for high traffic areas?",
+            "answer": "<p>Typically, hand-knotted low pile rugs are best for high traffic areas. To get a more specific rug by rug rating, refer to the traffic rating scale provided within the product specifications section on each product page.</p>"
+          }
+        },
+        "422e4523-1b38-4dcb-bb31-67ca3051a43d": {
+          "type": "FAQ",
+          "settings": {
+            "question": "Which rug pad size is best for my rug?",
+            "answer": "<p>Leave the worry up to us.  For each rug we offer a recommended rug pad size. Just click on the circle and the rug pad will be automatically added to your cart.</p>"
+          }
+        },
+        "e700ebac-16b2-4f07-9cb9-4f25d40bb893": {
+          "type": "FAQ",
+          "settings": {
+            "question": "Is fringe included in the rug measurements?",
+            "answer": "<p>Fringe is not included in the rug measurement; it is always in addition to the published size.  If you need guidance on how to choose the right size rug for your room, please refer to our Rug Guide.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "356b0d41-8864-43ce-a1a9-299b648a0923",
+        "0f867bce-c6cc-406a-b78f-2393debe2cc4",
+        "888896ea-a6b3-45dc-a280-75e441e5af1e",
+        "422e4523-1b38-4dcb-bb31-67ca3051a43d",
+        "e700ebac-16b2-4f07-9cb9-4f25d40bb893"
+      ],
+      "settings": {
+        "section_title": "Choosing The Right Rug",
+        "section_id": ""
+      }
+    },
+    "c44c4f9c-f8c4-44f1-95dd-c0d049664edf": {
+      "type": "brand-text",
+      "settings": {
+        "brand_text": "",
+        "font_size": 45,
+        "brand_copy": "",
+        "bottom_left_text": "",
+        "bottom_right_text": "",
+        "padding_top": 35,
+        "padding_bottom": 35,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "16300895308086a767": {
+      "type": "faq-accordion",
+      "blocks": {
+        "8cec5a3c-3762-41a6-98b9-08985be633c9": {
+          "type": "FAQ",
+          "settings": {
+            "question": "How do I clean my rug and how often?",
+            "answer": "<p>To ensure the longevity of your ENKAY rug, please vacuum regularly as shedding of loose fibers will occur with a brand-new rug. If you vacuum with the beater bar off, shedding will reduce over time. <br/><br/>Blot stains as soon as possible. To clean, use a mild soap mixed with equal parts white vinegar and water.<br/><br/>We do not recommend high-temperature steam cleaning, as this can shrink or expand the rug fibers. We recommend periodic professional rug cleaning for a full refresh. <br/><br/>Please reference the cleaning instructions on the product pages, as the cleaning process may differ by material.  For a full description refer to our Rug Guide.</p>"
+          }
+        },
+        "827d1efe-3a8e-4ce5-a232-5994d94a69f2": {
+          "type": "FAQ",
+          "settings": {
+            "question": "What is sprouting, and should I be concerned?",
+            "answer": "<p>This is a natural process that occurs when rugs are handwoven. Some of the loops will sprout occasionally and some fibers may break or loosen. Simply trim the loose ends with a pair of scissors. This may be required every couple of weeks for the first few months, but as time goes on, the rug will settle and sprouting will naturally dissipate. As a caution, do not use a strong vacuum cleaner, and, for best results, turn off the beater bar.</p>"
+          }
+        },
+        "9dcdfcb4-5502-4a47-82b6-13ffdb0b95c3": {
+          "type": "FAQ",
+          "settings": {
+            "question": "Why is my rug shedding and what can I do?",
+            "answer": "<p>Shedding and pilling usually occur in new rugs and will settle down over time. This is the excess wool fibers that have not been removed completely after carving/washing. It is characteristic of handmade wool rugs, not a manufacturer’s defect.  We recommend that you vacuum daily for the first week and then weekly thereafter. Shedding can occur 90 days or longer with regular vacuuming. Remember to vacuum with the beater bar turned off if there are any loops in your area rug. </p>"
+          }
+        },
+        "85ac66b3-2f9f-4a16-b902-d6ffabd22cba": {
+          "type": "FAQ",
+          "settings": {
+            "question": "Why does my rug smell?  What causes that odor?",
+            "answer": "<p>New rugs have a distinctive odor.  As the new rugs are folded and shipped in sealed containers, odors from natural fibers can accumulate over time.  This odor will naturally dissipate over time when the rug is left to breathe on its own.  We have done our best to help mitigate this initial odor by including our beautiful incense sticks with each package.  This scent contains nodes of sage, rosemary, angelica, vetiver and patchouli which we believe will provide balance to the natural fibers of the rug.<br/><br/>If your new rug arrives damp, this is definitely a cause for concern.  Certain fabrications can mildew when wet which will lead to an unpleasant odor.  If this happens, please reach out to us immediately at hello@enkay.com and we remedy the situation.</p>"
+          }
+        },
+        "ef534b0e-c566-4e68-8189-a47b7461ceb3": {
+          "type": "FAQ",
+          "settings": {
+            "question": "Do you offer a Stain Resistant Coating?",
+            "answer": "<p>Yes, we offer a Stain Resistant Coating for many of our rugs. This eco-friendly, non-toxic treatment creates an invisible protective layer that helps repel liquids and resist stains, ensuring your rug maintains its pristine appearance. Ideal for those who want both luxury and practicality, our Stain Resistant Coating allows you to enjoy the beauty and durability of your Enkay rug without compromising on comfort or style.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "8cec5a3c-3762-41a6-98b9-08985be633c9",
+        "827d1efe-3a8e-4ce5-a232-5994d94a69f2",
+        "9dcdfcb4-5502-4a47-82b6-13ffdb0b95c3",
+        "85ac66b3-2f9f-4a16-b902-d6ffabd22cba",
+        "ef534b0e-c566-4e68-8189-a47b7461ceb3"
+      ],
+      "settings": {
+        "section_title": "Care and Cleaning",
+        "section_id": ""
+      }
+    }
+  },
+  "order": [
+    "faq-header",
+    "faq-accordion",
+    "a8405fb7-768c-4da2-bc96-0c9e19083f27",
+    "16282770260cf5fd52",
+    "c44c4f9c-f8c4-44f1-95dd-c0d049664edf",
+    "16300895308086a767"
+  ]
+}

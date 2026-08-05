@@ -1,0 +1,37 @@
+{% if customer %}
+  {% assign shopwaive_customer_id = customer.id %}
+  {% assign shopwaive_customer_email = customer.email %}
+  {% assign store_domain = shop.permanent_domain %}
+  {% assign store_primary_domain = 'https://' | append: shop.domain %}
+  <script id="sw_crypto_" async type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.0.0/crypto-js.min.js"></script>
+  <script>
+      (function () {
+
+          document.addEventListener("page:load", function() {
+
+                  window.Shopwaive = {};
+                  window.Shopwaive.customer_id = '{{ shopwaive_customer_id }}';
+                  window.Shopwaive.customer_name = '{{ customer.first_name }} {{ customer.last_name }}';
+                  window.Shopwaive.customer_email = '{{ shopwaive_customer_email }}';
+                  window.Shopwaive.shop = '{{ store_domain }}';
+                  window.Shopwaive.domain = '{{ store_primary_domain }}';
+                  var elementExists = document.getElementById("shopwaivecom");
+                  if (!elementExists) {
+                      var script = document.createElement('script');
+                      script.id = 'shopwaivecom'
+                      script.type = 'text/javascript';
+                      script.async = true;
+                      script.src = 'https://app.shopwaive.com/admin/2024-05/account_script/shopwaive.js';
+                      document.head.append(script);
+                  }
+
+
+            
+
+        
+          });
+
+
+      }());
+  </script>
+{% endif %}

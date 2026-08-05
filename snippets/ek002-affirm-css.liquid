@@ -1,0 +1,37 @@
+{%- liquid 
+    if section.settings.ek002-affirm-css-selector == blank
+        assign selector = '.product-form .product-price .affirm-as-low-as'
+    else
+        assign selector = section.settings.ek002-affirm-css-selector
+    endif
+-%}
+<style>
+    {%- unless section.settings.ek002-affirm-desktop -%}
+        {{ selector }}{
+            height: 0 !important;
+            display: none !important;
+            overflow: hidden !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+        }
+    {%- endunless -%}
+    @media all and (max-width: 767px) {  
+        {%- if section.settings.ek002-affirm-mobile -%}
+            {{ selector }}{
+                height: auto !important;
+                display: block !important;
+                overflow: visible !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+            }
+        {%- else -%}
+            {{ selector }}{
+                height: 0 !important;
+                display: none !important;
+                overflow: hidden !important;
+                visibility: hidden !important;
+                opacity: 0 !important;
+            }
+        {%- endif -%}
+    }
+</style>

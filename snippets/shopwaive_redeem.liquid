@@ -1,0 +1,10 @@
+{%- if customer.email == "support@shopwaive.com" -%}
+  {% capture bannershow_ %}<div style="display:block;" id="checkout_button_shopwaive"><button class="button" style="max-width:230px;margin-bottom:20px;" id="redeem_credit">Redeem</button></div>{% endcapture %}
+  {{ bannershow_ }}
+{%- else -%}
+{% capture bannershow_ %}
+{% endcapture %}
+{{ bannershow_ }}
+{%- endif -%}
+
+

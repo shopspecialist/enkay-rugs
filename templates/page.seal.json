@@ -1,0 +1,258 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "9ceb23c2-cf2d-4a49-a7e5-54c75ed6c06c": {
+      "type": "fifty-fifty",
+      "settings": {
+        "padding_top_desktop": 28,
+        "padding_bottom_desktop": 28,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28,
+        "delete_top_bottom_padding_on-text": false,
+        "desktop_image": "shopify://shop_images/Top_Image_Stain_Resistant_Coating_Update_update.jpg",
+        "mobile_image": "shopify://shop_images/Top_Image_Stain_Resistant_Coating_Update_update.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--50",
+        "media_aligment": "fifty-fifty__column--left",
+        "section_title": "<h3>Protect Your Handmade Rug</h3>",
+        "body_copy": "<p>At Enkay, we believe in creating beauty that lasts. Our stain-resistant rug coating offers a protective layer that helps maintain the pristine look of your rug for years to come. This advanced, eco-friendly treatment repels liquids and resists stains, making it an ideal choice for those seeking both luxury and practicality in their home. With this invisible, non-toxic coating, you can enjoy the beauty and durability of your Enkay rug without compromising on comfort or style.<br/><br/><br/></p>",
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--primary",
+        "outlined_box": false,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "da6347ed-7955-4cbd-8e46-8ff044eb6b91": {
+      "type": "faq-header",
+      "settings": {
+        "header_title": "How to Clean a Spill from your Stain Resistant Rug",
+        "section_id": ""
+      }
+    },
+    "6b32db44-863e-4461-8f50-d1df60bd8640": {
+      "type": "value-props",
+      "blocks": {
+        "627cc581-a28d-4770-bdab-46be5ffb179d": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/Step_1_Cleaning_84b89570-1410-4c9c-a9e3-40a85f9c8d4d.jpg",
+            "value_title": "<h6>STEP 1:</h6>",
+            "value_description": "<p>Do not rub the affected area of your rug.</p>",
+            "value_cta_text": "",
+            "value_cta_url": ""
+          }
+        },
+        "f3ef5f5a-a139-43de-8904-c08f37ca9f47": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/Step_2_Cleaning.jpg",
+            "value_title": "<h6>STEP 2:</h6>",
+            "value_description": "<p>Place a paper towel or an absorbent cloth over the spill and allow it to soak up the liquid.</p>",
+            "value_cta_text": "",
+            "value_cta_url": ""
+          }
+        },
+        "fc1f205d-1cf3-4b2a-9f9e-679f73ebb605": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/Step_3_Cleaning.jpg",
+            "value_title": "<h6>STEP 3:</h6>",
+            "value_description": "<p>Remove the wet paper towel or absorbent cloth and repeat if still wet. Gently dab the affected area to remove any remaining liquid.</p>",
+            "value_cta_text": "",
+            "value_cta_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "627cc581-a28d-4770-bdab-46be5ffb179d",
+        "f3ef5f5a-a139-43de-8904-c08f37ca9f47",
+        "fc1f205d-1cf3-4b2a-9f9e-679f73ebb605"
+      ],
+      "custom_css": [
+        "h6 {margin-top: 10px; font-size: 17px; line-height: 0px; letter-spacing: 0px;}",
+        "h5 {line-height: 20px;}",
+        "p {line-height: 22px;}"
+      ],
+      "settings": {
+        "section_title": "",
+        "padding_top": 35,
+        "padding_bottom": 35,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "61ffc067-26f3-4c08-8d98-ddda5b60e7a3": {
+      "type": "value-props",
+      "blocks": {
+        "value_prop_MEb4dr": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/Step_4_Cleaning.jpg",
+            "value_title": "<h6>STEP 4:</h6>",
+            "value_description": "<p>Let the rug dry naturally.</p>",
+            "value_cta_text": "",
+            "value_cta_url": ""
+          }
+        },
+        "67a07693-ada1-44d3-bb12-d12fbfd4f1a4": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/Step_5_Cleaning.jpg",
+            "value_title": "<h6>STEP 5:</h6>",
+            "value_description": "<p>Wipe once with a clean damp paper towel or cloth to remove all traces of the spill.</p>",
+            "value_cta_text": "",
+            "value_cta_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "value_prop_MEb4dr",
+        "67a07693-ada1-44d3-bb12-d12fbfd4f1a4"
+      ],
+      "custom_css": [
+        "h6 {margin-top: 10px; font-size: 17px; line-height: 0px; letter-spacing: 0px;}",
+        "h5 {line-height: 20px;}",
+        "p {line-height: 22px;}"
+      ],
+      "settings": {
+        "section_title": "",
+        "padding_top": 35,
+        "padding_bottom": 35,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "faq_header_GEqhjb": {
+      "type": "faq-header",
+      "settings": {
+        "header_title": "Stain Resistant Coating FAQ",
+        "section_id": ""
+      }
+    },
+    "00c06632-757d-4780-9895-28bfaa828e29": {
+      "type": "faq-accordion",
+      "blocks": {
+        "782957f7-baad-4878-a921-fdd5da2c45ab": {
+          "type": "FAQ",
+          "settings": {
+            "question": "What is Stain Resistant Coating?",
+            "answer": "<p>Our latest stain resistance coating is a powerful nanotechnology-based liquid repellent for your rugs. A one-time application forms an ultra-thin & invisible coating that provides long lasting protection against water, liquids, stains & spills (coffee, tea, wine and more).<br/><br/><strong>Features of this Stain Resistant Coating Technique:</strong><br/><br/>- Innovative German Nanotechnology, Manufactured in India<br/>- Perfect Liquid, Water, Stain & Spill Repellent<br/>- Long-Lasting & Durable - No Re-spraying every day or week.<br/>- Water-based & Non-toxic formula<br/>- Solvent & Fluorocarbon-free<br/>- Safe for you, your children and family, pets & food-safe certified.<br/>- Safe to use on all absorbent fabrics<br/>- Does not alter the color, look, feel & smell<br/>- Strong upholstery protection that penetrates into the rug fibers & blocks stains so they don't set in<br/>- Stains & messes will not be absorbed & can be wiped off with a paper towel or microfiber cloth</p>"
+          }
+        },
+        "57592c89-b184-430e-9f21-cc2a3fe5f56f": {
+          "type": "FAQ",
+          "settings": {
+            "question": "Which rugs can be made Stain Resistant?",
+            "answer": "<p>Our Stain Resistant Coating is safe for materials like wool, silk, cotton, nylon, jute, sisal, and hemp. The service is available on many of our hand crafted rugs. </p>"
+          }
+        },
+        "910044a1-fc8e-40bc-ba8f-44e2120a81ca": {
+          "type": "FAQ",
+          "settings": {
+            "question": "How long will the stain resistant coating last?",
+            "answer": "<p>Technically, our Stain Resistant Coating is permanent because the Nano-tech coating bonds to each individual fiber. However, because of regular abrasion and wear & tear, the coating will become less effective after a year of continued use.</p>"
+          }
+        },
+        "df05de46-6f8e-4918-9359-eb261501dd81": {
+          "type": "FAQ",
+          "settings": {
+            "question": "Can I use detergents or soap to clean my Stain Resistant Rug?",
+            "answer": "<p>If a strong detergent is used or material is sent for dry cleaning; the effect of the coating will be reduced. Using hand soap/detergents over the material will also decrease the stain resistance effect and is not recommended.</p>"
+          }
+        },
+        "5fa61d68-dd64-4f6d-be73-992cf5f3344e": {
+          "type": "FAQ",
+          "settings": {
+            "question": "Which types of stains does the Stain Resistant Coating work on?",
+            "answer": "<p>The Stain Resistant Coating protects your rug from the usual liquid spills including tea, coffee, green tea, wine, soda, ketchup and other water-based stains.</p>"
+          }
+        },
+        "faq_aAzBwL": {
+          "type": "FAQ",
+          "settings": {
+            "question": "Can a rug treated with Stain Resistant Coating be returned?",
+            "answer": "<p>Due to the specialized nature of our Stain Resistant Coating, rugs that have been treated with this option are considered custom and, therefore, are not eligible for return.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "782957f7-baad-4878-a921-fdd5da2c45ab",
+        "57592c89-b184-430e-9f21-cc2a3fe5f56f",
+        "910044a1-fc8e-40bc-ba8f-44e2120a81ca",
+        "df05de46-6f8e-4918-9359-eb261501dd81",
+        "5fa61d68-dd64-4f6d-be73-992cf5f3344e",
+        "faq_aAzBwL"
+      ],
+      "settings": {
+        "section_title": "",
+        "section_id": ""
+      }
+    },
+    "0a3a8cba-6423-4ff1-8a19-6f35ba7f8c39": {
+      "type": "featured-links",
+      "blocks": {
+        "04a67b7c-2efc-4de2-8a3d-4c69bd3ece46": {
+          "type": "link",
+          "settings": {
+            "image": "shopify://shop_images/040A7878-edit_569e93a5-0678-4476-8066-e579eeec0ccc.jpg",
+            "hover_image": "shopify://shop_images/T6Adras-edit_a2bbeeb9-a426-49a9-8092-382e55ba5f78.jpg",
+            "cta_text": "Adras Rug",
+            "cta_url": "/products/adras"
+          }
+        },
+        "e1270627-b252-4a80-bfed-e86d4ac0f7f4": {
+          "type": "link",
+          "settings": {
+            "image": "shopify://shop_images/SM__0005_Angana.jpg",
+            "hover_image": "shopify://shop_images/AGA01_ERG100635_RCT_HS_8e9c20b4-74e3-4589-bfe6-229f0931c0c1.jpg",
+            "cta_text": "Angana Rug",
+            "cta_url": "/products/angana-rug"
+          }
+        },
+        "45f26c94-30ca-4f4d-92eb-2ca1ca6dcb43": {
+          "type": "link",
+          "settings": {
+            "image": "shopify://shop_images/040A1597_c33f7bbe-86a9-495a-a5ff-a37ba0c06c56.jpg",
+            "hover_image": "shopify://shop_images/HIN01_ERG100232_JLS25289-01_RCT_WHT_HS-edit_19f8b9f8-1499-4241-99b6-0cf396d2f3ce.jpg",
+            "cta_text": "Hinoki Rug",
+            "cta_url": "/products/hinoki-rug"
+          }
+        }
+      },
+      "block_order": [
+        "04a67b7c-2efc-4de2-8a3d-4c69bd3ece46",
+        "e1270627-b252-4a80-bfed-e86d4ac0f7f4",
+        "45f26c94-30ca-4f4d-92eb-2ca1ca6dcb43"
+      ],
+      "settings": {
+        "heading": "Find Your Inspiration",
+        "padding_top": 35,
+        "padding_bottom": 35,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    }
+  },
+  "order": [
+    "9ceb23c2-cf2d-4a49-a7e5-54c75ed6c06c",
+    "da6347ed-7955-4cbd-8e46-8ff044eb6b91",
+    "6b32db44-863e-4461-8f50-d1df60bd8640",
+    "61ffc067-26f3-4c08-8d98-ddda5b60e7a3",
+    "faq_header_GEqhjb",
+    "00c06632-757d-4780-9895-28bfaa828e29",
+    "0a3a8cba-6423-4ff1-8a19-6f35ba7f8c39"
+  ]
+}

@@ -1,0 +1,41 @@
+{% assign aspect_ratio = aspect_ratio | split: ':' %}
+{% assign aspect_ratio = aspect_ratio[0] | times: 1.0 | divided_by: aspect_ratio[1] %}
+{% assign external_id = '' %}
+{% assign host = '' %}
+{% assign media_type = 'external_video' %}
+{% if video_url contains 'vimeo.com' %}
+  {% assign external_id = video_url | split: 'video/' %}
+  {% assign host = 'vimeo' %}
+{% elsif video_url contains 'youtube.com' %}
+  {% assign external_id = video_url | split: 'embed/' %}
+  {% assign host = 'youtube' %}
+{% else %}
+  {% assign media_type = 'video' %}
+{% endif %}
+{% assign external_id = external_id[1] | split: '?' %}
+{% assign external_id = external_id[0] %}
+
+{%- if video_url contains 'youtube' and video_url contains 'watch?v=' -%}
+  {% assign external_id = video_url | split: 'watch?v=' | last %}
+{%- endif -%}
+
+{% assign preview_image = image | json %}
+
+{
+  "video_url": {{ video_url | json }},
+  "alt": {{ alt | json }},
+  "aspect_ratio": {{ aspect_ratio | json }},
+  "media_type": {{ media_type | json }},
+  "external_id": {{ external_id | json }},
+  "host": {{ host | json }},
+  "preview_image": {
+    "src": {{ preview_image }}
+  },
+  "sources": [
+    {
+      "format":"mp4",
+      "mime_type":"video/mp4",
+      "url": {{ video_url | json }}
+    }
+  ]
+}

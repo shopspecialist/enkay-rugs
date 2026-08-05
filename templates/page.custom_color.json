@@ -1,0 +1,291 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "9ceb23c2-cf2d-4a49-a7e5-54c75ed6c06c": {
+      "type": "fifty-fifty",
+      "settings": {
+        "padding_top_desktop": 28,
+        "padding_bottom_desktop": 28,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28,
+        "delete_top_bottom_padding_on-text": false,
+        "desktop_image": "shopify://shop_images/YarnCard_1.jpg",
+        "mobile_image": "shopify://shop_images/YarnCard_1.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--50",
+        "media_aligment": "fifty-fifty__column--left",
+        "section_title": "<h3>Craft a Custom Rug of Your Own</h3>",
+        "body_copy": "<p>At Enkay, we know there’s beauty in the bespoke. Our rugs are hand-woven by artisans we know and trust, which also means we are able to customize designs should you want them in a different size, shape or color. With our unique design options, you can explore a whole range of inspiration and step onto a rug that is uniquely yours – matching your personal style and vision like no other.</p>",
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--primary",
+        "outlined_box": false,
+        "section_id": ""
+      }
+    },
+    "6b32db44-863e-4461-8f50-d1df60bd8640": {
+      "type": "value-props",
+      "blocks": {
+        "627cc581-a28d-4770-bdab-46be5ffb179d": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/Enkay_web_icons_custom_rugs_1_Shop.jpg",
+            "value_title": "<h6>STEP 1:</h6><h5>Choose Your Design</h5>",
+            "value_description": "<p><a href=\"/collections/bespoke-colors\" title=\"Bespoke Colors\">Browse our rugs</a> to find the one you'd like specially-made for you. You can customize the size, color, or both. Should you wish, you can always order a swatch to test out the standard design in your space first.</p>",
+            "value_cta_text": "",
+            "value_cta_url": ""
+          }
+        },
+        "f3ef5f5a-a139-43de-8904-c08f37ca9f47": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/Enkay_web_icons_custom_rugs_2_Size.jpg",
+            "value_title": "<h6>STEP 2:</h6><h5>Find Your Size</h5>",
+            "value_description": "<p>Decide on the shape and dimensions for your rug. You can consult our <a href=\"/pages/rug-guide\" target=\"_blank\" title=\"Rug Guide\">size and placement guide</a> for advice, and<br/>we always recommend you measure twice to be sure you specify the right details.</p>",
+            "value_cta_text": "",
+            "value_cta_url": ""
+          }
+        },
+        "fc1f205d-1cf3-4b2a-9f9e-679f73ebb605": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/yarn_hank.png",
+            "value_title": "<h6>STEP 3:</h6><h5>Choose Your Colors</h5>",
+            "value_description": "<p>Explore the grid below to get started and then use the form below should you wish to request custom yarn samples. These will give you a more accurate idea of the final hue for non-standard colors.</p>",
+            "value_cta_text": "",
+            "value_cta_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "627cc581-a28d-4770-bdab-46be5ffb179d",
+        "f3ef5f5a-a139-43de-8904-c08f37ca9f47",
+        "fc1f205d-1cf3-4b2a-9f9e-679f73ebb605"
+      ],
+      "custom_css": [
+        "h6 {margin-top: 10px; font-size: 17px; line-height: 0px; letter-spacing: 0px;}",
+        "h5 {line-height: 20px;}",
+        "p {line-height: 22px;}"
+      ],
+      "settings": {
+        "section_title": "",
+        "padding_top": 35,
+        "padding_bottom": 35,
+        "section_id": ""
+      }
+    },
+    "61ffc067-26f3-4c08-8d98-ddda5b60e7a3": {
+      "type": "value-props",
+      "blocks": {
+        "value_prop_MEb4dr": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/Enkay_web_icons_custom_rugs_3_Form.jpg",
+            "value_title": "<h6>STEP 4:</h6><h5>Request a Quote</h5>",
+            "value_description": "<p>When you’re ready to finalize your purchase, get in touch with our custom team to specify the design, shape, size and colors. They will then work on a custom quote for your one-of-a-kind rug. </p>",
+            "value_cta_text": "",
+            "value_cta_url": ""
+          }
+        },
+        "67a07693-ada1-44d3-bb12-d12fbfd4f1a4": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/Minimal_shedding_fe8fc23f-b4dd-4f16-9589-0bad6d53a535.jpg",
+            "value_title": "<h6>STEP 5:</h6><h5>Order a Swatch</h5>",
+            "value_description": "<p>After receiving your personalized quote, you will have the option to order a custom swatch, artfully-woven in your selected colors. (Note: custom swatches take six weeks to produce.)</p>",
+            "value_cta_text": "",
+            "value_cta_url": ""
+          }
+        },
+        "99844d83-903d-4f46-9261-80684233ab8c": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/Enkay_web_icons_custom_rugs_4_Link.jpg",
+            "value_title": "<h6>STEP 6:</h6><h5>Place Your Order</h5>",
+            "value_description": "<p>Upon finalizing your order, we'll provide a secure link for payment. Opt for our standard timeline and anticipate the arrival of your custom rug in about 26 weeks, or select expedited service to enjoy your bespoke piece in 20 weeks.</p>",
+            "value_cta_text": "",
+            "value_cta_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "value_prop_MEb4dr",
+        "67a07693-ada1-44d3-bb12-d12fbfd4f1a4",
+        "99844d83-903d-4f46-9261-80684233ab8c"
+      ],
+      "custom_css": [
+        "h6 {margin-top: 10px; font-size: 17px; line-height: 0px; letter-spacing: 0px;}",
+        "h5 {line-height: 20px;}",
+        "p {line-height: 22px;}"
+      ],
+      "settings": {
+        "section_title": "",
+        "padding_top": 35,
+        "padding_bottom": 35,
+        "section_id": ""
+      }
+    },
+    "fifty_fifty_8xERqf": {
+      "type": "fifty-fifty",
+      "settings": {
+        "padding_top_desktop": 28,
+        "padding_bottom_desktop": 28,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28,
+        "delete_top_bottom_padding_on-text": false,
+        "desktop_image": "shopify://shop_images/Enkay_Color_Swatches.png",
+        "mobile_image": "shopify://shop_images/Enkay_Color_Swatches.png",
+        "video_url": "",
+        "video_aspect_ratio": "embed--1x1",
+        "media_width": "fifty-fifty__column--50",
+        "media_aligment": "fifty-fifty__column--right",
+        "section_title": "<p>Choose Your Colors</p>",
+        "body_copy": "<p>We've curated a set of colors that work beautifully with the Enkay styles. With these options, you can imagine a world of combinations for your own rug. When requesting a sample, use the letter and number to specify the precise shade. You can also order entire rows or columns to explore a range of complementary tones together, from warm neutrals to vibrant bolds.</p>",
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--primary",
+        "outlined_box": false,
+        "section_id": ""
+      }
+    },
+    "contact-form": {
+      "type": "contact-form",
+      "settings": {
+        "customer_service_heading": "Collaborate With Our Custom Team",
+        "customer_service_phone": "",
+        "customer_service_email_text": "hello@enkay.com",
+        "customer_service_email_link": ""
+      }
+    },
+    "da6347ed-7955-4cbd-8e46-8ff044eb6b91": {
+      "type": "faq-header",
+      "settings": {
+        "header_title": "Custom Rug FAQ",
+        "section_id": ""
+      }
+    },
+    "00c06632-757d-4780-9895-28bfaa828e29": {
+      "type": "faq-accordion",
+      "blocks": {
+        "782957f7-baad-4878-a921-fdd5da2c45ab": {
+          "type": "FAQ",
+          "settings": {
+            "question": "What rug styles are available to customize?",
+            "answer": "<p>All of our rugs have the ability to have their size and shape customized with the exception of Epoch, Ola and Illia.</p>"
+          }
+        },
+        "57592c89-b184-430e-9f21-cc2a3fe5f56f": {
+          "type": "FAQ",
+          "settings": {
+            "question": "What is the turnaround time for a custom rug?",
+            "answer": "<p>Custom rugs have a turnaround time of 16-30 weeks. Once you purchase your custom rug, ENKAY will reach out with an ETA.</p>"
+          }
+        },
+        "910044a1-fc8e-40bc-ba8f-44e2120a81ca": {
+          "type": "FAQ",
+          "settings": {
+            "question": "Where are the rugs shipped from?",
+            "answer": "<p>Our custom rugs are delivered to our warehouse in Atlanta, Georgia from our artisans in India and then shipped to you.</p>"
+          }
+        },
+        "4d9d7288-da1b-4d95-8b8e-518a56eb1e52": {
+          "type": "FAQ",
+          "settings": {
+            "question": "When is full payment required?",
+            "answer": "<p>Full payment is required when order is placed.</p>"
+          }
+        },
+        "df05de46-6f8e-4918-9359-eb261501dd81": {
+          "type": "FAQ",
+          "settings": {
+            "question": "Can I return a custom rug?",
+            "answer": "<p>All custom rugs are final sale from the time of purchase.</p>"
+          }
+        },
+        "5fa61d68-dd64-4f6d-be73-992cf5f3344e": {
+          "type": "FAQ",
+          "settings": {
+            "question": "Can I use a discount on a custom rug?",
+            "answer": "<p>No, discounts can not be applied to custom rugs.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "782957f7-baad-4878-a921-fdd5da2c45ab",
+        "57592c89-b184-430e-9f21-cc2a3fe5f56f",
+        "910044a1-fc8e-40bc-ba8f-44e2120a81ca",
+        "4d9d7288-da1b-4d95-8b8e-518a56eb1e52",
+        "df05de46-6f8e-4918-9359-eb261501dd81",
+        "5fa61d68-dd64-4f6d-be73-992cf5f3344e"
+      ],
+      "settings": {
+        "section_title": "",
+        "section_id": ""
+      }
+    },
+    "0a3a8cba-6423-4ff1-8a19-6f35ba7f8c39": {
+      "type": "featured-links",
+      "blocks": {
+        "04a67b7c-2efc-4de2-8a3d-4c69bd3ece46": {
+          "type": "link",
+          "settings": {
+            "image": "shopify://shop_images/040A7878-edit_569e93a5-0678-4476-8066-e579eeec0ccc.jpg",
+            "hover_image": "shopify://shop_images/T6Adras-edit_a2bbeeb9-a426-49a9-8092-382e55ba5f78.jpg",
+            "cta_text": "Adras Rug",
+            "cta_url": "/products/adras"
+          }
+        },
+        "e1270627-b252-4a80-bfed-e86d4ac0f7f4": {
+          "type": "link",
+          "settings": {
+            "image": "shopify://shop_images/SM__0005_Angana.jpg",
+            "hover_image": "shopify://shop_images/AGA01_ERG100635_RCT_HS_8e9c20b4-74e3-4589-bfe6-229f0931c0c1.jpg",
+            "cta_text": "Angana Rug",
+            "cta_url": "/products/angana-rug"
+          }
+        },
+        "45f26c94-30ca-4f4d-92eb-2ca1ca6dcb43": {
+          "type": "link",
+          "settings": {
+            "image": "shopify://shop_images/040A1597_c33f7bbe-86a9-495a-a5ff-a37ba0c06c56.jpg",
+            "hover_image": "shopify://shop_images/HIN01_ERG100232_JLS25289-01_RCT_WHT_HS-edit_19f8b9f8-1499-4241-99b6-0cf396d2f3ce.jpg",
+            "cta_text": "Hinoki Rug",
+            "cta_url": "/products/hinoki-rug"
+          }
+        }
+      },
+      "block_order": [
+        "04a67b7c-2efc-4de2-8a3d-4c69bd3ece46",
+        "e1270627-b252-4a80-bfed-e86d4ac0f7f4",
+        "45f26c94-30ca-4f4d-92eb-2ca1ca6dcb43"
+      ],
+      "settings": {
+        "heading": "Find Your Inspiration",
+        "padding_top": 35,
+        "padding_bottom": 35,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "section_id": ""
+      }
+    }
+  },
+  "order": [
+    "9ceb23c2-cf2d-4a49-a7e5-54c75ed6c06c",
+    "6b32db44-863e-4461-8f50-d1df60bd8640",
+    "61ffc067-26f3-4c08-8d98-ddda5b60e7a3",
+    "fifty_fifty_8xERqf",
+    "contact-form",
+    "da6347ed-7955-4cbd-8e46-8ff044eb6b91",
+    "00c06632-757d-4780-9895-28bfaa828e29",
+    "0a3a8cba-6423-4ff1-8a19-6f35ba7f8c39"
+  ]
+}

@@ -1,0 +1,37 @@
+{% if product.metafields.custom_fields["product_value_prop"] != blank %}
+  {%- capture prop_section_style -%}
+    {% if product.metafields.custom_fields["padding_top"] != blank %}
+      padding-top: {{ product.metafields.custom_fields["padding_top"] }}px;
+    {% endif %}
+
+    {% if product.metafields.custom_fields["padding_bottom"] != blank %}
+      padding-bottom: {{ product.metafields.custom_fields["padding_bottom"] }}px;
+    {% endif %}
+  {%- endcapture -%}
+
+  {%- capture value_props -%}
+    [
+      {% for prop in product.metafields.custom_fields["product_value_prop"] %}
+        {
+          "valueImage": "{{ prop["image"] }}",
+          "valueTitle": "{{ prop["title"] | escape }}",
+          "valueDescription": "{{ prop["body"] | escape }}",
+          "valueCtaText": "{{ prop["link_text"] | escape }}",
+          "valueCtaUrl": "{{ prop["link_url"] }}",
+        },
+      {%- endfor -%}
+    ]
+  {%- endcapture -%}
+
+  <section class="value-props" style="{{ prop_section_style }}">
+    <div class="value-props__wrapper">
+
+      {% if product.metafields.custom_fields["section_title"] != blank %}
+      <h3 class="value-props__title">{{ product.metafields.custom_fields["section_title"] | escape }}</h3>
+      {% endif %}
+
+      <value-props :value-props="{{ value_props | escape }}"></value-props>
+
+    </div>
+  </section>
+{% endif %}

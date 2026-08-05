@@ -1,0 +1,36 @@
+<script type="text/javascript">
+  
+  document.addEventListener("page:load", function() {
+    addCustomStyleToCustomRugs();
+  });
+
+  function addCustomStyleToCustomRugs() {
+    const products = document.querySelectorAll('.product')
+    const customProductnodes = getCustomProductNodes(products);
+    customProductnodes.length > 0 ? changeStyleCustomProducts(customProductnodes) : '';
+    customProductnodes.length > 0 ? addSpacingForCustomProducts(customProductnodes) : '';
+  }
+
+  function getCustomProductNodes(products) {
+    return [...products].filter((product) => product.innerHTML.includes('1x1') || product.innerHTML.includes('minimum-size'))
+  }
+  
+  function changeStyleCustomProducts(products) {
+    products.forEach(node => {
+      // Hide Quantity
+      node.querySelector('.product-thumbnail__quantity').style.display = "none";
+      // Hide size Option
+      node.querySelector('.order-summary__small-text').style.display = "none";
+    });
+  }
+
+  function addSpacingForCustomProducts(products) {
+    products.forEach(product => {
+      const image = product.querySelector('.product__image')
+      // add spacing
+      image.style.paddingBottom = '20px';
+      image.style.paddingTop = '20px';
+    });
+  }
+
+</script>

@@ -1,0 +1,9 @@
+{% if product.metafields["custom"]["has_customizable_tag"] != blank %}
+  <div class="custom-field custom-field__has-customizable-tag custom-field__type--boolean">
+    <h3 class="custom-field--title">Has customizable tag on product tile</h3>
+    <div class="custom-field--value">
+{{ product.metafields["custom"]["has_customizable_tag"] | metafield_tag }}
+
+    </div>
+  </div>
+{% endif %}

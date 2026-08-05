@@ -1,0 +1,63 @@
+{%- capture logos -%}
+[
+  {%- for logo in section.blocks -%}
+  {
+    "id": {{ logo.settings.id | json }},
+    "image": {
+      "src": {{ logo.settings.image | img_url: '274x' | json }},
+      "alt": {{ logo.settings.image.alt | json }}
+    }
+},
+  {%- endfor -%}
+]
+{%- endcapture -%}
+
+<as-featured-in
+  heading="{{ section.settings.heading }}"
+  background-color="{{ section.settings.background_color }}"
+  :logos="{{ logos | escape }}"
+  >
+</as-featured-in>
+
+{% schema %}
+{
+  "name": "As Featured In",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "As Featured In",
+      "info": "Default is 'As Featured In'"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#2B445F",
+      "info": "Default is '#2B445F'"
+    }
+  ],
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "block",
+      "name": "Logo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "image",
+          "info": "The recommended size is 274px by 274px"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "category": "promotional",
+      "name": "As Featured in"
+    }
+  ]
+}
+{% endschema %}

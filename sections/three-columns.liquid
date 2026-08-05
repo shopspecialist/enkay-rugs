@@ -1,0 +1,83 @@
+{%- capture slider_options -%}
+  {
+    "preloadImages": false,
+    "watchSlidesVisibility": true,
+    "centeredSlides": false,
+    "slidesPerView": 3,
+    "spaceBetween": 20,
+    "loop": false,
+    "pagination": {
+      "el": "carousel__pagination",
+      "type": "fraction"
+    },
+    breakpoints: {
+      640: {
+        slidesPerView: 1,
+        "spaceBetween": 20
+      }
+    }
+  }
+{%- endcapture -%}
+
+<div {% render "section-id" %} class="three-columns">
+  <div style="max-width: {{ settings.max_width_container }}px" class="three-columns__wrapper three-columns__wrapper--grid container" v-if="!['mobile'].includes($mq)">
+    <div class="row">
+      {% for block in section.blocks %}
+        <div class="column medium-4">
+          {%- render 'three-column-item', item: block -%}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="three-columns__wrapper" v-else>
+    <carousel name="item-grid-carousel" :options="{{ slider_options | escape }}">
+      {%- for block in section.blocks -%}
+        <swiper-slide key="three-columns-item-{{forloop.index}}">{%- render 'three-column-item', item: block -%}</swiper-slide>
+      {%- endfor -%}
+    </carousel>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Three Columns - Card",
+    "settings": [
+      {
+        "type": "text",
+        "id": "section_id",
+        "label": "Section ID",
+        "info": "ID is used for custom style, to target for anchor link. ID should be all lowercase with no space, but dashes between words. Ex: our-story"
+      }
+    ],
+    "blocks":[
+      {
+        "type": "column",
+        "name": "Column",
+        "settings":[
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image",
+            "info": "Recommended Width: 400px"
+          },
+          {
+            "type": "url",
+            "id": "link",
+            "label": "Link",
+            "info": "URL to which the image should link"
+          },
+          {
+            "type": "richtext",
+            "id": "text",
+            "label": "Body Text"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Three Columns - Card"
+      }
+    ]
+  }
+{% endschema %}

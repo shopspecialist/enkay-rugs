@@ -1,0 +1,73 @@
+{% capture body_copy %}
+  {{ section.settings.body_copy }}
+  <img class="story-message__signature" src="{{ section.settings.svg_url }}" alt="{{ section.settings.svg_signature_alt }}">
+{% endcapture %}
+
+<div class="story-message {% if section.settings.outlined_box %}story-message--outline-box{% endif %}" {% if section.settings.section_id != blank %} id="{{ section.settings.section_id | strip | downcase | replace: ' ', '-' }}" {% endif %}>
+  <h2 class="story-message__section-title">{{ section.settings.section_title | strip }}</h2>
+  <Fifty-fifty
+    desktop-image="{{ section.settings.desktop_image | img_url: '960x' }}"
+    mobile-image="{{ section.settings.mobile_image | img_url: '760x' }}"
+    image-alt="{{ section.settings.desktop_image.alt | escape }}"
+    body-copy="{{ body_copy | escape }}"
+  >
+  </Fifty-fifty>
+</div>
+
+{% schema %}
+  {
+    "name": "Story Message",
+    "settings": [
+      {
+        "type": "text",
+        "id": "section_id",
+        "label": "Section ID",
+        "info": "ID is used for custom style, to target for anchor link. ID should be all lowercase with no space, but dashes between words. Ex: our-story"
+      },
+      {
+        "type": "image_picker",
+        "id": "desktop_image",
+        "label": "Desktop image"
+      },
+      {
+        "type": "image_picker",
+        "id": "mobile_image",
+        "label": "Mobile image"
+      },
+      {
+        "type": "text",
+        "id": "section_title",
+        "label": "Section title"
+      },
+      {
+        "type": "richtext",
+        "id": "body_copy",
+        "label": "Body copy"
+      },
+      {
+        "type": "url",
+        "id": "svg_url",
+        "label": "Signature SVG",
+        "info": "URL for optional signature icon below text. Be sure to upload your svg on the files page"
+      },
+      {
+        "type": "text",
+        "id": "svg_signature_alt",
+        "label": "Signature Alt Text",
+        "info": "Alt Text for SVG"
+      },
+      {
+        "type": "checkbox",
+        "id": "outlined_box",
+        "label": "Outlined Box",
+        "default": false
+      }
+    ],
+    "presets": [
+      {
+        "name": "Story Message",
+        "category": "Generic"
+      }
+    ]
+  }
+{% endschema %}

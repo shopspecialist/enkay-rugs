@@ -1,0 +1,110 @@
+ek005-msg-section-block{
+    width: 100%;
+    height: auto;
+    margin: 0 0 20px;
+    padding: 10px;
+    background-color: #000;
+    display: flex;
+    flex-wrap:wrap;
+    align-items: center;
+    color: #fff;
+}
+ek005-promo-msg{
+    margin-right: 5px;
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+}
+ek005-promo-end-msg-block{
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+}
+ek005-promo-end-msg{
+    margin-right: 2px;
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+}
+
+ek005-countdown-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+ek005-countdown-block{
+    display: flex;
+    flex: 0 0 auto;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+}
+ek005-countdown-block > div{
+    display: flex;
+    flex: 0 0 auto;
+}
+[data-countdown-days],
+[data-countdown-hours],
+[data-countdown-minutes],
+[data-countdown-seconds]{
+    min-width: 20px;
+    padding: 0 3px;
+    display: flex;
+    justify-content: center;
+    color: #fff;
+    position: relative;
+}
+[data-countdown-days]:after,
+[data-countdown-hours]:after,
+[data-countdown-minutes]:after{
+    width: 3px;
+    height: 100%;
+    content: ':';
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 50%;
+    right: -1.5px;
+    transform: translateY(-50%);
+}
+{%- if block.settings.product-list != blank -%}
+    {%- for product_list in block.settings.product-list -%}
+        {%- if product.handle == product_list.handle -%}
+            #ek005-msg-section-{{ block.id }}{
+                margin-top: {{ block.settings.margin-top }}px;
+                margin-bottom: {{ block.settings.margin-bottom }}px;
+                background-color: {{ block.settings.bg-color }};
+                color: {{ block.settings.font-color }};
+                font-size: {{ block.settings.font-size }}px;
+            }
+            #ek005-msg-section-{{ block.id }} ek005-countdown-block,
+            #ek005-msg-section-{{ block.id }} [data-countdown-days],
+            #ek005-msg-section-{{ block.id }} [data-countdown-hours],
+            #ek005-msg-section-{{ block.id }} [data-countdown-minutes],
+            #ek005-msg-section-{{ block.id }} [data-countdown-seconds]{
+                color: {{ block.settings.font-color }};
+            }
+        {%- endif -%}
+    {%- endfor -%}
+{%- else -%}
+    #ek005-msg-section-{{ block.id }}{
+        margin-top: {{ block.settings.margin-top }}px;
+        margin-bottom: {{ block.settings.margin-bottom }}px;
+        background-color: {{ block.settings.bg-color }};
+        color: {{ block.settings.font-color }};
+        font-size: {{ block.settings.font-size }}px;
+    }
+    #ek005-msg-section-{{ block.id }} ek005-countdown-block,
+    #ek005-msg-section-{{ block.id }} [data-countdown-days],
+    #ek005-msg-section-{{ block.id }} [data-countdown-hours],
+    #ek005-msg-section-{{ block.id }} [data-countdown-minutes],
+    #ek005-msg-section-{{ block.id }} [data-countdown-seconds]{
+        color: {{ block.settings.font-color }};
+    }
+{%- endif -%}
+@media all and (max-width: 767px) {  
+    ek005-msg-section-block{
+        justify-content: center;
+    }
+}

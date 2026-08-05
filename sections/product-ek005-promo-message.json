@@ -1,0 +1,56 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "custom.promos",
+  "name": "Promos",
+  "sections": {
+    "ek005_promo_message_GEpwU7": {
+      "type": "ek005-promo-message",
+      "blocks": {
+        "ad003_promo_block_xMNHXT": {
+          "type": "ad003-promo-block",
+          "settings": {
+            "msg": "Spring Refresh: Use Code HELLOSPRING for 20% OFF Outdoor Rugs",
+            "countdown-msg": "Event Ends in:",
+            "url": "",
+            "start-year": 2025,
+            "start-month": 4,
+            "start-day": 18,
+            "start-hours": 0,
+            "start-minutes": 0,
+            "start-seconds": 1,
+            "end-year": 2025,
+            "end-month": 5,
+            "end-day": 1,
+            "end-hours": 0,
+            "end-minutes": 0,
+            "end-seconds": 1,
+            "collection-list": [
+              "indoor-outdoor"
+            ],
+            "product-list": [],
+            "bg-color": "#000000",
+            "font-color": "#ffffff",
+            "font-size": 16,
+            "margin-top": 0,
+            "margin-bottom": 20
+          }
+        }
+      },
+      "block_order": [
+        "ad003_promo_block_xMNHXT"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "ek005_promo_message_GEpwU7"
+  ]
+}

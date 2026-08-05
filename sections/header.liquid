@@ -1,0 +1,198 @@
+
+{%- capture nav_links -%}
+  {%- include 'json--menu-item-blocks', menu_blocks: section.blocks -%}
+{%- endcapture -%}
+
+{%- capture suggested_searches -%}
+  {%- assign suggested_arr = section.settings.suggested_searches | split: ',' -%}
+  [
+    {%- for suggestion in suggested_arr -%}
+      "{{ suggestion | strip }}"{%- unless forloop.last -%},{%- endunless -%}
+    {%- endfor -%}
+  ]
+{%- endcapture -%}
+
+{%- if section.settings.logo == blank -%}
+  {%- assign _logo = 'logo-black.svg' | asset_url -%}
+  {%- assign _logo_large = 'logo-black.svg' | asset_url -%}
+{%- else -%}
+  {%- assign _logo = section.settings.logo | img_url: '200x' -%}
+  {%- assign _logo_large = section.settings.logo | img_url: '200x', scale: 2 -%}
+{%- endif -%}
+
+<site-header
+  logo="{{ _logo }}"
+  logo-large="{{ _logo_large }}"
+  shop-name="{{ shop.name }}"
+  :h1="{% if template.name == 'index' %}true{% else %}false{% endif %}"
+  max-width="{{ settings.max_width_container }}"
+>
+  <mobile-navigation
+    slot="mobile-navigation"
+    :menu-items="{{ nav_links | escape }}"
+    contact-info-area="{{ section.settings.contact_info_area | escape }}"
+    :logged-in="{% if customer %}true{% else %}false{% endif %}"
+  ></mobile-navigation>
+
+  <header-logo
+    slot="logo"
+    image="{{ _logo }}"
+    large-image="{{ _logo_large }}"
+    alt="{{ shop.name }}"
+    :h1="{% if template.name == 'index' %}true{% else %}false{% endif %}"
+  ></header-logo>
+
+  <primary-navigation
+    slot="primary-navigation"
+    :menu-items="{{ nav_links | escape }}"
+  ></primary-navigation>
+
+  <utility-nav
+    slot="utility-nav"
+    :logged-in="{% if customer %}true{% else %}false{% endif %}"
+    :suggested-searches="{{ suggested_searches | escape }}"
+    product-image-background-color="{{ settings.product_image_background_color | escape }}"
+    compare-page-link="{{ settings.compare_page_link }}"
+  ></utility-nav>
+</site-header>
+{% schema %}
+  {
+    "name": "Main Navigation",
+    "settings": [
+      { "type": "header", "content": "Logo" },
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo image"
+      },
+      { "type": "header", "content": "Search" },
+      {
+        "type": "text",
+        "id": "suggested_searches",
+        "label": "Search Suggestions",
+        "info": "Comma separated list of suggestions"
+      },
+      { "type": "header", "content": "Mobile Navigation Content" },
+      {
+        "type": "richtext",
+        "id": "contact_info_area",
+        "label": "Contact Info Area",
+        "default": "<p>20 W 22nd Street<br>New York, Ny 10010<br><br><a href='tel:+16495589846'>649-558-9846</a></p>"
+      }
+    ],
+    "blocks": [
+      {
+        "name": "Menu Items",
+        "type": "menu_item",
+        "settings": [
+          {
+            "label": "Name",
+            "id": "name",
+            "type": "text"
+          },
+          {
+            "label": "Url",
+            "id": "url",
+            "type": "url"
+          },
+          { "type": "header", "content": "Menu Text Content" },
+          {
+            "label": "Text Content Toggle",
+            "id": "text_content_toggle",
+            "type": "checkbox"
+          },
+          {
+            "label": "Text Content Heading",
+            "id": "text_content_heading",
+            "type": "text"
+          },
+          {
+            "label": "Text Content Body",
+            "id": "text_content_body",
+            "type": "richtext"
+          },
+          {
+            "label": "Text Content CTA URL",
+            "id": "text_content_cta_url",
+            "type": "url",
+            "info": "Use the url '#blvd' here to have this button open the BLVD booking app. Use the url '#video-tour' to have this button open the tour video modal."
+          },
+          {
+            "label": "Text Content CTA Text",
+            "id": "text_content_cta_text",
+            "type": "text"
+          },
+          { "type": "header", "content": "Menu Links" },
+          {
+            "label": "Link List",
+            "id": "link_list",
+            "type": "link_list"
+          },
+          { "type": "header", "content": "Tile 1" },
+          {
+            "label": "Tile 1 Image",
+            "id": "tile_1_image",
+            "type": "image_picker"
+          },
+          {
+            "label": "Tile 1 Link",
+            "id": "tile_1_link",
+            "type": "url"
+          },
+          {
+            "label": "Tile 1 Heading",
+            "id": "tile_1_heading",
+            "type": "text"
+          },
+          {
+            "label": "Tile 1 Text",
+            "id": "tile_1_text",
+            "type": "richtext"
+          },
+          { "type": "header", "content": "Tile 2" },
+          {
+            "label": "Tile 2 Image",
+            "id": "tile_2_image",
+            "type": "image_picker"
+          },
+          {
+            "label": "Tile 2 Link",
+            "id": "tile_2_link",
+            "type": "url"
+          },
+          {
+            "label": "Tile 2 Heading",
+            "id": "tile_2_heading",
+            "type": "text"
+          },
+          {
+            "label": "Tile 2 Text",
+            "id": "tile_2_text",
+            "type": "richtext"
+          },
+          { "type": "header", "content": "Tile 3" },
+          {
+            "label": "Tile 3 Image",
+            "id": "tile_3_image",
+            "type": "image_picker"
+          },
+          {
+            "label": "Tile 3 Link",
+            "id": "tile_3_link",
+            "type": "url"
+          },
+          {
+            "label": "Tile 3 Heading",
+            "id": "tile_3_heading",
+            "type": "text"
+          },
+          {
+            "label": "Tile 3 Text",
+            "id": "tile_3_text",
+            "type": "richtext"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

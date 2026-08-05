@@ -1,0 +1,48 @@
+<section {% render "section-id" %} class="title-and-banner">
+  <div class="title-and-banner__wrapper" style="max-width: {{ settings.max_width_container }}px">
+    {% if section.settings.section_title != blank %}
+      <h2 class="title-and-banner__title">{{ section.settings.section_title }}</h2>
+    {% endif %}
+
+    {% if section.settings.desktop_image != blank %}
+    <picture class="title-and-banner__image">
+      <source srcset="{{ section.settings.mobile_image | img_url: '800x' }}" media="(max-width: 760px)">
+      <img src="{{ section.settings.desktop_image | img_url: '1800x' }}" alt="{{ section.settings.desktop_image.alt }}">
+    </picture>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+  {
+    "name": "Title and Banner",
+    "settings": [
+      {
+        "type": "text",
+        "id": "section_title",
+        "label": "Section title"
+      },
+      {
+        "type": "image_picker",
+        "id": "desktop_image",
+        "label": "Desktop image"
+      },
+      {
+        "type": "image_picker",
+        "id": "mobile_image",
+        "label": "Mobile image"
+      },
+      {
+        "type": "text",
+        "id": "section_id",
+        "label": "Section ID",
+        "info": "ID is used for custom style, to target for anchor link. ID should be all lowercase with no space, but dashes between words. Ex: our-story"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Title and Banner"
+      }
+    ]
+  }
+{% endschema %}

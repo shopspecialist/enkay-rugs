@@ -1,0 +1,70 @@
+{% if product.metafields["custom_fields"]["fifty_fifty_section"] != blank %}
+  <div class="custom-field custom-field__fifty-fifty-section custom-field__type--field-collection-json">
+    <h3 class="custom-field--title">Fifty Fifty Section</h3>
+    <div class="custom-field--value">
+      {% for item in product.metafields["custom_fields"]["fifty_fifty_section"] %}
+        <div class="fc-item fc-index--{{ forloop.index0 }}">
+           {% if item["fifty_fifty_title"] != blank %}
+             <div class="fc-field field__fifty-fifty-title field-type--text">
+               <h4 class="custom-field--title">Fifty Fifty Title</h4>
+               <div class="custom-field--value">
+                 {{ item["fifty_fifty_title"] }}
+               </div>
+             </div>
+           {% endif %}
+           {% if item["fifty_fifty_body"] != blank %}
+             <div class="fc-field field__fifty-fifty-body field-type--text">
+               <h4 class="custom-field--title">Fifty Fifty Body</h4>
+               <div class="custom-field--value">
+                 {{ item["fifty_fifty_body"] }}
+               </div>
+             </div>
+           {% endif %}
+           {% if item["fifty_fifty_cta_text"] != blank %}
+             <div class="fc-field field__fifty-fifty-cta-text field-type--text">
+               <h4 class="custom-field--title">Fifty Fifty CTA Text</h4>
+               <div class="custom-field--value">
+                 {{ item["fifty_fifty_cta_text"] }}
+               </div>
+             </div>
+           {% endif %}
+           {% if item["fifty_fifty_cta_link"] != blank %}
+             <div class="fc-field field__fifty-fifty-cta-link field-type--url">
+               <h4 class="custom-field--title">Fifty Fifty CTA Link</h4>
+               <div class="custom-field--value">
+                 {{ item["fifty_fifty_cta_link"] }}
+               </div>
+             </div>
+           {% endif %}
+           {% if item["slider_image_alignment"] != blank %}
+             <div class="fc-field field__slider-image-alignment field-type--text-list">
+               <h4 class="custom-field--title">Slider Image Alignment</h4>
+               <div class="custom-field--value">
+                 {{ item["slider_image_alignment"] }}
+               </div>
+             </div>
+           {% endif %}
+           {% if item["slider"] != blank %}
+             <div class="fc-field field__slider field-type--field-collection-json">
+               <h4 class="custom-field--title">Slider</h4>
+               <div class="custom-field--value">
+                 {% for slider_item in item["slider"] %}
+                   <div class="child-fc-item">
+                     {% if slider_item["image"] != blank %}
+                       <div class="fc-field field__image field-type--image">
+                         <h4 class="custom-field--title">Image</h4>
+                         <div class="custom-field--value">
+                           {{ slider_item["image"] }}
+                         </div>
+                       </div>
+                     {% endif %}
+                   </div>
+                 {% endfor %}
+               </div>
+             </div>
+           {% endif %}
+         </div>
+       {% endfor %}
+    </div>
+  </div>
+{% endif %}

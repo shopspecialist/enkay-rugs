@@ -1,0 +1,9 @@
+{% if product.metafields["custom"]["jl_cat_code"] != blank %}
+  <div class="custom-field custom-field__jl-cat-code custom-field__type--single-line-text-field">
+    <h3 class="custom-field--title">JL-CAT-CODE</h3>
+    <div class="custom-field--value">
+      {{ product.metafields["custom"]["jl_cat_code"] }}
+
+    </div>
+  </div>
+{% endif %}

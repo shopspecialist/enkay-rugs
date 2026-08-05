@@ -1,0 +1,166 @@
+{%- capture section_style -%}
+  {% if section.settings.padding_top != blank %}
+    padding-top: {{ section.settings.padding_top }}px;
+  {% endif %}
+
+  {% if section.settings.padding_bottom != blank %}
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  {% endif %}
+{%- endcapture -%}
+
+{%- capture font_size -%}
+  {% if section.settings.font_size != blank %}
+    font-size: {{ section.settings.font_size }}px;
+  {% endif %}
+{%- endcapture -%}
+
+{%- capture cta-url -%}
+  {% if section.settings.cta_url != blank %}
+    {{ section.settings.cta_url }}
+  {% endif %}
+{% endcapture %}
+
+{%- capture cta-text -%}
+  {% if section.settings.cta_text != blank %}
+    {{ section.settings.cta_text }}
+  {% endif %}
+{% endcapture %}
+
+{%- capture cta-button-class -%}
+  {% if section.settings.cta_button_class != blank %}
+    {{ section.settings.cta_button_class }}
+  {% endif %}
+
+  {% if outline-box != blank %}
+    outline: 2px solid #000; /* Example outline style, adjust as needed */
+    outline-offset: 5px;
+  {% endif %}
+  
+  {% endcapture %}  
+
+
+<style>
+  .button-container {
+    text-align: center; /* Centers inline or inline-block elements */
+    display: flex; /* Establishes a flex container */
+    justify-content: center; /* Horizontally centers the content within the flex container */
+    align-items: center; /* Vertically centers the content (if needed) */
+  }
+</style>
+
+{% assign outline_style = "" %}
+{% if section.settings.outlined_box %}
+  {% assign outline_style = "outline: 1px solid #000; outline-offset: 10px;" %}
+{% endif %}
+<section {% render "section-id" %} class="brand-text" style="{{ section_style }}">
+  <div class="container" style="max-width: {{ settings.max_width_container }}px; {{ outline_style }}">
+    {% if section.settings.brand_text != blank %}
+      <h2 class="brand-text__hero brand-text__hero--desktop" style="{{ font_size }}">{{ section.settings.brand_text }}</h2>
+      <h2 class="brand-text__hero brand-text__hero--mobile">{{ section.settings.brand_text }}</h2>
+      {% endif %}
+      {% if section.settings.brand_copy != blank %}
+      <div class="brand-text__copy">{{ section.settings.brand_copy }}</div>
+      {% endif %}
+    
+
+    <div class="brand-text__bottom">
+      {% if section.settings.bottom_left_text != blank %}<small class="brand-text__left">{{ section.settings.bottom_left_text }}</small>{% endif %}
+      {% if section.settings.bottom_right_text != blank %}<small class="brand-text__right">{{ section.settings.bottom_right_text }}</small>{% endif %}
+    </div>
+  
+    <div class="button-container"> <!-- Use the class for styling -->
+      <a href="{{ cta-url }}" class="button {{ cta-button-class }}">{{ cta-text }}</a>
+    </div>
+  </div>
+  
+</section>
+
+{% schema %}
+{
+  "name": "Brand Text CTA",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "brand_text",
+      "label": "Brand Text"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "min": 25,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Font size",
+      "default": 45
+    },
+    {
+      "type": "richtext",
+      "id": "brand_copy",
+      "label": "Brand Copy"
+    },
+    {
+      "type": "richtext",
+      "id": "bottom_left_text",
+      "label": "Bottom Left Text"
+    },
+    {
+      "type": "richtext",
+      "id": "bottom_right_text",
+      "label": "Bottom Right Text"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "CTA text"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "CTA url"
+    },
+    {
+      "type": "select",
+      "id": "cta_button_class",
+      "label": "CTA button Class",
+      "options": [{"label":"Primary Button","value":"button--primary"},{"label":"Secondary Button","value":"button--secondary"}]    },
+    {
+      "type": "checkbox",
+      "id": "outlined_box",
+      "label": "Outlined Box",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 35
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 35
+    },
+    {
+      "type": "text",
+      "id": "section_id",
+      "label": "Section ID",
+      "info": "ID is used for custom style, to target for anchor link. ID should be all lowercase with no space, but dashes between words. Ex: our-story"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand Text CTA"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,141 @@
+<!doctype html>
+<html class="no-js supports-no-cookies" lang="{{ shop.locale }}">
+  <head>
+	{% render 'pandectes-rules' %}
+	
+	
+	
+	
+	
+	
+    {%- include 'template-head' -%}
+    {{ content_for_header }}
+    <meta name="theme" content="KwWbWLdcwmUmlO7XMNOrQWLWTIwFDFRuQXj-hrIZXbo" />
+
+    <!-- begin Convert Experiences code-->
+      <script type="text/javascript" src="//cdn-4.convertexperiments.com/js/10041221-10049481.js"></script>
+      <script>window.croCurrency = '{{ cart.currency.symbol | default: '$' }}';</script>
+    <!-- end Convert Experiences code -->
+ <!-- Lead Widget/audienceOS Pixel Tag --><script>!function(t,e,r,a,n,s){t.ClAnalyticsObject=a,t[a]=t[a]||[],t[a].endpoint="https://wioaavu.enkay.com/cl4629ditj9y2u/js",t[a].methods=["trackSubmit","trackClick","pageview","identify","track","trackConsent"],t[a].factory=function(e){return function(){var r=Array.prototype.slice.call(arguments);return r.unshift(e),t[a].push(r),t[a]}};for(var i=0;i<t[a].methods.length;i++){var o=t[a].methods[i];t[a][o]=t[a].factory(o)};n=e.createElement(r),s=e.getElementsByTagName(r)[0],n.async=1,n.crossOrigin="anonymous",n.onerror=function(){var d=e.createElement(r);d.async=1,d.crossOrigin="anonymous",d.type="text/javascript",t[a].endpoint="https://cdn.js.1p-data.com/cl4629ditj9y2u.js", d.src=t[a].endpoint,s.parentNode.insertBefore(d,s)},n.src=t[a].endpoint,s.parentNode.insertBefore(n,s)}(window,document,"script","_cl"),_cl.SNIPPET_VERSION="2.0.0"</script><!-- End of Lead Widget/audienceOS Tag --> 
+<!--START Digioh Fast Activation Javascript-->
+<script async type='text/javascript' src='https://www.lightboxcdn.com/vendor/f1bc69f2-7604-49bd-a3df-5fc5ffb0aafb/lightbox_inline.js'></script>
+<!--END Digioh Fast Activation Javascript-->  
+    <script src="{{ 'custom_convert.js' | asset_url }}" defer="defer"></script>
+
+
+
+  </head>
+
+  <body class="template-{{ template.name | handle }} {% if template.suffix %}template-{{ template.name | handle }}-{{ template.suffix }}{% endif %} layout--default{% if settings.ss_enable and collection.handle and collection.handle == settings.ss_collection_handle %} ss-shop{% endif %}">
+    {% render 'icon-store' %}
+
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PN4SGMX"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <div id="app" v-cloak>
+      <span id="top"></span>
+      {%- section 'header-promo-bar' -%}
+      <div class="site-header-wrapper">
+        {%- section 'header' -%}
+      </div>
+
+      <main role="main" id="MainContent" class="{% unless template.suffix == 'compare' %}page-layout{%- endunless -%}">
+        <div id="MainContentContainer">
+          {{ content_for_layout }}
+        </div>
+      </main>
+
+      {%- liquid 
+          if template contains 'product'
+              sections 'product-ek005-promo-message'
+          endif 
+      -%} 
+      {%- section 'footer' -%}
+
+      <toast></toast>
+
+      {%- capture upsell_sidecart_products -%}
+        [
+          {% if settings.upsell_cart_product_01 != blank %}
+            {% render 'json--product', product: all_products[settings.upsell_cart_product_01] %},
+          {% endif %}
+          {% if settings.upsell_cart_product_02 != blank %}
+            {% render 'json--product', product: all_products[settings.upsell_cart_product_02] %},
+          {% endif %}
+          {% if settings.upsell_cart_product_03 != blank %}
+            {% render 'json--product', product: all_products[settings.upsell_cart_product_03] %}
+          {% endif %}
+        ]
+      {%- endcapture -%}
+
+      <sidecart
+        {% if settings.cart_promo_message != blank %}promo-message="{{ settings.cart_promo_message }}"{% endif %}
+        heading="{{ 'cart.general.title' | t }}"
+        empty-text="{{ settings.empty_cart_message | escape }}"
+        empty-cart-cta-text="{{ settings.empty_cart_cta_text | escape }}"
+        empty-cart-cta-url="{{ settings.empty_cart_cta_url | escape }}"
+        empty-cart-cta-text-02="{{ settings.empty_cart_cta_text_02 | escape }}"
+        empty-cart-cta-url-02="{{ settings.empty_cart_cta_url_02 | escape }}"
+        empty-cart-secondary-cta-text="{{ settings.empty_cart_secondary_cta_text | escape }}"
+        empty-cart-secondary-cta-url="{{ settings.empty_cart_secondary_cta_url | escape }}"
+        header-background-image="{{ 'sidecart-header-background.svg' | asset_url }}"
+        promo-bar-text="{{ settings.promo_bar_text | escape }}"
+        promo-bar-background-color="{{ settings.promo_bar_background_color }}"
+        promo-bar-text-color="{{ settings.promo_bar_text_color }}"
+        promo-bar-link-hover-color="{{ settings.promo_bar_link_hover_color }}"
+        sidecart-upsell-header-text="{{ settings.sidecart_upsell_header_text | escape }}"
+        :upsell-cart-products="{{ upsell_sidecart_products | escape | strip }}"
+        {% if customer %}
+          customer-id="{{ customer.id }}"
+          customer-email="{{ customer.email }}"
+        {% endif %}
+        permanent-domain="{{ shop.permanent_domain }}"
+      >
+      </sidecart>
+
+      {% if template.name == 'collection' %}
+        <collection-compare-logic
+          compare-page-link="{{ settings.compare_page_link }}"
+        >
+        </collection-compare-logic>
+        <collection-compare-styling
+            max-width="{{ settings.max_width_container }}"
+          >
+          </collection-compare-styling>
+      {% endif %}
+
+      {%- include 'leeloo-dallas-multipass' -%}
+    </div>
+
+    {%- include 'template-scripts' -%}
+    {%- include 'bva-datalayer-body' -%}
+    {% if settings.ss_enable %}
+        {% render 'ss-intellisuggest' %}
+    {% endif %}
+
+<style>
+  .product-form__button-wrapper{
+    display:none; 
+  }
+</style>
+    <script>
+      setTimeout(function(){
+            var cart_element = document.querySelectorAll('.product-form__button-wrapper');
+            cart_element.forEach(function(cart_element) {
+            cart_element.style.display = 'block';
+            });
+      },3000) 
+
+// =============== Global variable for wholesale customers ========================
+      setTimeout(function(){
+        window.Wholesale_Customer = typeof WSAIO !== "undefined" && typeof WSAIO.productDiscount === "function"
+      },2000)
+      
+    </script>
+
+
+
+  </body>
+</html>

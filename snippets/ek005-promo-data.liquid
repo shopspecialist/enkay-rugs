@@ -1,0 +1,63 @@
+{%- if block.settings.collection-list != blank -%}
+    {%- assign product_found = false -%}
+    {%- for collection_list in block.settings.collection-list -%}
+        {%- paginate collection_list.products by 300 -%}
+            {%- for product_list in collection_list.products -%}
+                {%- if product.handle == product_list.handle -%}
+                    {
+                        id:'{{ block.id }}',
+                        displaysOn:'{{ product_list.handle }}',
+                        collection:'{{ collection_list.handle }}',
+                        link: '{{ block.settings.url }}',
+                        endMsg: '{{ block.settings.countdown-msg }}',
+                        msg:'{{ block.settings.msg }}',
+                        dates:{
+                            start: new Date('{{ block.settings.start-year }}','{{ block.settings.start-month | minus: 1 }}','{{ block.settings.start-day }}','{{ block.settings.start-hours }}','{{ block.settings.start-minutes }}','{{ block.settings.start-seconds }}'),
+                            end: new Date('{{ block.settings.end-year }}','{{ block.settings.end-month | minus: 1 }}','{{ block.settings.end-day }}','{{ block.settings.end-hours }}','{{ block.settings.end-minutes }}','{{ block.settings.end-seconds }}')
+                        }
+                    },
+                    {%- liquid 
+                        assign product_found = true
+                        break;    
+                    -%}
+                {%- endif -%}
+            {%- endfor -%}
+        {%- endpaginate -%}
+        {%- liquid 
+            if product_found
+                break
+            endif
+        -%}
+    {%- endfor -%}
+{%- else -%}
+    {%- if block.settings.product-list != blank -%}
+        {%- for product_list in block.settings.product-list -%}
+            {%- if product.handle == product_list.handle -%}
+                {
+                    id:'{{ block.id }}',
+                    displaysOn:'{{ product_list.handle }}',
+                    link: '{{ block.settings.url }}',
+                    endMsg: '{{ block.settings.countdown-msg }}',
+                    msg:'{{ block.settings.msg }}',
+                    dates:{
+                        start: new Date('{{ block.settings.start-year }}','{{ block.settings.start-month | minus: 1 }}','{{ block.settings.start-day }}','{{ block.settings.start-hours }}','{{ block.settings.start-minutes }}','{{ block.settings.start-seconds }}'),
+                        end: new Date('{{ block.settings.end-year }}','{{ block.settings.end-month | minus: 1 }}','{{ block.settings.end-day }}','{{ block.settings.end-hours }}','{{ block.settings.end-minutes }}','{{ block.settings.end-seconds }}')
+                    }
+                },
+                {%- break -%}
+            {%- endif -%}
+        {%- endfor -%}
+    {%- else -%}
+        {
+            id:'{{ block.id }}',
+            displaysOn:'all',
+            link: '{{ block.settings.url }}',
+            endMsg: '{{ block.settings.countdown-msg }}',
+            msg:'{{ block.settings.msg }}',
+            dates:{
+                start: new Date('{{ block.settings.start-year }}','{{ block.settings.start-month | minus: 1 }}','{{ block.settings.start-day }}','{{ block.settings.start-hours }}','{{ block.settings.start-minutes }}','{{ block.settings.start-seconds }}'),
+                end: new Date('{{ block.settings.end-year }}','{{ block.settings.end-month | minus: 1 }}','{{ block.settings.end-day }}','{{ block.settings.end-hours }}','{{ block.settings.end-minutes }}','{{ block.settings.end-seconds }}')
+            }
+        },
+    {%- endif -%}
+{%- endif -%}

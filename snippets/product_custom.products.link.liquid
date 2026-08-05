@@ -1,0 +1,9 @@
+{% if product.metafields["product_custom"]["link"] != blank %}
+  <div class="custom-field custom-field__link custom-field__type--single-line-text-field">
+    <h3 class="custom-field--title">Link to customizable product</h3>
+    <div class="custom-field--value">
+      {{ product.metafields["product_custom"]["link"] }}
+
+    </div>
+  </div>
+{% endif %}

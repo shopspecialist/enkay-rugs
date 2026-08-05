@@ -1,0 +1,188 @@
+{% schema %}
+{
+  "name": "Rug Buying Guide Section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_id",
+      "label": "Section ID",
+      "info": "ID is used for custom style, to target for anchor link. ID should be all lowercase with no space, but dashes between words. Ex: rug-buying-guide"
+    },
+    {
+      "type": "range",
+      "id": "image_size",
+      "label": "Image Size (px)",
+      "min": 50,
+      "max": 250,
+      "step": 10,
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "header_font_size",
+      "label": "Header Font Size (px)",
+      "min": 12,
+      "max": 32,
+      "step": 2,
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top (px)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 35
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom (px)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "default": 35
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Upload an image to display next to the text."
+        },
+        {
+          "type": "text",
+          "id": "header",
+          "label": "Header",
+          "default": "Column Header"
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "Body Content",
+          "default": "<p>Add a description for this column here.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rug Buying Guide",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}
+
+<div {% render 'section-id' %} class="rug-buying-guide" style="padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="rug-buying-guide__wrapper rug-buying-guide__wrapper--grid container" v-if="!['mobile'].includes($mq)">
+    <div class="row">
+      {% for block in section.blocks %}
+        <div class="column medium-4">
+          <div class="rug-buying-guide__item" style="display: flex; align-items: flex-start;">
+            {% if block.settings.image %}
+              <div class="image" style="min-width: {{ section.settings.image_size }}px; max-width: {{ section.settings.image_size }}px; min-height: {{ section.settings.image_size }}px; max-height: {{ section.settings.image_size }}px;">
+                <img src="{{ block.settings.image | image_url }}" alt="{{ block.settings.header }}" style="object-fit: contain; width: 100%; height: 100%;">
+              </div>
+            {% endif %}
+            <div class="text-content" style="margin-left: 20px;">
+              <h3 class="brand-text__hero mb-2" style="font-size: {{ section.settings.header_font_size }}px; text-align: left; margin-top: 0;">{{ block.settings.header }}</h3>
+              <div class="brand-text__copy body-content" style="text-align: left;">
+                {{ block.settings.body }}
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="rug-buying-guide__wrapper" v-else>
+    <carousel name="rug-buying-guide-carousel">
+      {% for block in section.blocks %}
+        <swiper-slide key="rug-buying-guide-item-{{ forloop.index }}">
+          <div class="rug-buying-guide__item" style="display: flex; align-items: flex-start;">
+            {% if block.settings.image %}
+              <div class="image" style="min-width: {{ section.settings.image_size }}px; max-width: {{ section.settings.image_size }}px; min-height: {{ section.settings.image_size }}px; max-height: {{ section.settings.image_size }}px;">
+                <img src="{{ block.settings.image | image_url }}" alt="{{ block.settings.header }}" style="object-fit: contain; width: 100%; height: 100%;">
+              </div>
+            {% endif %}
+            <div class="text-content" style="margin-left: 20px;">
+              <h3 class="brand-text__hero mb-2" style="font-size: {{ section.settings.header_font_size }}px; text-align: left; margin-top: 0;">{{ block.settings.header }}</h3>
+              <div class="brand-text__copy body-content" style="text-align: left;">
+                {{ block.settings.body }}
+              </div>
+            </div>
+          </div>
+        </swiper-slide>
+      {% endfor %}
+    </carousel>
+  </div>
+</div>
+
+<style>
+  .rug-buying-guide {
+    font-family: inherit;
+  }
+
+  .rug-buying-guide .image {
+    width: 100px;
+    height: 100px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .rug-buying-guide .image img {
+    object-fit: contain;
+    width: 100%;
+    height: 100%;
+  }
+
+  .rug-buying-guide__item {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .rug-buying-guide .body-content {
+    text-align: left;
+  }
+
+  .rug-buying-guide h3 {
+    text-align: left;
+    margin-top: 0;
+  }
+
+  .rug-buying-guide .body-content ul {
+    list-style-type: disc;
+    padding-left: 20px;
+    margin-top: 0;
+  }
+
+  .rug-buying-guide .body-content ol {
+    list-style-type: decimal;
+    padding-left: 20px;
+    margin-top: 0;
+  }
+
+  .rug-buying-guide .body-content p {
+    margin: 0 0 10px;
+  }
+
+  .rug-buying-guide .body-content li {
+    margin-bottom: 5px;
+  }
+
+  .rug-buying-guide .body-content p:not(:last-child),
+  .rug-buying-guide .body-content ul,
+  .rug-buying-guide .body-content ol {
+    margin-bottom: 10px;
+  }
+</style>

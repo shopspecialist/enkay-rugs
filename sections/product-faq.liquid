@@ -1,0 +1,33 @@
+{% if product.metafields.custom_fields["product_faq"] != blank %}
+  {%- capture product_faq_data -%}
+  {
+    "sectionTitle": {{ product.metafields.custom_fields["faq_section_title"] | json }},
+    "faqs": [
+      {% for faq in product.metafields.custom_fields["product_faq"] %}
+        {
+          "question": {{ faq["question"] | json }},
+          "answer": {{ faq["answer"] | json }},
+        }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  }
+  {%- endcapture -%}
+  <product-faq :product-faq-data="{{ product_faq_data | escape | strip }}">
+{% endif %}
+
+{% schema %}
+  {
+    "name": "Product FAQ",
+    "settings": [
+      {
+        "type": "header",
+        "content": "The product FAQ are managed thru Custom Field app"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Product FAQ"
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,91 @@
+<div class="custom-fields-section v2">
+  
+    {% if resource_type == "products" %}
+    <div class="custom-fields-section__products">
+      {% for block in blocks %}
+      {% if block.type contains "cf_" %}
+      <div {{ block.shopify_attributes }} class="custom-fields-section__item
+                  custom-fields-section__item--{{ block.type }}
+                  custom-fields-section__item--{{ block.type }}--{{ block.settings.key }}
+                  {% if block.settings.cols != blank %}{{ "cf-width-" | append: block.settings.cols | append: "-of-12" }}{% else %}cf-width-12-of-12{% endif %}">
+        {% case block.settings.key %}
+                  {% when "custom_fields.product_value_prop" %}
+            {% render "custom_fields.products.product_value_prop", block:block %}
+                  {% when "custom_fields.padding_top" %}
+            {% render "custom_fields.products.padding_top", block:block %}
+                  {% when "custom_fields.padding_bottom" %}
+            {% render "custom_fields.products.padding_bottom", block:block %}
+                  {% when "custom_fields.section_title" %}
+            {% render "custom_fields.products.section_title", block:block %}
+                  {% when "custom_fields.product_faq" %}
+            {% render "custom_fields.products.product_faq", block:block %}
+                  {% when "custom_fields.faq_section_title" %}
+            {% render "custom_fields.products.faq_section_title", block:block %}
+                  {% when "custom_fields.product_specifications_title" %}
+            {% render "custom_fields.products.product_specifications_title", block:block %}
+                  {% when "custom_fields.specifications" %}
+            {% render "custom_fields.products.specifications", block:block %}
+                  {% when "custom_fields.rug_pad_upsell" %}
+            {% render "custom_fields.products.rug_pad_upsell", block:block %}
+                  {% when "custom_fields.fifty_fifty_section" %}
+            {% render "custom_fields.products.fifty_fifty_section", block:block %}
+                  {% when "custom_fields.featured_collection" %}
+            {% render "custom_fields.products.featured_collection", block:block %}
+                  {% when "custom_fields.additional_info_value_props" %}
+            {% render "custom_fields.products.additional_info_value_props", block:block %}
+                  {% when "custom_fields.additional_info_accordions" %}
+            {% render "custom_fields.products.additional_info_accordions", block:block %}
+                  {% when "custom.has_customizable_tag" %}
+            {% render "custom.products.has_customizable_tag", block:block %}
+                  {% when "product_custom.link" %}
+            {% render "product_custom.products.link", block:block %}
+                  {% when "product_custom.main_color" %}
+            {% render "product_custom.products.main_color", block:block %}
+                  {% when "product_custom.accent_color" %}
+            {% render "product_custom.products.accent_color", block:block %}
+                  {% when "product_custom.widths" %}
+            {% render "product_custom.products.widths", block:block %}
+                  {% when "product_custom.lengths" %}
+            {% render "product_custom.products.lengths", block:block %}
+                  {% when "info.excerpt" %}
+            {% render "info.products.excerpt", block:block %}
+                  {% when "info.story_name" %}
+            {% render "info.products.story_name", block:block %}
+                  {% when "custom.jl_cat_code" %}
+            {% render "custom.products.jl_cat_code", block:block %}
+                  {% when "mm-google-shopping.custom_product" %}
+            {% render "mm-google-shopping.products.custom_product", block:block %}
+                  {% when "custom.artisan_name" %}
+            {% render "custom.products.artisan_name", block:block %}
+                  {% when "custom.product_colors" %}
+            {% render "custom.products.product_colors", block:block %}
+                  {% when "custom_fields.new_rug_pad_upsell" %}
+            {% render "custom_fields.products.new_rug_pad_upsell", block:block %}
+        
+        {% endcase %}
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+  
+    {% if resource_type == "shop" %}
+    <div class="custom-fields-section__shop">
+      {% for block in blocks %}
+      {% if block.type contains "cf_" %}
+      <div {{ block.shopify_attributes }} class="custom-fields-section__item
+                  custom-fields-section__item--{{ block.type }}
+                  custom-fields-section__item--{{ block.type }}--{{ block.settings.key }}
+                  {% if block.settings.cols != blank %}{{ "cf-width-" | append: block.settings.cols | append: "-of-12" }}{% else %}cf-width-12-of-12{% endif %}">
+        {% case block.settings.key %}
+                  {% when "custom_fields.parent_repeater" %}
+            {% render "custom_fields.shop.parent_repeater", block:block %}
+        
+        {% endcase %}
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+  
+</div>

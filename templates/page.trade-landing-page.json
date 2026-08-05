@@ -1,0 +1,213 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "brand-text": {
+      "type": "brand-text",
+      "settings": {
+        "brand_text": "Join Our Trade Program",
+        "font_size": 40,
+        "brand_copy": "<p>We are excited to offer exclusive trade pricing to interior designers and architects.</p><p></p><p>Already a member? <a href=\"https://www.enkay.com/account/login\" title=\"https://www.enkay.com/account/login\"><span style=\"text-decoration:underline\">Sign in here</span>.</a></p>",
+        "bottom_left_text": "",
+        "bottom_right_text": "",
+        "padding_top": 35,
+        "padding_bottom": 0,
+        "section_id": ""
+      }
+    },
+    "1652804702b064b2c3": {
+      "type": "hero",
+      "blocks": {
+        "8200c176-ae41-41ef-8bee-6f23adee9600": {
+          "type": "hero_slide",
+          "settings": {
+            "mobile_background_image": "shopify://shop_images/Enkay_HomePage_Carousel_Mobile_11.jpg",
+            "background_image": "shopify://shop_images/Enkay_HomePage_Carousel_11_a3eb2d54-b6cb-4596-be97-c68d5f8bafd7.jpg",
+            "video_url_text": "",
+            "background_image_alt": "",
+            "title": "Enkay Trade",
+            "title_color": "#333133",
+            "body_text": "",
+            "body_text_color": "#333133",
+            "body_content_overlay_color": "",
+            "body_content_opacity": 0,
+            "cta_label": "",
+            "cta_link": "",
+            "text_position_vertical": "center",
+            "text_vertical_offset": 0,
+            "text_position_horizontal": "center",
+            "text_align": "center",
+            "content_width": "",
+            "content_top_mobile": "",
+            "content_below": false,
+            "overlay_color": "",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "8200c176-ae41-41ef-8bee-6f23adee9600"
+      ],
+      "settings": {
+        "margin": 0,
+        "padding": 10,
+        "section_id": ""
+      }
+    },
+    "1658157932d2ce8b54": {
+      "type": "fifty-fifty",
+      "disabled": true,
+      "settings": {
+        "padding_top_desktop": 28,
+        "padding_bottom_desktop": 28,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28,
+        "delete_top_bottom_padding_on-text": false,
+        "desktop_image": "shopify://shop_images/Enkay_PLP_April_Mailer_2_Stills.jpg",
+        "mobile_image": "shopify://shop_images/Enkay_PLP_April_Mailer_2_Stills.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--50",
+        "media_aligment": "fifty-fifty__column--left",
+        "section_title": "<p>Discount Pricing</p>",
+        "body_copy": "<p>We offer exclusive trade pricing, and tax-exempt status when you make a purchase</p>",
+        "cta_text": "SIGN UP NOW",
+        "cta_url": "shopify://pages/register",
+        "cta_button_class": "button--primary",
+        "outlined_box": true,
+        "section_id": ""
+      }
+    },
+    "16581581170ba200df": {
+      "type": "fifty-fifty",
+      "disabled": true,
+      "settings": {
+        "padding_top_desktop": 28,
+        "padding_bottom_desktop": 28,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28,
+        "delete_top_bottom_padding_on-text": false,
+        "desktop_image": "shopify://shop_images/Enkay_PLP_April_Mailer_Still.jpg",
+        "mobile_image": "shopify://shop_images/Enkay_PLP_April_Mailer_Still.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--50",
+        "media_aligment": "fifty-fifty__column--left",
+        "section_title": "<p>Excellent Service</p>",
+        "body_copy": "<p>We provide free shipping, free white glove delivery on larger rugs and free returns!</p>",
+        "cta_text": "SIGN UP NOW",
+        "cta_url": "shopify://pages/register",
+        "cta_button_class": "button--primary",
+        "outlined_box": true,
+        "section_id": ""
+      }
+    },
+    "1658158285c8336034": {
+      "type": "fifty-fifty",
+      "disabled": true,
+      "settings": {
+        "padding_top_desktop": 28,
+        "padding_bottom_desktop": 28,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28,
+        "delete_top_bottom_padding_on-text": false,
+        "desktop_image": "shopify://shop_images/Enkay_PLP_May_Mailer_4_Stills.jpg",
+        "mobile_image": "shopify://shop_images/Enkay_PLP_May_Mailer_4_Stills.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--50",
+        "media_aligment": "fifty-fifty__column--left",
+        "section_title": "<p>Design Partner</p>",
+        "body_copy": "<p>Get sneak previews of our collections and collaborations, partner with our design experts to help us deliver on your client's needs</p>",
+        "cta_text": "SIGN UP NOW",
+        "cta_url": "shopify://pages/register",
+        "cta_button_class": "button--primary",
+        "outlined_box": true,
+        "section_id": ""
+      }
+    },
+    "166210339425996c70": {
+      "type": "value-props",
+      "blocks": {
+        "ff028549-73a7-4128-8f5f-f7c50e1aa1ce": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/Enkay_web_illustrations_homepage_3_Price_value.jpg",
+            "value_title": "<p>Exclusive Pricing</p>",
+            "value_description": "<p>Get a 20-25% discount off retail prices and tax-exempt status when you make a purchase as an interior designer or architect.</p>",
+            "value_cta_text": "Apply Now",
+            "value_cta_url": "shopify://pages/register"
+          }
+        },
+        "05288788-e55a-4706-a671-7116fb0f4a29": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/Enkay_web_illustrations_homepage_3_Rug_Swatches_copy_2_0757e1d6-c40b-4466-8148-6537dd345c24.jpg",
+            "value_title": "<p>Personalized Service</p>",
+            "value_description": "<p>Experience exclusive service with free shipping and returns on all orders.</p>",
+            "value_cta_text": "Apply Now",
+            "value_cta_url": "shopify://pages/register"
+          }
+        },
+        "11878b2d-9930-495e-9a6c-6a999c741e0f": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/Enkay_web_illustrations_homepage_3_To_the_trade_80d21ffe-b408-4e52-82c7-906eeff6fe17.jpg",
+            "value_title": "<p>Design Partner</p>",
+            "value_description": "<p>Be the first to preview our collections and collaborations, and partner with our design experts.</p>",
+            "value_cta_text": "Apply Now",
+            "value_cta_url": "shopify://pages/register"
+          }
+        },
+        "ef435535-fe77-4c6a-a5fa-30aa35f054ec": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/Enkay_web_illustrations_homepage_3_Rug_Swatches.jpg",
+            "value_title": "<p>Free Swatches</p>",
+            "value_description": "<p>Get a feel for our rugs in real life with our generously sized 18”x18” swatches, FREE to interior designers and architects.</p>",
+            "value_cta_text": "Apply Now",
+            "value_cta_url": "shopify://pages/register"
+          }
+        }
+      },
+      "block_order": [
+        "ff028549-73a7-4128-8f5f-f7c50e1aa1ce",
+        "05288788-e55a-4706-a671-7116fb0f4a29",
+        "11878b2d-9930-495e-9a6c-6a999c741e0f",
+        "ef435535-fe77-4c6a-a5fa-30aa35f054ec"
+      ],
+      "settings": {
+        "section_title": "What the Program Includes",
+        "padding_top": 35,
+        "padding_bottom": 35,
+        "section_id": ""
+      }
+    },
+    "166210393151301328": {
+      "type": "featured-collection",
+      "settings": {
+        "section_title": "Shop Our Rugs",
+        "featured_collection": "all-rugs",
+        "padding_top": 45,
+        "padding_bottom": 15,
+        "section_id": ""
+      }
+    }
+  },
+  "order": [
+    "brand-text",
+    "1652804702b064b2c3",
+    "1658157932d2ce8b54",
+    "16581581170ba200df",
+    "1658158285c8336034",
+    "166210339425996c70",
+    "166210393151301328"
+  ]
+}

@@ -1,0 +1,129 @@
+{%- capture product_data -%}
+  {%- render 'json--product' product: product -%}
+{%- endcapture -%}
+
+{%- capture product_upsell -%}
+  {% if product.metafields.custom_fields.rug_pad_upsell != blank or settings.rug_pad_upsell != blank %}
+    {% render 'json--upsell-product', product: product %}
+  {% else %}
+    null
+  {% endif %}
+{%- endcapture -%}
+
+{%- capture custom_color_swatch -%}
+  {
+    "swatches": [
+      {% for block in section.blocks %}
+        {
+          "name": "{{ block.settings.custom_color_name }}",
+          "url": "{{ block.settings.custom_color_swatch | img_url: '36x36', crop: 'center' }}",
+        }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  }
+  {%- endcapture -%}
+
+<product-display
+  :is-custom="true"
+  :product="{{ product_data | escape | strip }}"
+  :upsell-product="{{ product_upsell | escape | strip }}"
+  :custom-color-swatch="{{ custom_color_swatch | escape | strip }}"
+  shipping-message="{{ settings.shipping_message }}"
+  in-stock-message="{{ settings.in_stock_message }}"
+  out-of-stock-message="{{ settings.out_of_stock_message }}"
+  variant-non-existent="{{ settings.variant_non_existent }}"
+  upsell-tooltip-message="{{ settings.tooltip_message | escape | strip }}"
+  upsell-tooltip-message2="{{ settings.tooltip_message2 | escape | strip }}"
+  compare-page-link="{{ settings.compare_page_link }}"
+  main-color-tooltip="{{ section.settings.main_color_tooltip }}"
+  accent-color-tooltip="{{ section.settings.accent_color_tooltip }}"
+  custom-sizes-tooltip="{{ section.settings.custom_sizes_tooltip }}"
+  step-one-message="{{ section.settings.step_01_message }}"
+  step-two-message="{{ section.settings.step_02_message }}"
+  step-three-message="{{ section.settings.step_03_message }}"
+  custom-shipping-message="{{ section.settings.custom_shipping_message | escape }}"
+  add-to-compare-button-text="{{ settings.add_to_compare_button_text }}"
+  add-to-compare-button-text-disabled="{{ settings.add_to_compare_button_text_disabled }}"
+  max-width="{{ settings.max_width_container }}"
+>
+  <template slot="promo-image">
+    <div class="product-info__promo">
+      {% for image in product.metafields.accentuate.promotional_image %}
+        <img class="product-info__promo-img" v-lazy="'{{ image.src }}'" alt="{{ image.alt }}" />
+      {% endfor %}
+    </div>
+  </template>
+</product-display>
+
+{% schema %}
+  {
+    "name": "Custom rugs",
+    "class": "section-custom-rugs",
+    "settings": [
+      {
+        "id": "main_color_tooltip",
+        "type": "text",
+        "label": "Main Color Tooltip"
+      },
+      {
+        "id": "accent_color_tooltip",
+        "type": "text",
+        "label": "Accent Color Tooltip"
+      },
+      {
+        "id": "custom_sizes_tooltip",
+        "type": "text",
+        "label": "Custom Sizes Tooltip"
+      },
+      {
+        "id": "step_01_message",
+        "type": "text",
+        "label": "Step 1 message",
+        "default": "Step 1: Select your background color",
+        "info": "default is: 'Step 1: Select your background color'"
+      },
+      {
+        "id": "step_02_message",
+        "type": "text",
+        "label": "Step 2 message",
+        "default": "Step 2: Select your accent color",
+        "info": "default is: 'Step 2: Select your accent color'"
+      },
+      {
+        "id": "step_03_message",
+        "type": "text",
+        "label": "Step 3 message",
+        "default": "Step 3: Select your size",
+        "info": "default is:'Step 3: Select your size'"
+      },
+      {
+        "id": "custom_shipping_message",
+        "type": "richtext",
+        "label": "Shipping Message"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "swatches",
+        "name": "Swatches",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Color"
+          },
+          {
+            "type": "text",
+            "id": "custom_color_name",
+            "label": "Color Name in lowercase",
+            "info": "ex: sand"
+          },
+          {
+            "type": "image_picker",
+            "id": "custom_color_swatch",
+            "label": "Background Image"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

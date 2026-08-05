@@ -1,0 +1,300 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "header": {
+      "type": "product-header-customized-product",
+      "blocks": {
+        "a036e26c-9014-46cd-a776-7f60d84f3e78": {
+          "type": "swatches",
+          "settings": {
+            "custom_color_name": "ivory",
+            "custom_color_swatch": "shopify://shop_images/color_quartz_swatch.jpg"
+          }
+        },
+        "eca607b7-738a-441b-a8d6-feaf81e1aff1": {
+          "type": "swatches",
+          "settings": {
+            "custom_color_name": "oatmeal",
+            "custom_color_swatch": "shopify://shop_images/color_oatmeal_swatch_5f963e42-17ee-4efd-b707-7b9a99ccbb4f.jpg"
+          }
+        },
+        "3826ee14-8b4b-4496-8f22-d1a9a744a51f": {
+          "type": "swatches",
+          "settings": {
+            "custom_color_name": "grey",
+            "custom_color_swatch": "shopify://shop_images/color_grey_swatch_d3dbe77c-39bf-49e4-9d31-663a0755f7d3.jpg"
+          }
+        },
+        "0e13e005-092c-4a37-87db-3c0e09416d08": {
+          "type": "swatches",
+          "settings": {
+            "custom_color_name": "alabaster",
+            "custom_color_swatch": "shopify://shop_images/color_alabaster_swatch_606e01bf-1fef-4b3f-b192-aa2ced7f5b44.jpg"
+          }
+        },
+        "736b7851-eb92-4de6-a4cc-83e7cd27b2a5": {
+          "type": "swatches",
+          "settings": {
+            "custom_color_name": "haze",
+            "custom_color_swatch": "shopify://shop_images/color_haze_swatch_e61a1f29-ff43-44a7-ab40-6764495f3842.jpg"
+          }
+        },
+        "3b2d6ad6-02b7-40ea-869d-132ed295d4d2": {
+          "type": "swatches",
+          "settings": {
+            "custom_color_name": "wheat",
+            "custom_color_swatch": "shopify://shop_images/color_wheat_swatch_5c540aa6-4434-4893-ba4b-ac68076c66a1.jpg"
+          }
+        },
+        "875d4fdb-8739-4f47-aea2-6fa7c35728e4": {
+          "type": "swatches",
+          "settings": {
+            "custom_color_name": "sand",
+            "custom_color_swatch": "shopify://shop_images/color_sand_swatch_d3c284c3-a1c2-49b0-b1b6-70ad7dadd226.jpg"
+          }
+        },
+        "f11d044f-8a67-451b-9b1a-6ad0a98badaf": {
+          "type": "swatches",
+          "settings": {
+            "custom_color_name": "stone",
+            "custom_color_swatch": "shopify://shop_images/color_stone_swatch_65417efa-143a-463f-a447-d4e9fe4cf6a7.jpg"
+          }
+        },
+        "f1f0538f-2c8a-4e30-9c73-f53f9e84f946": {
+          "type": "swatches",
+          "settings": {
+            "custom_color_name": "charcoal",
+            "custom_color_swatch": "shopify://shop_images/color_charcoal_swatch_15638cd6-83b2-4e10-afe0-6f8b92b2bb9e.jpg"
+          }
+        },
+        "941aeeff-6cb3-4254-8545-46047496fc4e": {
+          "type": "swatches",
+          "settings": {
+            "custom_color_name": "mist",
+            "custom_color_swatch": "shopify://shop_images/color_mist_swatch_3bff304c-6816-4ed4-968b-2ca2a4d14a92.jpg"
+          }
+        },
+        "5012a719-00d4-463b-b3e8-77d0559ec29f": {
+          "type": "swatches",
+          "settings": {
+            "custom_color_name": "straw",
+            "custom_color_swatch": "shopify://shop_images/color_straw_swatch_e14f9aae-e257-4cca-9368-8ef4786eded3.jpg"
+          }
+        },
+        "80de2075-a341-418f-8867-4e7fd6440f38": {
+          "type": "swatches",
+          "settings": {
+            "custom_color_name": "silver",
+            "custom_color_swatch": "shopify://shop_images/color_silver_swatch_e6ecef69-015e-47a6-8844-8b280f9e1bd1.jpg"
+          }
+        },
+        "a1b7f3f3-0193-4860-a752-e6ba62a6d59e": {
+          "type": "swatches",
+          "settings": {
+            "custom_color_name": "natural"
+          }
+        },
+        "53e595f4-8918-4b5d-ad32-f45e54906dde": {
+          "type": "swatches",
+          "settings": {
+            "custom_color_name": "slate",
+            "custom_color_swatch": "shopify://shop_images/Colour_Swatch_Blocks_Slate.jpg"
+          }
+        },
+        "2d0b94ed-7082-4817-9d3b-c2efa9b34166": {
+          "type": "swatches",
+          "settings": {
+            "custom_color_name": "sea",
+            "custom_color_swatch": "shopify://shop_images/Colour_Swatch_Blocks_Sea.jpg"
+          }
+        },
+        "4ef9c0e6-1780-4ae9-949b-fb477373a856": {
+          "type": "swatches",
+          "settings": {
+            "custom_color_name": "quartz",
+            "custom_color_swatch": "shopify://shop_images/Colour_Swatch_Blocks_Quartz.jpg"
+          }
+        },
+        "19acd31e-1fd2-40da-876f-eb702f376b8c": {
+          "type": "swatches",
+          "settings": {
+            "custom_color_name": "pewter",
+            "custom_color_swatch": "shopify://shop_images/Colour_Swatch_Blocks_Pewter.jpg"
+          }
+        },
+        "665607ab-5c3d-48ec-b1d4-1036182011e9": {
+          "type": "swatches",
+          "settings": {
+            "custom_color_name": "ocean",
+            "custom_color_swatch": "shopify://shop_images/Colour_Swatch_Blocks_Oean.jpg"
+          }
+        },
+        "608f514a-4c57-42aa-b514-59080505dbc4": {
+          "type": "swatches",
+          "settings": {
+            "custom_color_name": "midnight",
+            "custom_color_swatch": "shopify://shop_images/Colour_Swatch_Blocks_Midnight.jpg"
+          }
+        },
+        "ac62080c-9784-4874-a1b1-8b4cd93cb6df": {
+          "type": "swatches",
+          "settings": {
+            "custom_color_name": "mica",
+            "custom_color_swatch": "shopify://shop_images/Colour_Swatch_Blocks_Mica.jpg"
+          }
+        },
+        "a79d8ac6-b45b-4650-a1f5-7844828668f0": {
+          "type": "swatches",
+          "settings": {
+            "custom_color_name": "marble",
+            "custom_color_swatch": "shopify://shop_images/Colour_Swatch_Blocks_Marble.jpg"
+          }
+        },
+        "49d284bf-a105-413c-afa7-27b3d7a58316": {
+          "type": "swatches",
+          "settings": {
+            "custom_color_name": "indigo",
+            "custom_color_swatch": "shopify://shop_images/Colour_Swatch_Blocks_Indigo.jpg"
+          }
+        },
+        "5013dec8-a3bd-4d9c-859a-8f22e3276826": {
+          "type": "swatches",
+          "settings": {
+            "custom_color_name": "glacier",
+            "custom_color_swatch": "shopify://shop_images/Colour_Swatch_Blocks_Glacier.jpg"
+          }
+        },
+        "0940d5b3-18aa-4fba-98f6-6aa1926ae081": {
+          "type": "swatches",
+          "settings": {
+            "custom_color_name": "aqua",
+            "custom_color_swatch": "shopify://shop_images/Colour_Swatch_Blocks_Aqua.jpg"
+          }
+        },
+        "a0db26c1-ae38-44b0-a137-4e02a270b8d3": {
+          "type": "swatches",
+          "settings": {
+            "custom_color_name": "sky",
+            "custom_color_swatch": "shopify://shop_images/Enkay_Colour_Blocks_Sky.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "a036e26c-9014-46cd-a776-7f60d84f3e78",
+        "eca607b7-738a-441b-a8d6-feaf81e1aff1",
+        "3826ee14-8b4b-4496-8f22-d1a9a744a51f",
+        "0e13e005-092c-4a37-87db-3c0e09416d08",
+        "736b7851-eb92-4de6-a4cc-83e7cd27b2a5",
+        "3b2d6ad6-02b7-40ea-869d-132ed295d4d2",
+        "875d4fdb-8739-4f47-aea2-6fa7c35728e4",
+        "f11d044f-8a67-451b-9b1a-6ad0a98badaf",
+        "f1f0538f-2c8a-4e30-9c73-f53f9e84f946",
+        "941aeeff-6cb3-4254-8545-46047496fc4e",
+        "5012a719-00d4-463b-b3e8-77d0559ec29f",
+        "80de2075-a341-418f-8867-4e7fd6440f38",
+        "a1b7f3f3-0193-4860-a752-e6ba62a6d59e",
+        "53e595f4-8918-4b5d-ad32-f45e54906dde",
+        "2d0b94ed-7082-4817-9d3b-c2efa9b34166",
+        "4ef9c0e6-1780-4ae9-949b-fb477373a856",
+        "19acd31e-1fd2-40da-876f-eb702f376b8c",
+        "665607ab-5c3d-48ec-b1d4-1036182011e9",
+        "608f514a-4c57-42aa-b514-59080505dbc4",
+        "ac62080c-9784-4874-a1b1-8b4cd93cb6df",
+        "a79d8ac6-b45b-4650-a1f5-7844828668f0",
+        "49d284bf-a105-413c-afa7-27b3d7a58316",
+        "5013dec8-a3bd-4d9c-859a-8f22e3276826",
+        "0940d5b3-18aa-4fba-98f6-6aa1926ae081",
+        "a0db26c1-ae38-44b0-a137-4e02a270b8d3"
+      ],
+      "settings": {
+        "main_color_tooltip": "Please refer to our design guide for additional help",
+        "accent_color_tooltip": "Please refer to our design guide for additional help",
+        "custom_sizes_tooltip": "Please refer to our buying guide for additional help",
+        "step_01_message": "Step 1: Select your background color",
+        "step_02_message": "",
+        "step_03_message": "Step 2: Select your size",
+        "custom_shipping_message": "<p>Ships in 6-8 months</p>"
+      }
+    },
+    "06c8b79c-b688-4e71-a1c9-eb0fb93ee1ac": {
+      "type": "guide-accordion",
+      "blocks": {
+        "ff913f46-140e-491c-8998-aaf32118ab64": {
+          "type": "Rooms",
+          "settings": {
+            "title": "Living Rooms",
+            "description": "<p>In a living room, rugs often serve as the<br/>focal point. It’s important to consider your placement here so that furniture<br/>doesn’t feel crowded, and these are a few simple rules of thumb.</p>",
+            "image__one": "shopify://shop_images/Livingroom5x8_500x_bd4bda40-528b-4640-8a81-76b5a6982584.png",
+            "image__one-title": "6 x 9",
+            "image__one-description": "<p>The ideal spot for smaller rugs is centered under your coffee table to anchor the space. If you have occasional chairs, everything will look most balanced if they are at least partially on the rug<br/>too.</p>",
+            "image__two": "shopify://shop_images/Livingroom8x10_500x_6ca2a07b-38ee-4534-b8a7-90ac15b1b3bd.png",
+            "image__two-title": "8 x 10",
+            "image__two-description": "<p>If you’re working with an intermediate size rug, you’ll achieve the right proportions with your couch and occasional chairs all part-way on so that no pieces of furniture feel left out.</p>",
+            "image__three": "shopify://shop_images/Livingroom9x12_500x_1dec2ef9-8acf-4316-8a9b-75af492cc4ea.png",
+            "image__three-title": "9 x 12",
+            "image__three-description": "<p>A large rug is best to help define the area as a whole. Here, you should place all furniture fully on the rug, with a generous amount of free space to spare. </p>"
+          }
+        },
+        "a3f0a474-2d7a-4e06-904d-f43d20397beb": {
+          "type": "Rooms",
+          "settings": {
+            "title": "Dining Rooms",
+            "description": "<p>In the dining room, your aim is to create a sense of balance between the rug and table and ensure there's enough space for your chairs. To achieve this, you'll want to allow for at least two feet behind<br/>each one when pulled out. </p>",
+            "image__one": "shopify://shop_images/Diningroom8x10_500x_08cfac59-633d-4776-8644-46768f5b64c5.png",
+            "image__one-title": "8 x 10",
+            "image__one-description": "<p>Round tables and rectangular rugs can definitely go together, and for a six-seater you can consider the more compact proportions of an 8 x 10 as a starting point.</p>",
+            "image__two": "shopify://shop_images/Diningroom9x12_500x_29284cb7-fe2b-428b-a928-ea4e97d92b1e.png",
+            "image__two-title": "9 x 12",
+            "image__two-description": "<p>With an eight-seater table, you’ll need to aim for a 9 x 12 rug to make sure your chairs have sufficient room.</p>",
+            "image__three": "shopify://shop_images/Diningroom10x14_500x_1602248d-24c9-485b-b158-4aa725ad3c13.png",
+            "image__three-title": "10 x 14",
+            "image__three-description": "<p>Moving up to a ten-seater, consider a 10 x 14 rug to achieve the right spacing. This depends on the size of your table, of course, so when in doubt, follow the two-feet rule and you’ll be all set.</p>"
+          }
+        },
+        "de09dcb4-7db8-44b8-807f-2556649168bd": {
+          "type": "Rooms",
+          "settings": {
+            "title": "Bedrooms",
+            "description": "<p>Choosing the right rug in a bedroom can be daunting because there are plenty of variables when it comes to bed sizes and furniture placement. It's easy to pick the right one with some guidance, however.</p>",
+            "image__one": "shopify://shop_images/Bedroom5x8_500x_8cf5aab6-8191-437d-970e-246e03a5021c.png",
+            "image__one-title": "6 x 9",
+            "image__one-description": "<p>For a single bed, a 6 x 9 is usually<br/>sufficient. There’s no need to place the rug all the way under the bed in this set-up. Start at around half or three-quarters and allow for some space at the foot for balance.</p>",
+            "image__two": "shopify://shop_images/Bedroom8x10_500x_08ef07da-3e2c-44e3-bb32-33a130d5fcc6.png",
+            "image__two-title": "8 x 10",
+            "image__two-description": "<p>For a double or queen-size bed, you’ll want to move up a rug size. You can follow the same guidelines as above or lay it all the way under the bed and any side-tables. Remember to leave that breathing<br/>room at the foot too.</p>",
+            "image__three": "shopify://shop_images/Bedroom9x12_500x_cdbcefb4-ef6c-4edc-a095-f04134e70710.png",
+            "image__three-title": "10 x 14",
+            "image__three-description": "<p>Moving up to a king-size bed or larger, consider at least a 10 x 14 rug. This also works for a queen if you want to allow for even more space on either side to create a luxurious look.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "ff913f46-140e-491c-8998-aaf32118ab64",
+        "a3f0a474-2d7a-4e06-904d-f43d20397beb",
+        "de09dcb4-7db8-44b8-807f-2556649168bd"
+      ],
+      "settings": {
+        "section_title": "Size and Placement",
+        "section_description": "Start by measuring your room to determine its area, paying close attention to constraints like door openings, any places where walls jut out, and your ideal furniture arrangement. Most designers recommend leaving two feet of bare floor between the rug and walls to keep a space from feeling overwhelmed, but feel free to bend this rule in smaller spaces or according to your personal preference. We’ve provided some inspiration below to guide you as you choose the right rug for each room in your home.",
+        "section_id": ""
+      }
+    },
+    "faq": {
+      "type": "product-faq",
+      "settings": {}
+    }
+  },
+  "order": [
+    "header",
+    "06c8b79c-b688-4e71-a1c9-eb0fb93ee1ac",
+    "faq"
+  ]
+}

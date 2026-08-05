@@ -1,0 +1,415 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "page-main": {
+      "type": "page-main",
+      "disabled": true,
+      "settings": {}
+    },
+    "video_RT9W8F": {
+      "type": "video",
+      "settings": {
+        "video_url": "https://cdn.shopify.com/videos/c/o/v/969c12f800f34bed987c4d101e5d5745.mp4",
+        "video_alt": "",
+        "video_aspect_ratio": "16:9",
+        "autoplay": true,
+        "loop": false
+      }
+    },
+    "fifty_fifty_pxPdD4": {
+      "type": "fifty-fifty",
+      "settings": {
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 28,
+        "padding_top_mobile": 16,
+        "padding_bottom_mobile": 28,
+        "delete_top_bottom_padding_on-text": false,
+        "desktop_image": "shopify://shop_images/JRF_Page_Images_1.jpg",
+        "mobile_image": "shopify://shop_images/JRF_Page_Images_1.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--50",
+        "media_aligment": "fifty-fifty__column--left",
+        "section_title": "<h4>Partnership shaped by purpose</h4>",
+        "body_copy": "<p>We believe that leaving a beautiful legacy is just as important as creating items here and now. Partnering with the Jaipur Rugs Foundation (JRF) is one of the ways we turn this intention into reality.</p><p>The Foundation is the life's work of NK Chaudhary, the father of our founder, Asha. In his youth, he revolutionized India's weaving industry by introducing a model that treated artisans as individuals to honor instead of resources to exploit. By continuing to connect people in rural India with opportunities to thrive in the most holistic sense, the Foundation continues to live out NK's philosophy and multiply its impact.</p>",
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--primary",
+        "outlined_box": false,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "brand_text_NdiTa3": {
+      "type": "brand-text",
+      "settings": {
+        "brand_text": "Enhancing lives and livelihoods",
+        "font_size": 30,
+        "brand_copy": "<p>The foundation works across 669 villages in the states of Rajasthan and Uttar Pradesh, many of which are home to our artisans. The ability to earn an income through partnerships with businesses like Enkay is a life-changing opportunity for these individuals, but it is only the beginning. They also need access to educational, social and healthcare services in order to truly thrive - and can be in short supply in India's rural areas.</p>",
+        "bottom_left_text": "",
+        "bottom_right_text": "",
+        "padding_top": 35,
+        "padding_bottom": 35,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "fifty_fifty_9B89Ki": {
+      "type": "fifty-fifty",
+      "disabled": true,
+      "settings": {
+        "padding_top_desktop": 28,
+        "padding_bottom_desktop": 40,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28,
+        "delete_top_bottom_padding_on-text": false,
+        "desktop_image": "shopify://shop_images/JRF_Page_Images_2_65417fc2-6457-4378-af05-37308efde144.jpg",
+        "mobile_image": "shopify://shop_images/JRF_Page_Images_2_65417fc2-6457-4378-af05-37308efde144.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--50",
+        "media_aligment": "fifty-fifty__column--left",
+        "section_title": "<h4>273,731 Individuals impacted</h4>",
+        "body_copy": "<p>The JRF runs a host of programs, available not only to artisans, but their families and neighbors too. In this way, entire communities see their standard of living steadily enhanced with an impact that's felt for generations.</p>",
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--primary",
+        "outlined_box": false,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "fifty_fifty_shopify_video_9pBFxW": {
+      "type": "fifty-fifty-shopify-video",
+      "settings": {
+        "video_url": "https://cdn.shopify.com/videos/c/o/v/08acb247613d48f38c3ccaab201d7b2f.mp4",
+        "section_title": "<h4>273,731 Individuals impacted</h4>",
+        "body_copy": "<p>The JRF runs a host of programs, available not only to artisans, but their families and neighbors too. In this way, entire communities see their standard of living steadily enhanced with an impact that's felt for generations.<br/><br/></p>",
+        "cta_url": "",
+        "cta_text": "",
+        "cta_button_class": "button--primary",
+        "media_width": "50%",
+        "media_alignment": "left",
+        "padding_top_desktop": 28,
+        "padding_bottom_desktop": 28,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28,
+        "outlined_box": false
+      }
+    },
+    "fifty_fifty_aC8ycW": {
+      "type": "fifty-fifty",
+      "settings": {
+        "padding_top_desktop": 40,
+        "padding_bottom_desktop": 40,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28,
+        "delete_top_bottom_padding_on-text": false,
+        "desktop_image": "shopify://shop_images/JRF_Page_Images_3_19f1ac44-3838-44ea-8a4a-e589cb2db25a.jpg",
+        "mobile_image": "shopify://shop_images/JRF_Page_Images_3_19f1ac44-3838-44ea-8a4a-e589cb2db25a.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--50",
+        "media_aligment": "fifty-fifty__column--right",
+        "section_title": "<h4>50,703 Jobs created</h4>",
+        "body_copy": "<p>Economic opportunities in India's villages can be few and far between. By upskilling people to work in the weaving process, as well as the preparation of materials and finishing rugs, JRF creates a local cluster of economic activities within the villages themselves, empowering those who live there to earn family-sustaining wages without having to travel far from their homes.</p>",
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--primary",
+        "outlined_box": false,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "fifty_fifty_JCEQYP": {
+      "type": "fifty-fifty",
+      "settings": {
+        "padding_top_desktop": 40,
+        "padding_bottom_desktop": 40,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28,
+        "delete_top_bottom_padding_on-text": false,
+        "desktop_image": "shopify://shop_images/JRF_Page_Images_4.jpg",
+        "mobile_image": "shopify://shop_images/JRF_Page_Images_4.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--50",
+        "media_aligment": "fifty-fifty__column--left",
+        "section_title": "<h4>67,046 Healthcare interventions</h4>",
+        "body_copy": "<p>Healthcare is often scarce in rural areas, and JRF helps artisans and their families to overcome this challenge. The Foundation's regular health camps bring medical services to villages, offering check-ups, eye-care, menstrual resources, and free medicine, right on their doorsteps. Working with a hospital partner, artisans also get a Health Card which they can use to access a range of more advanced health care.</p>",
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--primary",
+        "outlined_box": false,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "fifty_fifty_t9rMWR": {
+      "type": "fifty-fifty",
+      "settings": {
+        "padding_top_desktop": 40,
+        "padding_bottom_desktop": 28,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28,
+        "delete_top_bottom_padding_on-text": false,
+        "desktop_image": "shopify://shop_images/JRF_Page_Images_5.jpg",
+        "mobile_image": "shopify://shop_images/JRF_Page_Images_5.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--50",
+        "media_aligment": "fifty-fifty__column--right",
+        "section_title": "<h4>5,301 Educational opportunities</h4>",
+        "body_copy": "<p>Education is a vital tool to help women in India lead independent lives and escape the cycle of poverty. In outlying areas, however, artisans are unable to complete their primary schooling. JRF steps in with an Alternative Education Program, teaching literacy, math, hygiene and life skills over a six month period. By enabling individuals to become teachers themselves, the positive benefit goes way beyond the classroom too, ensuring many other are uplifted too.</p>",
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--primary",
+        "outlined_box": false,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "spacer_Femyjk": {
+      "type": "spacer",
+      "settings": {
+        "height_desktop": 52,
+        "height_mobile": 20,
+        "background_color": "#fefef8",
+        "background_color_mobile": "#fefef8"
+      }
+    },
+    "brand_text_xt8RKY": {
+      "type": "brand-text",
+      "settings": {
+        "brand_text": "Experience India with Us",
+        "font_size": 30,
+        "brand_copy": "<p>Explore history, heritage, craftsmanship, food and lifestyle through an immersive experience. </p>",
+        "bottom_left_text": "",
+        "bottom_right_text": "",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "fifty_fifty_HFAT6N": {
+      "type": "fifty-fifty",
+      "settings": {
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 28,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 28,
+        "delete_top_bottom_padding_on-text": false,
+        "desktop_image": "shopify://shop_images/JRF_Page_Images_2.jpg",
+        "mobile_image": "shopify://shop_images/JRF_Page_Images_2.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--50",
+        "media_aligment": "fifty-fifty__column--left",
+        "section_title": "<h4>Meet the artisans</h4>",
+        "body_copy": "<p>Experience Rural India with the Foundation and witness the transformative power of its community-driven initiatives.</p><p>With a hosted trip through our experience partners, AirBnB, you will get a first-hand view on the resilience of rural life and the remarkable impact that women empowerment has on these regions. These once-in-a-lifetime journeys go way beyond traditional tourism. Discover the untold stories, learn traditional crafts and create lasting memories as you support these communities.</p>",
+        "cta_text": "BOOK A TRIP",
+        "cta_url": "https://www.jaipurrugs.org/rural-experiences/",
+        "cta_button_class": "button--secondary",
+        "outlined_box": false,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "value_props_DJYAdy": {
+      "type": "value-props",
+      "blocks": {
+        "value_prop_h8feKV": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/Enkay_web_icons_JRF_meet_the_artisans.jpg",
+            "value_title": "<p>Enkay artisan visits</p>",
+            "value_description": "",
+            "value_cta_text": "",
+            "value_cta_url": ""
+          }
+        },
+        "value_prop_MTwcwh": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/Enkay_web_icons_JRF_local_cuisine.jpg",
+            "value_title": "<p>Delicious local cuisine</p>",
+            "value_description": "",
+            "value_cta_text": "",
+            "value_cta_url": ""
+          }
+        },
+        "value_prop_ycdgQ8": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/Enkay_web_icons_JRF_translation.jpg",
+            "value_title": "<p>Trusted hosts & translators</p>",
+            "value_description": "",
+            "value_cta_text": "",
+            "value_cta_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "value_prop_h8feKV",
+        "value_prop_MTwcwh",
+        "value_prop_ycdgQ8"
+      ],
+      "settings": {
+        "section_title": "",
+        "padding_top": 35,
+        "padding_bottom": 35,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "spacer_TBWYJW": {
+      "type": "spacer",
+      "settings": {
+        "height_desktop": 52,
+        "height_mobile": 20,
+        "background_color": "#fefef8",
+        "background_color_mobile": "#fefef8"
+      }
+    },
+    "brand_text_h63JGg": {
+      "type": "brand-text",
+      "settings": {
+        "brand_text": "Make a difference",
+        "font_size": 30,
+        "brand_copy": "<p>Be a part of our journey of inclusivity and help rural India grow.</p>",
+        "bottom_left_text": "",
+        "bottom_right_text": "",
+        "padding_top": 35,
+        "padding_bottom": 0,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "fifty_fifty_k4Ep8b": {
+      "type": "fifty-fifty",
+      "settings": {
+        "padding_top_desktop": 0,
+        "padding_bottom_desktop": 28,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 28,
+        "delete_top_bottom_padding_on-text": false,
+        "desktop_image": "shopify://shop_images/JRF_Page_Images_3.jpg",
+        "mobile_image": "shopify://shop_images/JRF_Page_Images_3.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--50",
+        "media_aligment": "fifty-fifty__column--right",
+        "section_title": "<h4>Support the Foundation</h4>",
+        "body_copy": "<p>With your purchase of an Enkay rug, you are already helping us to further the work of the Jaipur Rugs Foundation. And for that we thank you. There are many other ways to become a part of this community of compassion, however, all of which are deeply valued.</p>",
+        "cta_text": "DONATE TO THE FOUNDATION",
+        "cta_url": "https://www.jaipurrugs.org/donate/",
+        "cta_button_class": "button--secondary",
+        "outlined_box": false,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "fifty_fifty_4VaqRt": {
+      "type": "fifty-fifty",
+      "settings": {
+        "padding_top_desktop": 28,
+        "padding_bottom_desktop": 28,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28,
+        "delete_top_bottom_padding_on-text": false,
+        "desktop_image": "shopify://shop_images/50-50-Forte-Spotlight.jpg",
+        "mobile_image": "shopify://shop_images/50-50-Forte-Spotlight.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--50",
+        "media_aligment": "fifty-fifty__column--left",
+        "section_title": "<p>Enkay Community Partners</p>",
+        "body_copy": "<p>Enkay is proud to support the Forté Foundation. This  organization champions women's progress in business through educational access, leadership training, and a global community of professionals. From undergraduate resources to executive programs, Forté equips women at all stages with tools for success, emphasizing leadership and the advancement of women in business.</p>",
+        "cta_text": "Learn More",
+        "cta_url": "https://www.fortefoundation.org/",
+        "cta_button_class": "button--secondary",
+        "outlined_box": false,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "fifty_fifty_KLnk74": {
+      "type": "fifty-fifty",
+      "settings": {
+        "padding_top_desktop": 28,
+        "padding_bottom_desktop": 28,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28,
+        "delete_top_bottom_padding_on-text": false,
+        "desktop_image": "shopify://shop_images/50-50-SEM-Spotlight.jpg",
+        "mobile_image": "shopify://shop_images/50-50-SEM-Spotlight.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--50",
+        "media_aligment": "fifty-fifty__column--right",
+        "section_title": "<p>Enkay Community Partners</p>",
+        "body_copy": "<p>At Enkay, we are proud to support Self Esteem Rising, a transformative initiative born from the Hance Family Foundation. Created in memory of Emma, Alyson, and Katie, this charity empowers women and girls through programs like Beautiful Me and Raising a Beautiful Child. With over 212,813 graduates across 41 states and 16 countries, Self Esteem Rising is making a profound impact on self-esteem and social-emotional learning worldwide.</p>",
+        "cta_text": "Learn More",
+        "cta_url": "https://www.selfesteemrising.org/",
+        "cta_button_class": "button--secondary",
+        "outlined_box": false,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "fifty_fifty_eMDUkM": {
+      "type": "fifty-fifty",
+      "settings": {
+        "padding_top_desktop": 28,
+        "padding_bottom_desktop": 28,
+        "padding_top_mobile": 28,
+        "padding_bottom_mobile": 28,
+        "delete_top_bottom_padding_on-text": false,
+        "desktop_image": "shopify://shop_images/50-50-DFS-Spotlight.jpg",
+        "mobile_image": "shopify://shop_images/50-50-DFS-Spotlight.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--50",
+        "media_aligment": "fifty-fifty__column--left",
+        "section_title": "<p>Enkay Community Partners</p>",
+        "body_copy": "<p>At Enkay, we believe in empowering women to achieve their full potential, which is why we're proud to support Dress for Success®. As the leading global nonprofit dedicated to women's employment and economic development, Dress for Success has been transforming lives for over 26 years. Through no-fee career coaching, job skills training, financial education, and professional attire services, they have empowered over 1.3 million women in 20 countries. Their vision is simple yet powerful: when we empower women, we uplift families and entire communities, paving the way for a more just and equitable world.</p>",
+        "cta_text": "Learn More",
+        "cta_url": "https://dressforsuccess.org/",
+        "cta_button_class": "button--secondary",
+        "outlined_box": false,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    }
+  },
+  "order": [
+    "page-main",
+    "video_RT9W8F",
+    "fifty_fifty_pxPdD4",
+    "brand_text_NdiTa3",
+    "fifty_fifty_9B89Ki",
+    "fifty_fifty_shopify_video_9pBFxW",
+    "fifty_fifty_aC8ycW",
+    "fifty_fifty_JCEQYP",
+    "fifty_fifty_t9rMWR",
+    "spacer_Femyjk",
+    "brand_text_xt8RKY",
+    "fifty_fifty_HFAT6N",
+    "value_props_DJYAdy",
+    "spacer_TBWYJW",
+    "brand_text_h63JGg",
+    "fifty_fifty_k4Ep8b",
+    "fifty_fifty_4VaqRt",
+    "fifty_fifty_KLnk74",
+    "fifty_fifty_eMDUkM"
+  ]
+}

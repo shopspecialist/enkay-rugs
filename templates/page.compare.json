@@ -1,0 +1,178 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "1664830190c5795f45": {
+      "type": "compare",
+      "settings": {
+        "compare_heading": "Not sure which rug to choose?",
+        "compare_description": "Select up to 3 rugs from our collections and compare their features",
+        "compare_header_link": "",
+        "compare_header_link_text": "Header Link Text",
+        "empty_slot_heading": "Choose a Rug",
+        "empty_slot_description": "and compare features",
+        "empty_slot_link": "shopify://collections/all-rugs",
+        "empty_slot_compare_link_text": "add rug to compare"
+      }
+    },
+    "16291995671bcb9d45": {
+      "type": "hero",
+      "blocks": {
+        "2b723a21-966b-48b6-851c-8b79c76cbe0a": {
+          "type": "hero_slide",
+          "settings": {
+            "mobile_background_image": "shopify://shop_images/040A7619-edit.jpg",
+            "background_image": "shopify://shop_images/040A7619-edit.jpg",
+            "video_url_text": "",
+            "background_image_alt": "About Enkay",
+            "title": "About Enkay",
+            "title_color": "#fefef8",
+            "body_text": "",
+            "body_text_color": "#333133",
+            "cta_label": "",
+            "cta_link": "",
+            "text_position_vertical": "center",
+            "text_position_horizontal": "center",
+            "text_align": "center",
+            "content_width": "",
+            "content_top_mobile": "",
+            "content_below": false,
+            "overlay_color": "",
+            "overlay_opacity": 0
+          }
+        }
+      },
+      "block_order": [
+        "2b723a21-966b-48b6-851c-8b79c76cbe0a"
+      ],
+      "disabled": true,
+      "settings": {
+        "margin": 0,
+        "padding": 80,
+        "section_id": ""
+      }
+    },
+    "1629201463c7b841f4": {
+      "type": "fifty-fifty",
+      "disabled": true,
+      "settings": {
+        "desktop_image": "shopify://shop_images/NC-AC_BLACK-final_web.jpg",
+        "mobile_image": "shopify://shop_images/NC-AC_BLACK-final_web.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--50",
+        "media_aligment": "fifty-fifty__column--left",
+        "section_title": "",
+        "body_copy": "<p>We like to say that Enkay rugs are handcrafted for life. In those words, we tell three stories.</p><p><br/></p><p>The first is the story of over 90 pairs of hands working together to craft a work of art that’s as beautiful as it is enduring. Carding, combing, spinning, knotting, finishing—our artisans carry out each moment of creation by hand, because hand-crafting is the only way we know to create the perfect marriage of softness and durability. </p><p><br/></p><p>Another is the story of the lasting impact we seek to have on the lives of 40,000 artisans in our network. As a young man, my father, N. K. Chaudhary, sought to live a life of greater meaning. He found it among the hand-weavers of India and designed a transformative business model that eliminated middlemen. With that act, he elevated wages for the weavers he’d come to call family and created a direct link between maker and market. Today, my family and I continue the work he began almost fifty years ago: direct from our artisans, directly to you, to make a difference.</p><p><br/></p><p>The last story is yours. Each Enkay rug begins its journey in the hands of artisans whose names and families we know, borne of rare wools from growers whose values we share. But the journey doesn’t end there. Hand-crafted for life means hand-crafted for <em>your</em> life, to become a part of your story in the same way that you have become a part of ours. </p><p><br/></p><p>Asha Chaudhary, founder and CEO</p>",
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--primary",
+        "outlined_box": true,
+        "section_id": ""
+      }
+    },
+    "163033606304dfcdb4": {
+      "type": "title-and-banner",
+      "disabled": true,
+      "settings": {
+        "section_title": "<p>The Enkay Difference</p>",
+        "desktop_image": "shopify://shop_images/Desktop_2.jpg",
+        "mobile_image": "shopify://shop_images/Mobile_1_136c4bc9-67b7-4baf-b95f-323fd973521f.jpg",
+        "section_id": ""
+      }
+    },
+    "1629201641e3a9beff": {
+      "type": "fifty-fifty",
+      "disabled": true,
+      "settings": {
+        "desktop_image": "shopify://shop_images/2_Finest_materials_responsibly_sourced.jpg",
+        "mobile_image": "shopify://shop_images/2_Finest_materials_responsibly_sourced.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--50",
+        "media_aligment": "fifty-fifty__column--right",
+        "section_title": "<p>The Finest Materials, Responsibly Sourced</p>",
+        "body_copy": "<p>Luster, durability, and a rich, soft feel underfoot begin with the finest wools, with each varietal hand-selected from growers whose values echo our own. After selection, we hand-card and comb these rare wools, prized for their length and sheen, to prepare the fibers for our master spinners. Trained to bring the ideal characteristics of each wool into the finished yarn, our hand spinners work quickly and carefully to ensure the perfect amount of twist, ensuring a minimum of shedding in the finished product. </p><p>Our standards for jute are no different; we start with the best fibers, chosen by hand, and spin them using time-tested methods. Whether woven from wool or jute, each Enkay creation is made from the finest materials, responsibly sourced, to be the best of its kind. </p>",
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--primary",
+        "outlined_box": false,
+        "section_id": ""
+      }
+    },
+    "16292029968aecfb6e": {
+      "type": "fifty-fifty",
+      "disabled": true,
+      "settings": {
+        "desktop_image": "shopify://shop_images/3_Crafted_by_hand.jpg",
+        "mobile_image": "shopify://shop_images/3_Crafted_by_hand.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--50",
+        "media_aligment": "fifty-fifty__column--left",
+        "section_title": "<p>Crafted by Hand, Crafted to Last</p>",
+        "body_copy": "<p>Hand-knotting, hand-looming, hand-carving, hand-finishing—from beginning to end, each Enkay rug is the product of over 90 pairs of hands working in concert for no fewer than two months. World-renowned and officially recognized for their consistent excellence, our network of over 40,000 artisans has taken fifty years to build and is the largest consortium of makers dedicated to the art of hand-crafted rugs. As experts, we know the range of technology that exists in our field. And precisely <em>because</em> we are experts, we continue to choose the limitless potential of our artisans to craft unique pieces that no machine can match for beauty or endurance. </p>",
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--primary",
+        "outlined_box": false,
+        "section_id": ""
+      }
+    },
+    "1629203013603a2b5d": {
+      "type": "fifty-fifty",
+      "disabled": true,
+      "settings": {
+        "desktop_image": "shopify://shop_images/4_Direct_makes_the_difference.jpg",
+        "mobile_image": "shopify://shop_images/4_Direct_makes_the_difference.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--50",
+        "media_aligment": "fifty-fifty__column--right",
+        "section_title": "<p>Direct Makes the DIfference</p>",
+        "body_copy": "<p>Enkay is built on the legacy of our founder’s father, N. K. Chaudhary. As a very young man, N. K. felt he’d found his true family among the weavers of India, women and men of remarkable talent who went about their work unseen and excluded by a system that exploited them. While apprenticing himself to these weavers so that he could learn the soul of the craft, N.K. designed a transformative business model that eliminated middlemen, elevating wages and dignity while creating a direct link between maker and market. Today, we honor the work of our namesake by continuing what he started—direct from our artisans, directly to you, because direct makes a difference. </p>",
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--primary",
+        "outlined_box": false,
+        "section_id": ""
+      }
+    },
+    "16292031223016be25": {
+      "type": "fifty-fifty",
+      "disabled": true,
+      "settings": {
+        "desktop_image": "shopify://shop_images/5_Compassion_counts.jpg",
+        "mobile_image": "shopify://shop_images/5_Compassion_counts.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--50",
+        "media_aligment": "fifty-fifty__column--left",
+        "section_title": "<p>Compassion Counts</p>",
+        "body_copy": "<p>Our artisans and their families count on us for fair wages paid on time and the ability to work from their own villages, so no one needs to leave their family to find safe work. We fund primary care, pediatric care,  women’s healthcare, and vision care (and are proud to have provided almost 30,000 weavers with their first-ever pairs of glasses!). We are committed to the future of our craft, providing literacy and skill-based education to uplift the next generation of artisans. Because humans are at the heart of hand-crafting, humanity is at the heart of everything we do. </p>",
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--primary",
+        "outlined_box": false,
+        "section_id": ""
+      }
+    }
+  },
+  "order": [
+    "1664830190c5795f45",
+    "16291995671bcb9d45",
+    "1629201463c7b841f4",
+    "163033606304dfcdb4",
+    "1629201641e3a9beff",
+    "16292029968aecfb6e",
+    "1629203013603a2b5d",
+    "16292031223016be25"
+  ]
+}

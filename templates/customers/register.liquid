@@ -1,0 +1,52 @@
+{%- assign message_register = settings.message_register -%}
+
+<account-register message="{{ message_register }}">
+  {%- form 'create_customer' -%}
+    {{ form.errors | default_errors }}
+
+    <div class="text-input text-input--full-width">
+      <input type="text"
+        name="customer[first_name]"
+        id="FirstName"
+        autofocus
+        placeholder="First Name"
+        class="text-input__input"
+        {% if form.first_name %}value="{{ form.first_name }}"{% endif %}>
+      <label class="u-sr-only" for="FirstName">First Name</label>
+    </div>
+
+    <div class="text-input text-input--full-width">
+      <input type="text"
+        name="customer[last_name]"
+        id="LastName"
+        placeholder="Last Name"
+        class="text-input__input"
+        {% if form.last_name %}value="{{ form.last_name }}"{% endif %}>
+      <label class="u-sr-only" for="LastName" >Last Name</label>
+    </div>
+
+    <div class="text-input text-input--full-width {% if form.errors contains 'email' %}text-input--error{% endif %}">
+      <input type="email"
+        name="customer[email]"
+        id="Email"
+        value="{% if form.email %}{{ form.email }}{% endif %}"
+        spellcheck="false"
+        autocomplete="off"
+        autocapitalize="off"
+        placeholder="Email Address"
+        class="text-input__input">
+      <label class="u-sr-only" for="Email">Email Address</label>
+    </div>
+
+    <div class="text-input text-input--full-width {% if form.errors contains 'password' %}text-input--error{% endif %}">
+      <input type="password"
+        name="customer[password]"
+        id="CreatePassword"
+        placeholder="Password"
+        class="text-input__input">
+      <label for="CreatePassword" class="u-sr-only">Password</label>
+    </div>
+
+    <input type="submit" value="Sign Up" class="button button--primary button--full-width-on-mobile">
+  {%- endform -%}
+</account-register>

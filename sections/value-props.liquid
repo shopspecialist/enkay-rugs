@@ -1,0 +1,134 @@
+{%- capture section_style -%}
+  {% if section.settings.padding_top != blank %}
+    padding-top: {{ section.settings.padding_top }}px;
+  {% endif %}
+
+  {% if section.settings.padding_bottom != blank %}
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  {% endif %}
+{%- endcapture -%}
+
+{%- capture value_props -%}
+[
+  {%- for props in section.blocks -%}
+    {
+      valueImage: {{- props.settings.value_image | img_url: 'x300' | json -}},
+      valueTitle: {{- props.settings.value_title | json -}},
+      valueDescription: {{- props.settings.value_description | json -}},
+      valueCtaText: {{- props.settings.value_cta_text | escape | json -}},
+      valueCtaUrl: {{- props.settings.value_cta_url | json -}}
+    }{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+]
+{%- endcapture -%}
+
+<section class="value-props" style="{{ section_style }}" {% render "section-id" %} data-section-id="{{ section.id }}">
+  <div style="max-width: {{ settings.max_width_container }}px" class="value-props__wrapper">
+
+    {% if section.settings.section_title != blank %}
+    <h3 class="value-props__title">{{  section.settings.section_title | escape }}</h3>
+    {% endif %}
+
+    {% if section.blocks != blank %}
+      <value-props :value-props="{{ value_props | escape | strip }}"></value-props>
+    {% endif %}
+
+  </div>
+</section>
+
+{%- if section.settings.ek001-hide-on-mobile -%}
+    <style>
+        @media all and (max-width: 767px) {  
+            [data-section-id="{{ section.id }}"]{
+                height: 0 !important;
+                display: none !important;
+                overflow: hidden !important;
+                visibility: hidden !important;
+                opacity: 0 !important;
+            }
+        }
+    </style>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Value Props",
+  "blocks": [
+    {
+      "type": "value_prop",
+      "name": "Value Prop",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "value_image",
+          "label": "Value image"
+        },
+        {
+          "type": "richtext",
+          "id": "value_title",
+          "label": "Value title"
+        },
+        {
+          "type": "richtext",
+          "id": "value_description",
+          "label": "Value description"
+        },
+        {
+          "type": "text",
+          "id": "value_cta_text",
+          "label": "Value CTA text"
+        },
+        {
+          "type": "url",
+          "id": "value_cta_url",
+          "label": "Value CTA url"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section title",
+      "default": "Our services"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 35
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 35
+    },
+    {
+      "type": "text",
+      "id": "section_id",
+      "label": "Section ID",
+      "info": "ID is used for custom style, to target for anchor link. ID should be all lowercase with no space, but dashes between words. Ex: our-story"
+    },
+    {
+        "type":"checkbox",
+        "id":"ek001-hide-on-mobile",
+        "label":"Hide on mobile",
+        "default":false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Value Props"
+    }
+  ]
+}
+{% endschema %}

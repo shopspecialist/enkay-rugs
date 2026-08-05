@@ -1,0 +1,50 @@
+{% if product.metafields.custom_fields["fifty_fifty_section"] != blank %}
+  {% for item in product.metafields.custom_fields["fifty_fifty_section"] %}
+
+    {% if item["slider_image_alignment"] == 'Left' %}
+      {% assign slider_image_alignment = "fifty-fifty-slider__column--left" %}
+    {% elsif item["slider_image_alignment"] == 'Right' %}
+      {% assign slider_image_alignment = "fifty-fifty-slider__column--right" %}
+    {% endif %}
+
+    {% capture fifty_fifty_slider_data %}
+      {
+        "sectionTitle": {{ item["fifty_fifty_title"] | json }},
+        "sectionBody": {{ item["fifty_fifty_body"] | json }},
+        "ctaText": {{ item["fifty_fifty_cta_text"] | json }},
+        "ctaLink": {{ item["fifty_fifty_cta_link"] | json }},
+        "sliderAlignment": {{ slider_image_alignment | json }},
+        "sliderImages": [
+          {% for images in item["slider"] %}
+            {
+              "image": {{ images["image"] | json }},
+              "imageAlt": {{ item["fifty_fifty_title"] | json }},
+              "index": {{ forloop.index | json }}
+            }{% unless forloop.last %},{% endunless %}
+          {% endfor %}
+        ],
+        "sliderCount": {{ forloop.index | prepend: "slider-count-" | json }}
+      }
+    {% endcapture %}
+    <div class="fifty-fifty-slider-section">
+      <fifty-fifty-slider name="fifty-fifty-slider-{{ forloop.index0 }}" :fifty-fifty-data="{{ fifty_fifty_slider_data | escape | strip }}"/>
+    </div>
+  {% endfor %}
+{% endif %}
+
+{% schema %}
+  {
+    "name": "Product Fifty Fifty",
+    "settings": [
+      {
+        "type": "header",
+        "content": "The Fifty Fifty is managed thru Custom Field app"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Product Fifty Fifty"
+      }
+    ]
+  }
+{% endschema %}

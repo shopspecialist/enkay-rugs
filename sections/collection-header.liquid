@@ -1,0 +1,26 @@
+<section class="collection-header">
+  <div class="collection-header__wrapper" style="max-width: {{ settings.max_width_container }}px">
+
+    <div class="collection-header__grid">
+      <div class="collection-header__text">
+        {%- if collection.title != blank -%}
+          <h1 class="collection-header__title">{{ collection.title }}</h1>
+        {%- endif -%}
+        
+        {% assign collection_description = collection.description | strip_html %}
+        {%- if collection_description != blank -%}
+          <div class="collection-header__description">{{ collection.description }}</div>
+        {% else %}
+          <div class="collection-header__description-empty">{{ collection.description }}</div>
+        {%- endif -%}
+      </div>
+
+      {%- if collection.image != blank -%}
+      <div class="collection-header__image">
+        <img class="collection-header__image" src="{{ collection.image  | img_url: '800x' }} " alt="{{ collection.image.alt }}" >
+      </div>
+      {%- endif -%}
+    </div>
+
+  </div>
+</section>

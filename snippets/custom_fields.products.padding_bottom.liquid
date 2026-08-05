@@ -1,0 +1,9 @@
+{% if product.metafields["custom_fields"]["padding_bottom"] != blank %}
+  <div class="custom-field custom-field__padding-bottom custom-field__type--number">
+    <h3 class="custom-field--title">Padding Bottom</h3>
+    <div class="custom-field--value">
+      {{ product.metafields["custom_fields"]["padding_bottom"] }}
+
+    </div>
+  </div>
+{% endif %}

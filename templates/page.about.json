@@ -1,0 +1,168 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "c2b5ab4c-f280-453c-9b2e-f76492d7ab03": {
+      "type": "video",
+      "custom_css": [
+        "div {margin-bottom: 10px;}"
+      ],
+      "settings": {
+        "video_url": "https://player.vimeo.com/video/592386067",
+        "video_alt": "Enkay Brand Video",
+        "video_aspect_ratio": "2:1",
+        "preview_image": "shopify://shop_images/Brand_Video_Image_Cover.jpg",
+        "autoplay": true,
+        "loop": false
+      }
+    },
+    "1629201463c7b841f4": {
+      "type": "fifty-fifty",
+      "custom_css": [
+        "p {font-size: 17px; line-height: 22px;}",
+        "div {margin-bottom: 20px;}"
+      ],
+      "settings": {
+        "desktop_image": "shopify://shop_images/Asha_and_NK_desktop_dce058a9-2406-44c9-bd46-92ef4ee4518f.png",
+        "mobile_image": "shopify://shop_images/Asha_and_NK_mobile_4f6db201-36da-4505-a113-e21a86bfcc15.png",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--50",
+        "media_aligment": "fifty-fifty__column--left",
+        "section_title": "",
+        "body_copy": "<p>We like to say that Enkay rugs are handcrafted for life. In those words, we tell three stories.</p><p><br/></p><p></p><p>The first is the story of over 90 pairs of hands working together to craft a work of art that’s as beautiful as it is enduring. Carding, combing, spinning, knotting, finishing—our artisans carry out each moment of creation by hand, because hand-crafting is the only way we know to create the perfect marriage of softness and durability. </p><p><br/></p><p>Another is the story of the lasting impact we seek to have on the lives of 40,000 artisans in our network. As a young man, my father, N. K. Chaudhary, sought to live a life of greater meaning. He found it among the hand-weavers of India and designed a transformative business model that eliminated middlemen. With that act, he elevated wages for the weavers he’d come to call family and created a direct link between maker and market. Today, my family and I continue the work he began almost fifty years ago: direct from our artisans, directly to you, to make a difference.</p><p><br/></p><p>The last story is yours. Each Enkay rug begins its journey in the hands of artisans whose names and families we know, borne of rare wools from growers whose values we share. But the journey doesn’t end there. Hand-crafted for life means hand-crafted for <em>your</em> life, to become a part of your story in the same way that you have become a part of ours. </p><p><br/></p><p>Asha Chaudhary<br/>Founder and CEO</p>",
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--primary",
+        "outlined_box": false,
+        "section_id": ""
+      }
+    },
+    "0e69a50a-0611-423e-9114-72ab4d3dee9e": {
+      "type": "brand-text",
+      "custom_css": [
+        "div {margin-bottom: -15px;}"
+      ],
+      "settings": {
+        "brand_text": "Crafting a Legacy",
+        "font_size": 35,
+        "brand_copy": "",
+        "bottom_left_text": "",
+        "bottom_right_text": "",
+        "padding_top": 40,
+        "padding_bottom": 0,
+        "section_id": ""
+      }
+    },
+    "1629201641e3a9beff": {
+      "type": "fifty-fifty",
+      "custom_css": [
+        "h4 {text-align: center;}",
+        "p {font-size: 17px; line-height: 22px;}"
+      ],
+      "settings": {
+        "desktop_image": "shopify://shop_images/Brand_Pillar_Image_Covers.jpg",
+        "mobile_image": "shopify://shop_images/Brand_Pillar_Image_Covers.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--50",
+        "media_aligment": "fifty-fifty__column--left",
+        "section_title": "<h4>Timeless Design</h4>",
+        "body_copy": "<p>We believe beauty isn’t only about looks. It’s in all the senses. In the way a piece feels and the way it brings joy into your life, day after day. That’s why we design with a point of view that’s defined by taste not trend. It’s how we’re able to craft heirloom-quality rugs and accessories that are as comfortable as they are stylish, with an appeal that endures for years. Because true beauty should be timeless.</p>",
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--primary",
+        "outlined_box": false,
+        "section_id": ""
+      }
+    },
+    "f3f0a6ce-813f-42d3-b346-0cb7e3e82278": {
+      "type": "fifty-fifty",
+      "custom_css": [
+        "h4 {text-align: center;}",
+        "p {font-size: 17px; line-height: 22px;}"
+      ],
+      "settings": {
+        "desktop_image": "shopify://shop_images/Brand_Pillar_Image_Covers2.jpg",
+        "mobile_image": "shopify://shop_images/Brand_Pillar_Image_Covers2.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--16x9",
+        "media_width": "fifty-fifty__column--50",
+        "media_aligment": "fifty-fifty__column--right",
+        "section_title": "<h4>Responsible Materials </h4>",
+        "body_copy": "<p>The exceptional quality of our creations isn’t something we leave to chance. It’s the result of the careful decisions we make every step along the way. Whether woven from wool, jute, or another responsibly-sourced fiber, we always start with the finest materials, prepared using time-tested methods. Plus, by hand-crafting these with care, our designs each have a unique character no machine can replicate.</p>",
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--primary",
+        "outlined_box": false,
+        "section_id": ""
+      }
+    },
+    "5af25f5c-28c4-4a21-a74c-33a9a9c1b48c": {
+      "type": "fifty-fifty",
+      "custom_css": [
+        "h4 {text-align: center;}",
+        "p {font-size: 17px; line-height: 22px;}",
+        "div {margin-bottom: 20px;}"
+      ],
+      "settings": {
+        "desktop_image": "shopify://shop_images/Brand_Pillar_Image_Covers3.jpg",
+        "mobile_image": "shopify://shop_images/Brand_Pillar_Image_Covers3.jpg",
+        "video_url": "",
+        "video_aspect_ratio": "embed--4x3",
+        "media_width": "fifty-fifty__column--50",
+        "media_aligment": "fifty-fifty__column--left",
+        "section_title": "<h4>Empowering Women</h4>",
+        "body_copy": "<p>Weaving is so much more than a job for each of our over 40,000 award-winning master artisans. It’s a path to elevating their livelihoods and securing a better future for their families. We deal directly with each one of these remarkable women, we know their names, and we’re a force for good in their communities. This connection not only ensures we guarantee a fair exchange of value, it also allows us to give their skill and their stories the recognition they deserve.</p>",
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--primary",
+        "outlined_box": false,
+        "section_id": ""
+      }
+    },
+    "b6e00bb5-2544-47b3-a9f1-ffb47a7d838c": {
+      "type": "brand-text",
+      "custom_css": [
+        "div {margin-bottom: -5px;}"
+      ],
+      "settings": {
+        "brand_text": "The Enkay Difference",
+        "font_size": 35,
+        "brand_copy": "<p>Enkay invests part of the proceeds from beautifully crafted items back into the communities of our artisan partners.</p>",
+        "bottom_left_text": "",
+        "bottom_right_text": "",
+        "padding_top": 70,
+        "padding_bottom": 0,
+        "section_id": ""
+      }
+    },
+    "163033606304dfcdb4": {
+      "type": "title-and-banner",
+      "custom_css": [],
+      "settings": {
+        "section_title": "",
+        "desktop_image": "shopify://shop_images/Enkay_Artisan_Model_5_Desktop-01-crop.jpg",
+        "mobile_image": "shopify://shop_images/Enkay_Artisan_Model_5_Mobile-02-crop.jpg",
+        "section_id": ""
+      }
+    }
+  },
+  "order": [
+    "c2b5ab4c-f280-453c-9b2e-f76492d7ab03",
+    "1629201463c7b841f4",
+    "0e69a50a-0611-423e-9114-72ab4d3dee9e",
+    "1629201641e3a9beff",
+    "f3f0a6ce-813f-42d3-b346-0cb7e3e82278",
+    "5af25f5c-28c4-4a21-a74c-33a9a9c1b48c",
+    "b6e00bb5-2544-47b3-a9f1-ffb47a7d838c",
+    "163033606304dfcdb4"
+  ]
+}

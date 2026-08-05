@@ -1,0 +1,216 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "16455351744ec66422": {
+      "type": "brand-text",
+      "settings": {
+        "brand_text": "In  The Press",
+        "font_size": 45,
+        "brand_copy": "<p>Contact us directly: <a href=\"https://mail.google.com/mail/u/0/?fs=1&tf=cm&source=mailto&to=hello@enkay.com\" title=\"https://mail.google.com/mail/u/0/?fs=1&tf=cm&source=mailto&to=hello@enkay.com\">hello@enkay.com</a></p>",
+        "bottom_left_text": "",
+        "bottom_right_text": "",
+        "padding_top": 30,
+        "padding_bottom": 0,
+        "section_id": ""
+      }
+    },
+    "blog-template": {
+      "type": "blog-template",
+      "disabled": true,
+      "settings": {
+        "featured_desktop_image": "shopify://shop_images/dominoblacklogo_Black.png",
+        "featured_mobile_image": "shopify://shop_images/dominoblacklogo_Black.png",
+        "article_title": "Heading",
+        "article_text": "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Et esse accusamus fuga dolor odio! Asperiores quaerat ut eum omnis odio, dicta enim ad aliquid praesentium, cum deserunt nam nobis exercitationem.",
+        "article_url": "https://www.domino.com",
+        "article_btn": "view article"
+      }
+    },
+    "1645601758c5350575": {
+      "type": "three-columns",
+      "blocks": {
+        "1918e9d9-f801-41e8-8d08-39d5be173d7b": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Press_Logos_Emily_Henderson_Logo.png",
+            "text": "<p>13 November 2023</p><p>FAMILY ROOM REVEAL - BY FAR THE COZIEST ROOM IN THE HOUSE AND HERE'S WHY</p><p><a href=\"https://stylebyemilyhenderson.com/blog/family-tv-room-reveal-by-far-the-coziest-room-in-the-house-and-heres-why\" title=\"https://stylebyemilyhenderson.com/blog/family-tv-room-reveal-by-far-the-coziest-room-in-the-house-and-heres-why\">READ MORE</a></p>"
+          }
+        },
+        "71089e9e-f1dc-469c-9bba-e220cf207cd5": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Press_Logos_Real_Simple_Logo.png",
+            "text": "<p>15 Aug 2023</p><p>EMILY HENDERSON STARTS FRESH IN A NEW-OLD HOUSE</p><p><a href=\"https://www.realsimple.com/emily-henderson-house-tour-7564709\" title=\"https://www.realsimple.com/emily-henderson-house-tour-7564709\">READ MORE</a></p>"
+          }
+        },
+        "a5b9f99c-eb01-4e84-9934-aa97bcd2278a": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Press_Logos_The_Good_Trade_Logo.png",
+            "text": "<p>23 July 2023</p><p>9 ECO-FRIENDLY JUTE RUGS</p><p><a href=\"https://www.thegoodtrade.com/features/jute-rugs/\" title=\"https://www.thegoodtrade.com/features/jute-rugs/\">READ MORE</a></p><p></p>"
+          }
+        },
+        "4fa7daf5-67b3-4d54-9c34-d5be1a3376f4": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/logo_icons__lonny-logo.png",
+            "text": "<p>23 Aug 2022</p><p>EDITOR'S PICKS FOR AUGUST</p><p><a href=\"https://www.lonny.com/Our+Editor's+Picks+For+August+2022\" title=\"https://www.lonny.com/Our+Editor's+Picks+For+August+2022\">READ MORE</a></p>"
+          }
+        },
+        "88666fe0-ac78-4ef1-b10f-2ad5e5de4b00": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/logo_icons__sbls-logo.png",
+            "text": "<p>22 Mar 2022</p><p>SPRING BASICS AGAINST ENKAY HOME'S PLUSH FABRICS </p><p><a href=\"https://issuu.com/santabarbaralifeandstyle/docs/sblsmarapr2022_final\" title=\"https://issuu.com/santabarbaralifeandstyle/docs/sblsmarapr2022_final\">READ MORE</a></p>"
+          }
+        },
+        "46bc1b81-c03e-49f0-a5d8-3ce0b88f0e9c": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/logo_icons__organicspa-logo_73274e60-a61c-4e6b-8bc4-750e2a3b5708.png",
+            "text": "<p>28 Feb 2022</p><p>LESSONS FROM OUR FATHERS</p><p><a href=\"https://www.organicspamagazine.com/lessons-from-our-fathers/?fbclid=IwAR2SBM0AFLs8eFAS_KRu776hyDXLOA3uzmgj31FvBFybFMgYYJ9JWUAGDik\" target=\"_blank\" title=\"https://www.organicspamagazine.com/lessons-from-our-fathers/?fbclid=IwAR2SBM0AFLs8eFAS_KRu776hyDXLOA3uzmgj31FvBFybFMgYYJ9JWUAGDik\">READ MORE</a></p>"
+          }
+        },
+        "b937318e-d894-4292-b6d6-207846325a48": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/logo_icons__hat-logo_356f43a0-771f-4897-ac15-7cdb209c843b.png",
+            "text": "<p>03 Jan 2022</p><p>ENKAY OFFERS ARTISAN MADE LUXURY RUGS</p><p><a href=\"http://digipub.homeaccentstoday.com/?issueID=127&pageID=19\" target=\"_blank\" title=\"http://digipub.homeaccentstoday.com/?issueID=127&pageID=19\">READ MORE</a></p>"
+          }
+        },
+        "caaae7f8-c37d-4412-8235-15206945c9b4": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/logo_icons__gotham-logo.png",
+            "text": "<p>16 Nov 2021</p><p>9 DESIGN TIPS TO RECREATE AN AMANGIRI ESCAPE IN YOUR HOME</p><p><a href=\"https://gothammag.com/amangiri-modern-interior-design-contemporary\" target=\"_blank\" title=\"https://gothammag.com/amangiri-modern-interior-design-contemporary\">READ MORE</a></p>"
+          }
+        },
+        "54e7fb7c-61e3-41a0-8799-a388e27db11e": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/logo_icons__authoritymag-logo_d7933b6e-f470-47dc-9e0e-673fb64c2df5.png",
+            "text": "<p>07 Nov 2021</p><p>5 THINGS YOU NEED TO THRIVE AND SUCCEED AS A WOMAN FOUNDER</p><p><a href=\"https://medium.com/authority-magazine/female-founders-asha-chaudhary-of-enkay-on-the-five-things-you-need-to-thrive-succeed-as-a-woman-66e685a6caa9\" target=\"_blank\" title=\"https://medium.com/authority-magazine/female-founders-asha-chaudhary-of-enkay-on-the-five-things-you-need-to-thrive-succeed-as-a-woman-66e685a6caa9\">READ MORE</a></p>"
+          }
+        },
+        "a3161381-4e01-469c-828e-e264378209c3": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/logo_icons__elitetraveler-logo.png",
+            "text": "<p>04 Nov 2021</p><p>FINEST EXAMPLES OF DESIGN GIFTS</p><p><a href=\"https://elitetraveler.com/holiday-gift-guide/luxury-home-gifts\" target=\"_blank\" title=\"https://elitetraveler.com/holiday-gift-guide/luxury-home-gifts\">READ MORE</a></p>"
+          }
+        },
+        "639aca93-ada2-4c27-b4c9-a48aed0505ab": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/logo_icons__hometextiles-logo.png",
+            "text": "<p>03 Nov 2021</p><p>ASHA CHAUDHARY LAUNCHES NEW COMPANY -  ENKAY</p><p><a href=\"https://www.hometextilestoday.com/industry-news/asha-chaudhary-launches-new-rug-company-enkay/\" target=\"_blank\" title=\"https://www.hometextilestoday.com/industry-news/asha-chaudhary-launches-new-rug-company-enkay/\">READ MORE</a></p>"
+          }
+        },
+        "62f8c534-1a3e-46f2-93c5-15dcff97acf6": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/logo_icons__designers-logo.png",
+            "text": "<p>28 Sep 2022</p><p>ENKAY UNVEILS ORIGINS RUG COLLECTION</p><p><a href=\"https://www.designerstoday.com/news/industry-news/enkay-unveils-origins-rugs-collection/\" target=\"_blank\" title=\"https://www.designerstoday.com/news/industry-news/enkay-unveils-origins-rugs-collection/\">READ MORE</a></p>"
+          }
+        },
+        "7c0cf266-aa17-41b3-ab6e-b058ae55e81b": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/logo_icons__furnituretoday-logo.png",
+            "text": "<p>27 Sep 201</p><p>ENKAY UNVEILS ORIGINS RUG COLLECTION</p><p><a href=\"https://www.furnituretoday.com/rugs/enkay-unveils-origins-rugs-collection/\" target=\"_blank\" title=\"https://www.furnituretoday.com/rugs/enkay-unveils-origins-rugs-collection/\">READ MORE</a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "1918e9d9-f801-41e8-8d08-39d5be173d7b",
+        "71089e9e-f1dc-469c-9bba-e220cf207cd5",
+        "a5b9f99c-eb01-4e84-9934-aa97bcd2278a",
+        "4fa7daf5-67b3-4d54-9c34-d5be1a3376f4",
+        "88666fe0-ac78-4ef1-b10f-2ad5e5de4b00",
+        "46bc1b81-c03e-49f0-a5d8-3ce0b88f0e9c",
+        "b937318e-d894-4292-b6d6-207846325a48",
+        "caaae7f8-c37d-4412-8235-15206945c9b4",
+        "54e7fb7c-61e3-41a0-8799-a388e27db11e",
+        "a3161381-4e01-469c-828e-e264378209c3",
+        "639aca93-ada2-4c27-b4c9-a48aed0505ab",
+        "62f8c534-1a3e-46f2-93c5-15dcff97acf6",
+        "7c0cf266-aa17-41b3-ab6e-b058ae55e81b"
+      ],
+      "settings": {
+        "section_id": ""
+      }
+    },
+    "1645597822024f49d7": {
+      "type": "value-props",
+      "blocks": {
+        "184b1e9e-5a6c-4b0a-a042-a922a8560f21": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/dominologo_Whiteout.png",
+            "value_title": "<p>Rugs and Accessories that let you live in luxury </p>",
+            "value_description": "<p>Published 07 Feb 2022</p>",
+            "value_cta_text": "Read More",
+            "value_cta_url": "https://www.domino.com"
+          }
+        },
+        "0fa8a174-6fb4-4de7-bb2a-fb087bd43a16": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/archdailylogo_Whiteout.png",
+            "value_title": "<p>5 Brands that guide your steps in the plush direction</p>",
+            "value_description": "<p>Published 23 Jan 2022</p>",
+            "value_cta_text": "Read more",
+            "value_cta_url": "https://www.archdaily.com"
+          }
+        },
+        "fb6a8c91-7e5d-430e-bc10-5f799a3d6587": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/dwelllogo_Whiteout.png",
+            "value_title": "<p>Renew your room with these beautiful pieces</p>",
+            "value_description": "<p>Published 04 Jan 2022</p>",
+            "value_cta_text": "Read more",
+            "value_cta_url": "https://www.dwell.com"
+          }
+        },
+        "1035d05c-d76d-400b-b069-f7b54e5ca37e": {
+          "type": "value_prop",
+          "settings": {
+            "value_image": "shopify://shop_images/woilogo_Whiteout.png",
+            "value_title": "<p>Holiday home looks that we're celebrating this season</p>",
+            "value_description": "<p>Published 15 Dec 2021</p>",
+            "value_cta_text": "View article",
+            "value_cta_url": "https://www.worldofinteriors.co.uk"
+          }
+        }
+      },
+      "block_order": [
+        "184b1e9e-5a6c-4b0a-a042-a922a8560f21",
+        "0fa8a174-6fb4-4de7-bb2a-fb087bd43a16",
+        "fb6a8c91-7e5d-430e-bc10-5f799a3d6587",
+        "1035d05c-d76d-400b-b069-f7b54e5ca37e"
+      ],
+      "disabled": true,
+      "settings": {
+        "section_title": "",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "section_id": ""
+      }
+    }
+  },
+  "order": [
+    "16455351744ec66422",
+    "blog-template",
+    "1645601758c5350575",
+    "1645597822024f49d7"
+  ]
+}

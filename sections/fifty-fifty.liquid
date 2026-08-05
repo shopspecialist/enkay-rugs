@@ -1,0 +1,242 @@
+<Fifty-fifty
+    desktop-image='{{ section.settings.desktop_image | img_url: '960x' }}'
+    mobile-image='{{ section.settings.mobile_image | img_url: '760x' }}'
+    image-alt='{{ section.settings.desktop_image.alt | escape }}'
+    video-id='{{ section.settings.video_url.id | escape }}'
+    video-type='{{ section.settings.video_url.type | escape }}'
+    video-ratio='{{ section.settings.video_aspect_ratio }}'
+    media-aligment='{{ section.settings.media_aligment }}'
+    media-width='{{ section.settings.media_width }}'
+    section-title='{{ section.settings.section_title }}'
+    body-copy='{{ section.settings.body_copy | escape }}'
+    cta-url='{{ section.settings.cta_url }}'
+    cta-text='{{ section.settings.cta_text }}'
+    cta-button-class='{{ section.settings.cta_button_class }}'
+    outlined-box='{{ section.settings.outlined_box }}'
+    max-width='{{ settings.max_width_container }}'
+    padding-top-desktop='{{ section.settings.padding_top_desktop }}'
+    padding-bottom-desktop='{{ section.settings.padding_bottom_desktop }}'
+    padding-top-mobile='{{ section.settings.padding_top_mobile }}'
+    padding-bottom-mobile='{{ section.settings.padding_bottom_mobile }}'
+    delete-top-bottom-padding-on-text='{{ section.settings.delete_top_bottom_padding_on-text | json }}'
+    {% render 'section-id' %}
+    data-section-id="{{ section.id }}"
+  >
+  </Fifty-fifty>
+  
+{%- if section.settings.ek001-hide-on-mobile -%}
+    <style>
+        @media all and (max-width: 767px) {  
+            [data-section-id="{{ section.id }}"]{
+                height: 0 !important;
+                display: none !important;
+                overflow: hidden !important;
+                visibility: hidden !important;
+                opacity: 0 !important;
+            }
+        }
+    </style>
+{%- endif -%}
+  {% schema %}
+  {
+    "name": "Fifty Fifty",
+    "settings": [
+      {
+        "type": "range",
+        "id": "padding_top_desktop",
+        "label": "Padding Top Desktop",
+        "min": 0,
+        "step": 4,
+        "max": 200,
+        "default": 28,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "padding_bottom_desktop",
+        "label": "Padding Bottom Desktop",
+        "min": 0,
+        "step": 4,
+        "max": 200,
+        "default": 28,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "padding_top_mobile",
+        "label": "Padding Top Mobile",
+        "min": 0,
+        "step": 4,
+        "max": 200,
+        "default": 28,
+        "unit": "px"
+      },
+      {
+        "type": "range",
+        "id": "padding_bottom_mobile",
+        "label": "Padding Bottom Mobile",
+        "min": 0,
+        "step": 4,
+        "max": 200,
+        "default": 28,
+        "unit": "px"
+      },
+      {
+        "type": "checkbox",
+        "id": "delete_top_bottom_padding_on-text",
+        "label": "Delete top bottom padding on text",
+        "default": false
+      },
+      {
+        "type": "image_picker",
+        "id": "desktop_image",
+        "label": "Desktop image"
+      },
+      {
+        "type": "image_picker",
+        "id": "mobile_image",
+        "label": "Mobile image"
+      },
+      {
+        "type": "video_url",
+        "id": "video_url",
+        "label": "Embedded video (YouTube, Vimeo)",
+        "info": "Video will replace the image (optional)",
+        "accept": ["youtube", "vimeo"]
+      },
+      {
+        "type": "select",
+        "id": "video_aspect_ratio",
+        "label": "Video aspect ratio",
+        "options": [
+          {
+            "value": "embed--21x9",
+            "label": "21x9"
+          },
+          {
+            "value": "embed--16x9",
+            "label": "16x9"
+          },
+          {
+            "value": "embed--4x3",
+            "label": "4x3"
+          },
+          {
+            "value": "embed--1x1",
+            "label": "1x1"
+          }
+        ],
+        "default": "embed--16x9"
+      },
+      {
+        "type": "select",
+        "id": "media_width",
+        "label": "Media width",
+        "options": [
+          {
+            "value": "fifty-fifty__column--5",
+            "label": "5%"
+          },
+          {
+            "value": "fifty-fifty__column--10",
+            "label": "10%"
+          },
+          {
+            "value": "fifty-fifty__column--15",
+            "label": "15%"
+          },
+          {
+            "value": "fifty-fifty__column--20",
+            "label": "20%"
+          },
+          {
+            "value": "fifty-fifty__column--30",
+            "label": "30%"
+          },
+          {
+            "value": "fifty-fifty__column--40",
+            "label": "40%"
+          },
+          {
+            "value": "fifty-fifty__column--50",
+            "label": "50%"
+          },
+          {
+            "value": "fifty-fifty__column--60",
+            "label": "60%"
+          },
+          {
+            "value": "fifty-fifty__column--70",
+            "label": "70%"
+          }
+        ],
+        "default": "fifty-fifty__column--50"
+      },
+      {
+        "type": "select",
+        "id": "media_aligment",
+        "label": "Media alignment",
+        "options": [
+          {
+            "value": "fifty-fifty__column--left",
+            "label": "Left align"
+          },
+          {
+            "value": "fifty-fifty__column--right",
+            "label": "Right align"
+          }
+        ],
+        "default": "fifty-fifty__column--left"
+      },
+      {
+        "type": "richtext",
+        "id": "section_title",
+        "label": "Section title"
+      },
+      {
+        "type": "richtext",
+        "id": "body_copy",
+        "label": "Body copy"
+      },
+      {
+        "type": "text",
+        "id": "cta_text",
+        "label": "CTA text"
+      },
+      {
+        "type": "url",
+        "id": "cta_url",
+        "label": "CTA url"
+      },
+      {
+        "type": "select",
+        "id": "cta_button_class",
+        "label": "CTA button Class",
+        "options": [{"label":"Primary Button","value":"button--primary"},{"label":"Secondary Button","value":"button--secondary"}]    },
+      {
+        "type": "checkbox",
+        "id": "outlined_box",
+        "label": "Outlined Box",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "section_id",
+        "label": "Section ID",
+        "info": "ID is used for custom style, to target for anchor link. ID should be all lowercase with no space, but dashes between words. Ex: our-story"
+      },
+      {
+          "type":"checkbox",
+          "id":"ek001-hide-on-mobile",
+          "label":"Hide on mobile",
+          "default":false
+      }
+    ],
+    "presets": [
+      {
+        "name": "Fifty Fifty"
+      }
+    ]
+  }
+  {% endschema %}
+  

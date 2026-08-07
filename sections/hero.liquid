@@ -69,8 +69,90 @@
   #shopify-section-{{ section.id }} .hero__media {
     display: block;
   }
+  #shopify-section-{{ section.id }} .hero__slide,
+  #shopify-section-{{ section.id }} .hero__media,
+  #shopify-section-{{ section.id }} .hero__media img,
+  #shopify-section-{{ section.id }} .hero__media picture {
+    height: {{ section.settings.desktop_height }}px;
+  }
+  #shopify-section-{{ section.id }} .hero__media img,
+  #shopify-section-{{ section.id }} .hero__media picture {
+    width: 100%;
+    object-fit: cover;
+  }
+  #shopify-section-{{ section.id }} .hero__content {
+    width: min(100%, {{ section.settings.content_max_width }}px) !important;
+    max-width: {{ section.settings.content_max_width }}px !important;
+    text-align: center !important;
+  }
   {%- for block in section.blocks -%}
+  #shopify-section-{{ section.id }} .hero__slide:nth-child({{ forloop.index }}) .hero__content::before {
+    display: block;
+    margin-bottom: 24px;
+    color: {{ block.settings.eyebrow_color }};
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: .96px;
+    text-transform: uppercase;
+    content: {{ block.settings.eyebrow | json }};
+  }
+  #shopify-section-{{ section.id }} .hero__slide:nth-child({{ forloop.index }}) .hero__heading {
+    margin-bottom: 17px;
+    color: var(--color-white) !important;
+    font-family: var(--font-family-tiempos-headline);
+    font-size: var(--font-size-h1);
+    font-weight: var(--font-weight-light);
+    line-height: var(--line-height-110);
+    letter-spacing: var(--letter-spacing-h1);
+    --font-size-h1: {{ block.settings.desktop_title_size }}px;
+  }
+  #shopify-section-{{ section.id }} .hero__slide:nth-child({{ forloop.index }}) .hero__heading::after {
+    display: block;
+    font-style: var(--font-style-italic);
+    content: {{ block.settings.title_italic_line | json }};
+  }
+  #shopify-section-{{ section.id }} .hero__slide:nth-child({{ forloop.index }}) .hero__body-text,
+  #shopify-section-{{ section.id }} .hero__slide:nth-child({{ forloop.index }}) .hero__body-text p {
+    margin-bottom: 0;
+    color: {{ block.settings.body_text_color }};
+    font-size: {{ block.settings.desktop_body_size }}px;
+    line-height: 24px;
+    letter-spacing: -0.32px;
+  }
+  #shopify-section-{{ section.id }} .hero__slide:nth-child({{ forloop.index }}) .hero__cta {
+    margin-top: var(--spacing-52);
+    padding: 12px 24px;
+    width: auto;
+    color: {{ block.settings.cta_text_color }} !important;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: .24px;
+    text-transform: uppercase;
+    background: {{ block.settings.cta_background_color }} !important;
+    border: 1px solid {{ block.settings.cta_border_color }} !important;
+    border-radius: 999px;
+  }
   @media (max-width: 767px) {
+    #shopify-section-{{ section.id }} .hero__slide,
+    #shopify-section-{{ section.id }} .hero__media,
+    #shopify-section-{{ section.id }} .hero__media img,
+    #shopify-section-{{ section.id }} .hero__media picture {
+      height: {{ section.settings.mobile_height }}px;
+    }
+    #shopify-section-{{ section.id }} .hero__slide:nth-child({{ forloop.index }}) .hero__heading {
+      --font-size-h1: {{ block.settings.mobile_title_size }}px;
+      letter-spacing: -.8px;
+      max-width: 350px;
+      margin: 0 auto;
+      padding-bottom: 17px;
+    }
+    #shopify-section-{{ section.id }} .hero__slide:nth-child({{ forloop.index }}) .hero__body-text,
+    #shopify-section-{{ section.id }} .hero__slide:nth-child({{ forloop.index }}) .hero__body-text p {
+      font-size: {{ block.settings.mobile_body_size }}px;
+    }
     #shopify-section-{{ section.id }} .hero__slide-overlay {
       background-color: {{ block.settings.mobile_overlay_color | default: block.settings.overlay_color }} !important;
       opacity: {{ block.settings.mobile_overlay_opacity }} !important;
@@ -79,6 +161,25 @@
       align-items: {{ block.settings.mobile_text_position_vertical | default: block.settings.text_position_vertical }} !important;
       justify-content: {{ block.settings.mobile_text_position_horizontal | default: block.settings.text_position_horizontal }} !important;
     }
+
+     #shopify-section-{{ section.id }} .hero__slide:nth-child({{ forloop.index }}) .hero__content::before {
+      font-size: var(--font-size-sm);
+      line-height: 12px;
+      letter-spacing: .72px;
+    }
+    #shopify-section-{{ section.id }} .hero__slide:nth-child({{ forloop.index }}) .hero__cta {
+    margin-top: var( --spacing-8);
+    color: {{ block.settings.cta_text_color }} !important;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: .24px;
+    text-transform: uppercase;
+    max-width: fit-content;
+    background: {{ block.settings.cta_background_color }} !important;
+    border: 1px solid {{ block.settings.cta_border_color }} !important;
+    border-radius: 999px;
+  }
     {%- if block.settings.mobile_hide_content_bg -%}
     #shopify-section-{{ section.id }} .hero__content {
       background: transparent !important;
@@ -131,6 +232,36 @@
         "default": 80
       },
       {
+        "type": "range",
+        "id": "desktop_height",
+        "label": "Desktop height",
+        "min": 360,
+        "max": 900,
+        "step": 10,
+        "unit": "px",
+        "default": 590
+      },
+      {
+        "type": "range",
+        "id": "mobile_height",
+        "label": "Mobile height",
+        "min": 400,
+        "max": 900,
+        "step": 10,
+        "unit": "px",
+        "default": 650
+      },
+      {
+        "type": "range",
+        "id": "content_max_width",
+        "label": "Content maximum width",
+        "min": 320,
+        "max": 900,
+        "step": 20,
+        "unit": "px",
+        "default": 760
+      },
+      {
         "type": "text",
         "id": "section_id",
         "label": "Section ID",
@@ -181,8 +312,46 @@
           },
           {
             "type": "text",
+            "id": "eyebrow",
+            "label": "Eyebrow",
+            "default": "Welcome to Enkay"
+          },
+          {
+            "type": "color",
+            "id": "eyebrow_color",
+            "label": "Eyebrow color",
+            "default": "#FFFFFF"
+          },
+          {
+            "type": "text",
             "id": "title",
-            "label": "Title"
+            "label": "Title first line"
+          },
+          {
+            "type": "text",
+            "id": "title_italic_line",
+            "label": "Title italic line",
+            "default": "Statement Spaces"
+          },
+          {
+            "type": "range",
+            "id": "desktop_title_size",
+            "label": "Desktop title size",
+            "min": 28,
+            "max": 72,
+            "step": 1,
+            "unit": "px",
+            "default": 67
+          },
+          {
+            "type": "range",
+            "id": "mobile_title_size",
+            "label": "Mobile title size",
+            "min": 24,
+            "max": 52,
+            "step": 2,
+            "unit": "px",
+            "default": 40
           },
           {
             "type": "color",
@@ -200,6 +369,26 @@
             "id": "body_text_color",
             "label": "Body Text Color",
             "default": "#333133"
+          },
+          {
+            "type": "range",
+            "id": "desktop_body_size",
+            "label": "Desktop body size",
+            "min": 12,
+            "max": 24,
+            "step": 1,
+            "unit": "px",
+            "default": 14
+          },
+          {
+            "type": "range",
+            "id": "mobile_body_size",
+            "label": "Mobile body size",
+            "min": 12,
+            "max": 22,
+            "step": 1,
+            "unit": "px",
+            "default": 14
           },
           {
             "type": "color",
@@ -229,6 +418,24 @@
             "id": "cta_link",
             "label": "Link",
             "info": "Use the url '#blvd' here to have this button open the BLVD booking app. Use the url '#video-tour' to have this button open the tour video modal."
+          },
+          {
+            "type": "color",
+            "id": "cta_text_color",
+            "label": "CTA text color",
+            "default": "#FFFFFF"
+          },
+          {
+            "type": "color",
+            "id": "cta_background_color",
+            "label": "CTA background color",
+            "default": "rgba(0,0,0,0)"
+          },
+          {
+            "type": "color",
+            "id": "cta_border_color",
+            "label": "CTA border color",
+            "default": "#FFFFFF"
           },
           {
             "type": "header",

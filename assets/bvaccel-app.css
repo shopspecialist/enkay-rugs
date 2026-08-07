@@ -3167,7 +3167,7 @@ td[data-v-f23ccace] {
 .cta-tile__title[data-v-6a5930d4] {
   margin-top: 0;
   margin-bottom: 18px;
-  font-family: Rajdhani, sans-serif;
+  font-family: var(--font-body);
   font-size: 1.5rem;
   font-weight: 700;
   line-height: 33px;
@@ -3180,7 +3180,7 @@ td[data-v-f23ccace] {
 }
 .cta-tile__description[data-v-6a5930d4] {
   margin-bottom: 16px;
-  font-family: Rajdhani, sans-serif;
+  font-family: var(--font-body);
   font-size: 0.94rem;
   line-height: 2em;
 }
@@ -3853,7 +3853,7 @@ td[data-v-f23ccace] {
   margin-top: 2rem;
 }
 .images[data-v-24c5dd58] {
-  font-family: Rajdhani, sans-serif;
+  font-family: var(--font-body);
   font-weight: 400;
   display: flex;
   justify-content: space-between;
@@ -3881,7 +3881,7 @@ td[data-v-f23ccace] {
   font-size: 17px;
 }
 .accordion[data-v-24c5dd58] {
-  font-family: Rajdhani, sans-serif;
+  font-family: var(--font-body);
   font-weight: 400;
 }
 .accordion__title[data-v-24c5dd58] {

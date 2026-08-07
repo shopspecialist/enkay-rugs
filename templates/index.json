@@ -267,6 +267,10 @@
     "brand_text_GUNE7E": {
       "type": "brand-text",
       "settings": {
+        "editorial_layout": true,
+        "editorial_eyebrow": "Lifetime Luxury",
+        "editorial_copy": "Borne of the finest natural materials, our unique model brings handcrafted rugs, pillows and throws",
+        "editorial_italic_copy": "from world class artisans to you.",
         "brand_text": "Enkay offers luxury that lasts a lifetime: borne of the finest natural materials, our unique model brings handcrafted rugs and furniture directly from world class artisans to you.",
         "font_size": 25,
         "brand_copy": "<p>“Businesses will become whole when the artisan and customer are connected, completing the ecosystem.” — N. K. Chaudhary</p>",

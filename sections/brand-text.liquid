@@ -15,21 +15,103 @@
 {%- endcapture -%}
 
 <section {% render "section-id" %} class="brand-text" style="{{ section_style }}" data-section-id="{{ section.id }}">
-  <div class="container" style="max-width: {{ settings.max_width_container }}px">
-    {% if section.settings.brand_text != blank %}
-      <h2 class="brand-text__hero brand-text__hero--desktop" style="{{ font_size }}">{{ section.settings.brand_text }}</h2>
-      <h2 class="brand-text__hero brand-text__hero--mobile">{{ section.settings.brand_text }}</h2>
-    {% endif %}
-    {% if section.settings.brand_copy != blank %}
-      <div class="brand-text__copy">{{ section.settings.brand_copy }}</div>
-    {% endif %}
-  </div>
+  {% if section.settings.editorial_layout %}
+    <div class="container brand-text__editorial">
+      {% if section.settings.editorial_eyebrow != blank %}
+        <p class="brand-text__eyebrow">{{ section.settings.editorial_eyebrow | escape }}</p>
+      {% endif %}
+      {% if section.settings.editorial_copy != blank or section.settings.editorial_italic_copy != blank %}
+        <div class="brand-text__editorial-copy">
+          {% if section.settings.editorial_copy != blank %}
+            <p>{{ section.settings.editorial_copy | escape | newline_to_br }}</p>
+          {% endif %}
+          {% if section.settings.editorial_italic_copy != blank %}
+            <p class="brand-text__editorial-italic">{{ section.settings.editorial_italic_copy | escape }}</p>
+          {% endif %}
+        </div>
+      {% endif %}
+      {% if section.settings.editorial_decoration != blank %}
+        <div class="brand-text__decoration">
+          {{ section.settings.editorial_decoration | image_url: width: 840 | image_tag: loading: 'lazy', widths: '210, 420, 630, 840', sizes: '(min-width: 650px) 420px, calc(100vw - 32px)' }}
+        </div>
+      {% endif %}
+    </div>
+  {% else %}
+    <div class="container" style="max-width: {{ settings.max_width_container }}px">
+      {% if section.settings.brand_text != blank %}
+        <h2 class="brand-text__hero brand-text__hero--desktop" style="{{ font_size }}">{{ section.settings.brand_text }}</h2>
+        <h2 class="brand-text__hero brand-text__hero--mobile">{{ section.settings.brand_text }}</h2>
+      {% endif %}
+      {% if section.settings.brand_copy != blank %}
+        <div class="brand-text__copy">{{ section.settings.brand_copy }}</div>
+      {% endif %}
+    </div>
 
-  <div class="brand-text__bottom">
-    {% if section.settings.bottom_left_text != blank %}<small class="brand-text__left">{{ section.settings.bottom_left_text }}</small>{% endif %}
-    {% if section.settings.bottom_right_text != blank %}<small class="brand-text__right">{{ section.settings.bottom_right_text }}</small>{% endif %}
-  </div>
+    <div class="brand-text__bottom">
+      {% if section.settings.bottom_left_text != blank %}<small class="brand-text__left">{{ section.settings.bottom_left_text }}</small>{% endif %}
+      {% if section.settings.bottom_right_text != blank %}<small class="brand-text__right">{{ section.settings.bottom_right_text }}</small>{% endif %}
+    </div>
+  {% endif %}
 </section>
+
+{% if section.settings.editorial_layout %}
+  <style>
+    [data-section-id="{{ section.id }}"] .brand-text__editorial {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: var(--color-light-black);
+      text-align: center;
+    }
+
+    [data-section-id="{{ section.id }}"] .brand-text__eyebrow {
+      margin: var(--spacing-0) var(--spacing-0) var(--spacing-5);
+      color: var(--color-light-black);
+      font-family: var(--font-family-sohne);
+      font-size: var(--font-size-14);
+      font-style: normal;
+      font-weight: var(--font-weight-medium);
+      line-height: var(--line-height-100);
+      letter-spacing: var(--letter-spacing-uppercase);
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    [data-section-id="{{ section.id }}"] .brand-text__editorial-copy {
+      max-width: var(--content-width-copy-narrow);
+      color: var(--color-light-black);
+      font-family: var(--font-family-sohne);
+      font-size: var(--font-size-2xl);
+      font-style: normal;
+      font-weight: var(--font-weight-regular);
+      line-height: var(--line-height-130);
+      text-align: center;
+    }
+
+    [data-section-id="{{ section.id }}"] .brand-text__editorial-copy p {
+      margin: var(--spacing-0);
+      font: inherit;
+      line-height: inherit;
+    }
+
+    [data-section-id="{{ section.id }}"] .brand-text__editorial-copy .brand-text__editorial-italic {
+      font-family: var(--font-family-tiempos-headline);
+      font-style: var(--font-style-italic);
+      font-weight: var(--font-weight-light);
+    }
+
+    [data-section-id="{{ section.id }}"] .brand-text__decoration {
+      margin-top: var(--spacing-2);
+      width: min(100%, var(--content-width-decoration));
+    }
+
+    [data-section-id="{{ section.id }}"] .brand-text__decoration img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  </style>
+{% endif %}
 
 {%- if section.settings.ek001-hide-on-mobile -%}
     <style>
@@ -49,6 +131,43 @@
 {
   "name": "Brand Text",
   "settings": [
+    {
+      "type": "header",
+      "content": "Figma editorial layout"
+    },
+    {
+      "type": "checkbox",
+      "id": "editorial_layout",
+      "label": "Use centered editorial layout",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "editorial_eyebrow",
+      "label": "Eyebrow",
+      "default": "Lifetime Luxury"
+    },
+    {
+      "type": "textarea",
+      "id": "editorial_copy",
+      "label": "Main text",
+      "default": "Borne of the finest natural materials, our unique model brings handcrafted rugs, pillows and throws"
+    },
+    {
+      "type": "text",
+      "id": "editorial_italic_copy",
+      "label": "Italic text",
+      "default": "from world class artisans to you."
+    },
+    {
+      "type": "image_picker",
+      "id": "editorial_decoration",
+      "label": "Decorative image"
+    },
+    {
+      "type": "header",
+      "content": "Classic layout"
+    },
     {
       "type": "textarea",
       "id": "brand_text",

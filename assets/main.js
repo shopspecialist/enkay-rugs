@@ -2397,6 +2397,7 @@
           updating: !1,
           colorSwatch: "",
           storyName: "",
+          optionNames: [],
         };
       },
       computed: (0, r.default)(
@@ -2415,19 +2416,19 @@
         {
           product: function () {
             var t = this;
-            return this.allProducts.find(function (e) {
+            return (this.allProducts || []).find(function (e) {
               return Boolean(
-                e.variants.find(function (e) {
-                  return t.item.id === e.id;
+                e && Array.isArray(e.variants) && e.variants.find(function (e) {
+                  return String(t.item.id) === String(e.id);
                 })
               );
             });
           },
           variant: function () {
             var t = this;
-            return this.product
+            return this.product && Array.isArray(this.product.variants)
               ? this.product.variants.find(function (e) {
-                  return e.id === t.item.id;
+                  return String(e.id) === String(t.item.id);
                 })
               : null;
           },
@@ -2492,33 +2493,56 @@
           e = this.item.handle,
           i = this.item.id;
         this.getProductJSON(e, function (e) {
+          if (!e || !Array.isArray(e.variants)) return;
           var n = e.variants.find(function (t) {
-            return t.id === i;
+            return String(t.id) === String(i);
           });
-          e.info && e.info.story_name
-            ? (t.storyName = e.info.story_name)
-            : (t.storyName = ""),
-            (t.colorSwatch = n.color_swatch);
-        });
-      },
-      updated: function () {
-        var t = this,
-          e = this.item.handle,
-          i = this.item.id;
-        this.getProductJSON(e, function (e) {
-          var n = e.variants.find(function (t) {
-            return t.id === i;
-          });
-          e.info && e.info.story_name
-            ? (t.storyName = e.info.story_name)
-            : (t.storyName = ""),
-            (t.colorSwatch = n.color_swatch);
+          t.optionNames = Array.isArray(e.options)
+            ? e.options.map(function (t) {
+                return "string" === typeof t
+                  ? t
+                  : t && (t.name || t.title)
+                  ? t.name || t.title
+                  : "";
+              })
+            : [];
+          var r = t.optionNames.findIndex(function (t) {
+              return "color" === String(t).toLowerCase();
+            }),
+            a = r > -1 ? t.item.variant_options[r] : "";
+          t.colorSwatch =
+            n && n.color_swatch
+              ? n.color_swatch
+              : a
+              ? "/cdn/shop/files/color_" +
+                String(a)
+                  .replace(/\//g, "-")
+                  .replace(/\s/g, "")
+                  .toLowerCase() +
+                "_swatch_30x.jpg"
+              : "";
         });
       },
       methods: {
+        optionName: function (t) {
+          var e = this.optionNames[t];
+          if (!e && this.product && Array.isArray(this.product.options)) {
+            var i = this.product.options[t];
+            e =
+              "string" === typeof i
+                ? i
+                : i && (i.name || i.title)
+                ? i.name || i.title
+                : "";
+          }
+          return e && "undefined" !== String(e).toLowerCase() ? e : "";
+        },
+        optionIsColor: function (t) {
+          return "color" === String(this.optionName(t)).toLowerCase();
+        },
         getProductJSON: function (t, e) {
           d.default
-            .get("/products/" + t + "?view=json", { withCredentials: !0 })
+            .get("/products/" + t + ".js", { withCredentials: !0 })
             .then(function (t) {
               t && t.data && e(t.data);
             })
@@ -2593,6 +2617,7 @@
         disableIncrement: { type: Boolean, default: !1 },
         disableDecrement: { type: Boolean, default: !1 },
         iconSize: { type: String, default: "6px" },
+        textSymbols: { type: Boolean, default: !1 },
       },
       computed: {
         idForInput: function () {
@@ -2640,7 +2665,12 @@
         props: { color: String, colorSwatchUrl: String },
         computed: {
           swatchStyles: function () {
-            return { "background-image": "url(" + this.colorSwatchUrl + ")" };
+            return {
+              "background-color": this.color || "transparent",
+              "background-image": this.colorSwatchUrl
+                ? "url(" + this.colorSwatchUrl + ")"
+                : "none",
+            };
           },
         },
       });
@@ -2698,9 +2728,9 @@
         {
           product: function () {
             var t = this;
-            return this.allProducts.find(function (e) {
+            return (this.allProducts || []).find(function (e) {
               return Boolean(
-                e.variants.find(function (e) {
+                e && Array.isArray(e.variants) && e.variants.find(function (e) {
                   return t.item.id === e.id;
                 })
               );
@@ -2708,7 +2738,7 @@
           },
           variant: function () {
             var t = this;
-            return this.product
+            return this.product && Array.isArray(this.product.variants)
               ? this.product.variants.find(function (e) {
                   return e.id === t.item.id;
                 })
@@ -7612,6 +7642,17 @@
     e.moneyWithoutDecimals = function (t) {
       return n(t).replace(/\.00/g, "");
     };
+    e.cartMoney = function (t) {
+      return (
+        "$" +
+        (parseFloat(t) / 100)
+          .toLocaleString("en-US", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          })
+          .replace(/\.00$/, "")
+      );
+    };
   },
   function (t, e, i) {
     "use strict";
@@ -10540,20 +10581,6 @@
                     "div",
                     { staticClass: "sidecart__header" },
                     [
-                      "" !== t.promoBarText
-                        ? i("header-promo-bar", {
-                            attrs: {
-                              "promo-bar-text": t.promoBarText,
-                              "promo-bar-background-color":
-                                t.promoBarBackgroundColor,
-                              "promo-bar-text-color": t.promoBarTextColor,
-                              "promo-bar-link-hover-color":
-                                t.promoBarLinkHoverColor,
-                              "logged-in": t.loggedIn,
-                              "show-account-content": !1,
-                            },
-                          })
-                        : t._e(),
                       i(
                         "div",
                         { staticClass: "sidecart__header-content" },
@@ -14846,13 +14873,6 @@
               }),
               i("div", { staticClass: "cart-line-item__details" }, [
                 i("div", { staticClass: "cart-line-item__details-infos" }, [
-                  "" != t.storyName
-                    ? i(
-                        "div",
-                        { staticClass: "cart-line-item__product-pre-heading" },
-                        [t._v(t._s(t.storyName))]
-                      )
-                    : t._e(),
                   i(
                     "a",
                     {
@@ -14871,7 +14891,7 @@
                     },
                     [
                       t._v(
-                        t._s(t._f("moneyWithoutDecimals")(t.item.line_price))
+                        t._s(t._f("cartMoney")(t.item.line_price))
                       ),
                       t.isDiscounted
                         ? i(
@@ -14883,7 +14903,7 @@
                             [
                               t._v(
                                 t._s(
-                                  t._f("moneyWithoutDecimals")(t.comparePrice)
+                                  t._f("cartMoney")(t.comparePrice)
                                 )
                               ),
                             ]
@@ -14891,49 +14911,62 @@
                         : t._e(),
                     ]
                   ),
-                  t.item.variant_options[0]
-                    ? i(
-                        "div",
-                        {
-                          staticClass:
-                            "cart-line-item__variant-name-with-color cart-line-item__variant-name-with-color--option",
-                        },
-                        [
-                          i(
-                            "span",
-                            { staticClass: "cart-line-item__variant-name" },
-                            [t._v(t._s(t.product && t.product.options[0] ? t.product.options[0] + ":" : "Option 1:"))]
-                          ),
-                          i(
-                            "span",
-                            { staticClass: "cart-line-item__variant-name" },
-                            [t._v(t._s(t.item.variant_options[0]))]
-                          ),
-                        ],
-                        1
-                      )
-                    : t._e(),
-                  t.item.variant_options[1]
-                    ? i(
-                        "div",
-                        {
-                          staticClass:
-                            "cart-line-item__variant-name-with-color cart-line-item__variant-name-with-color--option",
-                        },
-                        [
-                          i(
-                            "span",
-                            { staticClass: "cart-line-item__variant-name" },
-                            [t._v(t._s(t.product && t.product.options[1] ? t.product.options[1] + ":" : "Option 2:"))]
-                          ),
-                          i(
-                            "span",
-                            { staticClass: "cart-line-item__variant-name" },
-                            [t._v(t._s(t.item.variant_options[1]))]
-                          ),
-                        ]
-                      )
-                    : t._e(),
+                  t._l(
+                    (t.item.variant_options || [])
+                      .map(function (e, n) {
+                        return { value: e, index: n };
+                      })
+                      .sort(function (e, n) {
+                        var r = t.optionIsColor(e.index),
+                          a = t.optionIsColor(n.index);
+                        return r === a ? e.index - n.index : r ? -1 : 1;
+                      }),
+                    function (e) {
+                    var n = e.index,
+                      r = e.value;
+                    return t.optionName(n) &&
+                      r &&
+                      "undefined" !== String(r).toLowerCase() &&
+                      "Default Title" !== r
+                      ? i(
+                          "div",
+                          {
+                            staticClass:
+                              "cart-line-item__variant-name-with-color cart-line-item__variant-name-with-color--option",
+                            class: {
+                              "cart-line-item__variant-name-with-color--color":
+                                t.optionIsColor(n),
+                            },
+                          },
+                          [
+                            t.optionIsColor(n)
+                              ? i("option-swatch-custom", {
+                                  staticClass:
+                                    "cart-line-item__option-swatch-custom",
+                                  attrs: {
+                                    color: r,
+                                    colorSwatchUrl: t.colorSwatch,
+                                  },
+                                })
+                              : t._e(),
+                            t.optionName(n)
+                              ? i(
+                                  "span",
+                                  { staticClass: "cart-line-item__variant-name" },
+                                  [t._v(t._s(t.optionName(n)) + ":")]
+                                )
+                              : t._e(),
+                            i(
+                              "span",
+                              { staticClass: "cart-line-item__variant-name" },
+                              [t._v(t._s(r))]
+                            ),
+                          ],
+                          1
+                        )
+                      : t._e();
+                    },
+                  ),
                 ]),
                 i("div", { staticClass: "cart-line-item__details-atc" }, [
                   i("div", { staticClass: "cart-line-item__actions" }, [
@@ -14942,7 +14975,7 @@
                       { staticClass: "cart-line-item__quantity" },
                       [
                         i("quantity-input", {
-                          attrs: { label: "Quantity", "icon-size": "16px" },
+                          attrs: { label: "Quantity", "text-symbols": !0 },
                           model: {
                             value: t.quantity,
                             callback: function (e) {
@@ -15257,11 +15290,6 @@
                 : t._e(),
               i("div", { staticClass: "cart-line-item__details" }, [
                 i(
-                  "div",
-                  { staticClass: "cart-line-item__product-pre-heading" },
-                  [t._v(t._s(t.getProductStoryName(t.item.handle)))]
-                ),
-                i(
                   "a",
                   {
                     staticClass: "cart-line-item__product-title",
@@ -15278,7 +15306,7 @@
                     },
                   },
                   [
-                    t._v(t._s(t._f("moneyWithoutDecimals")(t.item.line_price))),
+                    t._v(t._s(t._f("cartMoney")(t.item.line_price))),
                     t.isDiscounted
                       ? i(
                           "s",
@@ -15288,7 +15316,7 @@
                           },
                           [
                             t._v(
-                              t._s(t._f("moneyWithoutDecimals")(t.comparePrice))
+                              t._s(t._f("cartMoney")(t.comparePrice))
                             ),
                           ]
                         )
@@ -16773,11 +16801,16 @@
                 attrs: {
                   disabled: t.disableDecrement,
                   iconSize: t.iconSize,
-                  icon: "minus",
+                  icon: t.textSymbols ? null : "minus",
                 },
                 on: { click: t.decrement },
               },
               [
+                t.textSymbols
+                  ? i("span", { staticClass: "quantity-input__symbol" }, [
+                      t._v("−"),
+                    ])
+                  : t._e(),
                 i("div", { staticClass: "u-sr-only" }, [
                   t._v("Decrease Quantity"),
                 ]),
@@ -16817,11 +16850,16 @@
                 attrs: {
                   disabled: t.disableIncrement,
                   iconSize: t.iconSize,
-                  icon: "plus",
+                  icon: t.textSymbols ? null : "plus",
                 },
                 on: { click: t.increment },
               },
               [
+                t.textSymbols
+                  ? i("span", { staticClass: "quantity-input__symbol" }, [
+                      t._v("+"),
+                    ])
+                  : t._e(),
                 i("div", { staticClass: "u-sr-only" }, [
                   t._v("Increase Quantity"),
                 ]),
@@ -17917,6 +17955,7 @@
       r.default.filter("unhandleize", h.unhandleize),
       r.default.filter("money", v.money),
       r.default.filter("moneyWithoutDecimals", v.moneyWithoutDecimals);
+      r.default.filter("cartMoney", v.cartMoney);
     var C = window.BVA && !window.BVA.template;
     new r.default({
       store: m.default,

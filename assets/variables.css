@@ -322,8 +322,9 @@
   --cart-drawer-size-variant-font-size: var(--font-size-11);
   --cart-drawer-size-variant-line-height: var(--line-height-18);
   --cart-drawer-price-font-size: var(--font-size-sm);
-  --cart-drawer-price-line-height: normal;
+  --cart-drawer-price-line-height: var(--cart-drawer-subtotal-line-height);
   --cart-drawer-swatch-size: 7.81px;
+  --cart-drawer-swatch-fallback-color: #d8d5c3;
   --cart-drawer-quantity-width: 80px;
   --cart-drawer-quantity-height: 25.693px;
   --cart-drawer-quantity-padding-block: 6px;
@@ -332,7 +333,6 @@
   --cart-drawer-quantity-font-size: 10.511px;
   --cart-drawer-quantity-line-height: 14.015px;
   --cart-drawer-quantity-control-width: 7px;
-  --cart-drawer-quantity-icon-size: 7px;
   --cart-drawer-content-subtotal-gap: var(--spacing-7);
   --cart-drawer-subtotal-checkout-gap: var(--spacing-5);
   --cart-drawer-checkout-shipping-gap: var(--spacing-15);

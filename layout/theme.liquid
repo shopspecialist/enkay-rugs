@@ -9,6 +9,8 @@
 	
 	
     {%- include 'template-head' -%}
+    {{ 'enkay-header-navigation.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'enkay-header-navigation.js' | asset_url }}" defer="defer"></script>
     {{ content_for_header }}
     <meta name="theme" content="KwWbWLdcwmUmlO7XMNOrQWLWTIwFDFRuQXj-hrIZXbo" />
 {% comment %}
@@ -76,6 +78,7 @@
         ]
       {%- endcapture -%}
 
+      {%- capture cart_drawer_close_icon -%}{% render 'icon-cart-drawer-close' %}{%- endcapture -%}
       <sidecart
         {% if settings.cart_promo_message != blank %}promo-message="{{ settings.cart_promo_message }}"{% endif %}
         heading="{{ 'cart.general.title' | t }}"
@@ -87,10 +90,6 @@
         empty-cart-secondary-cta-text="{{ settings.empty_cart_secondary_cta_text | escape }}"
         empty-cart-secondary-cta-url="{{ settings.empty_cart_secondary_cta_url | escape }}"
         header-background-image="{{ 'sidecart-header-background.svg' | asset_url }}"
-        promo-bar-text="{{ settings.promo_bar_text | escape }}"
-        promo-bar-background-color="{{ settings.promo_bar_background_color }}"
-        promo-bar-text-color="{{ settings.promo_bar_text_color }}"
-        promo-bar-link-hover-color="{{ settings.promo_bar_link_hover_color }}"
         sidecart-upsell-header-text="{{ settings.sidecart_upsell_header_text | escape }}"
         :upsell-cart-products="{{ upsell_sidecart_products | escape | strip }}"
         {% if customer %}
@@ -99,6 +98,7 @@
         {% endif %}
         permanent-domain="{{ shop.permanent_domain }}"
         props-list="{{ settings.ek018-prop-values | strip | default: "" }}"
+        close-icon="{{ cart_drawer_close_icon | strip | escape }}"
       >
       </sidecart>
       <style>

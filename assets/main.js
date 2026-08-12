@@ -2907,7 +2907,8 @@
             return [];
           },
         },
-        propsList: String
+        propsList: String,
+        closeIcon: String
       },
       computed: (0, n.default)(
         {},
@@ -2934,7 +2935,7 @@
                   ? (t += 1)
                   : (t += e.quantity);
               }),
-              "(" + t + " item" + (1 === t ? "" : "s ") + ")"
+              "(" + t + " item" + (1 === t ? "" : "s") + ")"
             );
           },
           hasSubscriptionProducts: function () {
@@ -8261,6 +8262,16 @@
                                     style: t.bodyContentOverlay(e),
                                   })
                                 : t._e(),
+                              e.eyebrow
+                                ? i(
+                                    "div",
+                                    {
+                                      staticClass: "hero__eyebrow",
+                                      style: { color: e.eyebrow_color },
+                                    },
+                                    [t._v(t._s(e.eyebrow))]
+                                  )
+                                : t._e(),
                               e.title
                                 ? i(
                                     "h1",
@@ -10572,12 +10583,12 @@
                               },
                             },
                             [
-                              i("div", { staticClass: "u-sr-only" }, [
-                                t._v("Close side cart"),
+                              i("span", { staticClass: "sidecart__close-label" }, [
+                                t._v("Close"),
                               ]),
-                              i("icon", {
-                                staticClass: "button__icon",
-                                attrs: { name: "close", size: "20px" },
+                              i("span", {
+                                staticClass: "sidecart__close-icon",
+                                domProps: { innerHTML: t._s(t.closeIcon) },
                               }),
                             ],
                             1
@@ -14880,55 +14891,45 @@
                         : t._e(),
                     ]
                   ),
-                  t.item.variant_options[1]
-                    ? i(
-                        "div",
-                        {
-                          staticClass:
-                            "cart-line-item__variant-name-with-color",
-                        },
-                        [
-                          i(
-                            "span",
-                            { staticClass: "cart-line-item__variant-name" },
-                            [t._v("Color:")]
-                          ),
-                          t.colorSwatch.includes("color__swatch_30x")
-                            ? t._e()
-                            : i("option-swatch-custom", {
-                                staticClass:
-                                  "cart-line-item__option-swatch-custom",
-                                attrs: {
-                                  color: t.item.variant_options[0],
-                                  colorSwatchUrl: t.colorSwatch,
-                                },
-                              }),
-                          i(
-                            "span",
-                            { staticClass: "cart-line-item__variant-name" },
-                            [t._v(t._s(t.item.variant_options[1]))]
-                          ),
-                        ],
-                        1
-                      )
-                    : t._e(),
                   t.item.variant_options[0]
                     ? i(
                         "div",
                         {
                           staticClass:
-                            "cart-line-item__variant-name-with-color",
+                            "cart-line-item__variant-name-with-color cart-line-item__variant-name-with-color--option",
                         },
                         [
                           i(
                             "span",
                             { staticClass: "cart-line-item__variant-name" },
-                            [t._v("Size:")]
+                            [t._v(t._s(t.product && t.product.options[0] ? t.product.options[0] + ":" : "Option 1:"))]
                           ),
                           i(
                             "span",
                             { staticClass: "cart-line-item__variant-name" },
                             [t._v(t._s(t.item.variant_options[0]))]
+                          ),
+                        ],
+                        1
+                      )
+                    : t._e(),
+                  t.item.variant_options[1]
+                    ? i(
+                        "div",
+                        {
+                          staticClass:
+                            "cart-line-item__variant-name-with-color cart-line-item__variant-name-with-color--option",
+                        },
+                        [
+                          i(
+                            "span",
+                            { staticClass: "cart-line-item__variant-name" },
+                            [t._v(t._s(t.product && t.product.options[1] ? t.product.options[1] + ":" : "Option 2:"))]
+                          ),
+                          i(
+                            "span",
+                            { staticClass: "cart-line-item__variant-name" },
+                            [t._v(t._s(t.item.variant_options[1]))]
                           ),
                         ]
                       )

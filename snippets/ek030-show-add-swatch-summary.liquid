@@ -141,6 +141,50 @@
         opacity: .7;
     }
 
+    .cro-ek030-add-swatch-icon{
+        display: none;
+    }
+
+    @media all and (max-width: 980px) {
+        cro-ek030-add-swatch-block,
+        .cro-ek030-add-swatch-list,
+        .cro-ek030-add-swatch-list-item{
+            justify-content: flex-start;
+        }
+
+        cro-ek030-add-swatch-block{
+            margin-top: 10px;
+        }
+
+        cro-ek030-add-swatch{
+            width: auto;
+            min-height: 31px;
+            padding: 0 7px 0 12px;
+            background-color: #fff;
+            border-color: #aaa;
+            flex: 0 0 auto;
+            justify-content: flex-start;
+            gap: 12px;
+            line-height: 29px;
+            color: #222;
+            font-size: 15px;
+            white-space: nowrap;
+        }
+
+        cro-ek030-add-swatch:hover{
+            background-color: #fff;
+            border-color: #222;
+            color: #222;
+        }
+
+        .cro-ek030-add-swatch-icon{
+            display: inline-flex;
+            font-size: 25px;
+            font-weight: 300;
+            line-height: 20px;
+        }
+    }
+
     cro-ek030-summary-block{
         width: 0;
         height: 0;
@@ -697,7 +741,7 @@
                                             const $li = this.getBasicBlock({tag:`li`,classnames:[`cro-ek030-add-swatch-list-item`]});
                                             const $button = this.getBasicBlock(this.blocks.button);
                                             $button.variantId = $variant.id;
-                                            $button.label = `Add A Swatch`;
+                                            $button.label = `Add Swatch <span class="cro-ek030-add-swatch-icon" aria-hidden="true">+</span>`;
                                             $li.appendChild($button);
                                             $block.querySelector(`.cro-ek030-add-swatch-list`).appendChild($li);
                                         }

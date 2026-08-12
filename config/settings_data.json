@@ -36,7 +36,7 @@
     "klaviyo_success_message": "Thank you for signing up to our newsletter!",
     "email_placeholder": "Enter Your Email",
     "klaviyo_api_key": "WcFeTD",
-    "cart_promo_message": "<p>*Shipping calculated at checkout</p>",
+    "cart_promo_message": "<p>Free Shipping ON all rugs</p>",
     "empty_cart_message": "Your Cart is Empty",
     "empty_cart_cta_text": "Shop Rugs",
     "empty_cart_cta_url": "shopify://collections/all-rugs",
@@ -46,6 +46,7 @@
     "upsell_cart_product_01": "ajina-rug",
     "upsell_cart_product_02": "windcroft-rug",
     "upsell_cart_product_03": "assise-pillow",
+    "ek018-prop-values": "",
     "ek021_free_ship_on_rugs_msg": "You get FREE shipping!",
     "ek023-show-urgency-prop-desktop": true,
     "ek023-show-urgency-prop-mobile": true,
@@ -185,7 +186,7 @@
             "settings": {
               "heading": "Stay In Touch",
               "description": "Lorem ipsum dolor sit amet consectetur nunc.",
-              "background_color": "#F9F7F3",
+              "background_color": "#f9f7f3",
               "klaviyo_list_id": "WCdkRv",
               "success_message": "Thank you for signing up to our newsletter!",
               "email_placeholder": "Enter Your Email"

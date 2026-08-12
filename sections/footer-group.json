@@ -13,62 +13,7 @@
   "sections": {
     "scrolling_mobile_menu_pENmPP": {
       "type": "scrolling-mobile-menu",
-      "blocks": {
-        "menu_item_yxyVdG": {
-          "type": "menu-item",
-          "settings": {
-            "title": "Best Sellers",
-            "url": "shopify://collections/best-sellers",
-            "image-scale": 1,
-            "image-left": 0,
-            "image-left-units": "px",
-            "image-top": 0,
-            "image-top-units": "px"
-          }
-        },
-        "menu_item_bNLyMz": {
-          "type": "menu-item",
-          "settings": {
-            "title": "New Arrivals",
-            "url": "shopify://collections/new-arrivals",
-            "image-scale": 1,
-            "image-left": 0,
-            "image-left-units": "px",
-            "image-top": 0,
-            "image-top-units": "px"
-          }
-        },
-        "menu_item_zACUEc": {
-          "type": "menu-item",
-          "settings": {
-            "title": "Design Quiz",
-            "url": "shopify://pages/rug-quiz",
-            "image-scale": 1,
-            "image-left": 0,
-            "image-left-units": "px",
-            "image-top": 0,
-            "image-top-units": "px"
-          }
-        },
-        "menu_item_KDX77D": {
-          "type": "menu-item",
-          "settings": {
-            "title": "Sale",
-            "url": "shopify://collections/warehouse-sale",
-            "image-scale": 1,
-            "image-left": 0,
-            "image-left-units": "px",
-            "image-top": 0,
-            "image-top-units": "px"
-          }
-        }
-      },
-      "block_order": [
-        "menu_item_yxyVdG",
-        "menu_item_bNLyMz",
-        "menu_item_zACUEc",
-        "menu_item_KDX77D"
-      ],
+      "disabled": true,
       "name": "Scrolling Mobile Menu",
       "settings": {
         "height": 85,

@@ -10,7 +10,6 @@
 {
   "current": {
     "max_width_container": 1196,
-    "promo_bar_text": "<p>RUGS SHIP FREE</p>",
     "share_twitter": false,
     "social_twitter_link": "",
     "social_facebook_link": "https://www.facebook.com/enkayhomedecor",
@@ -69,8 +68,8 @@
       "header-promo-bar": {
         "type": "header-promo-bar",
         "settings": {
-          "promo_bar_text": "<p>MEMORIAL DAY SALE | 20% OFF RUGS | USE CODE: <a href=\"https://www.enkay.com/discount/MDW26\" title=\"https://www.enkay.com/discount/MDW26\">MDW26</a></p>",
-          "promo_bar_background_color": "#000102",
+          "promo_bar_text": "<p>Independence Day Sale | 20% off Rugs</p>",
+          "promo_bar_background_color": "#161412",
           "promo_bar_text_color": "#fefef8",
           "promo_bar_link_hover_color": "#fefef8"
         }
@@ -78,28 +77,6 @@
       "header": {
         "type": "header",
         "blocks": {
-          "c936bc28-e8a0-4ad1-bc7f-d18980e63d58": {
-            "type": "menu_item",
-            "settings": {
-              "name": "Shop All",
-              "url": "shopify://collections/shop-all",
-              "text_content_toggle": false,
-              "text_content_heading": "",
-              "text_content_body": "",
-              "text_content_cta_url": "",
-              "text_content_cta_text": "",
-              "link_list": "shop-all-1",
-              "tile_1_link": "",
-              "tile_1_heading": "",
-              "tile_1_text": "",
-              "tile_2_link": "",
-              "tile_2_heading": "",
-              "tile_2_text": "",
-              "tile_3_link": "",
-              "tile_3_heading": "",
-              "tile_3_text": ""
-            }
-          },
           "171fbbb9-c93e-4156-a966-668f340986fc": {
             "type": "menu_item",
             "settings": {
@@ -110,216 +87,135 @@
               "text_content_body": "",
               "text_content_cta_url": "",
               "text_content_cta_text": "",
-              "link_list": "rugs-evan",
-              "tile_1_link": "",
-              "tile_1_heading": "",
-              "tile_1_text": "",
-              "tile_2_link": "",
-              "tile_2_heading": "",
-              "tile_2_text": "",
-              "tile_3_link": "",
-              "tile_3_heading": "",
-              "tile_3_text": ""
+              "link_list": "",
+              "primary_link_1_label": "Shop All",
+              "primary_link_1_url": "#",
+              "primary_link_2_label": "New Arrivals",
+              "primary_link_2_url": "#",
+              "primary_link_3_label": "Bestsellers",
+              "primary_link_3_url": "#",
+              "primary_link_4_label": "Collections",
+              "primary_link_4_url": "#",
+              "mobile_bottom_content": "promo",
+              "mobile_promo_heading": "Personalized Rugs",
+              "mobile_promo_text": "Looking for a a custom color or size for your rug?",
+              "mobile_promo_link_label": "Learn more",
+              "mobile_promo_link": "#",
+              "mobile_promo_background": "#f3efe6",
+              "mobile_promo_color": "#161412",
+              "tile_1_image": "shopify://shop_images/Rectangle_9.png",
+              "tile_1_link": "#",
+              "tile_1_heading": "A Study In Color",
+              "tile_1_text": "<p>Featured Collection</p>"
             }
           },
           "9923c6bb-236f-4308-b1a9-7fa0f7a8b12e": {
             "type": "menu_item",
             "settings": {
-              "name": "Furniture",
-              "url": "shopify://collections/furniture",
-              "text_content_toggle": false,
-              "text_content_heading": "",
-              "text_content_body": "",
-              "text_content_cta_url": "",
-              "text_content_cta_text": "",
-              "link_list": "furniture-evan",
-              "tile_1_link": "",
-              "tile_1_heading": "",
-              "tile_1_text": "",
-              "tile_2_link": "",
-              "tile_2_heading": "",
-              "tile_2_text": "",
-              "tile_3_link": "",
-              "tile_3_heading": "",
-              "tile_3_text": ""
-            }
-          },
-          "89d8a331-6207-4269-99af-4ffdebfe6bde": {
-            "type": "menu_item",
-            "settings": {
-              "name": "Pillows & Decor",
-              "url": "shopify://collections/accessories",
-              "text_content_toggle": false,
-              "text_content_heading": "",
-              "text_content_body": "",
-              "text_content_cta_url": "",
-              "text_content_cta_text": "",
-              "link_list": "pillows-and-accessories",
-              "tile_1_link": "",
-              "tile_1_heading": "",
-              "tile_1_text": "",
-              "tile_2_link": "",
-              "tile_2_heading": "",
-              "tile_2_text": "",
-              "tile_3_link": "",
-              "tile_3_heading": "",
-              "tile_3_text": ""
-            }
-          },
-          "menu_item_bExd3M": {
-            "type": "menu_item",
-            "settings": {
-              "name": "Design Quiz",
-              "url": "shopify://pages/rug-quiz",
-              "text_content_toggle": false,
-              "text_content_heading": "",
-              "text_content_body": "",
-              "text_content_cta_url": "",
-              "text_content_cta_text": "",
-              "link_list": "",
-              "tile_1_link": "",
-              "tile_1_heading": "",
-              "tile_1_text": "",
-              "tile_2_link": "",
-              "tile_2_heading": "",
-              "tile_2_text": "",
-              "tile_3_link": "",
-              "tile_3_heading": "",
-              "tile_3_text": ""
-            }
-          },
-          "menu_item_EgX7zb": {
-            "type": "menu_item",
-            "disabled": true,
-            "settings": {
-              "name": "Design Quiz",
-              "url": "shopify://pages/rug-quiz",
-              "text_content_toggle": false,
-              "text_content_heading": "",
-              "text_content_body": "",
-              "text_content_cta_url": "",
-              "text_content_cta_text": "",
-              "link_list": "",
-              "tile_1_link": "",
-              "tile_1_heading": "",
-              "tile_1_text": "",
-              "tile_2_link": "",
-              "tile_2_heading": "",
-              "tile_2_text": "",
-              "tile_3_link": "",
-              "tile_3_heading": "",
-              "tile_3_text": ""
-            }
-          },
-          "77f833c7-b9de-48f4-872a-d425cae959e8": {
-            "type": "menu_item",
-            "settings": {
               "name": "Stories",
-              "url": "shopify://pages/about",
+              "url": "#",
               "text_content_toggle": false,
               "text_content_heading": "",
               "text_content_body": "",
               "text_content_cta_url": "",
               "text_content_cta_text": "",
-              "link_list": "about-us-evan",
+              "link_list": "",
+              "primary_link_1_label": "Our Story",
+              "primary_link_1_url": "#",
+              "primary_link_2_label": "Our Craftsmanship",
+              "primary_link_2_url": "#",
+              "primary_link_3_label": "Empowering Women",
+              "primary_link_3_url": "#",
+              "primary_link_4_label": "The Journal",
+              "primary_link_4_url": "#",
+              "mobile_bottom_content": "featured",
+              "mobile_promo_heading": "Personalized Rugs",
+              "mobile_promo_text": "Looking for a custom color or size for your rug?",
+              "mobile_promo_link_label": "Learn more",
+              "mobile_promo_link": "",
+              "mobile_promo_background": "#f3efe6",
+              "mobile_promo_color": "#161412",
+              "tile_1_image": "shopify://shop_images/Rectangle_9_1d24baf7-f712-45b6-8cf6-69d1925a5b2b.png",
               "tile_1_link": "",
-              "tile_1_heading": "",
-              "tile_1_text": "",
-              "tile_2_link": "",
-              "tile_2_heading": "",
-              "tile_2_text": "",
-              "tile_3_link": "",
-              "tile_3_heading": "",
-              "tile_3_text": ""
+              "tile_1_heading": "Art Imitating Life With Aysha Sow",
+              "tile_1_text": "<p>From the Journal</p>"
             }
           }
         },
         "block_order": [
-          "c936bc28-e8a0-4ad1-bc7f-d18980e63d58",
           "171fbbb9-c93e-4156-a966-668f340986fc",
-          "9923c6bb-236f-4308-b1a9-7fa0f7a8b12e",
-          "89d8a331-6207-4269-99af-4ffdebfe6bde",
-          "menu_item_bExd3M",
-          "menu_item_EgX7zb",
-          "77f833c7-b9de-48f4-872a-d425cae959e8"
+          "9923c6bb-236f-4308-b1a9-7fa0f7a8b12e"
         ],
         "settings": {
+          "desktop_menu": "desktop-main-menu",
+          "account_label": "Customer Account",
+          "support_label": "Support & Guides",
+          "support_url": "",
+          "account_icon_label": "Customer account",
+          "logo": "shopify://shop_images/Vector_a823a098-9f1b-417e-83fa-c90f1d7f7f0f.svg",
+          "logo_width": 105,
+          "mobile_logo_width": 100,
           "suggested_searches": "",
-          "contact_info_area": "<p><a href=\"tel:+16495589846\">1</a>800 Cherokee Parkway</p><p>Acworth, GA   30102</p>"
+          "contact_info_area": ""
         }
       },
       "footer": {
         "type": "footer",
         "blocks": {
-          "d7dbbeeb-00c1-4678-bb75-de089cab50e2": {
-            "type": "social",
+          "footer_menu_shop": {
+            "type": "menu",
             "settings": {
-              "title": "twitter"
+              "menu": "footer"
             }
           },
-          "a097f6d9-faee-44ae-9491-0874de80de74": {
-            "type": "social",
+          "footer_menu_company": {
+            "type": "menu",
             "settings": {
-              "title": "facebook"
+              "menu": "company"
             }
           },
-          "b3b65a8d-b291-457c-ae49-fae725be93c7": {
-            "type": "social",
+          "footer_menu_customer_care": {
+            "type": "menu",
             "settings": {
-              "title": "instagram"
+              "menu": "customer-care"
             }
           },
-          "645a5a76-e85b-4a6b-91d0-e9b4c3d4e7b4": {
-            "type": "social",
+          "footer_newsletter": {
+            "type": "newsletter",
             "settings": {
-              "title": "pinterest"
-            }
-          },
-          "e5dd3a81-d487-4fec-a327-8163a3da0987": {
-            "type": "social",
-            "settings": {
-              "title": "tumblr"
-            }
-          },
-          "4bee337b-5874-4387-af0f-33d37a41d0ae": {
-            "type": "social",
-            "settings": {
-              "title": "twitter"
+              "heading": "Stay In Touch",
+              "description": "Lorem ipsum dolor sit amet consectetur nunc.",
+              "background_color": "#F9F7F3",
+              "klaviyo_list_id": "WCdkRv",
+              "success_message": "Thank you for signing up to our newsletter!",
+              "email_placeholder": "Enter Your Email"
             }
           }
         },
         "block_order": [
-          "d7dbbeeb-00c1-4678-bb75-de089cab50e2",
-          "a097f6d9-faee-44ae-9491-0874de80de74",
-          "b3b65a8d-b291-457c-ae49-fae725be93c7",
-          "645a5a76-e85b-4a6b-91d0-e9b4c3d4e7b4",
-          "e5dd3a81-d487-4fec-a327-8163a3da0987",
-          "4bee337b-5874-4387-af0f-33d37a41d0ae"
+          "footer_menu_shop",
+          "footer_menu_company",
+          "footer_menu_customer_care",
+          "footer_newsletter"
         ],
         "settings": {
-          "social_links_heading": "Follow Us",
-          "featured_image_1": "shopify://shop_images/1_7I1A4491-square.jpg",
-          "featured_image_2": "shopify://shop_images/2_040A8064.jpg",
-          "featured_image_3": "shopify://shop_images/3_040A7585-edit-square.jpg",
-          "featured_image_4": "shopify://shop_images/040A1809_square_crop.jpg",
-          "featured_image_5": "shopify://shop_images/5_7I1A5258-square.jpg",
-          "linklist_1": "footer",
-          "linklist_2": "footer-menu-information",
-          "contact_heading": "Contact",
-          "contact_line_1": "",
-          "contact_line_2": "",
-          "email": "hello@enkay.com",
-          "headline": "Stay In Touch",
-          "message": "",
-          "phone": "",
-          "klaviyo_list_id": "WCdkRv",
-          "klaviyo_sigup_message": "Sign up to our newsletter",
-          "klaviyo_success_message": "Thank you for signing up to our newsletter!",
-          "email_placeholder": "Enter Your Email",
-          "privacy_policy": "shopify://pages/privacy-policy",
-          "terms_and_conditions": "shopify://pages/terms-and-conditions",
+          "background_color": "#fefef8",
+          "logo": "shopify://shop_images/Vector.svg",
+          "logo_width": 100,
+          "terms_label": "Terms & Conditions",
+          "terms_url": "shopify://pages/terms-and-conditions",
+          "privacy_label": "Privacy Policy",
+          "privacy_url": "shopify://pages/privacy-policy",
           "additional_link": "",
-          "additional_link_text": ""
+          "additional_link_text": "",
+          "instagram_label": "Instagram",
+          "instagram_url": "https://www.instagram.com/enkay.home/",
+          "facebook_label": "Facebook",
+          "facebook_url": "https://www.facebook.com/enkayhomedecor",
+          "x_label": "X",
+          "x_url": "",
+          "youtube_label": "YouTube",
+          "youtube_url": ""
         }
       },
       "1623789776b0d74af3": {
@@ -335,10 +231,9 @@
       "16237912361c2f7b00": {
         "type": "fifty-fifty",
         "settings": {
+          "video_url": "",
           "desktop_image": "shopify://shop_images/homepage-desktop.png",
           "mobile_image": "shopify://shop_images/homepage-desktop.png",
-          "video_url": "",
-          "video_aspect_ratio": "embed--16x9",
           "media_width": "fifty-fifty__column--50",
           "media_aligment": "fifty-fifty__column--left",
           "section_title": "<p>Section Title</p>",

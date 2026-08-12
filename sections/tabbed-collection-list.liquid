@@ -1,0 +1,416 @@
+<section
+  class="tabbed-collection-list"
+  data-tabbed-collection-list
+  data-section-id="{{ section.id }}"
+  {% render 'section-id' %}
+>
+  <div class="tabbed-collection-list__inner page-width">
+    {% if section.settings.heading != blank %}
+      <h2 class="tabbed-collection-list__heading">{{ section.settings.heading | escape }}</h2>
+    {% endif %}
+
+    <div class="tabbed-collection-list__controls">
+      <div class="tabbed-collection-list__tabs" role="tablist" aria-label="{{ section.settings.heading | default: 'Collection lists' | escape }}">
+        {% for block in section.blocks %}
+          {% if block.type == 'tab' %}
+            <button
+              class="tabbed-collection-list__tab{% if forloop.first %} is-active{% endif %}"
+              type="button"
+              role="tab"
+              id="TabbedCollectionTab-{{ section.id }}-{{ block.id }}"
+              aria-controls="TabbedCollectionPanel-{{ section.id }}-{{ block.id }}"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+              data-tab-target="{{ block.id }}"
+              {{ block.shopify_attributes }}
+            >{{ block.settings.label | default: 'Tab' | escape }}</button>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <div class="tabbed-collection-list__arrows">
+        <button class="tabbed-collection-list__arrow" type="button" data-collection-previous aria-label="Previous collections">{% render 'icon-previous-button' %}</button>
+        <button class="tabbed-collection-list__arrow" type="button" data-collection-next aria-label="Next collections">{% render 'icon-next-button' %}</button>
+      </div>
+    </div>
+
+    <div class="tabbed-collection-list__panels">
+      {% for block in section.blocks %}
+        {% if block.type == 'tab' %}
+          <div
+            class="tabbed-collection-list__panel"
+            id="TabbedCollectionPanel-{{ section.id }}-{{ block.id }}"
+            role="tabpanel"
+            aria-labelledby="TabbedCollectionTab-{{ section.id }}-{{ block.id }}"
+            data-tab-panel="{{ block.id }}"
+            {% unless forloop.first %}hidden{% endunless %}
+          >
+            <div class="tabbed-collection-list__rail" data-collection-rail>
+              {% for collection in block.settings.collections %}
+                {%- assign card_image = collection.image | default: collection.products.first.featured_image -%}
+                <article class="tabbed-collection-list__card">
+                  <a class="tabbed-collection-list__card-link" href="{{ collection.url }}">
+                    <div class="tabbed-collection-list__image-wrapper">
+                      {% if card_image != blank %}
+                        {{ card_image | image_url: width: 900 | image_tag:
+                          class: 'tabbed-collection-list__image',
+                          loading: 'lazy',
+                          widths: '280, 420, 560, 720, 900',
+                          sizes: '(min-width: 768px) 25vw, 74vw',
+                          alt: card_image.alt | default: collection.title
+                        }}
+                      {% else %}
+                        {{ 'collection-1' | placeholder_svg_tag: 'tabbed-collection-list__image tabbed-collection-list__placeholder' }}
+                      {% endif %}
+                    </div>
+                    <h3 class="tabbed-collection-list__card-title">{{ collection.title | escape }}</h3>
+                  </a>
+                </article>
+              {% else %}
+              {% for placeholder_index in (1..4) %}
+                <article class="tabbed-collection-list__card tabbed-collection-list__card--placeholder" aria-hidden="true">
+                  <div class="tabbed-collection-list__card-link">
+                    <div class="tabbed-collection-list__image-wrapper">
+                      {{ 'collection-' | append: placeholder_index | placeholder_svg_tag: 'tabbed-collection-list__image tabbed-collection-list__placeholder' }}
+                    </div>
+                    <h3 class="tabbed-collection-list__card-title">Collection</h3>
+                  </div>
+                </article>
+              {% endfor %}
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  #shopify-section-{{ section.id }} .tabbed-collection-list {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    overflow: hidden;
+    background: var(--color-white);
+  }
+
+  #shopify-section-{{ section.id }} .tabbed-collection-list__inner {
+    padding-right: var(--spacing-0);
+  }
+
+  #shopify-section-{{ section.id }} .tabbed-collection-list__heading {
+    margin: var(--spacing-0) var(--spacing-0) var(--spacing-5);
+    padding-right: var(--spacing-4);
+    color: var(--color-black-100);
+    font-family: var(--font-family-tiempos-headline);
+    font-size: var(--font-size-30);
+    font-style: normal;
+    font-weight: var(--font-weight-light);
+    line-height: normal;
+    letter-spacing: var(--letter-spacing-tab-list-tabs-mobile);
+  }
+
+  #shopify-section-{{ section.id }} .tabbed-collection-list__controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-6);
+    padding-right: var(--spacing-4);
+  }
+
+  #shopify-section-{{ section.id }} .tabbed-collection-list__tabs {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-6);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  #shopify-section-{{ section.id }} .tabbed-collection-list__tabs::-webkit-scrollbar,
+  #shopify-section-{{ section.id }} .tabbed-collection-list__rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  #shopify-section-{{ section.id }} .tabbed-collection-list__tab {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 0 0 auto;
+    margin: var(--spacing-0);
+    padding: var(--spacing-0);
+    color: var(--color-green-700);
+    font-family: var(--font-family-sohne);
+    font-size: var(--font-size-xs);
+    font-style: normal;
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-14);
+    letter-spacing: var(--letter-spacing-tab-list-tabs);
+    text-transform: uppercase;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+
+  #shopify-section-{{ section.id }} .tabbed-collection-list__tab.is-active {
+    color: var(--color-light-black);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  #shopify-section-{{ section.id }} .tabbed-collection-list__arrows {
+    display: none;
+  }
+
+  #shopify-section-{{ section.id }} .tabbed-collection-list__panel[hidden] {
+    display: none;
+  }
+
+  #shopify-section-{{ section.id }} .tabbed-collection-list__rail {
+    display: flex;
+    gap: var(--spacing-2);
+    padding-right: var(--spacing-0);
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-padding-inline: var(--spacing-0);
+    scroll-snap-type: inline mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #shopify-section-{{ section.id }} .tabbed-collection-list__card {
+    flex: 0 0 min(74vw, 261px);
+    scroll-snap-align: start;
+  }
+
+  #shopify-section-{{ section.id }} .tabbed-collection-list__card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #shopify-section-{{ section.id }} .tabbed-collection-list__image-wrapper {
+    width: 100%;
+    aspect-ratio: 0.8;
+    overflow: hidden;
+    background: var(--color-surface);
+    border-radius: var(--radius-medium);
+  }
+
+  #shopify-section-{{ section.id }} .tabbed-collection-list__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-medium);
+  }
+
+  #shopify-section-{{ section.id }} .tabbed-collection-list__card-link:hover .tabbed-collection-list__image {
+    transform: scale(1.02);
+  }
+
+  #shopify-section-{{ section.id }} .tabbed-collection-list__card-title {
+    margin: var(--spacing-3) var(--spacing-0) var(--spacing-0);
+    color: var(--color-light-black);
+    font-family: var(--font-family-tiempos-headline);
+    font-size: var(--font-size-base);
+    font-style: normal;
+    font-weight: var(--font-weight-light);
+    line-height: var(--line-height-21);
+  }
+
+  @media (min-width: 768px) {
+    #shopify-section-{{ section.id }} .tabbed-collection-list {
+      padding-top: {{ section.settings.padding_top_desktop }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+    }
+
+    #shopify-section-{{ section.id }} .tabbed-collection-list__inner {
+      padding-right: var(--spacing-0);
+    }
+
+    #shopify-section-{{ section.id }} .tabbed-collection-list__card-title {
+      margin: var(--spacing-4) var(--spacing-0) var(--spacing-0);
+    }
+
+    #shopify-section-{{ section.id }} .tabbed-collection-list__heading {
+      margin-bottom: var(--spacing-5);
+      padding-right: var(--spacing-7);
+      font-size: var(--font-size-3xl);
+      line-height: normal;
+      letter-spacing: var(--letter-spacing-tab-list-heading);
+    }
+
+
+    #shopify-section-{{ section.id }} .tabbed-collection-list__tabs {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-7);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    #shopify-section-{{ section.id }} .tabbed-collection-list__controls {
+      margin-bottom: var(--spacing-6);
+      padding-right: var(--spacing-7);
+    }
+
+    #shopify-section-{{ section.id }} .tabbed-collection-list__arrows {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-6);
+    }
+
+    #shopify-section-{{ section.id }} .tabbed-collection-list__arrow {
+      -webkit-appearance: none;
+      appearance: none;
+      margin: var(--spacing-0);
+      padding: var(--spacing-0);
+      color: #161412;
+      font-family: Arial, sans-serif;
+      font-size: var(--font-size-xl);
+      line-height: 1;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+    }
+
+    #shopify-section-{{ section.id }} .tabbed-collection-list__arrow svg path {
+      stroke: currentColor;
+    }
+
+    #shopify-section-{{ section.id }} .tabbed-collection-list__arrow:disabled {
+      color: #afafaf;
+      cursor: default;
+    }
+
+    #shopify-section-{{ section.id }} .tabbed-collection-list__rail {
+      padding-right: var(--spacing-0);
+    }
+
+    #shopify-section-{{ section.id }} .tabbed-collection-list__card {
+      flex-basis: calc((100% - (3 * var(--spacing-2))) / 4);
+    }
+
+    #shopify-section-{{ section.id }} .tabbed-collection-list__card-title {
+      margin-top: var(--spacing-4);
+      font-size: var(--font-size-22);
+      line-height: var(--line-height-28);
+    }
+
+    #shopify-section-{{ section.id }} .tabbed-collection-list__tab {
+      font-size: var(--font-size-14);
+    }
+  }
+</style>
+
+{% if section.settings.ek001-hide-on-mobile %}
+  <style>
+    @media (max-width: 767px) {
+      #shopify-section-{{ section.id }} { display: none !important; }
+    }
+  </style>
+{% endif %}
+
+<script src="{{ 'tabbed-collection-list.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Tabbed Collection List",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Discover More"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Padding top desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Padding bottom desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "text",
+      "id": "section_id",
+      "label": "Section ID"
+    },
+    {
+      "type": "checkbox",
+      "id": "ek001-hide-on-mobile",
+      "label": "Hide on mobile",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Tab label",
+          "default": "Collections"
+        },
+        {
+          "type": "collection_list",
+          "id": "collections",
+          "label": "Collections",
+          "limit": 12
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Tabbed Collection List",
+      "blocks": [
+        {
+          "type": "tab",
+          "settings": { "label": "Collections" }
+        },
+        {
+          "type": "tab",
+          "settings": { "label": "Categories" }
+        },
+        {
+          "type": "tab",
+          "settings": { "label": "Colors" }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

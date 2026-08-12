@@ -1,5 +1,9 @@
 (() => {
-  const navs = document.querySelectorAll('[data-desktop-navigation]');
+  const initializeHeader = (header) => {
+  if (!header || header.dataset.headerInitialized === 'true') return;
+  header.dataset.headerInitialized = 'true';
+
+  const navs = header.querySelectorAll('[data-desktop-navigation]');
 
   navs.forEach((nav) => {
     const items = [...nav.querySelectorAll('.enkay-desktop-navigation__item.has-dropdown')];
@@ -56,7 +60,7 @@
     });
   });
 
-  document.querySelectorAll('[data-mobile-navigation]').forEach((navigation) => {
+  header.querySelectorAll('[data-mobile-navigation]').forEach((navigation) => {
     const openButton = navigation.querySelector('[data-mobile-open]');
     const drawer = navigation.querySelector('[data-mobile-drawer]');
     const overlay = navigation.querySelector('[data-mobile-overlay]');
@@ -104,5 +108,59 @@
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer();
     });
+  });
+
+  const search = header.querySelector('[data-header-search]');
+  const searchButton = header.querySelector('[data-header-search-open]');
+  const searchInput = header.querySelector('[data-header-search-input]');
+  const openSearch = () => {
+    search.hidden = false;
+    searchButton.setAttribute('aria-expanded', 'true');
+    document.documentElement.classList.add('header-search-open');
+    window.requestAnimationFrame(() => searchInput?.focus());
+  };
+  const closeSearch = () => {
+    search.hidden = true;
+    searchButton.setAttribute('aria-expanded', 'false');
+    document.documentElement.classList.remove('header-search-open');
+    searchButton.focus();
+  };
+
+  searchButton?.addEventListener('click', openSearch);
+  search?.querySelectorAll('[data-header-search-close]').forEach((button) => button.addEventListener('click', closeSearch));
+
+  header.querySelector('[data-header-cart-open]')?.addEventListener('click', () => {
+    const store = document.querySelector('#app')?.__vue__?.$store;
+    if (store) store.dispatch('cart/openSidecart');
+    else window.location.assign('/cart');
+  });
+
+  const connectCartCount = () => {
+    const store = document.querySelector('#app')?.__vue__?.$store;
+    if (!store) return;
+    const updateCartCount = () => {
+      const count = store.state.cart?.item_count || 0;
+      const countElement = header.querySelector('[data-header-cart-count]');
+      if (!countElement) return;
+      countElement.classList.toggle('cart-link__quantity--none', count < 1);
+      countElement.innerHTML = count > 0 ? `<span class="cart-link__count">${count}</span>` : '';
+    };
+    store.subscribe(updateCartCount);
+    updateCartCount();
+  };
+  if (document.readyState === 'complete') connectCartCount();
+  else window.addEventListener('load', connectCartCount, { once: true });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && search && !search.hidden) closeSearch();
+  });
+  };
+
+  document.querySelectorAll('[data-enkay-header]').forEach(initializeHeader);
+  document.addEventListener('shopify:section:load', (event) => {
+    const header = event.target?.matches?.('[data-enkay-header]')
+      ? event.target
+      : event.target?.querySelector?.('[data-enkay-header]');
+    initializeHeader(header);
   });
 })();

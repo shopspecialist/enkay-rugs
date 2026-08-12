@@ -1,0 +1,599 @@
+<section
+  class="design-stories"
+  data-design-stories
+  data-autoplay="{{ section.settings.autoplay }}"
+  data-autoplay-delay="{{ section.settings.autoplay_delay | times: 1000 }}"
+  data-section-id="{{ section.id }}"
+  {% render 'section-id' %}
+  style="
+    --design-stories-background: {{ section.settings.background_color }};
+    {% if section.settings.background_image != blank %}--design-stories-background-image: url('{{ section.settings.background_image | image_url: width: 2400 }}');{% endif %}
+    {% if section.settings.mobile_background_image != blank %}--design-stories-mobile-background-image: url('{{ section.settings.mobile_background_image | image_url: width: 1000 }}');{% endif %}
+  "
+>
+  <div class="design-stories__inner page-width">
+    {% if section.settings.heading != blank %}
+      <div class="design-stories__heading" role="heading" aria-level="2">{{ section.settings.heading }}</div>
+    {% endif %}
+
+    <div class="design-stories__carousel">
+      <button class="design-stories__arrow design-stories__arrow--previous" type="button" data-story-previous aria-label="Previous story">
+        {% render 'icon-previous-button' %}
+      </button>
+
+      <div class="design-stories__stage" data-story-stage>
+        {% for block in section.blocks %}
+          <button
+            class="design-stories__slide{% if forloop.first %} is-active{% endif %}"
+            type="button"
+            data-story-slide
+            data-story-index="{{ forloop.index0 }}"
+            aria-label="Show {{ block.settings.title_first_row | default: block.settings.title | default: 'design story' | strip_html | escape }}"
+            aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+            {{ block.shopify_attributes }}
+          >
+            {% if block.settings.image != blank %}
+              {{ block.settings.image | image_url: width: 900 | image_tag:
+                class: 'design-stories__image',
+                loading: 'lazy',
+                widths: '180, 300, 480, 640, 900',
+                sizes: '(min-width: 768px) 424px, 152px',
+                draggable: false,
+                alt: block.settings.image.alt | default: block.settings.title_first_row | default: block.settings.title
+              }}
+            {% else %}
+              {{ 'image' | placeholder_svg_tag: 'design-stories__image design-stories__placeholder' }}
+            {% endif %}
+          </button>
+        {% else %}
+          {% for placeholder_index in (1..7) %}
+            <button
+              class="design-stories__slide{% if forloop.first %} is-active{% endif %}"
+              type="button"
+              data-story-slide
+              data-story-index="{{ forloop.index0 }}"
+              aria-label="Placeholder design story {{ placeholder_index }}"
+              aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+            >
+              {{ 'image' | placeholder_svg_tag: 'design-stories__image design-stories__placeholder' }}
+            </button>
+          {% endfor %}
+        {% endfor %}
+      </div>
+
+      <button class="design-stories__arrow design-stories__arrow--next" type="button" data-story-next aria-label="Next story">
+        {% render 'icon-next-button' %}
+      </button>
+    </div>
+
+    <div
+      class="design-stories__progress"
+      role="progressbar"
+      aria-label="Current design story"
+      aria-valuemin="1"
+      aria-valuemax="{{ section.blocks.size | at_least: 1 }}"
+      aria-valuenow="1"
+      data-story-progress
+    >
+      <span class="design-stories__progress-thumb" data-story-progress-thumb></span>
+    </div>
+
+    <div class="design-stories__content-list" aria-live="polite">
+      {% for block in section.blocks %}
+        <div class="design-stories__content" data-story-content data-story-index="{{ forloop.index0 }}" {% unless forloop.first %}hidden{% endunless %}>
+          {% if block.settings.category != blank %}
+            <p class="design-stories__category">{{ block.settings.category | escape }}</p>
+          {% endif %}
+          {% if block.settings.title_first_row != blank or block.settings.title_second_row != blank %}
+            <div class="design-stories__description" style="--story-description-max-width: {{ block.settings.description_max_width | default: 620 }}px;">
+              {% if block.settings.title_first_row != blank %}
+                <h3 class="design-stories__title-first">{{ block.settings.title_first_row | escape }}</h3>
+              {% endif %}
+              {% if block.settings.title_second_row != blank %}
+                <p class="design-stories__title-second">{{ block.settings.title_second_row | escape }}</p>
+              {% endif %}
+            </div>
+          {% elsif block.settings.title != blank %}
+            <div class="design-stories__description" style="--story-description-max-width: {{ block.settings.description_max_width | default: 620 }}px;">
+              <h3 class="design-stories__title-first">{{ block.settings.title | escape | newline_to_br }}</h3>
+            </div>
+          {% endif %}
+          {% if block.settings.button_label != blank %}
+            {% if block.settings.link != blank %}
+              <a class="design-stories__button" href="{{ block.settings.link }}">{{ block.settings.button_label | escape }}</a>
+            {% else %}
+              <span class="design-stories__button">{{ block.settings.button_label | escape }}</span>
+            {% endif %}
+          {% endif %}
+        </div>
+      {% else %}
+        <div class="design-stories__content" data-story-content data-story-index="0">
+          <p class="design-stories__category">Craft</p>
+          <div class="design-stories__description">
+            <h3 class="design-stories__title-first">No Two Hands Work Alike:</h3>
+            <p class="design-stories__title-second">Inside the Human Craft of an Enkay Rug</p>
+          </div>
+          <span class="design-stories__button">Read Story</span>
+        </div>
+        {% for placeholder_index in (2..7) %}
+          <div class="design-stories__content" data-story-content data-story-index="{{ forloop.index }}" hidden>
+            <p class="design-stories__category">Design</p>
+            <div class="design-stories__description">
+              <h3 class="design-stories__title-first">Design Story {{ placeholder_index }}</h3>
+            </div>
+            <span class="design-stories__button">Read Story</span>
+          </div>
+        {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  #shopify-section-{{ section.id }} .design-stories {
+    --story-large-width: 220px;
+    --story-second-width: 190px;
+    --story-medium-width: 170px;
+    --story-small-width: 150px;
+    --story-stage-height: 278px;
+    --story-step: 55px;
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    overflow: hidden;
+    color: var(--color-light-black);
+    background-color: var(--design-stories-background);
+    background-image: var(--design-stories-mobile-background-image, var(--design-stories-background-image, none));
+    background-position: center;
+    background-size: cover;
+  }
+
+  #shopify-section-{{ section.id }} .design-stories__heading {
+    margin: var(--spacing-0) var(--spacing-0) var(--design-stories-heading-carousel-gap);
+    color: var(--color-light-black);
+    font-family: var(--font-family-tiempos-headline);
+    font-size: var(--design-stories-heading-size-mobile);
+    font-style: normal;
+    font-weight: var(--font-weight-light);
+    line-height: var(--line-height-100);
+    letter-spacing: var(--design-stories-heading-letter-spacing-mobile);
+    text-align: center;
+  }
+
+  #shopify-section-{{ section.id }} .design-stories__heading * {
+    margin: var(--spacing-0);
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+  }
+
+  #shopify-section-{{ section.id }} .design-stories__heading em {
+    font-style: var(--font-style-italic);
+  }
+
+  #shopify-section-{{ section.id }} .design-stories__carousel {
+    position: relative;
+    width: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .design-stories__stage {
+    position: relative;
+    height: var(--story-stage-height);
+    perspective: 2000px;
+    transform-style: preserve-3d;
+    touch-action: pan-y;
+    user-select: none;
+    cursor: grab;
+  }
+
+  #shopify-section-{{ section.id }} .design-stories__stage.is-dragging {
+    cursor: grabbing;
+  }
+
+  #shopify-section-{{ section.id }} .design-stories__slide {
+    -webkit-appearance: none;
+    appearance: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: var(--story-small-width);
+    aspect-ratio: 4 / 5;
+    margin: var(--spacing-0);
+    padding: var(--spacing-0);
+    overflow: hidden;
+    background: var(--color-surface);
+    border: 0;
+    border-radius: var(--radius-medium);
+    box-shadow: 0 2px 8px rgba(22, 20, 18, 0.08);
+    transform:
+      translateX(-50%)
+      translateY(-50%)
+      translateX(calc(var(--story-position) * var(--story-step)))
+      translateZ(calc(var(--story-distance) * -36px));
+    transform-style: preserve-3d;
+    transition:
+      width 1400ms cubic-bezier(0.4, 0, 0.2, 1),
+      transform 1400ms cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: center;
+    will-change: width, transform;
+    cursor: pointer;
+  }
+
+  #shopify-section-{{ section.id }} .design-stories__slide.is-active {
+    cursor: default;
+  }
+
+  #shopify-section-{{ section.id }} .design-stories__slide[data-story-depth="0"] {
+    width: var(--story-large-width);
+  }
+
+  #shopify-section-{{ section.id }} .design-stories__slide[data-story-depth="1"] {
+    width: var(--story-second-width);
+  }
+
+  #shopify-section-{{ section.id }} .design-stories__slide[data-story-depth="2"] {
+    width: var(--story-medium-width);
+  }
+
+  #shopify-section-{{ section.id }} .design-stories__slide[data-story-depth="3"] {
+    width: var(--story-small-width);
+  }
+
+  #shopify-section-{{ section.id }} .design-stories__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #shopify-section-{{ section.id }} .design-stories__arrow {
+    -webkit-appearance: none;
+    appearance: none;
+    position: absolute;
+    top: 50%;
+    z-index: 30;
+    display: none;
+    margin: var(--spacing-0);
+    padding: var(--spacing-0);
+    color: var(--color-light-black);
+    background: transparent;
+    border: 0;
+    transform: translateY(-50%);
+    cursor: pointer;
+  }
+
+  #shopify-section-{{ section.id }} .design-stories__arrow svg path {
+    stroke: currentColor;
+  }
+
+  #shopify-section-{{ section.id }} .design-stories__arrow:disabled {
+    color: #afafaf;
+    cursor: default;
+  }
+
+  #shopify-section-{{ section.id }} .design-stories__arrow--previous {
+    left: 8%;
+  }
+
+  #shopify-section-{{ section.id }} .design-stories__arrow--next {
+    right: 8%;
+  }
+
+  #shopify-section-{{ section.id }} .design-stories__progress {
+    position: relative;
+    width: var(--design-stories-progress-width-mobile);
+    height: var(--spacing-px);
+    margin: var(--design-stories-carousel-progress-gap-mobile) auto var(--design-stories-progress-category-gap-mobile);
+    overflow: hidden;
+    background: var(--color-grey-300);
+  }
+
+  #shopify-section-{{ section.id }} .design-stories__progress-thumb {
+    display: block;
+    width: calc(100% / var(--story-count, 1));
+    height: 100%;
+    background: var(--color-light-black);
+    transform: translateX(calc(var(--story-progress-index, 0) * 100%));
+    transition: transform var(--transition-base);
+  }
+
+  #shopify-section-{{ section.id }} .design-stories__content-list {
+    min-height: 132px;
+    text-align: center;
+  }
+
+  #shopify-section-{{ section.id }} .design-stories__content[hidden] {
+    display: none;
+  }
+
+  #shopify-section-{{ section.id }} .design-stories__category {
+    margin: var(--spacing-0) var(--spacing-0) var(--design-stories-category-title-gap);
+    color: var(--color-light-black);
+    text-align: center;
+    font-family: var(--font-family-sohne);
+    font-size: var(--design-stories-category-size);
+    font-style: normal;
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-100);
+    letter-spacing: var(--letter-spacing-uppercase-sm);
+    text-transform: uppercase;
+  }
+
+  #shopify-section-{{ section.id }} .design-stories__description {
+    margin: var(--spacing-0) auto var(--design-stories-title-button-gap);
+    max-width: var(--story-description-max-width, 620px);
+    color: var(--color-light-black);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #shopify-section-{{ section.id }} .design-stories__title-first {
+    margin: var(--spacing-0);
+    color: var(--color-light-black);
+    text-align: center;
+    font-family: var(--font-family-tiempos-headline);
+    font-size: var(--design-stories-title-first-size-mobile);
+    font-style: normal;
+    font-weight: var(--font-weight-light);
+    line-height: var(--line-height-100);
+    letter-spacing: var(--design-stories-title-first-letter-spacing);
+    padding-bottom: 4px;
+  }
+
+  #shopify-section-{{ section.id }} .design-stories__title-second {
+    margin: var(--spacing-0);
+    color: var(--color-light-black);
+    text-align: center;
+    font-family: var(--font-family-sohne);
+    font-size: var(--design-stories-title-second-size-mobile);
+    font-style: normal;
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-100);
+    letter-spacing: var(--design-stories-title-letter-spacing);
+    max-width: 256px;
+  }
+
+  #shopify-section-{{ section.id }} .design-stories__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: var(--design-stories-button-height-mobile);
+    padding: 11px 24px 12px 25px;
+    min-width: 88px;
+    color: var(--color-near-black);
+    text-align: center;
+    font-family: var(--font-family-sohne);
+    font-size: var(--design-stories-button-size);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-24);
+    letter-spacing: var(--design-stories-button-letter-spacing);
+    text-decoration: none;
+    text-transform: uppercase;
+    border: var(--spacing-px) solid currentColor;
+    border-radius: var(--radius-pill);
+  }
+
+  @media (min-width: 768px) {
+    #shopify-section-{{ section.id }} .design-stories {
+      --story-large-width: 424px;
+      --story-second-width: 354px;
+      --story-medium-width: 314px;
+      --story-small-width: 264px;
+      --story-stage-height: 531px;
+      --story-step: 96px;
+      padding-top: {{ section.settings.padding_top_desktop }}px;
+      padding-bottom: {{ section.settings.padding_bottom_desktop }}px;
+      background-image: var(--design-stories-background-image, none);
+    }
+
+    #shopify-section-{{ section.id }} .design-stories__button {
+      padding: 11px 24px 11px 24px;
+    
+    }
+
+    #shopify-section-{{ section.id }} .design-stories__heading {
+      font-size: var(--design-stories-heading-size-desktop);
+      letter-spacing: var(--design-stories-heading-letter-spacing-desktop);
+      margin: var(--spacing-0) var(--spacing-0) var(--design-stories-heading-carousel-gap);
+    }
+
+    #shopify-section-{{ section.id }} .design-stories__arrow {
+      display: block;
+    }
+
+    #shopify-section-{{ section.id }} .design-stories__progress {
+      width: var(--design-stories-progress-width-desktop);
+      margin: var(--design-stories-carousel-progress-gap) auto var(--design-stories-progress-category-gap);
+    }
+
+    #shopify-section-{{ section.id }} .design-stories__title-first {
+      font-size: var(--design-stories-title-first-size-desktop);
+      line-height: var(--line-height-100);
+    }
+    #shopify-section-{{ section.id }} .design-stories__title-second {
+      font-size: var(--design-stories-title-second-size-desktop);
+      max-width:100%;
+    }
+  }
+</style>
+
+{% if section.settings.ek001-hide-on-mobile %}
+  <style>
+    @media (max-width: 767px) {
+      #shopify-section-{{ section.id }} { display: none !important; }
+    }
+  </style>
+{% endif %}
+
+<script src="{{ 'design-stories-carousel.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Design Stories Carousel",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<p>Design <em>Stories</em></p>"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#F4F1EA"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Desktop background image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_background_image",
+      "label": "Mobile background image",
+      "info": "Uses the desktop background image when empty."
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Auto-rotate stories",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_delay",
+      "label": "Time between stories",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Padding top desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 68
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Padding bottom desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 68
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom mobile",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 68
+    },
+    {
+      "type": "text",
+      "id": "section_id",
+      "label": "Section ID"
+    },
+    {
+      "type": "checkbox",
+      "id": "ek001-hide-on-mobile",
+      "label": "Hide on mobile",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "story",
+      "name": "Story",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "category",
+          "label": "Category",
+          "default": "Craft"
+        },
+        {
+          "type": "text",
+          "id": "title_first_row",
+          "label": "Description first row",
+          "default": "No Two Hands Work Alike:"
+        },
+        {
+          "type": "textarea",
+          "id": "title_second_row",
+          "label": "Description second row",
+          "default": "Inside the Human Craft of an Enkay Rug"
+        },
+        {
+          "type": "range",
+          "id": "description_max_width",
+          "label": "Description maximum width",
+          "min": 240,
+          "max": 900,
+          "step": 10,
+          "unit": "px",
+          "default": 620
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Read Story"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Design Stories Carousel",
+      "blocks": [
+        { "type": "story" },
+        { "type": "story" },
+        { "type": "story" },
+        { "type": "story" },
+        { "type": "story" },
+        { "type": "story" },
+        { "type": "story" }
+      ]
+    }
+  ]
+}
+{% endschema %}

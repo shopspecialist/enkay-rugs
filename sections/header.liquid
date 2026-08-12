@@ -1,15 +1,6 @@
 
 {%- assign selected_desktop_menu = section.settings.desktop_menu -%}
 
-{%- capture suggested_searches -%}
-  {%- assign suggested_arr = section.settings.suggested_searches | split: ',' -%}
-  [
-    {%- for suggestion in suggested_arr -%}
-      "{{ suggestion | strip }}"{%- unless forloop.last -%},{%- endunless -%}
-    {%- endfor -%}
-  ]
-{%- endcapture -%}
-
 {%- if section.settings.logo == blank -%}
   {%- assign _logo = 'logo-black.svg' | asset_url -%}
   {%- assign _logo_large = 'logo-black.svg' | asset_url -%}
@@ -18,22 +9,18 @@
   {%- assign _logo_large = section.settings.logo | img_url: '200x', scale: 2 -%}
 {%- endif -%}
 
-<site-header
-  logo="{{ _logo }}"
-  logo-large="{{ _logo_large }}"
-  shop-name="{{ shop.name }}"
-  :h1="{% if template.name == 'index' %}true{% else %}false{% endif %}"
->
-  <div slot="mobile-navigation" class="enkay-mobile-navigation" data-mobile-navigation>
+<header class="site-header" data-enkay-header style="--header-logo-width: {{ section.settings.logo_width | default: 105 }}px; --header-logo-width-mobile: {{ section.settings.mobile_logo_width | default: 105 }}px;">
+  <div class="site-header__mobile-nav">
+  <div class="enkay-mobile-navigation" data-mobile-navigation>
     <button class="enkay-mobile-navigation__toggle" type="button" data-mobile-open aria-label="Open menu" aria-expanded="false">
-      <span></span><span></span><span></span>
+      {% render 'icon-mobile-menu' %}
     </button>
     <div class="enkay-mobile-navigation__overlay" data-mobile-overlay hidden></div>
     <div class="enkay-mobile-navigation__drawer" data-mobile-drawer aria-hidden="true">
       <section class="enkay-mobile-navigation__panel is-active" data-mobile-panel="root">
         <header class="enkay-mobile-navigation__header">
           <span></span>
-          <button type="button" data-mobile-close aria-label="Close menu">&times;</button>
+          <button type="button" data-mobile-close aria-label="Close menu">{% render 'icon-close' %}</button>
         </header>
         <nav class="enkay-mobile-navigation__content" aria-label="Mobile navigation">
           <ul class="enkay-mobile-navigation__top-list" role="list">
@@ -83,7 +70,7 @@
           <section class="enkay-mobile-navigation__panel" data-mobile-panel="menu-{{ mobile_link_handle }}">
             <header class="enkay-mobile-navigation__header">
               <button type="button" data-mobile-back data-mobile-target="root" aria-label="Back"> {% render 'icon-arrow-back' %}<span>{{ link.title }}</span></button>
-              <button type="button" data-mobile-close aria-label="Close menu">&times;</button>
+              <button type="button" data-mobile-close aria-label="Close menu">{% render 'icon-close' %}</button>
             </header>
             <div class="enkay-mobile-navigation__content">
               <ul class="enkay-mobile-navigation__primary-list" role="list">
@@ -136,7 +123,7 @@
               <section class="enkay-mobile-navigation__panel" data-mobile-panel="menu-{{ mobile_link_handle }}-{{ forloop.index0 }}">
                 <header class="enkay-mobile-navigation__header">
                   <button type="button" data-mobile-back data-mobile-target="menu-{{ mobile_link_handle }}" aria-label="Back">{% render 'icon-arrow-back' %} <span>{{ link.title }}</span></button>
-                  <button type="button" data-mobile-close aria-label="Close menu">&times;</button>
+                  <button type="button" data-mobile-close aria-label="Close menu">{% render 'icon-close' %}</button>
                 </header>
                 <div class="enkay-mobile-navigation__content">
                   <ul class="enkay-mobile-navigation__detail-list" role="list">
@@ -160,16 +147,20 @@
       {%- endfor -%}
     </div>
   </div>
+  </div>
 
-  <header-logo
-    slot="logo"
-    image="{{ _logo }}"
-    large-image="{{ _logo_large }}"
-    alt="{{ shop.name }}"
-    :h1="{% if template.name == 'index' %}true{% else %}false{% endif %}"
-  ></header-logo>
+  <div class="site-header__logo">
+    <div class="header-logo">
+      {%- if template.name == 'index' -%}<h1 class="header-logo__heading">{%- endif -%}
+      <a class="header-logo__image" href="{{ routes.root_url }}">
+        <img src="{{ _logo }}" srcset="{{ _logo }} 1x, {{ _logo_large }} 2x" width="200" height="60" alt="{{ shop.name | escape }}">
+      </a>
+      {%- if template.name == 'index' -%}<span class="u-hidden">{{ shop.name }}</span></h1>{%- endif -%}
+    </div>
+  </div>
 
-  <div slot="primary-navigation" class="enkay-desktop-navigation" data-desktop-navigation>
+  <div class="site-header__navigation">
+  <div class="enkay-desktop-navigation" data-desktop-navigation>
     {%- assign desktop_menu = selected_desktop_menu -%}
     {%- if desktop_menu != blank -%}
       <ul class="enkay-desktop-navigation__list" role="list">
@@ -261,25 +252,58 @@
       </ul>
   {%- endif -%}
   </div>
+  </div>
 
-  <div slot="utility-nav" class="enkay-header-actions">
-    <utility-nav
-      class="enkay-header-actions__utilities"
-      :logged-in="{% if customer %}true{% else %}false{% endif %}"
-      :suggested-searches="{{ suggested_searches | escape }}"
-      product-image-background-color="{{ settings.product_image_background_color | escape }}"
-      compare-page-link="{{ settings.compare_page_link }}"
-    ></utility-nav>
+  <div class="site-header__utility-nav enkay-header-actions">
+    <ul class="utility-nav enkay-header-actions__utilities" role="list">
+      <li class="utility-nav__link">
+        {%- if settings.compare_page_link != blank -%}
+          <a href="{{ settings.compare_page_link }}" aria-label="Compare products">Compare</a>
+        {%- endif -%}
+      </li>
+      <li class="utility-nav__link">
+        <button class="button--icon header-search__button" type="button" data-header-search-open aria-label="Search" aria-expanded="false"></button>
+      </li>
+      <li class="utility-nav__link">
+        <div class="cart-link">
+          <button class="button button--icon cart-link_button-cart-link" type="button" data-header-cart-open aria-label="Cart">
+            <span class="u-sr-only">Cart</span>
+          </button>
+          <span class="cart-link__quantity{% if cart.item_count < 1 %} cart-link__quantity--none{% endif %}" data-header-cart-count>
+            {%- if cart.item_count > 0 -%}<span class="cart-link__count">{{ cart.item_count }}</span>{%- endif -%}
+          </span>
+        </div>
+      </li>
+    </ul>
     <a class="enkay-header-actions__account" href="{{ routes.account_url }}" aria-label="{{ section.settings.account_icon_label | escape }}">
       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
         <path d="M16.6673 17.5C16.6673 16.337 16.6673 15.7555 16.5238 15.2824C16.2006 14.217 15.3669 13.3834 14.3016 13.0602C13.8284 12.9167 13.247 12.9167 12.084 12.9167H7.91732C6.75435 12.9167 6.17286 12.9167 5.6997 13.0602C4.63436 13.3834 3.80068 14.217 3.47752 15.2824C3.33398 15.7555 3.33398 16.337 3.33398 17.5M13.7507 6.25C13.7507 8.32107 12.0717 10 10.0007 10C7.92958 10 6.25065 8.32107 6.25065 6.25C6.25065 4.17893 7.92958 2.5 10.0007 2.5C12.0717 2.5 13.7507 4.17893 13.7507 6.25Z" stroke="#161412" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </a>
   </div>
-</site-header>
 
-{{ 'enkay-header-navigation.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'enkay-header-navigation.js' | asset_url }}" defer="defer"></script>
+  <div class="enkay-header-search" data-header-search hidden>
+    <button class="enkay-header-search__backdrop" type="button" data-header-search-close aria-label="Close search"></button>
+    <div class="enkay-header-search__panel" role="dialog" aria-modal="true" aria-labelledby="HeaderSearchHeading">
+      <button class="enkay-header-search__close" type="button" data-header-search-close aria-label="Close search">&times;</button>
+      <h2 id="HeaderSearchHeading">What are you looking for?</h2>
+      <form class="enkay-header-search__form" action="{{ routes.search_url }}" method="get" role="search">
+        <label class="u-sr-only" for="HeaderSearchInput-{{ section.id }}">Search</label>
+        <input id="HeaderSearchInput-{{ section.id }}" type="search" name="q" placeholder="Search all products" autocomplete="off" data-header-search-input>
+        <button type="submit">Search</button>
+      </form>
+      {%- if section.settings.suggested_searches != blank -%}
+        <ul class="enkay-header-search__suggestions" role="list">
+          {%- assign header_suggestions = section.settings.suggested_searches | split: ',' -%}
+          {%- for suggestion in header_suggestions -%}
+            {%- assign clean_suggestion = suggestion | strip -%}
+            {%- if clean_suggestion != blank -%}<li><a href="{{ routes.search_url }}?q={{ clean_suggestion | url_encode }}">{{ clean_suggestion }}</a></li>{%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</header>
 
 {% schema %}
   {
@@ -319,6 +343,26 @@
         "type": "image_picker",
         "id": "logo",
         "label": "Logo image"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Desktop logo width",
+        "min": 70,
+        "max": 180,
+        "step": 5,
+        "unit": "px",
+        "default": 105
+      },
+      {
+        "type": "range",
+        "id": "mobile_logo_width",
+        "label": "Mobile logo width",
+        "min": 70,
+        "max": 160,
+        "step": 5,
+        "unit": "px",
+        "default": 105
       },
       { "type": "header", "content": "Search" },
       {

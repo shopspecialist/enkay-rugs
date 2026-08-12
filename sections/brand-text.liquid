@@ -8,20 +8,31 @@
   {% endif %}
 {%- endcapture -%}
 
-{%- capture font_size -%}
-  {% if section.settings.font_size != blank %}
-    font-size: {{ section.settings.font_size }}px;
-  {% endif %}
-{%- endcapture -%}
-
-<section {% render "section-id" %} class="brand-text" style="{{ section_style }}" data-section-id="{{ section.id }}">
+<section
+  {% render "section-id" %}
+  class="brand-text"
+  style="{{ section_style }} --brand-text-decoration-width: {{ section.settings.decorative_image_width }}px;"
+  data-section-id="{{ section.id }}"
+>
   <div class="container" style="max-width: {{ settings.max_width_container }}px">
+    {% if section.settings.show_star_rating %}
+      <div class="brand-text__stars" role="img" aria-label="{{ section.settings.star_rating }} out of 5 stars">
+        {% for star in (1..section.settings.star_rating) %}&#9733;{% endfor %}
+      </div>
+    {% endif %}
     {% if section.settings.brand_text != blank %}
-      <h2 class="brand-text__hero brand-text__hero--desktop" style="{{ font_size }}">{{ section.settings.brand_text }}</h2>
-      <h2 class="brand-text__hero brand-text__hero--mobile">{{ section.settings.brand_text }}</h2>
+      <h2 class="brand-text__hero">{{ section.settings.brand_text }}</h2>
     {% endif %}
     {% if section.settings.brand_copy != blank %}
       <div class="brand-text__copy">{{ section.settings.brand_copy }}</div>
+    {% endif %}
+    {% if section.settings.decorative_image != blank %}
+      <div class="brand-text__decoration">
+        {{ section.settings.decorative_image | image_url: width: 840 | image_tag: loading: 'lazy', widths: '210, 420, 630, 840', sizes: '(min-width: 750px) 600px, calc(100vw - 32px)' }}
+      </div>
+    {% endif %}
+    {% if section.settings.reviewer_name != blank %}
+      <p class="brand-text__reviewer">{{ section.settings.reviewer_name | escape }}</p>
     {% endif %}
   </div>
 
@@ -30,6 +41,118 @@
     {% if section.settings.bottom_right_text != blank %}<small class="brand-text__right">{{ section.settings.bottom_right_text }}</small>{% endif %}
   </div>
 </section>
+
+<style>
+  [data-section-id="{{ section.id }}"] > .container {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    align-items: center;
+    color: var(--color-light-black);
+    text-align: center;
+  }
+
+  [data-section-id="{{ section.id }}"] .brand-text__hero {
+    order: 2;
+    position: static !important;
+    display: block;
+    flex: 0 0 auto;
+    width: 100%;
+    margin: var(--spacing-0) var(--spacing-0) var(--spacing-6);
+    color: var(--color-light-black);
+    font-family: var(--font-family-sohne);
+    font-size: var(--font-size-14);
+    font-style: normal;
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-100);
+    letter-spacing: var(--letter-spacing-wide-more);
+    text-align: center;
+    text-transform: uppercase;
+  
+  }
+
+  [data-section-id="{{ section.id }}"] .brand-text__stars {
+    order: 1;
+    position: static !important;
+    inset: auto !important;
+    display: block;
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: var(--font-size-lg);
+    margin: var(--spacing-0) var(--spacing-0) 34px;
+    color: var(--color-light-black);
+    font-family: var(--font-family-sohne);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-100);
+    letter-spacing: 4px;
+    text-align: center;
+    transform: none !important;
+  }
+
+  [data-section-id="{{ section.id }}"] .brand-text__copy {
+    order: 3;
+    position: static !important;
+    display: block;
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: var(--content-width-copy-narrow);
+    color: var(--color-light-black);
+    font-family: var(--font-family-sohne);
+    font-size: var(--font-size-2xl);
+    font-style: normal;
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-130);
+    text-align: center;
+  }
+
+  [data-section-id="{{ section.id }}"] .brand-text__copy p {
+    margin: var(--spacing-0);
+    font: inherit;
+    line-height: inherit;
+  }
+
+  [data-section-id="{{ section.id }}"] .brand-text__copy em {
+    font-family: var(--font-family-tiempos-headline);
+    font-style: var(--font-style-italic);
+    font-weight: var(--font-weight-light);
+  }
+
+  [data-section-id="{{ section.id }}"] .brand-text__decoration {
+    order: 4;
+    margin-top: -3px;
+    width: min(100%, var(--brand-text-decoration-width));
+  }
+
+  [data-section-id="{{ section.id }}"] .brand-text__decoration img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  [data-section-id="{{ section.id }}"] .brand-text__reviewer {
+    order: 5;
+    margin: 34px var(--spacing-0) var(--spacing-0);
+    color: var(--color-light-black);
+    font-family: var(--font-family-sohne);
+    font-size: var(--font-size-sm);
+    font-style: normal;
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-100);
+    text-align: center;
+  }
+
+  @media (max-width: 767px) {
+    [data-section-id="{{ section.id }}"] .brand-text__hero {
+      font-size: var(--font-size-sm);
+    }
+    
+    [data-section-id="{{ section.id }}"] .brand-text__copy {
+      margin-bottom: 11px;
+    }
+
+  }
+</style>
 
 {%- if section.settings.ek001-hide-on-mobile -%}
     <style>
@@ -55,19 +178,45 @@
       "label": "Brand Text"
     },
     {
+      "type": "checkbox",
+      "id": "show_star_rating",
+      "label": "Show star rating",
+      "default": false
+    },
+    {
       "type": "range",
-      "id": "font_size",
-      "min": 25,
-      "max": 100,
-      "step": 5,
-      "unit": "px",
-      "label": "Font size",
-      "default": 45
+      "id": "star_rating",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "label": "Star rating",
+      "default": 5
     },
     {
       "type": "richtext",
       "id": "brand_copy",
       "label": "Brand Copy"
+    },
+    {
+      "type": "image_picker",
+      "id": "decorative_image",
+      "label": "Decorative image"
+    },
+    {
+      "type": "range",
+      "id": "decorative_image_width",
+      "min": 50,
+      "max": 840,
+      "step": 10,
+      "unit": "px",
+      "label": "Decorative image width",
+      "default": 420
+    },
+    {
+      "type": "text",
+      "id": "reviewer_name",
+      "label": "Reviewer name",
+      "placeholder": "Julia H. | Verified Buyer"
     },
     {
       "type": "richtext",
@@ -83,7 +232,7 @@
       "type": "range",
       "id": "padding_top",
       "min": 0,
-      "max": 100,
+      "max": 120,
       "step": 5,
       "unit": "px",
       "label": "Padding Top",

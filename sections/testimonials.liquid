@@ -1,74 +1,352 @@
-{%- capture quotes -%}
-[
-  {%- for quote in section.blocks -%}
-  {
-    "name": {{ quote.settings.name | json }},
-    "city": {{ quote.settings.city | json }},
-    "profileImage": {{ quote.settings.profile_image | img_url: '300x' | json}},
-    "featuredImage": {
-      "src": {{ quote.settings.featured_image | img_url: '450x' | json }},
-      "alt": {{ quote.settings.featured_image.alt | json }}
-    },
-    "quote": {{ quote.settings.quote | json }}
-  },
-  {%- endfor -%}
-]
-{%- endcapture -%}
+<section
+  class="testimonials-section"
+  data-testimonials-section
+  data-autoplay="{% if section.settings.autoplay == false %}false{% else %}true{% endif %}"
+  data-autoplay-delay="{{ section.settings.autoplay_delay | times: 1000 }}"
+  data-section-id="{{ section.id }}"
+  {% render 'section-id' %}
+  style="
+    --testimonials-background: {{ section.settings.background_color }};
+    --testimonials-padding-top-desktop: {{ section.settings.padding_top_desktop }}px;
+    --testimonials-padding-bottom-desktop: {{ section.settings.padding_bottom_desktop }}px;
+    --testimonials-padding-top-mobile: {{ section.settings.padding_top_mobile }}px;
+    --testimonials-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;
+    --testimonials-content-width: {{ section.settings.content_max_width }}px;
+  "
+>
+  {% if section.settings.headline != blank %}
+    <h2 class="testimonials-section__heading">{{ section.settings.headline | escape }}</h2>
+  {% endif %}
 
-<testimonials
-  headline="{{ section.settings.headline }}"
-  :quotes="{{ quotes | escape }}"
-></testimonials>
+  <div class="testimonials-section__slides" aria-live="polite">
+    {% for block in section.blocks %}
+      <article
+        class="testimonials-section__slide{% if forloop.first %} is-active{% endif %}"
+        data-testimonial-slide
+        data-testimonial-index="{{ forloop.index0 }}"
+        {% unless forloop.first %}hidden{% endunless %}
+        {{ block.shopify_attributes }}
+      >
+        <div class="testimonials-section__stars" aria-label="{{ block.settings.rating }} out of 5 stars">
+          {% for star in (1..5) %}
+            {% if star <= block.settings.rating %}
+              {% render 'icon-testimonial-star' %}
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        {% if block.settings.quote != blank %}
+          <blockquote class="testimonials-section__quote">{{ block.settings.quote | escape | newline_to_br }}</blockquote>
+        {% endif %}
+
+        {% if section.settings.show_divider %}
+          <svg class="testimonials-section__divider" width="208" height="15" viewBox="0 0 208 15" fill="none" aria-hidden="true">
+            <path d="M1 11.5C58 0.5 127 0.5 207 8.5" stroke="currentColor" stroke-width="1"/>
+            <path d="M39 14C88 5 139 4 186 8" stroke="currentColor" stroke-width="1"/>
+          </svg>
+        {% endif %}
+
+        {% if block.settings.name != blank or block.settings.city != blank %}
+          <p class="testimonials-section__name">
+            {% if block.settings.name != blank %}{{ block.settings.name | escape }}{% endif %}
+            {% if block.settings.name != blank and block.settings.city != blank %}<span aria-hidden="true"> | </span>{% endif %}
+            {% if block.settings.city != blank %}{{ block.settings.city | escape }}{% endif %}
+          </p>
+        {% endif %}
+      </article>
+    {% else %}
+      <article class="testimonials-section__slide is-active" data-testimonial-slide data-testimonial-index="0">
+        <div class="testimonials-section__stars" aria-label="5 out of 5 stars">
+          {% for star in (1..5) %}{% render 'icon-testimonial-star' %}{% endfor %}
+        </div>
+        <blockquote class="testimonials-section__quote">“Absolutely Love Everything About Enkay Rugs. Beautiful And Excellent Craftsmanship.”</blockquote>
+        <svg class="testimonials-section__divider" width="208" height="15" viewBox="0 0 208 15" fill="none" aria-hidden="true">
+          <path d="M1 11.5C58 0.5 127 0.5 207 8.5" stroke="currentColor" stroke-width="1"/>
+          <path d="M39 14C88 5 139 4 186 8" stroke="currentColor" stroke-width="1"/>
+        </svg>
+        <p class="testimonials-section__name">Julia H.<span aria-hidden="true"> | </span>Verified Buyer</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<style>
+  #shopify-section-{{ section.id }} .testimonials-section {
+    box-sizing: border-box;
+    width: 100%;
+    padding: var(--testimonials-padding-top-mobile) var(--mobile-page-width-padding-inline) var(--testimonials-padding-bottom-mobile);
+    color: var(--color-light-black);
+    text-align: center;
+    background: var(--testimonials-background);
+  }
+
+  #shopify-section-{{ section.id }} .testimonials-section__heading {
+    margin: var(--spacing-0) auto var(--spacing-7);
+    font-family: var(--font-family-tiempos-headline);
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-light);
+    line-height: var(--line-height-110);
+  }
+
+  #shopify-section-{{ section.id }} .testimonials-section__slides,
+  #shopify-section-{{ section.id }} .testimonials-section__slide {
+    width: 100%;
+  }
+
+  #shopify-section-{{ section.id }} .testimonials-section__slides {
+    display: grid;
+    overflow: hidden;
+  }
+
+  #shopify-section-{{ section.id }} .testimonials-section__slide {
+    grid-area: 1 / 1;
+    max-width: var(--testimonials-content-width);
+    margin-inline: auto;
+    opacity: 0;
+    transform: translateX(var(--testimonial-slide-distance));
+    transition:
+      opacity var(--testimonial-slide-duration) var(--testimonial-slide-easing),
+      transform var(--testimonial-slide-duration) var(--testimonial-slide-easing);
+    will-change: opacity, transform;
+  }
+
+  #shopify-section-{{ section.id }} .testimonials-section__slide.is-active {
+    z-index: 2;
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  #shopify-section-{{ section.id }} .testimonials-section__slide.is-exiting {
+    z-index: 1;
+    opacity: 0;
+    transform: translateX(calc(var(--testimonial-slide-distance) * -1));
+  }
+
+  #shopify-section-{{ section.id }} .testimonials-section__slide[hidden] {
+    display: none;
+  }
+
+  #shopify-section-{{ section.id }} .testimonials-section__stars {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--testimonial-star-gap);
+    margin-bottom: var(--testimonial-star-title-gap-mobile);
+  }
+
+  #shopify-section-{{ section.id }} .testimonial-star-icon {
+    display: block;
+    width: var(--testimonial-star-width);
+    height: var(--testimonial-star-height);
+  }
+
+  #shopify-section-{{ section.id }} .testimonials-section__quote {
+    margin: var(--spacing-0);
+    color: var(--color-light-black);
+    text-align: center;
+    font-family: var(--font-family-tiempos-headline);
+    font-size: var(--testimonial-title-size-mobile);
+    font-style: normal;
+    font-weight: var(--font-weight-light);
+    line-height: var(--testimonial-name-line-height-mobile);
+    letter-spacing: var(--letter-spacing-testimonials-mobile);
+    text-transform: capitalize;
+  }
+
+  #shopify-section-{{ section.id }} .testimonials-section__divider {
+    display: block;
+    max-width: 52vw;
+    margin: var(--spacing-7) auto var(--spacing-7);
+    color: var(--color-light-black);
+  }
+
+  #shopify-section-{{ section.id }} .testimonials-section__name {
+    margin: var(--spacing-0);
+    color: var(--color-light-black);
+    text-align: center;
+    font-family: var(--font-family-sohne);
+    font-size: var(--testimonial-name-size-mobile);
+    font-style: normal;
+    font-weight: var(--font-weight-regular);
+    line-height: var(--testimonial-name-line-height-mobile);
+    letter-spacing: var(--testimonial-name-letter-spacing-mobile);
+  }
+
+  @media (min-width: 768px) {
+    #shopify-section-{{ section.id }} .testimonials-section {
+      padding: var(--testimonials-padding-top-desktop) var(--page-width-padding-inline) var(--testimonials-padding-bottom-desktop);
+    }
+
+    #shopify-section-{{ section.id }} .testimonials-section__stars {
+      margin-bottom: var(--testimonial-star-title-gap-desktop);
+    }
+
+    #shopify-section-{{ section.id }} .testimonials-section__name {
+      font-size: var(--testimonial-name-size-desktop);
+      line-height: var(--testimonial-name-line-height-desktop);
+      letter-spacing: var(--testimonial-name-letter-spacing-desktop);
+    }
+    #shopify-section-{{ section.id }} .testimonials-section__quote {
+    margin: var(--spacing-0);
+    color: var(--color-light-black);
+    text-align: center;
+    font-family: var(--font-family-tiempos-headline);
+    font-size: var(--testimonial-title-size);
+    font-style: normal;
+    font-weight: var(--font-weight-light);
+    line-height: var(--line-height-44);
+    letter-spacing: var(--testimonial-title-letter-spacing);
+    text-transform: capitalize;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #shopify-section-{{ section.id }} .testimonials-section__slide {
+      transition: none;
+    }
+  }
+</style>
+
+<script src="{{ 'testimonials-carousel.js' | asset_url }}" defer></script>
 
 {% schema %}
 {
-  "name": "testimonials",
+  "name": "Testimonials",
   "settings": [
     {
       "type": "text",
       "id": "headline",
-      "label": "Headline",
-      "default": "Real Testimonials. From Real People"
+      "label": "Section heading"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#FEFDFB"
+    },
+    {
+      "type": "range",
+      "id": "content_max_width",
+      "label": "Testimonial maximum width",
+      "min": 320,
+      "max": 900,
+      "step": 10,
+      "unit": "px",
+      "default": 620
+    },
+    {
+      "type": "checkbox",
+      "id": "show_divider",
+      "label": "Show decorative divider",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Auto-rotate testimonials",
+      "info": "Runs when more than one testimonial block is present.",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_delay",
+      "label": "Time between testimonials",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "unit": "s",
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Padding top desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Padding bottom desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top mobile",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom mobile",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "text",
+      "id": "section_id",
+      "label": "Section ID"
     }
   ],
-  "max_blocks": 4,
+  "max_blocks": 12,
   "blocks": [
     {
       "type": "testimonial",
       "name": "Testimonial",
       "settings": [
         {
-          "type": "text",
-          "id": "name",
-          "label": "Name"
-        },
-        {
-          "type": "text",
-          "id": "city",
-          "label": "City"
-        },
-        {
-          "type": "image_picker",
-          "id": "profile_image",
-          "label": "Profile Image"
-        },
-        {
-          "type": "image_picker",
-          "id": "featured_image",
-          "label": "Featured Image"
+          "type": "range",
+          "id": "rating",
+          "label": "Star rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
         },
         {
           "type": "textarea",
           "id": "quote",
-          "label": "Quote"
+          "label": "Testimonial",
+          "default": "“Absolutely Love Everything About Enkay Rugs. Beautiful And Excellent Craftsmanship.”"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Customer name",
+          "default": "Julia H."
+        },
+        {
+          "type": "text",
+          "id": "city",
+          "label": "Customer detail",
+          "default": "Verified Buyer"
         }
       ]
     }
   ],
   "presets": [
     {
-      "category": "promotional",
-      "name": "Testimonials"
+      "category": "Promotional",
+      "name": "Testimonials",
+      "blocks": [
+        { "type": "testimonial" },
+        { "type": "testimonial" }
+      ]
     }
   ]
 }

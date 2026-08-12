@@ -1,16 +1,5 @@
 
-{%- capture nav_links -%}
-  {%- include 'json--menu-item-blocks', menu_blocks: section.blocks -%}
-{%- endcapture -%}
-
-{%- capture suggested_searches -%}
-  {%- assign suggested_arr = section.settings.suggested_searches | split: ',' -%}
-  [
-    {%- for suggestion in suggested_arr -%}
-      "{{ suggestion | strip }}"{%- unless forloop.last -%},{%- endunless -%}
-    {%- endfor -%}
-  ]
-{%- endcapture -%}
+{%- assign selected_desktop_menu = section.settings.desktop_menu -%}
 
 {%- if section.settings.logo == blank -%}
   {%- assign _logo = 'logo-black.svg' | asset_url -%}
@@ -20,51 +9,360 @@
   {%- assign _logo_large = section.settings.logo | img_url: '200x', scale: 2 -%}
 {%- endif -%}
 
-<site-header
-  logo="{{ _logo }}"
-  logo-large="{{ _logo_large }}"
-  shop-name="{{ shop.name }}"
-  :h1="{% if template.name == 'index' %}true{% else %}false{% endif %}"
-  max-width="{{ settings.max_width_container }}"
->
-  <mobile-navigation
-    slot="mobile-navigation"
-    :menu-items="{{ nav_links | escape }}"
-    contact-info-area="{{ section.settings.contact_info_area | escape }}"
-    :logged-in="{% if customer %}true{% else %}false{% endif %}"
-  ></mobile-navigation>
+<header class="site-header" data-enkay-header style="--header-logo-width: {{ section.settings.logo_width | default: 105 }}px; --header-logo-width-mobile: {{ section.settings.mobile_logo_width | default: 105 }}px;">
+  <div class="site-header__mobile-nav">
+  <div class="enkay-mobile-navigation" data-mobile-navigation>
+    <button class="enkay-mobile-navigation__toggle" type="button" data-mobile-open aria-label="Open menu" aria-expanded="false">
+      {% render 'icon-mobile-menu' %}
+    </button>
+    <div class="enkay-mobile-navigation__overlay" data-mobile-overlay hidden></div>
+    <div class="enkay-mobile-navigation__drawer" data-mobile-drawer aria-hidden="true">
+      <section class="enkay-mobile-navigation__panel is-active" data-mobile-panel="root">
+        <header class="enkay-mobile-navigation__header">
+          <span></span>
+          <button type="button" data-mobile-close aria-label="Close menu">{% render 'icon-close' %}</button>
+        </header>
+        <nav class="enkay-mobile-navigation__content" aria-label="Mobile navigation">
+          <ul class="enkay-mobile-navigation__top-list" role="list">
+            {%- for link in selected_desktop_menu.links -%}
+              {%- assign mobile_link_handle = link.title | handleize -%}
+              {%- assign mobile_block = blank -%}
+              {%- for block in section.blocks -%}
+                {%- assign mobile_block_handle = block.settings.name | handleize -%}
+                {%- if mobile_block_handle == mobile_link_handle -%}{%- assign mobile_block = block -%}{%- break -%}{%- endif -%}
+              {%- endfor -%}
+              {%- if link.links.size > 0 or mobile_block != blank -%}
+                <li class="enkay-mobile-navigation__item--{{ mobile_link_handle }}"><button type="button" data-mobile-target="menu-{{ mobile_link_handle }}"><span>{{ link.title }}{% if mobile_link_handle == 'sale' %}<span class="enkay-mobile-navigation__sale-icon" aria-hidden="true">{% render 'icon-sales' %}</span>{% endif %}</span><span aria-hidden="true">{% render 'icon-arrow-next' %}</span></button></li>
+              {%- else -%}
+                <li class="enkay-mobile-navigation__item--{{ mobile_link_handle }}"><a href="{{ link.url }}">{{ link.title }}{% if mobile_link_handle == 'sale' %}<span class="enkay-mobile-navigation__sale-icon" aria-hidden="true">{% render 'icon-sales' %}</span>{% endif %}</a></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </nav>
+        <div class="enkay-mobile-navigation__root-footer">
+          <a href="{{ routes.account_url }}">{% render 'icon-account' %}<span>{{ section.settings.account_label }}</span></a>
+          <a href="{{ section.settings.support_url | default: '#' }}">{% render 'icon-support' %}<span>{{ section.settings.support_label }}</span></a>
+          {%- for block in section.blocks -%}
+            {%- if block.settings.tile_1_image != blank -%}
+              <a class="enkay-mobile-navigation__feature" href="{{ block.settings.tile_1_link | default: '#' }}">
+                <span>{{ block.settings.tile_1_text | strip_html }}</span>
+                {{ block.settings.tile_1_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '320, 480, 600' }}
+                <strong>{{ block.settings.tile_1_heading }}</strong>
+              </a>
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </section>
 
-  <header-logo
-    slot="logo"
-    image="{{ _logo }}"
-    large-image="{{ _logo_large }}"
-    alt="{{ shop.name }}"
-    :h1="{% if template.name == 'index' %}true{% else %}false{% endif %}"
-  ></header-logo>
+      {%- for link in selected_desktop_menu.links -%}
+        {%- assign mobile_link_handle = link.title | handleize -%}
+        {%- assign mobile_block = blank -%}
+        {%- for block in section.blocks -%}
+          {%- assign mobile_block_handle = block.settings.name | handleize -%}
+          {%- if mobile_block_handle == mobile_link_handle -%}{%- assign mobile_block = block -%}{%- break -%}{%- endif -%}
+        {%- endfor -%}
+        {%- assign mobile_mega_links = link.links -%}
+        {%- if mobile_block != blank and mobile_block.settings.link_list != blank -%}
+          {%- assign mobile_mega_links = linklists[mobile_block.settings.link_list].links -%}
+        {%- endif -%}
+        {%- if link.links.size > 0 or mobile_block != blank -%}
+          <section class="enkay-mobile-navigation__panel" data-mobile-panel="menu-{{ mobile_link_handle }}">
+            <header class="enkay-mobile-navigation__header">
+              <button type="button" data-mobile-back data-mobile-target="root" aria-label="Back"> {% render 'icon-arrow-back' %}<span>{{ link.title }}</span></button>
+              <button type="button" data-mobile-close aria-label="Close menu">{% render 'icon-close' %}</button>
+            </header>
+            <div class="enkay-mobile-navigation__content">
+              <ul class="enkay-mobile-navigation__primary-list" role="list">
+                {%- assign mobile_has_custom_links = false -%}
+                {%- if mobile_block != blank -%}
+                  {%- for index in (1..4) -%}
+                    {%- capture mobile_label_key -%}primary_link_{{ index }}_label{%- endcapture -%}
+                    {%- capture mobile_url_key -%}primary_link_{{ index }}_url{%- endcapture -%}
+                    {%- if mobile_block.settings[mobile_label_key] != blank -%}
+                      {%- assign mobile_has_custom_links = true -%}
+                      <li><a href="{{ mobile_block.settings[mobile_url_key] | default: link.url }}">{{ mobile_block.settings[mobile_label_key] }}</a></li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- endif -%}
+                {%- unless mobile_has_custom_links -%}
+                  {%- for child in mobile_mega_links -%}
+                    {%- if child.links.size == 0 -%}<li><a href="{{ child.url }}">{{ child.title }}</a></li>{%- endif -%}
+                  {%- endfor -%}
+                {%- endunless -%}
+              </ul>
+              <ul class="enkay-mobile-navigation__child-list" role="list">
+                {%- for child in mobile_mega_links -%}
+                  {%- if child.links.size > 0 -%}
+                    <li><button type="button" data-mobile-target="menu-{{ mobile_link_handle }}-{{ forloop.index0 }}"><span>{{ child.title }}</span><span aria-hidden="true">{% render 'icon-arrow-next' %}</span></button></li>
+                  {%- else -%}
+                    <li><a href="{{ child.url }}">{{ child.title }}</a></li>
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            </div>
+            {%- assign mobile_bottom_content = mobile_block.settings.mobile_bottom_content | default: 'featured' -%}
+            {%- if mobile_block != blank and mobile_bottom_content == 'promo' -%}
+              <div class="enkay-mobile-navigation__promo" style="--mobile-promo-background: {{ mobile_block.settings.mobile_promo_background }}; --mobile-promo-color: {{ mobile_block.settings.mobile_promo_color }};">
+                <strong>{{ mobile_block.settings.mobile_promo_heading | default: mobile_block.settings.text_content_heading }}</strong>
+                <div>{{ mobile_block.settings.mobile_promo_text | default: mobile_block.settings.text_content_body }}</div>
+                {%- assign mobile_promo_label = mobile_block.settings.mobile_promo_link_label | default: mobile_block.settings.text_content_cta_text -%}
+                {%- assign mobile_promo_url = mobile_block.settings.mobile_promo_link | default: mobile_block.settings.text_content_cta_url -%}
+                {%- if mobile_promo_label != blank -%}<a href="{{ mobile_promo_url }}">{{ mobile_promo_label }}</a>{%- endif -%}
+              </div>
+            {%- elsif mobile_block != blank and mobile_bottom_content == 'featured' and mobile_block.settings.tile_1_image != blank -%}
+              <a class="enkay-mobile-navigation__feature enkay-mobile-navigation__feature--bottom" href="{{ mobile_block.settings.tile_1_link | default: link.url }}">
+                <span>{{ mobile_block.settings.tile_1_text | strip_html }}</span>
+                {{ mobile_block.settings.tile_1_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '320, 480, 600' }}
+                <strong>{{ mobile_block.settings.tile_1_heading }}</strong>
+              </a>
+            {%- endif -%}
+          </section>
+          {%- for child in mobile_mega_links -%}
+            {%- if child.links.size > 0 -%}
+              <section class="enkay-mobile-navigation__panel" data-mobile-panel="menu-{{ mobile_link_handle }}-{{ forloop.index0 }}">
+                <header class="enkay-mobile-navigation__header">
+                  <button type="button" data-mobile-back data-mobile-target="menu-{{ mobile_link_handle }}" aria-label="Back">{% render 'icon-arrow-back' %} <span>{{ link.title }}</span></button>
+                  <button type="button" data-mobile-close aria-label="Close menu">{% render 'icon-close' %}</button>
+                </header>
+                <div class="enkay-mobile-navigation__content">
+                  <ul class="enkay-mobile-navigation__detail-list" role="list">
+                    {%- for grandchild in child.links -%}<li><a href="{{ grandchild.url }}">{{ grandchild.title }}</a></li>{%- endfor -%}
+                  </ul>
+                </div>
+                {%- assign mobile_bottom_content = mobile_block.settings.mobile_bottom_content | default: 'featured' -%}
+                {%- if mobile_block != blank and mobile_bottom_content == 'promo' -%}
+                  <div class="enkay-mobile-navigation__promo" style="--mobile-promo-background: {{ mobile_block.settings.mobile_promo_background }}; --mobile-promo-color: {{ mobile_block.settings.mobile_promo_color }};">
+                    <strong>{{ mobile_block.settings.mobile_promo_heading | default: mobile_block.settings.text_content_heading }}</strong>
+                    <div>{{ mobile_block.settings.mobile_promo_text | default: mobile_block.settings.text_content_body }}</div>
+                    {%- assign mobile_promo_label = mobile_block.settings.mobile_promo_link_label | default: mobile_block.settings.text_content_cta_text -%}
+                    {%- assign mobile_promo_url = mobile_block.settings.mobile_promo_link | default: mobile_block.settings.text_content_cta_url -%}
+                    {%- if mobile_promo_label != blank -%}<a href="{{ mobile_promo_url }}">{{ mobile_promo_label }}</a>{%- endif -%}
+                  </div>
+                {%- endif -%}
+              </section>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+  </div>
 
-  <primary-navigation
-    slot="primary-navigation"
-    :menu-items="{{ nav_links | escape }}"
-  ></primary-navigation>
+  <div class="site-header__logo">
+    <div class="header-logo">
+      {%- if template.name == 'index' -%}<h1 class="header-logo__heading">{%- endif -%}
+      <a class="header-logo__image" href="{{ routes.root_url }}">
+        <img src="{{ _logo }}" srcset="{{ _logo }} 1x, {{ _logo_large }} 2x" width="200" height="60" alt="{{ shop.name | escape }}">
+      </a>
+      {%- if template.name == 'index' -%}<span class="u-hidden">{{ shop.name }}</span></h1>{%- endif -%}
+    </div>
+  </div>
 
-  <utility-nav
-    slot="utility-nav"
-    :logged-in="{% if customer %}true{% else %}false{% endif %}"
-    :suggested-searches="{{ suggested_searches | escape }}"
-    product-image-background-color="{{ settings.product_image_background_color | escape }}"
-    compare-page-link="{{ settings.compare_page_link }}"
-  ></utility-nav>
-</site-header>
+  <div class="site-header__navigation">
+  <div class="enkay-desktop-navigation" data-desktop-navigation>
+    {%- assign desktop_menu = selected_desktop_menu -%}
+    {%- if desktop_menu != blank -%}
+      <ul class="enkay-desktop-navigation__list" role="list">
+        {%- for link in desktop_menu.links -%}
+          {%- assign link_handle = link.title | handleize -%}
+          {%- assign matching_block = blank -%}
+          {%- for block in section.blocks -%}
+            {%- assign block_handle = block.settings.name | handleize -%}
+            {%- if block_handle == link_handle -%}{%- assign matching_block = block -%}{%- break -%}{%- endif -%}
+          {%- endfor -%}
+          {%- assign mega_links = link.links -%}
+          {%- if matching_block != blank and matching_block.settings.link_list != blank -%}
+            {%- assign mega_links = linklists[matching_block.settings.link_list].links -%}
+          {%- endif -%}
+          {%- assign has_dropdown = false -%}
+          {%- if mega_links.size > 0 or matching_block != blank -%}{%- assign has_dropdown = true -%}{%- endif -%}
+          <li class="enkay-desktop-navigation__item{% if has_dropdown %} has-dropdown{% endif %}">
+            <a class="enkay-desktop-navigation__link" href="{{ link.url }}"{% if has_dropdown %} aria-haspopup="true" aria-expanded="false"{% endif %}>{{ link.title }}</a>
+            {%- if has_dropdown -%}
+              <div class="enkay-mega-menu" data-mega-menu>
+                <div class="enkay-mega-menu__inner">
+                  <div class="enkay-mega-menu__navigation">
+                    {%- assign has_nested_links = false -%}
+                    {%- for child in mega_links -%}
+                      {%- if child.links.size > 0 -%}{%- assign has_nested_links = true -%}{%- break -%}{%- endif -%}
+                    {%- endfor -%}
+                    <ul class="enkay-mega-menu__primary" role="list">
+                      {%- assign has_custom_primary_links = false -%}
+                      {%- if matching_block != blank -%}
+                        {%- for index in (1..4) -%}
+                          {%- capture primary_label_key -%}primary_link_{{ index }}_label{%- endcapture -%}
+                          {%- capture primary_url_key -%}primary_link_{{ index }}_url{%- endcapture -%}
+                          {%- assign primary_label = matching_block.settings[primary_label_key] -%}
+                          {%- if primary_label != blank -%}
+                            {%- assign has_custom_primary_links = true -%}
+                            <li><a href="{{ matching_block.settings[primary_url_key] | default: link.url }}">{{ primary_label }}</a></li>
+                          {%- endif -%}
+                        {%- endfor -%}
+                      {%- endif -%}
+                      {%- unless has_custom_primary_links -%}
+                        {%- for child in mega_links -%}
+                          {%- if child.links.size == 0 -%}
+                            <li><a href="{{ child.url }}">{{ child.title }}</a></li>
+                          {%- endif -%}
+                        {%- endfor -%}
+                      {%- endunless -%}
+                    </ul>
+                    {%- if has_nested_links -%}<div class="enkay-mega-menu__columns">
+                      <div class="enkay-mega-menu__column enkay-mega-menu__group-links">
+                        <ul role="list">
+                          {%- for child in mega_links -%}
+                            {%- if child.url -%}
+                              <li><button class="enkay-mega-menu__child-trigger" type="button" data-mega-child-trigger="{{ forloop.index0 }}" aria-expanded="false">{{ child.title }}</button></li>
+                            {%- endif -%}
+                          {%- endfor -%}
+                        </ul>
+                      </div>
+                      {%- for child in mega_links -%}
+                        {%- if child.links.size > 0 -%}
+                          <div class="enkay-mega-menu__column enkay-mega-menu__grandchildren" data-mega-child-panel="{{ forloop.index0 }}" hidden>
+                            <ul role="list">
+                              {%- for grandchild in child.links -%}
+                                <li><a href="{{ grandchild.url }}">{{ grandchild.title }}</a></li>
+                              {%- endfor -%}
+                            </ul>
+                          </div>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </div>{%- endif -%}
+                  </div>
+
+                  {%- if matching_block != blank and matching_block.settings.tile_1_image != blank -%}
+                    <a class="enkay-mega-menu__feature" href="{{ matching_block.settings.tile_1_link | default: link.url }}" {{ matching_block.shopify_attributes }}>
+                      <span class="enkay-mega-menu__eyebrow">{{ matching_block.settings.tile_1_text | strip_html }}</span>
+                      {{ matching_block.settings.tile_1_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360, 540, 720, 900', sizes: '(min-width: 1200px) 32vw, 40vw' }}
+                      <span class="enkay-mega-menu__feature-title">{{ matching_block.settings.tile_1_heading }}</span>
+                    </a>
+                  {%- endif -%}
+
+                  <div class="enkay-mega-menu__footer">
+                    <a href="{{ routes.account_url }}">{% render 'icon-account' %}<span>{{ section.settings.account_label }}</span></a>
+                    <a href="{{ section.settings.support_url | default: '#' }}"><span class="enkay-mega-menu__info-icon" aria-hidden="true">{% render 'icon-support' %}</span><span>{{ section.settings.support_label }}</span></a>
+                  </div>
+                </div>
+              </div>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+  {%- endif -%}
+  </div>
+  </div>
+
+  <div class="site-header__utility-nav enkay-header-actions">
+    <ul class="utility-nav enkay-header-actions__utilities" role="list">
+      <li class="utility-nav__link">
+        {%- if settings.compare_page_link != blank -%}
+          <a href="{{ settings.compare_page_link }}" aria-label="Compare products">Compare</a>
+        {%- endif -%}
+      </li>
+      <li class="utility-nav__link">
+        <button class="button--icon header-search__button" type="button" data-header-search-open aria-label="Search" aria-expanded="false"></button>
+      </li>
+      <li class="utility-nav__link">
+        <div class="cart-link">
+          <button class="button button--icon cart-link_button-cart-link" type="button" data-header-cart-open aria-label="Cart">
+            <span class="u-sr-only">Cart</span>
+          </button>
+          <span class="cart-link__quantity{% if cart.item_count < 1 %} cart-link__quantity--none{% endif %}" data-header-cart-count>
+            {%- if cart.item_count > 0 -%}<span class="cart-link__count">{{ cart.item_count }}</span>{%- endif -%}
+          </span>
+        </div>
+      </li>
+    </ul>
+    <a class="enkay-header-actions__account" href="{{ routes.account_url }}" aria-label="{{ section.settings.account_icon_label | escape }}">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M16.6673 17.5C16.6673 16.337 16.6673 15.7555 16.5238 15.2824C16.2006 14.217 15.3669 13.3834 14.3016 13.0602C13.8284 12.9167 13.247 12.9167 12.084 12.9167H7.91732C6.75435 12.9167 6.17286 12.9167 5.6997 13.0602C4.63436 13.3834 3.80068 14.217 3.47752 15.2824C3.33398 15.7555 3.33398 16.337 3.33398 17.5M13.7507 6.25C13.7507 8.32107 12.0717 10 10.0007 10C7.92958 10 6.25065 8.32107 6.25065 6.25C6.25065 4.17893 7.92958 2.5 10.0007 2.5C12.0717 2.5 13.7507 4.17893 13.7507 6.25Z" stroke="#161412" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+
+  <div class="enkay-header-search" data-header-search hidden>
+    <button class="enkay-header-search__backdrop" type="button" data-header-search-close aria-label="Close search"></button>
+    <div class="enkay-header-search__panel" role="dialog" aria-modal="true" aria-labelledby="HeaderSearchHeading">
+      <button class="enkay-header-search__close" type="button" data-header-search-close aria-label="Close search">&times;</button>
+      <h2 id="HeaderSearchHeading">What are you looking for?</h2>
+      <form class="enkay-header-search__form" action="{{ routes.search_url }}" method="get" role="search">
+        <label class="u-sr-only" for="HeaderSearchInput-{{ section.id }}">Search</label>
+        <input id="HeaderSearchInput-{{ section.id }}" type="search" name="q" placeholder="Search all products" autocomplete="off" data-header-search-input>
+        <button type="submit">Search</button>
+      </form>
+      {%- if section.settings.suggested_searches != blank -%}
+        <ul class="enkay-header-search__suggestions" role="list">
+          {%- assign header_suggestions = section.settings.suggested_searches | split: ',' -%}
+          {%- for suggestion in header_suggestions -%}
+            {%- assign clean_suggestion = suggestion | strip -%}
+            {%- if clean_suggestion != blank -%}<li><a href="{{ routes.search_url }}?q={{ clean_suggestion | url_encode }}">{{ clean_suggestion }}</a></li>{%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</header>
 
 {% schema %}
   {
     "name": "Main Navigation",
     "settings": [
+      { "type": "header", "content": "Desktop navigation" },
+      {
+        "type": "link_list",
+        "id": "desktop_menu",
+        "label": "Desktop menu"
+      },
+      {
+        "type": "text",
+        "id": "account_label",
+        "label": "Account link text",
+        "default": "Customer Account"
+      },
+      {
+        "type": "text",
+        "id": "support_label",
+        "label": "Support link text",
+        "default": "Support & Guides"
+      },
+      {
+        "type": "url",
+        "id": "support_url",
+        "label": "Support link"
+      },
+      {
+        "type": "text",
+        "id": "account_icon_label",
+        "label": "Account icon accessible label",
+        "default": "Customer account"
+      },
       { "type": "header", "content": "Logo" },
       {
         "type": "image_picker",
         "id": "logo",
         "label": "Logo image"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Desktop logo width",
+        "min": 70,
+        "max": 180,
+        "step": 5,
+        "unit": "px",
+        "default": 105
+      },
+      {
+        "type": "range",
+        "id": "mobile_logo_width",
+        "label": "Mobile logo width",
+        "min": 70,
+        "max": 160,
+        "step": 5,
+        "unit": "px",
+        "default": 105
       },
       { "type": "header", "content": "Search" },
       {
@@ -83,13 +381,14 @@
     ],
     "blocks": [
       {
-        "name": "Menu Items",
+        "name": "Mega menu",
         "type": "menu_item",
         "settings": [
           {
-            "label": "Name",
+            "label": "Top-level menu item",
             "id": "name",
-            "type": "text"
+            "type": "text",
+            "info": "Must exactly match a top-level item in the Desktop menu, for example Rugs or Stories."
           },
           {
             "label": "Url",
@@ -123,73 +422,125 @@
             "id": "text_content_cta_text",
             "type": "text"
           },
-          { "type": "header", "content": "Menu Links" },
+          { "type": "header", "content": "Mega menu links" },
           {
-            "label": "Link List",
+            "label": "Menu",
             "id": "link_list",
-            "type": "link_list"
+            "type": "link_list",
+            "info": "Controls the middle and detail columns. Use nested menu items to create the additional columns."
           },
-          { "type": "header", "content": "Tile 1" },
+          { "type": "header", "content": "Primary links" },
           {
-            "label": "Tile 1 Image",
+            "label": "Primary link 1 text",
+            "id": "primary_link_1_label",
+            "type": "text",
+            "default": "Shop All"
+          },
+          {
+            "label": "Primary link 1 URL",
+            "id": "primary_link_1_url",
+            "type": "url"
+          },
+          {
+            "label": "Primary link 2 text",
+            "id": "primary_link_2_label",
+            "type": "text",
+            "default": "New Arrivals"
+          },
+          {
+            "label": "Primary link 2 URL",
+            "id": "primary_link_2_url",
+            "type": "url"
+          },
+          {
+            "label": "Primary link 3 text",
+            "id": "primary_link_3_label",
+            "type": "text",
+            "default": "Bestsellers"
+          },
+          {
+            "label": "Primary link 3 URL",
+            "id": "primary_link_3_url",
+            "type": "url"
+          },
+          {
+            "label": "Primary link 4 text",
+            "id": "primary_link_4_label",
+            "type": "text",
+            "default": "Collections"
+          },
+          {
+            "label": "Primary link 4 URL",
+            "id": "primary_link_4_url",
+            "type": "url"
+          },
+          { "type": "header", "content": "Mobile bottom content" },
+          {
+            "label": "Content type",
+            "id": "mobile_bottom_content",
+            "type": "select",
+            "default": "featured",
+            "options": [
+              { "value": "featured", "label": "Featured card" },
+              { "value": "promo", "label": "Promotional text card" },
+              { "value": "none", "label": "None" }
+            ],
+            "info": "Choose Promotional text card for Rugs to prevent the featured image from repeating inside its mobile panels."
+          },
+          {
+            "label": "Promo heading",
+            "id": "mobile_promo_heading",
+            "type": "text",
+            "default": "Personalized Rugs"
+          },
+          {
+            "label": "Promo text",
+            "id": "mobile_promo_text",
+            "type": "textarea",
+            "default": "Looking for a custom color or size for your rug?"
+          },
+          {
+            "label": "Promo link label",
+            "id": "mobile_promo_link_label",
+            "type": "text",
+            "default": "Learn more"
+          },
+          {
+            "label": "Promo link",
+            "id": "mobile_promo_link",
+            "type": "url"
+          },
+          {
+            "label": "Promo background color",
+            "id": "mobile_promo_background",
+            "type": "color",
+            "default": "#F3EFE6"
+          },
+          {
+            "label": "Promo text color",
+            "id": "mobile_promo_color",
+            "type": "color",
+            "default": "#161412"
+          },
+          { "type": "header", "content": "Featured card" },
+          {
+            "label": "Featured image",
             "id": "tile_1_image",
             "type": "image_picker"
           },
           {
-            "label": "Tile 1 Link",
+            "label": "Featured link",
             "id": "tile_1_link",
             "type": "url"
           },
           {
-            "label": "Tile 1 Heading",
+            "label": "Featured title",
             "id": "tile_1_heading",
             "type": "text"
           },
           {
-            "label": "Tile 1 Text",
+            "label": "Featured eyebrow",
             "id": "tile_1_text",
-            "type": "richtext"
-          },
-          { "type": "header", "content": "Tile 2" },
-          {
-            "label": "Tile 2 Image",
-            "id": "tile_2_image",
-            "type": "image_picker"
-          },
-          {
-            "label": "Tile 2 Link",
-            "id": "tile_2_link",
-            "type": "url"
-          },
-          {
-            "label": "Tile 2 Heading",
-            "id": "tile_2_heading",
-            "type": "text"
-          },
-          {
-            "label": "Tile 2 Text",
-            "id": "tile_2_text",
-            "type": "richtext"
-          },
-          { "type": "header", "content": "Tile 3" },
-          {
-            "label": "Tile 3 Image",
-            "id": "tile_3_image",
-            "type": "image_picker"
-          },
-          {
-            "label": "Tile 3 Link",
-            "id": "tile_3_link",
-            "type": "url"
-          },
-          {
-            "label": "Tile 3 Heading",
-            "id": "tile_3_heading",
-            "type": "text"
-          },
-          {
-            "label": "Tile 3 Text",
-            "id": "tile_3_text",
             "type": "richtext"
           }
         ]

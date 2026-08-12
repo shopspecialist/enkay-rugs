@@ -23,35 +23,6 @@
     ]
   },
   {
-    "name": "Promo Bar",
-    "settings": [
-      {
-        "id": "promo_bar_text",
-        "type": "richtext",
-        "label": "Promo Bar Text",
-        "default": "<p>FREE SHIPPING | FREE RETURNS</p>"
-      },
-      {
-        "id": "promo_bar_background_color",
-        "type": "color",
-        "label": "Promo Bar Background Color",
-        "default": "#000102"
-      },
-      {
-        "id": "promo_bar_text_color",
-        "type": "color",
-        "label": "Promo Bar Text Color",
-        "default": "#FEFEF8"
-      },
-      {
-        "id": "promo_bar_link_hover_color",
-        "type": "color",
-        "label": "Promo Bar Link Hover Color",
-        "default": "#FEFEF8"
-      }
-    ]
-  },
-  {
     "name": "Social media",
     "settings": [
       {

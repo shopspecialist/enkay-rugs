@@ -1,0 +1,428 @@
+@font-face {
+  font-family: "Sohne";
+  src: url("TestSöhne-Fett.otf") format("owntype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tiempos Headline";
+  src: url("test-tiempos-headline-regular.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tiempos Headline";
+  src: url("test-tiempos-headline-regular-italic.woff2") format("woff2");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* Typography */
+  --font-body: "Sohne", Arial, sans-serif;
+  --font-heading: "Tiempos Headline", Georgia, serif;
+  --font-ui: "Sohne", Arial, sans-serif;
+  --font-family-sohne: var(--font-ui);
+  --font-family-tiempos-headline: var(--font-heading);
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-style-normal: normal;
+  --font-style-italic: italic;
+  --line-height-14: 15.4px;
+  --line-height-16: 16px;
+  --line-height-18: 18px;
+  --line-height-21: 21.4px;
+  --line-height-24: 24px;
+  --line-height-28: 28.6px;
+  --line-height-34: 34px;
+  --line-height-37: 37.4px;
+  --line-height-44: 44px;
+  --line-height-100: 100%;
+  --line-height-110: 73.7px;
+  --line-height-130: 130%;
+  --letter-spacing-tight: -0.18px;
+  --letter-spacing-wide: 0.24px;
+  --letter-spacing-wide-more: 0.4px;
+  --letter-spacing-uppercase: 0.84px;
+  --letter-spacing-uppercase-sm: 0.72px;
+  --letter-spacing-body-tight: -0.28px;
+  --letter-spacing-body-tight-mobile: -0.143px;
+  --letter-spacing-heading-tight: -0.48px;
+  --letter-spacing-tab-list-tabs-mobile: -0.6px;
+  --letter-spacing-testimonials-mobile: -0.68px;
+  --letter-spacing-fify-heading-tight: -0.8px;
+  --letter-spacing-tab-list-heading: -0.96px;
+  --letter-spacing-tab-list-tabs: 0.28px;
+  --letter-spacing-h1: -2.01px;
+  --letter-spacing-hero-header: -2.68px;
+
+  /* Type scale */
+  --font-size-0: 0;
+  --font-size-2xs: 9px;
+  --font-size-xs: 10px;
+  --font-size-11: 11px;
+  --font-size-sm: 12px;
+  --font-size-md: 13px;
+  --font-size-14: 14px;
+  --font-size-lg: 15px;
+  --font-size-base: 16px;
+  --font-size-18: 18px;
+  --font-size-xl: 20px;
+  --font-size-22: 22px;
+  --font-size-2xl: 24px;
+  --font-size-30: 30px;
+  --font-size-3xl: 32px;
+  --font-size-34: 34px;
+  --font-size-4xl: 40px;
+  --font-size-h1: 67px;
+
+  /* Brand colors */
+  --color-black-100:#000000;
+  --color-black: #1d1d1b;
+  --color-light-black: #161412;
+  --color-white: #fefdfb;
+  --color-green-900: #4f5653;
+  --color-green-800: #8a8c7b;
+  --color-green-700: #A0A0A0;
+  --color-green-600: #c2c3b7;
+  --color-grey-600: #797472;
+  --color-grey-400: #b7b4b2;
+  --color-grey-300: #D4D4D4;
+  --color-grey-200: #eeedeb;
+  --color-error: #c6443b;
+  --color-success: #64715a;
+
+  /* Semantic colors */
+  --color-text: var(--color-light-black);
+  --color-heading: #242424;
+  --color-near-black: #0d0d0d;
+  --color-background: var(--color-white);
+  --color-surface: var(--color-grey-200);
+  --color-border: var(--color-grey-300);
+  --color-accent: var(--color-green-900);
+
+  /* Spacing */
+  --spacing-0: 0;
+  --spacing-px: 1px;
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-15: 15px;
+  --spacing-4: 16px;
+  --spacing-18: 18px;
+  --spacing-5: 20px;
+  --spacing-23:23px;
+  --spacing-6: 24px;
+  --spacing-7: 32px;
+  --spacing-38: 38px;
+  --spacing-8: 40px;
+  --spacing-44: 44px;
+  --spacing-50: 50px;
+  --spacing-52: 52px;
+  --spacing-60: 60px;
+  --spacing-9: 64px;
+  --spacing-87: 87px;
+  --spacing-10: 100px;
+  --spacing-105: 105px;
+  --spacing-111: 111px;
+  --spacing-11: 128px;
+
+
+  /* Reusable box-model values. Prefer logical block/inline properties. */
+  --padding-top: var(--spacing-0);
+  --padding-right: var(--spacing-0);
+  --padding-bottom: var(--spacing-0);
+  --padding-left: var(--spacing-0);
+  --padding-block: var(--spacing-0);
+  --padding-inline: var(--spacing-0);
+  --margin-top: var(--spacing-0);
+  --margin-right: var(--spacing-0);
+  --margin-bottom: var(--spacing-0);
+  --margin-left: var(--spacing-0);
+  --margin-block: var(--spacing-0);
+  --margin-inline: var(--spacing-0);
+
+  /* Header and mega-menu component tokens */
+  --header-height-desktop: 58px;
+  --header-padding-inline: 18px;
+  --header-navigation-gap: 24px;
+  --header-navigation-padding-inline: var(--spacing-7);
+  --header-action-size: var(--spacing-5);
+  --header-action-hit-area: 30px;
+  --header-action-gap: 12px;
+  --mobile-header-action-gap: 8px;
+  --header-logo-width: 105px;
+  --header-icon-size: var(--spacing-5);
+  --header-account-icon-size: 20px;
+  --mobile-navigation-drawer-max-width: 390px;
+  --mobile-navigation-feature-aspect-ratio: 1.33;
+  --mobile-promo-content-link-gap: 28px;
+  --mega-menu-padding-top: 35px;
+  --mega-menu-padding-right: 32px;
+  --mega-menu-padding-bottom: 40px;
+  --mega-menu-padding-left: 32px;
+  --mega-menu-column-gap: 56px;
+  --mega-menu-content-max-width: 1440px;
+  --mega-menu-min-height: 310px;
+  --mega-menu-feature-image-height: 215px;
+  --mega-menu-feature-column-min-width: 320px;
+  --mega-menu-feature-column-width: 34%;
+  --mega-menu-navigation-gap-min: 42px;
+  --mega-menu-navigation-gap-fluid: 5.5vw;
+  --mega-menu-navigation-gap-max: var(--spacing-10);
+  --mega-menu-columns-gap-min: var(--spacing-8);
+  --mega-menu-columns-gap-fluid: 6vw;
+  --mega-menu-columns-gap-max: 90px;
+  --mega-menu-primary-min-width: 155px;
+  --mega-menu-column-min-width: 125px;
+  --mega-menu-group-min-width: 145px;
+  --mega-menu-primary-link-margin: 21px;
+  --mega-menu-link-margin: 12px;
+  --mega-menu-footer-gap: 17.5px;
+  --mega-menu-footer-icon-size: 20px;
+  --text-underline-offset: 3px;
+
+
+  --container-width: 1196px;
+  --content-width-copy-narrow: 550px;
+  --content-width-decoration: 610px;
+  --container-width-wide: 1440px;
+  --container-width-narrow: 780px;
+  --page-width-max: var(--container-width-wide);
+  --page-width-padding-inline: var(--spacing-7);
+  --mobile-page-width-padding-inline: var(--spacing-4);
+  --content-fifty-fifty-narrow: 360px;
+
+  /* Featured product carousel */
+  --featured-card-width: min(24vw, 320px);
+  --featured-card-lead-width: min(34vw, 430px);
+  --featured-card-min-width: 260px;
+  --featured-card-max-width: 297px;
+  --featured-card-lead-min-width: 360px;
+  --featured-card-mobile-gap: var(--spacing-2);
+  --featured-card-mobile-width: calc((100% - var(--featured-card-mobile-gap)) / 2);
+  --featured-card-image-ratio: 4 / 5;
+  --featured-card-mobile-image-swatch-gap: var(--spacing-4);
+  --featured-card-mobile-swatch-title-gap: var(--spacing-2);
+  --featured-card-mobile-title-meta-gap: 6px;
+  --featured-card-mobile-meta-gap: var(--spacing-1);
+  --featured-card-mobile-price-button-gap: var(--spacing-2);
+  --featured-card-mobile-title-size: 19px;
+  --featured-card-mobile-copy-size: var(--font-size-sm);
+  --featured-card-mobile-copy-line-height: 18px;
+  --featured-card-mobile-button-size: 11px;
+  --featured-collection-mobile-title-size: 30px;
+  --featured-collection-mobile-title-letter-spacing: -0.6px;
+
+  /* Design stories carousel */
+  --design-stories-heading-size-desktop: 88px;
+  --design-stories-heading-size-mobile: 40px;
+  --design-stories-heading-letter-spacing-desktop: -2.64px;
+  --design-stories-heading-letter-spacing-mobile: -0.8px;
+  --design-stories-heading-carousel-gap: 53px;
+  --design-stories-heading-carousel-gap-mobile: 47px;
+  --design-stories-carousel-progress-gap: 41px;
+  --design-stories-progress-category-gap: 26px;
+  --design-stories-carousel-progress-gap-mobile: 25px;
+  --design-stories-progress-category-gap-mobile: 33px;
+  --design-stories-category-title-gap: 26px;
+  --design-stories-title-button-gap: 32px;
+  --design-stories-progress-width-desktop: 252px;
+  --design-stories-progress-width-mobile: 180px;
+  --design-stories-category-size: 12px;
+  --design-stories-title-first-size-desktop: 40px;
+  --design-stories-title-first-size-mobile: 28px;
+  --design-stories-title-second-size-desktop: 31px;
+  --design-stories-title-second-size-mobile: 24px;
+  --design-stories-button-size: 12px;
+  --design-stories-button-height: 40px;
+  --design-stories-button-height-mobile: 32px;
+  --design-stories-title-first-letter-spacing: -0.8px;
+  --design-stories-title-letter-spacing: -0.62px;
+  --design-stories-button-letter-spacing: -0.24px;
+
+  /* Testimonials */
+  --testimonial-star-width: 20px;
+  --testimonial-star-height: 19px;
+  --testimonial-star-gap: 8px;
+  --testimonial-star-title-gap-desktop: 34px;
+  --testimonial-star-title-gap-mobile: 32px;
+  --testimonial-title-size: 40px;
+  --testimonial-title-size-mobile: 32px;
+  --testimonial-title-letter-spacing: -0.8px;
+  --testimonial-name-size-desktop: 14px;
+  --testimonial-name-line-height-desktop: 44px;
+  --testimonial-name-letter-spacing-desktop: -0.154px;
+  --testimonial-name-size-mobile: 13px;
+  --testimonial-name-line-height-mobile: 34px;
+  --testimonial-name-letter-spacing-mobile: -0.143px;
+  --testimonial-slide-distance: 48px;
+  --testimonial-slide-duration: 650ms;
+  --testimonial-slide-easing: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Radius */
+  --radius-small: 2px;
+  --radius-medium: 4px;
+  --radius-large: 8px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --transition-fast: 150ms ease;
+  --transition-base: 300ms ease;
+  --transition-slow: 600ms ease;
+
+  /* Opacity */
+  --opacity-active: 0.5;
+
+  
+  --breakpoint-tablet: 650px;
+  --breakpoint-desktop: 992px;
+  --breakpoint-full-width: 1196px;
+
+  /* Promo bar */
+  --promo-bar-font-family: var(--font-ui);
+  --promo-bar-font-size: 10px;
+  --promo-bar-font-weight: 500;
+  --promo-bar-letter-spacing: 0.5px;
+  --promo-bar-padding-block: 8px;
+
+  /* Cart drawer */
+  --cart-drawer-font-family-heading: var(--font-heading);
+  --cart-drawer-title-font-size: var(--font-size-2xl);
+  --cart-drawer-title-line-height: 26.4px;
+  --cart-drawer-title-letter-spacing: -0.72px;
+  --cart-drawer-item-title-font-size: 19px;
+  --cart-drawer-close-font-size: var(--font-size-11);
+  --cart-drawer-close-line-height: 11px;
+  --cart-drawer-header-padding-block: var(--spacing-18);
+  --cart-drawer-header-padding-left: var(--spacing-5);
+  --cart-drawer-header-padding-right: 27px;
+  --cart-drawer-header-min-height: 63px;
+  --cart-drawer-content-padding-left: var(--spacing-6);
+  --cart-drawer-content-padding-right: var(--spacing-5);
+  --cart-drawer-item-padding-block: var(--spacing-4);
+  --cart-drawer-item-gap: var(--spacing-5);
+  --cart-drawer-item-details-padding-right: var(--spacing-6);
+  --cart-drawer-image-width: 135px;
+  --cart-drawer-image-aspect-ratio: 0.785;
+  --cart-drawer-icon-size: var(--spacing-3);
+  --cart-drawer-close-gap: var(--spacing-2);
+  --cart-drawer-details-gap: 6px;
+  --cart-drawer-price-quantity-gap: var(--spacing-6);
+  --cart-drawer-color-variant-color: #767676;
+  --cart-drawer-color-variant-font-size: var(--font-size-11);
+  --cart-drawer-color-variant-line-height: 11px;
+  --cart-drawer-size-variant-font-size: var(--font-size-11);
+  --cart-drawer-size-variant-line-height: var(--line-height-18);
+  --cart-drawer-price-font-size: var(--font-size-sm);
+  --cart-drawer-price-line-height: normal;
+  --cart-drawer-swatch-size: 7.81px;
+  --cart-drawer-quantity-width: 80px;
+  --cart-drawer-quantity-height: 25.693px;
+  --cart-drawer-quantity-padding-block: 6px;
+  --cart-drawer-quantity-padding-inline: 14.5px;
+  --cart-drawer-quantity-gap: 18.686px;
+  --cart-drawer-quantity-font-size: 10.511px;
+  --cart-drawer-quantity-line-height: 14.015px;
+  --cart-drawer-quantity-control-width: 7px;
+  --cart-drawer-quantity-icon-size: 7px;
+  --cart-drawer-content-subtotal-gap: var(--spacing-7);
+  --cart-drawer-subtotal-checkout-gap: var(--spacing-5);
+  --cart-drawer-checkout-shipping-gap: var(--spacing-15);
+  --cart-drawer-subtotal-line-height: 20.8px;
+  --cart-drawer-checkout-width: 100%;
+  --cart-drawer-checkout-max-height: var(--spacing-44);
+  --cart-drawer-checkout-padding-block-start: 11px;
+  --cart-drawer-checkout-padding-block-end: var(--spacing-3);
+  --cart-drawer-checkout-padding-inline: var(--spacing-6);
+  --cart-drawer-checkout-gap: var(--spacing-2);
+  --cart-drawer-checkout-font-size: var(--font-size-14);
+  --cart-drawer-checkout-line-height: var(--line-height-24);
+  --cart-drawer-checkout-text-color: #fff;
+  --cart-drawer-shipping-font-size: var(--font-size-sm);
+  --cart-drawer-shipping-line-height: var(--line-height-16);
+  --cart-drawer-shipping-letter-spacing: 0.6px;
+  --cart-drawer-shipping-color: rgba(22, 20, 18, 0.4);
+  --cart-drawer-footer-padding-top: var(--spacing-7);
+  --cart-drawer-footer-padding-inline: var(--spacing-5);
+  --cart-drawer-footer-padding-bottom: var(--spacing-5);
+  --cart-drawer-mobile-max-width: 390px;
+  --cart-drawer-border-color: #c2c2c2;
+}
+
+html,
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-body);
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.page-width {
+  box-sizing: border-box;
+  width: 100%;
+  margin-inline: auto;
+  padding-left: var(--page-width-padding-inline);
+  padding-right: var(--page-width-padding-inline);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.heading {
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-light);
+}
+
+.header-promo-bar {
+  padding-top: var(--promo-bar-padding-block);
+  padding-bottom: var(--promo-bar-padding-block);
+}
+
+.header-promo-bar__promo-content,
+.header-promo-bar__promo-content p,
+.header-promo-bar__promo-content a {
+  color: var(--promo-bar-text-color);
+  text-align: center;
+  font-family: var(--promo-bar-font-family);
+  font-size: var(--promo-bar-font-size);
+  font-style: normal;
+  font-weight: var(--promo-bar-font-weight);
+  line-height: normal;
+  letter-spacing: var(--promo-bar-letter-spacing);
+  text-transform: uppercase;
+}
+
+.header-promo-bar__promo-account-content {
+  display: none;
+}
+
+
+@media (max-width: 767px) {
+.page-width {
+  box-sizing: border-box;
+  width: 100%;
+  margin-inline: auto;
+  padding-left: var(--mobile-page-width-padding-inline);
+  padding-right: var(--mobile-page-width-padding-inline);
+}
+
+}

@@ -1,11 +1,23 @@
-{%- if settings.promo_bar_text != blank or section.settings.promo_bar_book_appointment_link_text != blank -%}
-  <header-promo-bar
-    promo-bar-text="{{ settings.promo_bar_text | escape }}"
-    promo-bar-background-color="{{ settings.promo_bar_background_color }}"
-    promo-bar-text-color="{{ settings.promo_bar_text_color }}"
-    promo-bar-link-hover-color="{{ settings.promo_bar_link_hover_color }}"
-    :logged-in="{% if customer %}true{% else %}false{% endif %}"
-  ></header-promo-bar>
+{%- if section.settings.promo_bar_text != blank -%}
+  <div
+    class="header-promo-bar"
+    style="--link-hover-color: {{ section.settings.promo_bar_link_hover_color }}; --promoBarTextColor: {{ section.settings.promo_bar_text_color }}; color: {{ section.settings.promo_bar_text_color }}; background-color: {{ section.settings.promo_bar_background_color }};"
+  >
+    <div class="container">
+      <div class="row">
+        <div class="header-promo-bar__promo-content column small-12">
+          {{ section.settings.promo_bar_text }}
+        </div>
+        <div class="header-promo-bar__promo-account-content">
+          <a class="header-promo-bar__account-link" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">
+            <svg class="icon" aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="currentColor"/></svg>
+            <span>{% if customer %}My Account{% else %}Account{% endif %}</span>
+          </a>
+          {%- if customer -%}<span class="header-promo-bar__account-link-divider"></span>{%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
 {%- endif -%}
 
 {% schema %}

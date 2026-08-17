@@ -3195,15 +3195,10 @@ td[data-v-f23ccace] {
   overflow: hidden;
 }
 .collection-grid__inner-wrapper[data-v-2c62687c] {
-  padding: 1rem 1rem 0;
-  max-width: 1196px;
   margin-inline: auto;
+  padding-top: 25px;
 }
-@media (min-width: 992px) {
-  .collection-grid__inner-wrapper[data-v-2c62687c] {
-    padding: 2.5rem;
-  }
-}
+
 @media (min-width: 992px) {
   .collection-grid__header[data-v-2c62687c] {
     display: none;
@@ -3464,7 +3459,6 @@ td[data-v-f23ccace] {
 @media (min-width: 992px) {
   .collection-grid__grid[data-v-2c62687c] {
     flex: 1;
-    margin-top: 4.75rem;
   }
 }
 .collection-grid__sort-wrapper[data-v-2c62687c] {

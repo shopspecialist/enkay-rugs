@@ -1,13 +1,31 @@
-{% assign link = item.settings.link %}
-<div class="three-column-item">
-  {% if link %}
-    <a href="{{ link }}">
-      <img src="{{ item.settings.image | img_url: '400x' }}" alt="{{ item.settings.image.alt }}" />
-    </a>
-  {% else %}
-    <img src="{{ item.settings.image | img_url: '400x' }}" alt="{{ item.settings.image.alt }}" />
-  {% endif %}
-  <div class="three-column-item__text">
-    {{ item.settings.text }}
-  </div>
-</div>
+{%- liquid
+  assign link = item.settings.link
+  assign title = item.settings.title
+  assign description = item.settings.description
+  assign use_legacy_text = false
+  if title == blank and description == blank and item.settings.text != blank
+    assign use_legacy_text = true
+  endif
+-%}
+
+<article class="three-column-item" {{ item.shopify_attributes }}>
+  {% if link != blank %}<a class="three-column-item__link" href="{{ link }}">{% endif %}
+    <div class="three-column-item__icon-wrap">
+      {% if item.settings.image != blank %}
+        {{ item.settings.image | image_url: width: 360, height: 360, crop: 'center' | image_tag:
+          class: 'three-column-item__icon',
+          loading: 'lazy',
+          widths: '180, 360',
+          sizes: '180px'
+        }}
+      {% endif %}
+    </div>
+
+    {% if use_legacy_text %}
+      <div class="three-column-item__legacy-text">{{ item.settings.text }}</div>
+    {% else %}
+      {% if title != blank %}<h3 class="three-column-item__title">{{ title | escape }}</h3>{% endif %}
+      {% if description != blank %}<div class="three-column-item__description">{{ description }}</div>{% endif %}
+    {% endif %}
+  {% if link != blank %}</a>{% endif %}
+</article>

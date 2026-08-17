@@ -1,7 +1,24 @@
-{% if settings.ss_enable %}
-    <!-- if ss_enable is checked, show this -->
+{{ 'collection-shop-the-look.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'hero-featured-products.js' | asset_url }}" defer></script>
 
-  
+<div
+  class="collection-grid-section"
+  data-product-count="{{ collection.products_count }}"
+  data-collection-handle="{{ collection.handle | escape }}"
+  data-large-cards-enabled="{{ section.settings.enable_large_cards }}"
+  data-large-card-indexes="{{ section.settings.large_card_indexes | escape }}"
+  style="
+    --collection-grid-padding-top-desktop: {{ section.settings.padding_top_desktop }}px;
+    --collection-grid-padding-bottom-desktop: {{ section.settings.padding_bottom_desktop }}px;
+    --collection-grid-padding-top-mobile: {{ section.settings.padding_top_mobile }}px;
+    --collection-grid-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;
+    --collection-grid-mobile-columns: {{ section.settings.mobile_columns | default: 1 }};
+  "
+>
+  <div class="collection-grid-toolbar page-width">
+    <p class="collection-grid-toolbar__count" aria-live="polite">Viewing ({{ collection.products_count }})</p>
+  </div>
+
   {%- comment -%}
     Only for gated collection, if the collection is gated a modal from klaviyo is call and it cannot be close until submitted
   {%- endcomment -%}
@@ -10,91 +27,152 @@
       <div class="klaviyo-form-REUDpp"></div>  
     </modal-slot>
   {% endif %}
-    {%- liquid 
-        assign showColorSwatch = 'false'
-        if section.settings.ek004-show-color-swatch
-            assign showColorSwatch = 'true'
-        endif
-        assign showCompareIcon = 'false'
-        if section.settings.ek004-show-compare-icon
-            assign showCompareIcon = 'true'
-        endif
-    -%}
-    {%- if showCompareIcon == 'false' or showColorSwatch == 'false' -%}
-        <style>
-            {%- if showColorSwatch == 'false' -%}
-                .collection-grid__grid .ss-item .swatch-wrapper{
-                    display: none !important;
-                }
-            {%- endif -%}
-            {%- if showCompareIcon == 'false' -%}
-                .collection-grid__grid .ss-item .product-tile__button-compare{
-                    display: none !important;
-                }
-            {%- endif -%}
-        </style>
-    {%- endif -%}
-  <div data-v-2c62687c id="searchspring-content" class="collection-grid" data-show-colors-swatch="{{ showColorSwatch }}" data-show-compare-icon="{{ showCompareIcon }}"></div>
-  {% else %}
-  {%- assign collection_cta = blank -%}
-  {%- for block in section.blocks -%}
-    {%- if block.settings.collection == collection.handle -%}
-      {%- capture cta_data -%}
-        {%- if block.settings.cta_title -%}
-          {
-            "type": "cta",
-            "position": {{ block.settings.cta_position }},
-            "title": "{{ block.settings.cta_title | escape }}",
-            "description": "{{ block.settings.cta_description | escape }}",
-            "btnText": "{{ block.settings.cta_btn_text | escape }}",
-            "btnUrl": "{{ block.settings.cta_btn_link }}",
-            "backgroundImage": "{%- if block.settings.cta_background_image -%}{{ block.settings.cta_background_image | img_url: '725x' }}{%- endif -%}",
-            "overlayOpacity": "{{ block.settings.cta_overlay_opacity | escape }}"
-          }
-        {%- endif -%}
-      {%- endcapture -%}
-      {%- assign collection_cta = cta_data -%}
-      {%- break -%}
-    {%- endif -%}
-  {%- endfor -%}
-  
-  {% assign file_url = '' | file_url | split: '?' %}
-  
-  {% capture filter_groups %}
-    {% assign filters_group_list = section.settings.filters | split: ',' %}
-    [
-      {% for filter_group in filters_group_list %}
-        {{ filter_group | json }}{% unless forloop.last %},{% endunless %}
-      {% endfor %}
-    ]
-  {% endcapture %}
-  
-  <collection-grid
-    collection-handle="{{ collection.handle }}"
-    :tile-color="'{{ settings.product_image_background_color }}'"
-    :products-per-page="{{ settings.collection_pagination_count | json }}"
-    :filter-group-list="{{ filter_groups | escape }}"
-    filter-swatch-base-url="{{ file_url[0] }}"
-    filter-swatch-version-id="{{ file_url[1] }}"
-    {% if collection_cta != blank %}
-      :cta="{{ collection_cta | escape }}"
-    {% endif %}
-    >
-      {%- for product in collection.products -%}
-        <h2>{{ product.title }}</h2>
-        <a href="{{ product.url }}">Shop Now</a>
-      {%- endfor -%}
-  </collection-grid>
-  {% endif %}
 
-{%- if section.settings.ek030_show_add_swatch_summary -%}
+  {%- liquid
+    assign products_per_page = settings.collection_pagination_count | default: 24
+    if products_per_page < 24
+      assign products_per_page = 24
+    endif
+    assign large_card_indexes = section.settings.large_card_indexes | remove: ' ' | prepend: ',' | append: ','
+    assign featured_position = 0
+  -%}
+
+  {% paginate collection.products by products_per_page %}
+    <div class="collection-grid collection-grid__grid page-width">
+      <div class="row">
+        {% for product in collection.products %}
+          {%- liquid
+            assign product_position = paginate.current_offset | plus: forloop.index
+            assign product_index_token = product_position | prepend: ',' | append: ','
+            assign is_large_card = false
+            if section.settings.enable_large_cards and large_card_indexes contains product_index_token
+              assign is_large_card = true
+            endif
+            for block in section.blocks
+              if block.type == 'shop_the_look' and block.settings.position == product_position
+                assign is_large_card = false
+              endif
+            endfor
+            if is_large_card
+              assign featured_position = featured_position | plus: 1
+            endif
+            assign featured_remainder = featured_position | modulo: 2
+          -%}
+
+          <div class="column{% if is_large_card %} collection-grid-card--large{% if featured_remainder == 0 %} collection-grid-card--large-right{% endif %}{% endif %}">
+            {% render 'featured-product-card', card_product: product %}
+          </div>
+
+          {% for block in section.blocks %}
+            {% if block.type == 'shop_the_look' and block.settings.position == product_position %}
+              <div class="collection-grid-content-block" data-collection-grid-content-block="{{ block.id }}">
+                {% render 'collection-shop-the-look', block: block, section: section %}
+              </div>
+            {% endif %}
+          {% endfor %}
+        {% else %}
+          <p class="collection-grid__empty">No products found.</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% if paginate.pages > 1 %}
+      <nav class="collection-grid__pagination page-width" aria-label="Collection pagination">
+        {% render 'pagination', paginate: paginate %}
+      </nav>
+    {% endif %}
+  {% endpaginate %}
+
+{% comment %} {%- if section.settings.ek030_show_add_swatch_summary -%}
   {%- render 'ek030-show-add-swatch-summary' -%}
-{%- endif -%}
-  
+{%- endif -%} {% endcomment %}
+</div>
+
   {% schema %}
     {
       "name": "Collection Grid",
       "settings": [
+        {
+          "type": "header",
+          "content": "Desktop spacing"
+        },
+        {
+          "type": "range",
+          "id": "padding_top_desktop",
+          "label": "Top padding",
+          "min": 0,
+          "max": 160,
+          "step": 2,
+          "unit": "px",
+          "default": 32
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom_desktop",
+          "label": "Bottom padding",
+          "min": 0,
+          "max": 160,
+          "step": 2,
+          "unit": "px",
+          "default": 40
+        },
+        {
+          "type": "header",
+          "content": "Mobile spacing"
+        },
+        {
+          "type": "range",
+          "id": "padding_top_mobile",
+          "label": "Top padding",
+          "min": 0,
+          "max": 120,
+          "step": 2,
+          "unit": "px",
+          "default": 24
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom_mobile",
+          "label": "Bottom padding",
+          "min": 0,
+          "max": 120,
+          "step": 2,
+          "unit": "px",
+          "default": 32
+        },
+        {
+          "type": "select",
+          "id": "mobile_columns",
+          "label": "Products per row on mobile",
+          "options": [
+            {
+              "value": "1",
+              "label": "1 column"
+            },
+            {
+              "value": "2",
+              "label": "2 columns"
+            }
+          ],
+          "default": "1"
+        },
+        {
+          "type": "header",
+          "content": "Featured product cards"
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_large_cards",
+          "label": "Enable large product cards",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "large_card_indexes",
+          "label": "Large product card indexes",
+          "default": "1, 12",
+          "info": "Enter positions such as 1, 12. Featured rows alternate: the first large card is on the left, the second is on the right, with two smaller cards beside each."
+        },
         {
           "type": "text",
           "id": "filters",
@@ -122,6 +200,91 @@
         }
       ],
       "blocks": [
+        {
+          "type": "shop_the_look",
+          "name": "Shop the Look",
+          "limit": 2,
+          "settings": [
+            {
+              "type": "range",
+              "id": "position",
+              "label": "Show after product",
+              "min": 1,
+              "max": 100,
+              "step": 1,
+              "default": 12,
+              "info": "The block is inserted inside the product grid after this product. For example, 12 places it between products 12 and 13."
+            },
+            {
+              "type": "checkbox",
+              "id": "shop_look_use_page_width",
+              "label": "Use page width",
+              "info": "Keeps the block aligned with the collection grid. Turn off for a full-width desktop image.",
+              "default": true
+            },
+            {
+              "type": "range",
+              "id": "desktop_height",
+              "label": "Desktop image height",
+              "min": 280,
+              "max": 800,
+              "step": 10,
+              "unit": "px",
+              "default": 480
+            },
+            {
+              "type": "range",
+              "id": "mobile_height",
+              "label": "Mobile image height",
+              "min": 280,
+              "max": 700,
+              "step": 10,
+              "unit": "px",
+              "default": 420
+            },
+            {
+              "type": "inline_richtext",
+              "id": "heading",
+              "label": "Heading",
+              "default": "Shop <em>the Look</em>"
+            },
+            {
+              "type": "image_picker",
+              "id": "image",
+              "label": "Image"
+            },
+            {
+              "type": "image_picker",
+              "id": "mobile_image",
+              "label": "Mobile image"
+            },
+            {
+              "type": "text",
+              "id": "image_alt",
+              "label": "Image alt text"
+            },
+            {
+              "type": "header",
+              "content": "Featured products"
+            },
+            {
+              "type": "product",
+              "id": "featured_product_1",
+              "label": "Featured product 1"
+            },
+            {
+              "type": "product",
+              "id": "featured_product_2",
+              "label": "Featured product 2"
+            },
+            {
+              "type": "text",
+              "id": "featured_products_label",
+              "label": "Toggle label",
+              "default": "Featured Products"
+            }
+          ]
+        },
         {
           "type": "collection",
           "name": "Collection",
@@ -188,4 +351,3 @@
       ]
     }
   {% endschema %}
-  

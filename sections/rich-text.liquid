@@ -1,0 +1,237 @@
+<section
+  id="RichText-{{ section.id }}"
+  class="rich-text-section"
+  data-section-id="{{ section.id }}"
+  style="
+    --rich-text-background: {{ section.settings.background_color }};
+    --rich-text-color: {{ section.settings.text_color }};
+    --rich-text-content-width: {{ section.settings.content_width }}px;
+    --rich-text-padding-top-desktop: {{ section.settings.padding_top_desktop }}px;
+    --rich-text-padding-bottom-desktop: {{ section.settings.padding_bottom_desktop }}px;
+    --rich-text-padding-top-mobile: {{ section.settings.padding_top_mobile }}px;
+    --rich-text-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;
+  "
+>
+  <div class="rich-text-section__inner page-width rich-text-section__inner--{{ section.settings.alignment }}">
+    {% if section.settings.eyebrow != blank %}
+      <p class="rich-text-section__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {% endif %}
+
+    {% if section.settings.heading != blank %}
+      <div class="rich-text-section__heading">{{ section.settings.heading }}</div>
+    {% endif %}
+
+    {% if section.settings.body != blank %}
+      <div class="rich-text-section__body">{{ section.settings.body }}</div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  #RichText-{{ section.id }} {
+    padding-top: var(--rich-text-padding-top-desktop);
+    padding-bottom: var(--rich-text-padding-bottom-desktop);
+    color: var(--rich-text-color);
+    background: var(--rich-text-background);
+  }
+
+  #RichText-{{ section.id }} .rich-text-section__inner {
+    display: flex;
+    max-width: calc(var(--rich-text-content-width) + (var(--page-width-padding-inline) * 2));
+    flex-direction: column;
+    color: inherit;
+  }
+
+  #RichText-{{ section.id }} .rich-text-section__inner--left { align-items: flex-start; text-align: left; }
+  #RichText-{{ section.id }} .rich-text-section__inner--center { align-items: center; text-align: center; }
+  #RichText-{{ section.id }} .rich-text-section__inner--right { align-items: flex-end; text-align: right; }
+
+  #RichText-{{ section.id }} .rich-text-section__eyebrow {
+    margin: var(--spacing-0) var(--spacing-0) var(--spacing-29);
+    color: inherit;
+    font-family: var(--font-family-sohne);
+    font-size: var(--font-size-14);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-20);
+    letter-spacing: var(--letter-spacing-wide-more);
+    text-transform: uppercase;
+  }
+
+  #RichText-{{ section.id }} .rich-text-section__heading {
+    width: 100%;
+    margin: var(--spacing-0);
+    color: inherit;
+    font-family: var(--font-family-tiempos-headline);
+    font-size: var(--font-size-26);
+    font-weight: var(--font-weight-light);
+    line-height: var(--line-height-32);
+    letter-spacing: var(--letter-spacing-heading-tight);
+  }
+
+  #RichText-{{ section.id }} .rich-text-section__heading > * {
+    margin: var(--spacing-0);
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  #RichText-{{ section.id }} .rich-text-section__body {
+    width: 100%;
+    margin-top: var(--spacing-29);
+    color: inherit;
+    font-family: var(--font-family-sohne);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-24);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+
+  #RichText-{{ section.id }} .rich-text-section__body > * {
+    margin: var(--spacing-0);
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  #RichText-{{ section.id }} .rich-text-section__body > * + * { margin-top: var(--spacing-3); }
+  #RichText-{{ section.id }} a { color: inherit; }
+
+  @media (max-width: 649px) {
+    #RichText-{{ section.id }} {
+      padding-top: var(--rich-text-padding-top-mobile);
+      padding-bottom: var(--rich-text-padding-bottom-mobile);
+    }
+
+    #RichText-{{ section.id }} .rich-text-section__inner {
+      max-width: calc(var(--rich-text-content-width) + (var(--mobile-page-width-padding-inline) * 2));
+    }
+
+    #RichText-{{ section.id }} .rich-text-section__eyebrow {
+      margin-bottom: var(--spacing-7);
+      font-size: var(--font-size-sm);
+      line-height: var(--line-height-16);
+    }
+
+    #RichText-{{ section.id }} .rich-text-section__heading {
+      font-size: var(--font-size-2xl);
+      line-height: var(--line-height-28);
+    }
+
+    #RichText-{{ section.id }} .rich-text-section__body {
+      margin-top: var(--spacing-7);
+      font-size: var(--font-size-14);
+      line-height: var(--line-height-20);
+    }
+  }
+</style>
+{% schema %}
+{
+  "name": "Rich Text",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "About the collection"
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<p>This edit is a curated exploration of hue, harmony, and handcraft—where minimal design meets expressive color.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "Body",
+      "default": "<p>Each piece highlights a refined palette, using shifts in tone and texture to bring quiet vibrancy into any space. Thoughtfully woven and globally inspired, this edit celebrates color as a design element in its purest form: balanced, modern, and artfully understated.</p>"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Text alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "Content width",
+      "min": 400,
+      "max": 1000,
+      "step": 20,
+      "unit": "px",
+      "default": 640
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#675462"
+    },
+    {
+      "type": "header",
+      "content": "Desktop spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Top padding",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 94
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 70
+    },
+    {
+      "type": "header",
+      "content": "Mobile spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rich Text"
+    }
+  ]
+}
+{% endschema %}

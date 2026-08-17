@@ -1,0 +1,47 @@
+.plp-hero { position: relative; isolation: isolate; overflow: hidden; margin-top: var(--plp-hero-margin-top-desktop); margin-bottom: var(--plp-hero-margin-bottom-desktop); padding-top: var(--plp-hero-padding-top-desktop); padding-bottom: var(--plp-hero-padding-bottom-desktop); color: var(--plp-hero-text-color); }
+
+/* Keep the header in its normal layout position. Pull only the opted-in hero
+   upward beneath it and remove the header background. */
+body:has(.plp-hero[data-header-overlay="true"]) .site-header-wrapper { position: relative; z-index: 100; background: transparent; }
+body:has(.plp-hero[data-header-overlay="true"]) .site-header { background: transparent; }
+body:has(.plp-hero[data-header-overlay="true"]) .enkay-desktop-navigation__link,
+body:has(.plp-hero[data-header-overlay="true"]) .enkay-header-actions__account,
+body:has(.plp-hero[data-header-overlay="true"]) .enkay-header-actions .cart-link__quantity { color: var(--color-light-white); }
+body:has(.plp-hero[data-header-overlay="true"]) .enkay-header-actions__account svg path { stroke: var(--color-light-white); }
+body:has(.plp-hero[data-header-overlay="true"]) .header-logo__image img,
+body:has(.plp-hero[data-header-overlay="true"]) .enkay-mobile-navigation__toggle .icon-mobile-menu,
+body:has(.plp-hero[data-header-overlay="true"]) .enkay-header-actions .header-search__button::before,
+body:has(.plp-hero[data-header-overlay="true"]) .enkay-header-actions .cart-link button::before,
+body:has(.plp-hero[data-header-overlay="true"]) .enkay-header-actions .cart-link_button-cart-link::before { filter: brightness(0) invert(1); }
+body:has(.plp-hero[data-header-overlay="true"]) .enkay-mobile-navigation__toggle,
+body:has(.plp-hero[data-header-overlay="true"]) .enkay-mobile-navigation__toggle span { color: var(--color-light-white); border-color: var(--color-light-white); }
+body:has(.plp-hero[data-header-overlay="true"]) .plp-hero[data-header-overlay="true"] { margin-top: calc(var(--plp-hero-margin-top-desktop) - var(--header-height-desktop)); }
+.plp-hero__backgrounds, .plp-hero__background { position: absolute; inset: var(--spacing-0); }
+.plp-hero__backgrounds { z-index: -1; overflow: hidden; background: var(--color-light-black); pointer-events: none; }
+.plp-hero__background { opacity: 0; background-position: center; background-repeat: repeat; background-size: cover; pointer-events: none; transition: opacity var(--plp-hero-background-fade-duration) ease-in-out; }
+.plp-hero__background.is-active { opacity: 1; }
+.plp-hero__inner, .plp-hero__swiper { position: relative; width: 100%; }
+.plp-hero__swiper { overflow: hidden; touch-action: pan-y; cursor: grab; }
+.plp-hero__swiper.is-dragging { cursor: grabbing; }
+.plp-hero__swiper .swiper-wrapper { display: flex; width: 100%; transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+.plp-hero__slide { height: auto; flex: 0 0 100%; width: 100%; }
+.plp-hero__slide-link { display: flex; flex-direction: column; align-items: center; color: inherit; text-decoration: none; }
+.plp-hero__media { position: relative; width: var(--plp-hero-image-width-desktop); height: var(--plp-hero-image-height-desktop); }
+.plp-hero__image { display: block; width: 100%; height: 100%; object-fit: cover; }
+.plp-hero__overlay-copy { position: absolute; top: 50%; left: 50%; z-index: 1; width: max-content; max-width: 90vw; transform: translate(-50%, -50%); text-align: center; }
+.plp-hero__eyebrow, .plp-hero__heading, .plp-hero__rug-name, .plp-hero__rug-subtitle { margin: var(--spacing-0); color: var(--plp-hero-text-color); text-align: center; }
+.plp-hero__eyebrow { margin-bottom: var(--spacing-1); font-family: var(--font-family-sohne); font-size: var(--plp-hero-eyebrow-font-size); font-style: var(--font-style-normal); font-weight: var(--font-weight-medium); line-height: var(--plp-hero-eyebrow-line-height); text-transform: uppercase; }
+.plp-hero__heading { font-family: var(--font-family-tiempos-headline); font-size: var(--plp-hero-heading-font-size-desktop); font-style: var(--font-style-normal); font-weight: var(--font-weight-light); line-height: var(--plp-hero-heading-line-height-desktop); white-space: nowrap; }
+.plp-hero__product-copy { margin-top: var(--plp-hero-product-copy-gap); }
+.plp-hero__rug-name {margin-bottom: var(--spacing-1); font-family: var(--font-family-tiempos-headline); font-size: var(--plp-hero-rug-name-font-size); font-style: var(--font-style-normal); font-weight: var(--font-weight-semibold); line-height: var(--plp-hero-rug-name-line-height); }
+.plp-hero__rug-subtitle { font-family: var(--font-family-tiempos-headline); font-size: var(--plp-hero-rug-subtitle-font-size); font-style: var(--font-style-italic); font-weight: var(--font-weight-light); line-height: var(--plp-hero-rug-subtitle-line-height); }
+.plp-hero__pagination { display: flex; position: static; width: auto !important; margin-top: var(--plp-hero-pagination-top); align-items: center; justify-content: center; gap: var(--plp-hero-pagination-gap); }
+.plp-hero__pagination-dot { width: var(--plp-hero-pagination-dot-size); height: var(--plp-hero-pagination-dot-size); min-height: 0; margin: var(--spacing-0); padding: var(--spacing-0); opacity: 0.4; background: var(--plp-hero-text-color); border: 0; border-radius: var(--radius-pill); cursor: pointer; }
+.plp-hero__pagination-dot.is-active { opacity: 1; }
+@media (max-width: 649px) {
+  .plp-hero { margin-top: var(--plp-hero-margin-top-mobile); margin-bottom: var(--plp-hero-margin-bottom-mobile); padding-top: var(--plp-hero-padding-top-mobile); padding-bottom: var(--plp-hero-padding-bottom-mobile); }
+  body:has(.plp-hero[data-header-overlay="true"]) .plp-hero[data-header-overlay="true"] { margin-top: calc(var(--plp-hero-margin-top-mobile) - 60px); }
+  .plp-hero__media { width: min(var(--plp-hero-image-width-mobile), var(--plp-hero-image-max-width-mobile)); height: var(--plp-hero-image-height-mobile); }
+  .plp-hero__heading { font-size: var(--plp-hero-heading-font-size-mobile); line-height: var(--plp-hero-heading-line-height-mobile); white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) { .plp-hero__background { transition-duration: 1ms; } }

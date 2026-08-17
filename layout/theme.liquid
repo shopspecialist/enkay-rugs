@@ -32,7 +32,7 @@
 
   </head>
 
-  <body class="template-{{ template.name | handle }} {% if template.suffix %}template-{{ template.name | handle }}-{{ template.suffix }}{% endif %} layout--default{% if settings.ss_enable and collection.handle and collection.handle == settings.ss_collection_handle %} ss-shop{% endif %}"
+  <body class="template-{{ template.name | handle }} {% if template.suffix %}template-{{ template.name | handle }}-{{ template.suffix }}{% endif %} layout--default"
     data-cro-implementation-ek024="v1"
   >
     {% render 'icon-store' %}
@@ -162,9 +162,6 @@
 
     {%- include 'template-scripts' -%}
     {%- include 'bva-datalayer-body' -%}
-    {% if settings.ss_enable %}
-        {% render 'ss-intellisuggest' %}
-    {% endif %}
 
 <style>
   .product-form__button-wrapper{

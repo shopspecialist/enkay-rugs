@@ -9,7 +9,7 @@
  */
 {
   "current": {
-    "max_width_container": 1196,
+    "max_width_container": 1456,
     "share_twitter": false,
     "social_twitter_link": "",
     "social_facebook_link": "https://www.facebook.com/enkayhomedecor",
@@ -52,8 +52,6 @@
     "ek023-show-urgency-prop-mobile": true,
     "ek023-show-urgency-prop-font-color": "#ba8e23",
     "favicon": "shopify://shop_images/Enkay_Master_Logotype_BLK.jpg",
-    "ss_enable": true,
-    "ss_site_id": "iwefs0",
     "multipass_header": "Welcome to Enkay",
     "multipass_message": "Prefer to shop Enkay.com directly? Then set your Enkay password here and next time you can log in directly from enkay.com",
     "multipass_ctacopy": "Continue Shopping",

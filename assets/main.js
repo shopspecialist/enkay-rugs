@@ -5791,13 +5791,6 @@
         watch: {},
         mounted: function () {
           var t = this;
-          window.addEventListener("DOMContentLoaded", function (e) {
-            setTimeout(function () {
-              document.querySelector(
-                "section.collection-grid__inner-wrapper.ng-scope"
-              ).style.maxWidth = t.maxWidth + "px";
-            }, "2000");
-          });
         },
         methods: {
           addToCompare: function (t) {
@@ -13300,6 +13293,44 @@
                                   "collection-grid__mobile-filter-menu",
                               },
                               [
+                                i(
+                                  "div",
+                                  {
+                                    staticClass:
+                                      "collection-grid__combined-sort-menu",
+                                  },
+                                  [
+                                    i(
+                                      "h3",
+                                      {
+                                        staticClass:
+                                          "collection-grid__mobile-sort-menu-title",
+                                      },
+                                      [t._v("Sort")]
+                                    ),
+                                    t._l(t.sortingOptions, function (e, n) {
+                                      return i(
+                                        "button",
+                                        {
+                                          key: e.label + "__combined__" + n,
+                                          staticClass:
+                                            "collection-grid__mobile-sort-menu-item",
+                                          class: {
+                                            "is-selected":
+                                              t.currentSortMethod === e.value,
+                                          },
+                                          on: {
+                                            click: function (i) {
+                                              t.currentSortMethod = e.value;
+                                            },
+                                          },
+                                        },
+                                        [t._v(t._s(e.label))]
+                                      );
+                                    }),
+                                  ],
+                                  2
+                                ),
                                 i(
                                   "div",
                                   {

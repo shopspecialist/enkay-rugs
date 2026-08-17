@@ -1,5 +1,13 @@
-<section class="collection-header">
-  <div class="collection-header__wrapper" style="max-width: {{ settings.max_width_container }}px">
+<section
+  class="collection-header"
+  style="
+    --collection-header-padding-top-desktop: {{ section.settings.padding_top_desktop }}px;
+    --collection-header-padding-bottom-desktop: {{ section.settings.padding_bottom_desktop }}px;
+    --collection-header-padding-top-mobile: {{ section.settings.padding_top_mobile }}px;
+    --collection-header-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;
+  "
+>
+  <div class="collection-header__wrapper page-width">
 
     <div class="collection-header__grid">
       <div class="collection-header__text">
@@ -24,3 +32,59 @@
 
   </div>
 </section>
+
+{% schema %}
+{
+  "name": "Collection header",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Desktop spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 82
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Mobile spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top padding",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    }
+  ]
+}
+{% endschema %}

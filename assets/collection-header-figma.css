@@ -1,0 +1,65 @@
+.collection-header {
+  padding-top: var(--collection-header-padding-top-desktop);
+  padding-bottom: var(--collection-header-padding-bottom-desktop);
+}
+
+.collection-header__wrapper {
+  max-width: none;
+}
+
+.collection-header__title {
+  margin: var(--spacing-0);
+  color: var(--color-text);
+  font-family: var(--font-family-tiempos-headline);
+  font-size: var(--font-size-h1);
+  font-style: var(--font-style-normal);
+  font-weight: var(--font-weight-light);
+  line-height: var(--line-height-110);
+  letter-spacing: var(--letter-spacing-h1);
+}
+
+@media (max-width: 649px) {
+  .collection-header {
+    padding-top: var(--collection-header-padding-top-mobile);
+    padding-bottom: var(--collection-header-padding-bottom-mobile);
+  }
+
+  .collection-header__title {
+    color: var(--color-light-black);
+    font-family: var(--font-family-tiempos-headline);
+    font-size: var(--collection-header-mobile-title-size);
+    font-style: var(--font-style-normal);
+    font-weight: var(--font-weight-light);
+    line-height: var(--collection-header-mobile-title-line-height);
+    letter-spacing: var(--collection-header-mobile-title-letter-spacing);
+    padding-bottom: var(--spacing-4);
+  }
+
+  .collection-header__description,
+  .collection-header__description p {
+    color: var(--color-light-black);
+    font-family: var(--font-family-sohne);
+    font-size: var(--font-size-base);
+    font-style: var(--font-style-normal);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-24);
+    letter-spacing: var(--letter-spacing-description);
+  }
+}
+
+.collection-header__description {
+  color: var(--color-text);
+  font-family: var(--font-family-sohne);
+  font-size: var(--font-size-base);
+  font-style: var(--font-style-normal);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-24);
+  letter-spacing: var(--letter-spacing-description);
+}
+
+.collection-header__description p {
+  margin: var(--spacing-0);
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}

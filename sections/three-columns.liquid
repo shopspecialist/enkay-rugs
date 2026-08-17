@@ -1,83 +1,182 @@
-{%- capture slider_options -%}
-  {
-    "preloadImages": false,
-    "watchSlidesVisibility": true,
-    "centeredSlides": false,
-    "slidesPerView": 3,
-    "spaceBetween": 20,
-    "loop": false,
-    "pagination": {
-      "el": "carousel__pagination",
-      "type": "fraction"
-    },
-    breakpoints: {
-      640: {
-        slidesPerView: 1,
-        "spaceBetween": 20
-      }
-    }
-  }
-{%- endcapture -%}
+<section
+  {% render 'section-id' %}
+  class="three-columns three-columns--figma"
+  style="
+    --three-columns-padding-top-desktop: {{ section.settings.padding_top_desktop }}px;
+    --three-columns-padding-bottom-desktop: {{ section.settings.padding_bottom_desktop }}px;
+    --three-columns-padding-top-mobile: {{ section.settings.padding_top_mobile }}px;
+    --three-columns-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;
+    background-color: {{ section.settings.background_color }};
+    {% if section.settings.background_image != blank %}background-image: url('{{ section.settings.background_image | image_url: width: 2400 }}');{% else %}background-image: none;{% endif %}
+  "
+>
+  <div class="three-columns__wrapper page-width">
+    {% if section.settings.heading != blank %}
+      <div class="three-columns__heading">{{ section.settings.heading }}</div>
+    {% endif %}
 
-<div {% render "section-id" %} class="three-columns">
-  <div style="max-width: {{ settings.max_width_container }}px" class="three-columns__wrapper three-columns__wrapper--grid container" v-if="!['mobile'].includes($mq)">
-    <div class="row">
+    <div class="three-columns__grid" data-three-columns-track>
       {% for block in section.blocks %}
-        <div class="column medium-4">
-          {%- render 'three-column-item', item: block -%}
-        </div>
+        {% render 'three-column-item', item: block %}
       {% endfor %}
     </div>
+
+    {% if section.blocks.size > 1 %}
+      <div class="three-columns__pagination" aria-label="Choose feature">
+        {% for block in section.blocks %}
+          <button
+            type="button"
+            class="three-columns__pagination-dot{% if forloop.first %} is-active{% endif %}"
+            aria-label="Show feature {{ forloop.index }}"
+            aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+            data-three-columns-dot="{{ forloop.index0 }}"
+          ></button>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if section.settings.button_label != blank %}
+      <a class="three-columns__button" href="{{ section.settings.button_link | default: '#' }}">
+        {{ section.settings.button_label | escape }}
+      </a>
+    {% endif %}
   </div>
-  <div class="three-columns__wrapper" v-else>
-    <carousel name="item-grid-carousel" :options="{{ slider_options | escape }}">
-      {%- for block in section.blocks -%}
-        <swiper-slide key="three-columns-item-{{forloop.index}}">{%- render 'three-column-item', item: block -%}</swiper-slide>
-      {%- endfor -%}
-    </carousel>
-  </div>
-</div>
+</section>
 
 {% schema %}
-  {
-    "name": "Three Columns - Card",
-    "settings": [
-      {
-        "type": "text",
-        "id": "section_id",
-        "label": "Section ID",
-        "info": "ID is used for custom style, to target for anchor link. ID should be all lowercase with no space, but dashes between words. Ex: our-story"
-      }
-    ],
-    "blocks":[
-      {
-        "type": "column",
-        "name": "Column",
-        "settings":[
-          {
-            "type": "image_picker",
-            "id": "image",
-            "label": "Image",
-            "info": "Recommended Width: 400px"
-          },
-          {
-            "type": "url",
-            "id": "link",
-            "label": "Link",
-            "info": "URL to which the image should link"
-          },
-          {
-            "type": "richtext",
-            "id": "text",
-            "label": "Body Text"
-          }
-        ]
-      }
-    ],
-    "presets": [
-      {
-        "name": "Three Columns - Card"
-      }
-    ]
-  }
+{
+  "name": "Three Columns - Card",
+  "max_blocks": 20,
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_id",
+      "label": "Section ID",
+      "info": "Used for anchor links. Use lowercase letters and dashes."
+    },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "<p>Choose With <em>Confidence</em></p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background texture"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#f7f5ef"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Desktop spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Top padding",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 136
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 136
+    },
+    {
+      "type": "header",
+      "content": "Mobile spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Icon",
+          "info": "Transparent PNG or SVG-style artwork recommended."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Card link"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Rugs Ship Free"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description",
+          "default": "<p>Lorem ipsum dolor sit amet consectetur. Velit non nunc nam nisl sociis gravida aliquet nulla.</p>"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Legacy body text",
+          "info": "Used only when the new title and description fields are empty."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Three Columns - Card",
+      "blocks": [
+        { "type": "column" },
+        { "type": "column" },
+        { "type": "column" }
+      ]
+    }
+  ]
+}
 {% endschema %}

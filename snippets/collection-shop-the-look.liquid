@@ -1,0 +1,162 @@
+{%- liquid
+  assign look_image = block.settings.image
+  assign look_mobile_image = block.settings.mobile_image | default: look_image
+  assign has_featured_products = false
+  if block.settings.featured_product_1 != blank or block.settings.featured_product_2 != blank
+    assign has_featured_products = true
+  endif
+-%}
+
+<article
+  class="collection-shop-look{% unless block.settings.shop_look_use_page_width %} collection-shop-look--full-width{% endunless %}"
+  data-collection-shop-look
+  style="--shop-look-height-desktop: {{ block.settings.desktop_height }}px; --shop-look-height-mobile: {{ block.settings.mobile_height }}px;"
+  {{ block.shopify_attributes }}
+>
+  {% if block.settings.heading != blank %}
+    <div class="collection-shop-look__heading">{{ block.settings.heading }}</div>
+  {% endif %}
+
+  <div class="collection-shop-look__media">
+    {% if look_image != blank %}
+      <picture>
+        {% if look_mobile_image != blank %}
+          <source media="(max-width: 649px)" srcset="{{ look_mobile_image | image_url: width: 900 }}">
+        {% endif %}
+        {{ look_image | image_url: width: 2400 | image_tag:
+          class: 'collection-shop-look__image',
+          loading: 'lazy',
+          widths: '720, 1000, 1400, 1800, 2400',
+          sizes: '(min-width: 650px) calc(100vw - 64px), 100vw',
+          alt: block.settings.image_alt
+        }}
+      </picture>
+    {% else %}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'collection-shop-look__image placeholder-svg' }}
+    {% endif %}
+
+    {% if has_featured_products %}
+    <div class="hero-featured-products collection-shop-look__featured" data-hero-featured-products>
+      <div
+        class="hero-featured-products__panel"
+        id="CollectionFeaturedProducts-{{ section.id }}-{{ block.id }}"
+        data-featured-products-panel
+        hidden
+      >
+        <div class="hero-featured-products__group" data-featured-products-group data-slide-index="0">
+          {% for product_index in (1..2) %}
+            {% assign product_setting_id = 'featured_product_' | append: product_index %}
+            {% assign featured_product = block.settings[product_setting_id] %}
+            {% if featured_product != blank %}
+              {%- liquid
+                assign featured_image = featured_product.featured_image
+                assign color_option = nil
+                assign color_option_position = nil
+                assign sub_features = featured_product.metafields.custom.sub_features
+                if sub_features == blank
+                  assign sub_features = featured_product.metafields.custom_fields.sub_features
+                endif
+                for option in featured_product.options_with_values
+                  assign option_name = option.name | downcase
+                  if option_name contains 'color' or option_name contains 'colour'
+                    assign color_option = option
+                    assign color_option_position = option.position
+                    break
+                  endif
+                endfor
+              -%}
+              <article class="hero-featured-product" data-hero-product-card>
+                <a class="hero-featured-product__image-link" href="{{ featured_product.url }}" data-hero-product-link>
+                  {% if featured_image != blank %}
+                    {{ featured_image | image_url: width: 320 | image_tag:
+                      class: 'hero-featured-product__image',
+                      loading: 'lazy',
+                      widths: '160, 240, 320',
+                      sizes: '76px',
+                      data-hero-product-image: ''
+                    }}
+                  {% endif %}
+                </a>
+
+                <div class="hero-featured-product__content">
+                  {% if color_option != nil %}
+                    <div class="hero-featured-product__swatches" aria-label="{{ color_option.name | escape }} options">
+                      {% for color_value in color_option.values %}
+                        {%- liquid
+                          assign swatch_variant = nil
+                          for variant in featured_product.variants
+                            assign variant_matches = false
+                            if color_option_position == 1 and variant.option1 == color_value
+                              assign variant_matches = true
+                            elsif color_option_position == 2 and variant.option2 == color_value
+                              assign variant_matches = true
+                            elsif color_option_position == 3 and variant.option3 == color_value
+                              assign variant_matches = true
+                            endif
+                            if variant_matches
+                              assign swatch_variant = variant
+                              if variant.featured_image != blank
+                                break
+                              endif
+                            endif
+                          endfor
+                          assign variant_image = swatch_variant.featured_image | default: featured_image
+                          assign swatch_asset_name = 'color_' | append: color_value | replace: '/', '-' | replace: ' ', '' | downcase | append: '_swatch_30x.jpg'
+                        -%}
+                        <button
+                          type="button"
+                          class="hero-featured-product__swatch{% if forloop.first %} is-selected{% endif %}{% if forloop.index > 3 %} is-extra{% endif %}"
+                          aria-label="Show {{ color_value | escape }}"
+                          aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+                          data-hero-swatch
+                          data-image-src="{{ variant_image | image_url: width: 320 }}"
+                          data-image-alt="{{ variant_image.alt | default: featured_product.title | escape }}"
+                          data-variant-url="{{ featured_product.url }}?variant={{ swatch_variant.id }}"
+                          data-variant-price="{{ swatch_variant.price | money | escape }}"
+                          style="--hero-swatch-image: url('{{ swatch_asset_name | file_url }}');"
+                        ><span class="u-sr-only">{{ color_value }}</span></button>
+                      {% endfor %}
+                      {% if color_option.values.size > 3 %}
+                        <button
+                          type="button"
+                          class="hero-featured-product__more"
+                          aria-expanded="false"
+                          data-hero-swatches-toggle
+                          data-more-label="+{{ color_option.values.size | minus: 3 }} more"
+                        >+{{ color_option.values.size | minus: 3 }} more</button>
+                      {% endif %}
+                    </div>
+                  {% endif %}
+
+                  <h3 class="hero-featured-product__title">
+                    <a href="{{ featured_product.url }}" data-hero-product-link>{{ featured_product.title | escape }}</a>
+                  </h3>
+                  {% if sub_features != blank %}
+                    <div class="hero-featured-product__features">
+                      {% if sub_features.type != blank %}{{ sub_features | metafield_tag }}{% else %}{{ sub_features }}{% endif %}
+                    </div>
+                  {% endif %}
+                  <p class="hero-featured-product__price" data-hero-product-price>
+                    {% if featured_product.price_varies %}from {% endif %}{{ featured_product.price_min | money }}
+                  </p>
+                </div>
+              </article>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="hero-featured-products__toggle"
+        aria-expanded="false"
+        aria-controls="CollectionFeaturedProducts-{{ section.id }}-{{ block.id }}"
+        data-featured-products-toggle
+      >
+        <span>{{ block.settings.featured_products_label | escape }}</span>
+        <span aria-hidden="true" data-featured-products-symbol>+</span>
+      </button>
+    </div>
+    {% endif %}
+  </div>
+</article>

@@ -273,7 +273,7 @@
   max-height: var(--cart-drawer-checkout-max-height);
   margin-top: var(--cart-drawer-subtotal-checkout-gap) !important;
   padding: var(--cart-drawer-checkout-padding-block-start) var(--cart-drawer-checkout-padding-inline) var(--cart-drawer-checkout-padding-block-end) !important;
-  color: var(--cart-drawer-checkout-text-color) !important;
+  color: var(--cart-drawer-checkout-text-color);
   font-family: var(--font-family-sohne);
   font-size: var(--cart-drawer-checkout-font-size);
   font-style: var(--font-style-normal);
@@ -282,6 +282,10 @@
   text-align: center;
   text-transform: uppercase;
   border-radius: var(--radius-medium);
+}
+
+.sidecart__footer .sidecart__checkout-cta:hover {
+  color: var(--color-light-black);
 }
 
 /* Legacy builds inserted the story pre-heading as the text "undefined". */

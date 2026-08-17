@@ -81,8 +81,11 @@
     var toggle = event.target.closest('[data-featured-products-toggle]');
     if (toggle) {
       event.preventDefault();
+      var featuredProducts = toggle.closest('[data-hero-featured-products]');
       var section = getHeroSection(toggle);
-      var panel = section && section.querySelector('[data-featured-products-panel]');
+      var panel = featuredProducts
+        ? featuredProducts.querySelector('[data-featured-products-panel]')
+        : section && section.querySelector('[data-featured-products-panel]');
       if (!panel) return;
 
       var expanded = toggle.getAttribute('aria-expanded') !== 'true';

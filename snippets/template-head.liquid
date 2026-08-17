@@ -14,7 +14,6 @@
   {%- comment -%} This following line disable the Mulberry GTM / GA tag / To avoid a duplicate GTM tag / Instruction sent by Mulberry {%- endcomment -%}
   window.mb_gtm_is_disabled = true;
 </script>
-
 {%- capture seo_title -%}
   {{ page_title }}
   {%- if current_tags -%}
@@ -41,6 +40,11 @@
 {{ 'bvaccel-app.css' | asset_url | stylesheet_tag }}
 {{ 'variables.css' | asset_url | stylesheet_tag }}
 {{ 'cart-drawer-figma.css' | asset_url | stylesheet_tag }}
+{{ 'collection-header-figma.css' | asset_url | stylesheet_tag }}
+{{ 'collection-grid-figma.css' | asset_url | stylesheet_tag }}
+{{ 'collection-product-card.css' | asset_url | stylesheet_tag }}
+{{ 'three-columns-figma.css' | asset_url | stylesheet_tag }}
+{{ 'plp-hero-carousel.css' | asset_url | stylesheet_tag }}
 
 <style>[v-cloak] { opacity: 0; max-height: 100vh; }</style>
 
@@ -65,7 +69,3 @@ new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-PN4SGMX');</script>
-
-{% if settings.ss_enable %}
-	{% render 'ss-script' %}
-{% endif %}

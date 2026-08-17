@@ -9,15 +9,108 @@
  */
 {
   "sections": {
+    "plp_hero_carousel_QeQYXx": {
+      "type": "plp-hero-carousel",
+      "blocks": {
+        "slide_iqMwaP": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/image_1_bf6a5085-4651-4e4f-a777-9f5a7aaeea1a.png",
+            "image_alt": "",
+            "eyebrow": "Collection",
+            "heading": "A Study In Color",
+            "rug_name": "Raisa Rug",
+            "rug_subtitle": "Jaipur Living",
+            "background_color": "#675462",
+            "link": ""
+          }
+        },
+        "slide_w9XJfm": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/FOL01_POF100542_POF_DT_49bdbc83-9645-4ea8-bbd5-687d5434df6a.jpg",
+            "image_alt": "",
+            "eyebrow": "Collection",
+            "heading": "A Study In Color",
+            "rug_name": "Raisa Rug",
+            "rug_subtitle": "Jaipur Living",
+            "background_color": "#636754",
+            "link": ""
+          }
+        },
+        "slide_yRB3Qi": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/image_1_bf6a5085-4651-4e4f-a777-9f5a7aaeea1a.png",
+            "image_alt": "",
+            "eyebrow": "Collection",
+            "heading": "A Study In Color",
+            "rug_name": "Raisa Rug",
+            "rug_subtitle": "Jaipur Living",
+            "background_color": "#675462",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_iqMwaP",
+        "slide_w9XJfm",
+        "slide_yRB3Qi"
+      ],
+      "name": "PLP Hero Carousel",
+      "settings": {
+        "overlay_header": false,
+        "enable_autoplay": true,
+        "autoplay_delay": 5,
+        "enable_loop": true,
+        "pause_on_hover": true,
+        "slide_duration": 600,
+        "background_fade_duration": 600,
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_top_desktop": 96,
+        "padding_bottom_desktop": 64,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "padding_top_mobile": 80,
+        "padding_bottom_mobile": 56
+      }
+    },
     "collection-header": {
       "type": "collection-header",
-      "settings": {}
+      "disabled": true,
+      "settings": {
+        "padding_top_desktop": 82,
+        "padding_bottom_desktop": 40,
+        "padding_top_mobile": 58,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "rich_text_zHq7Bw": {
+      "type": "rich-text",
+      "name": "Rich Text",
+      "settings": {
+        "eyebrow": "About the collection",
+        "heading": "<p>This edit is a curated exploration of hue, harmony, and handcraft—where minimal design meets expressive color.</p>",
+        "body": "<p>Each piece highlights a refined palette, using shifts in tone and texture to bring quiet vibrancy into any space. Thoughtfully woven and globally inspired, this edit celebrates color as a design element in its purest form: balanced, modern, <br/>and artfully understated.</p>",
+        "alignment": "center",
+        "content_width": 660,
+        "description_width": 560,
+        "description_width_mobile": 340,
+        "background_color": "#fefdfb",
+        "text_color": "#675462",
+        "padding_top_desktop": 94,
+        "padding_bottom_desktop": 70,
+        "padding_top_mobile": 64,
+        "padding_bottom_mobile": 64
+      }
     },
     "collection-grid": {
       "type": "collection-grid",
       "blocks": {
         "bf7d09e2-c485-4668-b9a0-ebc9c25ec91d": {
           "type": "collection",
+          "disabled": true,
           "settings": {
             "collection": "",
             "cta_title": "sdfasdfasdfasdf",
@@ -27,20 +120,101 @@
             "cta_btn_text": "",
             "cta_btn_link": ""
           }
+        },
+        "shop_the_look_J8pQ2n": {
+          "type": "shop_the_look",
+          "settings": {
+            "position": 12,
+            "shop_look_use_page_width": true,
+            "desktop_height": 480,
+            "mobile_height": 420,
+            "heading": "Shop <em>the Look</em>",
+            "image": "shopify://shop_images/1779955046321-TRAD3-BEI-SPAZIO-1-3_1_8631c6f1-a4c0-4a29-9b1d-acf1deccb3c6.jpg",
+            "mobile_image": "shopify://shop_images/taylor-friehl-B2vrSzxm43U-unsplash_2.png",
+            "image_alt": "",
+            "featured_product_1": "nodu-rug",
+            "featured_product_2": "adana-rug",
+            "featured_products_label": "Featured Products"
+          }
         }
       },
       "block_order": [
-        "bf7d09e2-c485-4668-b9a0-ebc9c25ec91d"
+        "bf7d09e2-c485-4668-b9a0-ebc9c25ec91d",
+        "shop_the_look_J8pQ2n"
       ],
       "settings": {
+        "padding_top_desktop": 32,
+        "padding_bottom_desktop": 40,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 40,
+        "mobile_columns": "2",
+        "show_more_border_radius": 4,
+        "enable_large_cards": true,
+        "large_card_indexes": "1, 12",
         "filters": "size,color,material,pattern,region",
-        "ek004-show-color-swatch": false,
-        "ek004-show-compare-icon": false
+        "ek004-show-color-swatch": true,
+        "ek004-show-compare-icon": false,
+        "ek030_show_add_swatch_summary": true
+      }
+    },
+    "three_columns_mUrb8F": {
+      "type": "three-columns",
+      "blocks": {
+        "column_zVwyBw": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Image_2026-07-08_at_4.48.14_PM_1.png",
+            "link": "",
+            "title": "Rugs Ship Free",
+            "description": "<p>Lorem ipsum dolor sit amet consectetur. Velit non nunc nam nisl sociis gravida aliquet nulla.</p>",
+            "text": ""
+          }
+        },
+        "column_NLEYLM": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Image_2026-07-08_at_4.48.14_PM_1_1cb2aec3-260c-4349-9df3-98f97fda55ea.png",
+            "link": "",
+            "title": "Rugs Ship Free",
+            "description": "<p>Lorem ipsum dolor sit amet consectetur. Velit non nunc nam nisl sociis gravida aliquet nulla.</p>",
+            "text": ""
+          }
+        },
+        "column_WwthrB": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Image_2026-07-08_at_4.48.14_PM_1_de448e71-ed20-48c3-a313-15e1290bfe4f.png",
+            "link": "",
+            "title": "Rugs Ship Free",
+            "description": "<p>Lorem ipsum dolor sit amet consectetur. Velit non nunc nam nisl sociis gravida aliquet nulla.</p>",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_zVwyBw",
+        "column_NLEYLM",
+        "column_WwthrB"
+      ],
+      "name": "Three Columns - Card",
+      "settings": {
+        "section_id": "",
+        "heading": "<p>Choose With <em>Confidence</em></p>",
+        "background_color": "#faf1e4",
+        "button_label": "Frequently Asked Questions",
+        "button_link": "",
+        "padding_top_desktop": 136,
+        "padding_bottom_desktop": 136,
+        "padding_top_mobile": 64,
+        "padding_bottom_mobile": 64
       }
     }
   },
   "order": [
+    "plp_hero_carousel_QeQYXx",
     "collection-header",
-    "collection-grid"
+    "rich_text_zHq7Bw",
+    "collection-grid",
+    "three_columns_mUrb8F"
   ]
 }

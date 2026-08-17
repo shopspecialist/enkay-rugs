@@ -27,10 +27,27 @@
             "cta_btn_text": "",
             "cta_btn_link": ""
           }
+        },
+        "shop_the_look_J8pQ2n": {
+          "type": "shop_the_look",
+          "settings": {
+            "position": 12,
+            "shop_look_use_page_width": true,
+            "desktop_height": 480,
+            "mobile_height": 420,
+            "heading": "Shop <em>the Look</em>",
+            "image": "shopify://shop_images/1779955046321-TRAD3-BEI-SPAZIO-1-3_1_8631c6f1-a4c0-4a29-9b1d-acf1deccb3c6.jpg",
+            "mobile_image": "shopify://shop_images/taylor-friehl-B2vrSzxm43U-unsplash_2.png",
+            "image_alt": "",
+            "featured_product_1": "nodu-rug",
+            "featured_product_2": "adana-rug",
+            "featured_products_label": "Featured Products"
+          }
         }
       },
       "block_order": [
-        "bf7d09e2-c485-4668-b9a0-ebc9c25ec91d"
+        "bf7d09e2-c485-4668-b9a0-ebc9c25ec91d",
+        "shop_the_look_J8pQ2n"
       ],
       "settings": {
         "filters": "size,color,material,pattern,region"

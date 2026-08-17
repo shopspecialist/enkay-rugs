@@ -6,6 +6,10 @@
     return element.closest('.featured-collection[data-section-id]');
   }
 
+  function getProductCard(element) {
+    return element.closest('[data-product-card]');
+  }
+
   function selectSwatch(swatch) {
     var card = swatch.closest('[data-product-card]');
     if (!card) return;
@@ -146,7 +150,7 @@
 
   document.addEventListener('click', function (event) {
     var scrollbar = event.target.closest('[data-image-scrollbar]');
-    if (scrollbar && getSection(scrollbar)) {
+    if (scrollbar && getProductCard(scrollbar)) {
       event.preventDefault();
       event.stopPropagation();
       selectImageFromScrollbar(scrollbar, event.clientX);
@@ -164,14 +168,14 @@
     }
 
     var swatch = event.target.closest('.featured-product-card__swatch');
-    if (swatch && getSection(swatch)) {
+    if (swatch && getProductCard(swatch)) {
       event.preventDefault();
       selectSwatch(swatch);
       return;
     }
 
     var toggle = event.target.closest('[data-swatch-toggle]');
-    if (toggle && getSection(toggle)) {
+    if (toggle && getProductCard(toggle)) {
       event.preventDefault();
       toggleSwatches(toggle);
       return;
@@ -189,7 +193,7 @@
 
   document.addEventListener('pointerdown', function (event) {
     var scrollbar = event.target.closest('[data-image-scrollbar]');
-    if (scrollbar && getSection(scrollbar)) {
+    if (scrollbar && getProductCard(scrollbar)) {
       event.preventDefault();
       if (scrollbar.setPointerCapture) scrollbar.setPointerCapture(event.pointerId);
       activeScrollbar = { scrollbar: scrollbar, pointerId: event.pointerId };
@@ -198,7 +202,7 @@
     }
 
     var slider = event.target.closest('[data-product-image-slider]');
-    if (!slider || !getSection(slider)) return;
+    if (!slider || !getProductCard(slider)) return;
     if (slider.setPointerCapture) slider.setPointerCapture(event.pointerId);
     slider.classList.add('is-dragging');
     activeSwipe = {
@@ -248,7 +252,7 @@
   document.addEventListener('touchstart', function (event) {
     if (window.PointerEvent) return;
     var slider = event.target.closest('[data-product-image-slider]');
-    if (!slider || !getSection(slider) || event.target.closest('[data-image-scrollbar]')) return;
+    if (!slider || !getProductCard(slider) || event.target.closest('[data-image-scrollbar]')) return;
     var touch = event.touches[0];
     if (!touch) return;
     activeTouch = {
@@ -322,7 +326,7 @@
 
   document.addEventListener('keydown', function (event) {
     var scrollbar = event.target.closest('[data-image-scrollbar]');
-    if (!scrollbar || !getSection(scrollbar)) return;
+    if (!scrollbar || !getProductCard(scrollbar)) return;
     var slider = scrollbar.closest('[data-product-image-slider]');
     var index = Number(slider.getAttribute('data-image-index')) || 0;
     if (event.key === 'ArrowLeft') {

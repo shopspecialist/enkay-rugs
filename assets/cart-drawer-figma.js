@@ -1,6 +1,8 @@
 (function () {
   var productCache = {};
   var scheduled = false;
+  var syncing = false;
+  var syncRequested = false;
 
   function validText(value) {
     return value != null && String(value).trim() && String(value).toLowerCase() !== "undefined";
@@ -12,13 +14,23 @@
   }
 
   function getProduct(handle) {
+    if (!handle) return Promise.resolve(null);
     if (!productCache[handle]) {
-      productCache[handle] = fetch("/products/" + handle + ".js", {
+      var storefrontRoot =
+        (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || "/";
+      productCache[handle] = fetch(
+        storefrontRoot + "products/" + encodeURIComponent(handle) + ".js",
+        {
         credentials: "same-origin",
-      }).then(function (response) {
-        if (!response.ok) throw new Error("Unable to load product options");
-        return response.json();
-      });
+        }
+      )
+        .then(function (response) {
+          if (!response.ok) return null;
+          return response.json();
+        })
+        .catch(function () {
+          return null;
+        });
     }
     return productCache[handle];
   }
@@ -126,18 +138,28 @@
 
   function syncDrawer() {
     scheduled = false;
+    if (syncing) {
+      syncRequested = true;
+      return;
+    }
     var lineItems = Array.prototype.slice.call(
       document.querySelectorAll(".sidecart__contents .cart-line-item")
     );
     if (!lineItems.length) return;
+    syncing = true;
 
     lineItems.forEach(removeUndefined);
 
-    fetch("/cart.js", { credentials: "same-origin" })
+    var storefrontRoot =
+      (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || "/";
+    fetch(storefrontRoot + "cart.js", { credentials: "same-origin" })
       .then(function (response) {
+        if (!response.ok) return null;
         return response.json();
       })
       .then(function (cart) {
+        if (!cart || !Array.isArray(cart.items)) return;
+        var productTasks = [];
         lineItems.forEach(function (lineItem, index) {
           var cartItem = cart.items[index];
           var link = lineItem.querySelector(".cart-line-item__product-title");
@@ -145,11 +167,23 @@
           if (!handle && link) handle = productHandle(link.getAttribute("href"));
           if (!cartItem || !handle) return;
 
-          getProduct(handle).then(function (product) {
+          productTasks.push(getProduct(handle).then(function (product) {
+            if (!product) return;
             renderVariants(lineItem, cartItem, product);
             removeUndefined(lineItem);
-          });
+          }));
         });
+        return Promise.all(productTasks);
+      })
+      .catch(function () {
+        return null;
+      })
+      .then(function () {
+        syncing = false;
+        if (syncRequested) {
+          syncRequested = false;
+          scheduleSync();
+        }
       });
   }
 

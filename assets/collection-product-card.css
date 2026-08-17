@@ -58,17 +58,22 @@
   .collection-grid-section .featured-product-card__mobile-swatch-toggle {
     display: inline-flex;
     width: max-content;
-    min-height: var(--spacing-8);
+    min-height: var(--spacing-23);
     margin-top: var(--spacing-2);
     padding: var(--spacing-1) var(--spacing-3);
     align-items: center;
     gap: var(--spacing-3);
-    color: var(--color-light-black);
-    font-family: var(--font-family-sohne);
-    font-size: var(--font-size-14);
-    font-weight: var(--font-weight-regular);
-    line-height: var(--line-height-20);
+    color: var(--Black, #161412);
+    font-family: var(--font-family-sohne, "Söhne", sans-serif);
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: 100%;
     background: transparent;
     border: var(--spacing-px) solid var(--product-card-swatch-selected-border-color);
+  }
+
+  .collection-grid-section .collection-grid__grid>.row>.collection-grid-card--large {
+    margin-bottom: var(--spacing-36);
   }
 }

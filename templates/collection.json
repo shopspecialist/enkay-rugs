@@ -9,13 +9,100 @@
  */
 {
   "sections": {
+    "plp_hero_carousel_QeQYXx": {
+      "type": "plp-hero-carousel",
+      "blocks": {
+        "slide_iqMwaP": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/image_1_bf6a5085-4651-4e4f-a777-9f5a7aaeea1a.png",
+            "image_alt": "",
+            "eyebrow": "Collection",
+            "heading": "A Study In Color",
+            "rug_name": "Raisa Rug",
+            "rug_subtitle": "Jaipur Living",
+            "background_color": "#675462",
+            "link": ""
+          }
+        },
+        "slide_w9XJfm": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/FOL01_POF100542_POF_DT_49bdbc83-9645-4ea8-bbd5-687d5434df6a.jpg",
+            "image_alt": "",
+            "eyebrow": "Collection",
+            "heading": "A Study In Color",
+            "rug_name": "Raisa Rug",
+            "rug_subtitle": "Jaipur Living",
+            "background_color": "#636754",
+            "link": ""
+          }
+        },
+        "slide_yRB3Qi": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/image_1_bf6a5085-4651-4e4f-a777-9f5a7aaeea1a.png",
+            "image_alt": "",
+            "eyebrow": "Collection",
+            "heading": "A Study In Color",
+            "rug_name": "Raisa Rug",
+            "rug_subtitle": "Jaipur Living",
+            "background_color": "#675462",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_iqMwaP",
+        "slide_w9XJfm",
+        "slide_yRB3Qi"
+      ],
+      "name": "PLP Hero Carousel",
+      "settings": {
+        "overlay_header": false,
+        "enable_autoplay": true,
+        "autoplay_delay": 5,
+        "enable_loop": true,
+        "pause_on_hover": true,
+        "slide_duration": 600,
+        "background_fade_duration": 600,
+        "margin_top_desktop": 0,
+        "margin_bottom_desktop": 0,
+        "padding_top_desktop": 96,
+        "padding_bottom_desktop": 64,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "padding_top_mobile": 80,
+        "padding_bottom_mobile": 56
+      }
+    },
     "collection-header": {
       "type": "collection-header",
+      "disabled": true,
       "settings": {
         "padding_top_desktop": 82,
         "padding_bottom_desktop": 40,
         "padding_top_mobile": 58,
         "padding_bottom_mobile": 40
+      }
+    },
+    "rich_text_zHq7Bw": {
+      "type": "rich-text",
+      "name": "Rich Text",
+      "settings": {
+        "eyebrow": "About the collection",
+        "heading": "<p>This edit is a curated exploration of hue, harmony, and handcraft—where minimal design meets expressive color.</p>",
+        "body": "<p>Each piece highlights a refined palette, using shifts in tone and texture to bring quiet vibrancy into any space. Thoughtfully woven and globally inspired, this edit celebrates color as a design element in its purest form: balanced, modern, <br/>and artfully understated.</p>",
+        "alignment": "center",
+        "content_width": 660,
+        "description_width": 560,
+        "description_width_mobile": 340,
+        "background_color": "#fefdfb",
+        "text_color": "#675462",
+        "padding_top_desktop": 94,
+        "padding_bottom_desktop": 70,
+        "padding_top_mobile": 64,
+        "padding_bottom_mobile": 64
       }
     },
     "collection-grid": {
@@ -61,6 +148,7 @@
         "padding_top_mobile": 0,
         "padding_bottom_mobile": 40,
         "mobile_columns": "2",
+        "show_more_border_radius": 4,
         "enable_large_cards": true,
         "large_card_indexes": "1, 12",
         "filters": "size,color,material,pattern,region",
@@ -123,7 +211,9 @@
     }
   },
   "order": [
+    "plp_hero_carousel_QeQYXx",
     "collection-header",
+    "rich_text_zHq7Bw",
     "collection-grid",
     "three_columns_mUrb8F"
   ]

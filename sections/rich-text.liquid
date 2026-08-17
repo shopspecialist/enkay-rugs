@@ -6,6 +6,8 @@
     --rich-text-background: {{ section.settings.background_color }};
     --rich-text-color: {{ section.settings.text_color }};
     --rich-text-content-width: {{ section.settings.content_width }}px;
+    --rich-text-description-width-desktop: {{ section.settings.description_width | default: section.settings.content_width }}px;
+    --rich-text-description-width-mobile: {{ section.settings.description_width_mobile | default: section.settings.description_width | default: section.settings.content_width }}px;
     --rich-text-padding-top-desktop: {{ section.settings.padding_top_desktop }}px;
     --rich-text-padding-bottom-desktop: {{ section.settings.padding_bottom_desktop }}px;
     --rich-text-padding-top-mobile: {{ section.settings.padding_top_mobile }}px;
@@ -52,8 +54,8 @@
     font-family: var(--font-family-sohne);
     font-size: var(--font-size-14);
     font-weight: var(--font-weight-semibold);
-    line-height: var(--line-height-20);
-    letter-spacing: var(--letter-spacing-wide-more);
+    line-height: var(--line-height-26);
+    letter-spacing: var(--letter-spacing-tab-list-tabs);
     text-transform: uppercase;
   }
 
@@ -77,6 +79,7 @@
 
   #RichText-{{ section.id }} .rich-text-section__body {
     width: 100%;
+    max-width: var(--rich-text-description-width-desktop);
     margin-top: var(--spacing-29);
     color: inherit;
     font-family: var(--font-family-sohne);
@@ -118,9 +121,11 @@
     }
 
     #RichText-{{ section.id }} .rich-text-section__body {
+      max-width: var(--rich-text-description-width-mobile);
       margin-top: var(--spacing-7);
-      font-size: var(--font-size-14);
-      line-height: var(--line-height-20);
+      font-size: var(--font-size-base);
+      line-height: var(--line-height-26);
+      letter-spacing: var(--letter-spacing-description);
     }
   }
 </style>
@@ -162,6 +167,26 @@
       "id": "content_width",
       "label": "Content width",
       "min": 400,
+      "max": 1000,
+      "step": 20,
+      "unit": "px",
+      "default": 640
+    },
+    {
+      "type": "range",
+      "id": "description_width",
+      "label": "Desktop description width",
+      "min": 200,
+      "max": 1000,
+      "step": 20,
+      "unit": "px",
+      "default": 640
+    },
+    {
+      "type": "range",
+      "id": "description_width_mobile",
+      "label": "Mobile description width",
+      "min": 200,
       "max": 1000,
       "step": 20,
       "unit": "px",

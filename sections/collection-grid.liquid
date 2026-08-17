@@ -1,5 +1,7 @@
 {{ 'collection-shop-the-look.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'hero-featured-products.js' | asset_url }}" defer></script>
+<script src="{{ 'collection-filter-drawer.js' | asset_url }}" defer></script>
+<script src="{{ 'collection-show-more.js' | asset_url }}" defer></script>
 
 <div
   class="collection-grid-section"
@@ -13,10 +15,129 @@
     --collection-grid-padding-top-mobile: {{ section.settings.padding_top_mobile }}px;
     --collection-grid-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;
     --collection-grid-mobile-columns: {{ section.settings.mobile_columns | default: 1 }};
+    --collection-show-more-border-radius: {{ section.settings.show_more_border_radius | default: 4 }}px;
   "
 >
   <div class="collection-grid-toolbar page-width">
+    <button
+      type="button"
+      class="collection-grid-toolbar__trigger"
+      aria-label="Open filter and sort drawer"
+      aria-controls="CollectionFilterDrawer-{{ section.id }}"
+      aria-expanded="false"
+      data-collection-filter-open
+    >
+      {% render 'icon-filter-sort' %}
+      <span>Filter &amp; Sort</span>
+    </button>
     <p class="collection-grid-toolbar__count" aria-live="polite">Viewing ({{ collection.products_count }})</p>
+  </div>
+
+  <div class="collection-filter-drawer" data-collection-filter-drawer>
+    <button
+      type="button"
+      class="collection-filter-drawer__overlay"
+      aria-label="Close filter and sort drawer"
+      data-collection-filter-close
+      tabindex="-1"
+    ></button>
+    <aside
+      class="collection-filter-drawer__panel"
+      id="CollectionFilterDrawer-{{ section.id }}"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="CollectionFilterDrawerTitle-{{ section.id }}"
+      tabindex="-1"
+    >
+      <header class="collection-filter-drawer__header">
+        <h2 id="CollectionFilterDrawerTitle-{{ section.id }}">Filter &amp; Sort</h2>
+        <button type="button" class="collection-filter-drawer__close" aria-label="Close filter and sort drawer" data-collection-filter-close>
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </header>
+
+      <form class="collection-filter-drawer__form" action="{{ collection.url }}" method="get">
+        <div class="collection-filter-drawer__groups">
+          <details class="collection-filter-accordion">
+            <summary>
+              <span>Sort by</span>
+              <span class="collection-filter-accordion__symbol" aria-hidden="true"></span>
+            </summary>
+            <div class="collection-filter-accordion__content">
+              {% assign current_sort = collection.sort_by | default: collection.default_sort_by %}
+              {% for option in collection.sort_options %}
+                <label class="collection-filter-option">
+                  <input
+                    type="radio"
+                    name="sort_by"
+                    value="{{ option.value | escape }}"
+                    {% if option.value == current_sort %}checked{% endif %}
+                  >
+                  <span>{{ option.name | escape }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </details>
+
+          {% for filter in collection.filters %}
+            <details class="collection-filter-accordion" {% if filter.active_values.size > 0 %}open{% endif %}>
+              <summary>
+                <span>{{ filter.label | escape }}{% if filter.active_values.size > 0 %} ({{ filter.active_values.size }}){% endif %}</span>
+                <span class="collection-filter-accordion__symbol" aria-hidden="true"></span>
+              </summary>
+              <div class="collection-filter-accordion__content">
+                {% case filter.type %}
+                  {% when 'boolean', 'list' %}
+                    {% for value in filter.values %}
+                      <label class="collection-filter-option{% if value.count == 0 and value.active == false %} is-disabled{% endif %}">
+                        <input
+                          type="checkbox"
+                          name="{{ value.param_name }}"
+                          value="{{ value.value | escape }}"
+                          {% if value.active %}checked{% endif %}
+                          {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                        >
+                        <span>{{ value.label | escape }}</span>
+                        <span class="collection-filter-option__count">{{ value.count }}</span>
+                      </label>
+                    {% endfor %}
+                  {% when 'price_range' %}
+                    <div class="collection-filter-price">
+                      <label>
+                        <span>Minimum</span>
+                        <input
+                          type="number"
+                          name="{{ filter.min_value.param_name }}"
+                          value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"
+                          min="0"
+                          max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                          placeholder="0"
+                        >
+                      </label>
+                      <label>
+                        <span>Maximum</span>
+                        <input
+                          type="number"
+                          name="{{ filter.max_value.param_name }}"
+                          value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"
+                          min="0"
+                          max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                          placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                        >
+                      </label>
+                    </div>
+                {% endcase %}
+              </div>
+            </details>
+          {% endfor %}
+        </div>
+
+        <footer class="collection-filter-drawer__footer">
+          <a class="collection-filter-drawer__clear" href="{{ collection.url }}">Clear All</a>
+          <button class="collection-filter-drawer__apply" type="submit">Apply</button>
+        </footer>
+      </form>
+    </aside>
   </div>
 
   {%- comment -%}
@@ -48,11 +169,6 @@
             if section.settings.enable_large_cards and large_card_indexes contains product_index_token
               assign is_large_card = true
             endif
-            for block in section.blocks
-              if block.type == 'shop_the_look' and block.settings.position == product_position
-                assign is_large_card = false
-              endif
-            endfor
             if is_large_card
               assign featured_position = featured_position | plus: 1
             endif
@@ -76,10 +192,15 @@
       </div>
     </div>
 
-    {% if paginate.pages > 1 %}
-      <nav class="collection-grid__pagination page-width" aria-label="Collection pagination">
-        {% render 'pagination', paginate: paginate %}
-      </nav>
+    {% if paginate.next %}
+      <div class="collection-grid-show-more page-width" data-collection-show-more-wrapper>
+        <button
+          type="button"
+          class="collection-grid-show-more__button"
+          data-collection-show-more
+          data-next-url="{{ paginate.next.url }}"
+        >Show More</button>
+      </div>
     {% endif %}
   {% endpaginate %}
 
@@ -155,6 +276,20 @@
             }
           ],
           "default": "1"
+        },
+        {
+          "type": "header",
+          "content": "Show More button"
+        },
+        {
+          "type": "range",
+          "id": "show_more_border_radius",
+          "label": "Border radius",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "unit": "px",
+          "default": 4
         },
         {
           "type": "header",

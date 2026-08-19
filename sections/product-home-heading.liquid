@@ -1,0 +1,63 @@
+<section
+  class="product-home-heading"
+  id="product-home-heading-{{ section.id }}"
+  style="
+    --home-heading-background: {{ section.settings.background_color }};
+    --home-heading-padding-top: {{ section.settings.padding_top }}px;
+    --home-heading-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --home-heading-padding-top-mobile: {{ section.settings.padding_top_mobile }}px;
+    --home-heading-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;
+    --home-heading-title-width: {{ section.settings.title_width }}px;
+    --home-heading-description-width: {{ section.settings.description_width }}px;
+    --home-heading-title-width-mobile: {{ section.settings.title_width_mobile }}px;
+    --home-heading-description-width-mobile: {{ section.settings.description_width_mobile }}px;
+  "
+>
+  <div class="product-home-heading__inner">
+    {% if section.settings.title != blank %}
+      <h2 class="product-home-heading__title">{{ section.settings.title }}</h2>
+    {% endif %}
+    {% if section.settings.description != blank %}
+      <div class="product-home-heading__description">{{ section.settings.description }}</div>
+    {% endif %}
+  </div>
+</section>
+
+{% stylesheet %}
+  .product-home-heading {
+    padding: var(--home-heading-padding-top) var(--spacing-4) var(--home-heading-padding-bottom);
+    color: var(--color-light-black);
+    background: var(--home-heading-background);
+  }
+  .product-home-heading__inner { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-4); width: 100%; margin: 0 auto; text-align: center; }
+  .product-home-heading__title { width: min(100%, var(--home-heading-title-width)); margin: 0; color: var(--color-light-black); font-family: var(--font-family-tiempos-headline); font-size: var(--font-size-64); font-style: var(--font-style-normal); font-weight: var(--font-weight-light); line-height: var(--line-height-70-4); letter-spacing: var(--letter-spacing-home-heading); text-align: center; text-transform: capitalize; }
+  .product-home-heading__description { width: min(100%, var(--home-heading-description-width)); margin: 0; color: var(--color-light-black); font-family: var(--font-family-sohne); font-size: var(--font-size-26); font-style: var(--font-style-normal); font-weight: var(--font-weight-regular); line-height: var(--line-height-33-8); text-align: center; text-transform: capitalize; }
+
+  @media (max-width: 649px) {
+    .product-home-heading { padding-top: var(--home-heading-padding-top-mobile); padding-bottom: var(--home-heading-padding-bottom-mobile); }
+    .product-home-heading__title { width: min(100%, var(--home-heading-title-width-mobile)); font-size: var(--font-size-44); line-height: var(--line-height-48-4); letter-spacing: var(--letter-spacing-home-heading-mobile); }
+    .product-home-heading__description { width: min(100%, var(--home-heading-description-width-mobile)); font-size: var(--font-size-xl); line-height: var(--line-height-26); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "At home heading",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "At Home With Enkay" },
+    { "type": "text", "id": "description", "label": "Description", "default": "Inspired Homes Elevated With The Parvati Rug" },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#fefdfb" },
+    { "type": "header", "content": "Desktop layout" },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "title_width", "label": "Title maximum width", "min": 200, "max": 1200, "step": 10, "unit": "px", "default": 800 },
+    { "type": "range", "id": "description_width", "label": "Description maximum width", "min": 200, "max": 1200, "step": 10, "unit": "px", "default": 800 },
+    { "type": "header", "content": "Mobile layout" },
+    { "type": "range", "id": "padding_top_mobile", "label": "Padding top", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 92 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Padding bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 60 },
+    { "type": "range", "id": "title_width_mobile", "label": "Title maximum width", "min": 99, "max": 399, "step": 3, "unit": "px", "default": 219 },
+    { "type": "range", "id": "description_width_mobile", "label": "Description maximum width", "min": 100, "max": 500, "step": 4, "unit": "px", "default": 320 }
+  ],
+  "presets": [{ "name": "At home heading" }]
+}
+{% endschema %}

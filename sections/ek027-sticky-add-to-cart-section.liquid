@@ -4,7 +4,10 @@
     assign section_position = section.settings.ek027-position | default: 'bottom'
     assign desktop_display = 'flex'
     assign mobile_display = 'flex'
-    if section.settings.ek027-hide-cro-testing
+    if section.settings.ek027-show-scrolling-atc-block == false
+        assign desktop_display = 'none'
+        assign mobile_display = 'none'
+    elsif section.settings.ek027-hide-cro-testing
         assign desktop_display = 'none'
         assign mobile_display = 'none'
     else
@@ -441,6 +444,13 @@
         {
             "type":"header",
             "content":"Visibility Options"
+        },
+        {
+            "type": "checkbox",
+            "id": "ek027-show-scrolling-atc-block",
+            "label": "Show scrolling add to cart",
+            "default": true,
+            "info": "Turn off to hide the scrolling add-to-cart block on all screen sizes."
         },
         {
             "type": "checkbox",

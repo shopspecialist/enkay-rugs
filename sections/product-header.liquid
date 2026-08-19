@@ -3,31 +3,42 @@
 {%- endcapture -%}
 
 {%- capture product_upsell -%}
-  {% if product.metafields.custom_fields.rug_pad_upsell != blank or settings.rug_pad_upsell != blank %}
-    {% render 'json--upsell-product', product: product %}
+  {% if product.metafields.custom_fields.rug_pad_upsell != blank or section.settings.rug_pad_upsell != blank or settings.rug_pad_upsell != blank %}
+    {% render 'json--upsell-product', product: product, rug_pad_upsell: section.settings.rug_pad_upsell %}
   {% else %}
     null
   {% endif %}
 {%- endcapture -%}
 
 {% assign is_customizable = false %}
+{% assign product_badge = blank %}
 {% for tag in product.tags %}
   {% if tag == settings.customize_product_tag %}
     {% assign is_customizable = true  %}
-    {% break %}
+  {% endif %}
+  {% assign badge_parts = tag | split: '::' %}
+  {% assign badge_namespace = badge_parts.first | downcase %}
+  {% assign badge_value = badge_parts.last | strip %}
+  {% assign badge_value_normalized = badge_value | downcase %}
+  {% if badge_namespace == 'badge' and product_badge == blank %}
+    {% assign product_badge = badge_value %}
+  {% endif %}
+  {% if badge_namespace == 'badge' and badge_value_normalized == 'new' %}
+    {% assign product_badge = badge_value %}
   {% endif %}
 {% endfor %}
 
 <product-display
+  style="--product-header-padding-top: {{ section.settings.padding_top }}px; --product-header-padding-bottom: {{ section.settings.padding_bottom }}px; --product-header-padding-top-mobile: {{ section.settings.padding_top_mobile }}px; --product-header-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;"
   :is-customizable="{{ is_customizable }}"
   :product="{{ product_data | escape | strip }}"
   :upsell-product="{{ product_upsell | escape | strip }}"
-  shipping-message="{{ settings.shipping_message }}"
-  in-stock-message="{{ settings.in_stock_message }}"
-  out-of-stock-message="{{ settings.out_of_stock_message }}"
-  variant-non-existent="{{ settings.variant_non_existent }}"
-  upsell-tooltip-message="{{ settings.tooltip_message | escape | strip }}"
-  upsell-tooltip-message2="{{ settings.tooltip_message2 | escape | strip }}"
+  shipping-message="{{ section.settings.shipping_message | default: settings.shipping_message }}"
+  in-stock-message="{{ section.settings.in_stock_message | default: settings.in_stock_message }}"
+  out-of-stock-message="{{ section.settings.out_of_stock_message | default: settings.out_of_stock_message }}"
+  variant-non-existent="{{ section.settings.variant_non_existent | default: settings.variant_non_existent }}"
+  upsell-tooltip-message="{{ section.settings.tooltip_message | default: settings.tooltip_message | escape | strip }}"
+  upsell-tooltip-message2="{{ section.settings.tooltip_message2 | default: settings.tooltip_message2 | escape | strip }}"
   compare-page-link="{{ settings.compare_page_link }}"
   main-color-tooltip="{{ section.settings.main_color_tooltip }}"
   accent-color-tooltip="{{ section.settings.accent_color_tooltip }}"
@@ -69,6 +80,99 @@
 <script>
   window.ek013_currency_symbol = `{{ cart.currency.symbol }}`;
   window.ek016_product_type = `{{ product.type }}`;
+
+  // The review component is rendered in the product heading by Vue. Move it
+  // after the price so price-attached notices (including EK022 urgency) stay
+  // above the reviews in the redesigned PDP header.
+  (function positionProductHeaderReviews() {
+    var attempts = 0;
+    var timer = window.setInterval(function () {
+      var price = document.querySelector('.product-display__info .product-price');
+      var review = document.querySelector('.product-display__info .product-review-summary');
+
+      if (price && review) {
+        price.insertAdjacentElement('afterend', review);
+        window.clearInterval(timer);
+      } else if (++attempts >= 50) {
+        window.clearInterval(timer);
+      }
+    }, 100);
+  })();
+
+  (function addProductImageZoomControl() {
+    var attempts = 0;
+    var productBadge = {{ product_badge | json }};
+    var timer = window.setInterval(function () {
+      var mediaCards = document.querySelectorAll('.product-display__gallery .product-media-gallery__media-wrapper');
+
+      if (mediaCards.length) {
+        mediaCards.forEach(function (mediaCard) {
+          if (productBadge && !mediaCard.querySelector('.product-media-gallery__tag-badge')) {
+            var badge = document.createElement('span');
+            badge.className = 'product-media-gallery__tag-badge';
+            badge.textContent = productBadge;
+            mediaCard.appendChild(badge);
+          }
+
+          if (mediaCard.querySelector('.product-media-gallery__zoom')) return;
+
+          var zoomButton = document.createElement('button');
+          zoomButton.type = 'button';
+          zoomButton.className = 'product-media-gallery__zoom';
+          zoomButton.setAttribute('aria-label', 'Zoom product image');
+          zoomButton.setAttribute('aria-pressed', 'false');
+          zoomButton.innerHTML = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M21 21L16.65 16.65M11 8V14M8 11H14M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+          zoomButton.addEventListener('click', function () {
+            var isZoomed = mediaCard.classList.toggle('product-media-gallery__media-wrapper--zoomed');
+            zoomButton.setAttribute('aria-pressed', String(isZoomed));
+            zoomButton.setAttribute('aria-label', isZoomed ? 'Reset product image zoom' : 'Zoom product image');
+          });
+          mediaCard.appendChild(zoomButton);
+        });
+        window.clearInterval(timer);
+      } else if (++attempts >= 50) {
+        window.clearInterval(timer);
+      }
+    }, 100);
+  })();
+
+  (function addMobileProductGalleryProgress() {
+    if (!window.matchMedia('(max-width: 649px)').matches) return;
+
+    var attempts = 0;
+    var timer = window.setInterval(function () {
+      var gallery = document.querySelector('.product-display__gallery .product-media-gallery__media-container');
+      var slides = gallery && gallery.querySelectorAll('.swiper-slide:not(.swiper-slide-duplicate)');
+
+      if (gallery && slides.length) {
+        var progress = document.createElement('div');
+        progress.className = 'product-media-gallery__mobile-progress';
+        progress.setAttribute('aria-hidden', 'true');
+        progress.innerHTML = '<span class="product-media-gallery__mobile-progress-bar"></span>';
+        gallery.appendChild(progress);
+
+        var progressBar = progress.firstElementChild;
+        var updateProgress = function () {
+          var currentSlides = Array.prototype.slice.call(
+            gallery.querySelectorAll('.swiper-slide:not(.swiper-slide-duplicate)')
+          );
+          var slideCount = currentSlides.length || 1;
+          var activeSlide = gallery.querySelector('.swiper-slide-active');
+          var activeIndex = currentSlides.indexOf(activeSlide);
+          if (activeIndex < 0) activeIndex = 0;
+          var currentSlide = Math.min(activeIndex + 1, slideCount);
+          progressBar.style.width = ((currentSlide / slideCount) * 100) + '%';
+        };
+
+        var observer = new MutationObserver(updateProgress);
+        observer.observe(gallery, { attributes: true, subtree: true, attributeFilter: ['class'] });
+        updateProgress();
+        window.clearInterval(timer);
+      } else if (++attempts >= 50) {
+        window.clearInterval(timer);
+      }
+    }, 100);
+  })();
 </script>
 <script id="ek013-test-product" type="application/json">
   {{ product_data | strip }}
@@ -120,6 +224,92 @@
 {
   "name": "Product Header",
   "settings": [
+    {
+      "type": "header",
+      "content": "Product detail settings"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top — mobile",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom — mobile",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "text",
+      "id": "shipping_message",
+      "label": "Shipping message",
+      "info": "Leave blank to use the existing global Products setting."
+    },
+    {
+      "type": "text",
+      "id": "in_stock_message",
+      "label": "In-stock message",
+      "info": "Leave blank to use the existing global Products setting. Product metafields can still override this value."
+    },
+    {
+      "type": "text",
+      "id": "out_of_stock_message",
+      "label": "Out-of-stock message",
+      "info": "Leave blank to use the existing global Products setting. Product metafields can still override this value."
+    },
+    {
+      "type": "text",
+      "id": "variant_non_existent",
+      "label": "Unavailable variant message",
+      "info": "Leave blank to use the existing global Products setting."
+    },
+    {
+      "type": "product",
+      "id": "rug_pad_upsell",
+      "label": "Rug pad product upsell",
+      "info": "Leave blank to use the existing global Products setting. Product metafields can still override this value."
+    },
+    {
+      "type": "richtext",
+      "id": "tooltip_message",
+      "label": "Upsell tooltip",
+      "info": "Leave blank to use the existing global Products setting."
+    },
+    {
+      "type": "richtext",
+      "id": "tooltip_message2",
+      "label": "Upsell tooltip 2",
+      "info": "Leave blank to use the existing global Products setting."
+    },
     {
       "type":"header",
       "content":"Add To Cart Button"

@@ -1,6 +1,7 @@
 {%- liquid
 
-  assign rug_pad_upsell = all_products[settings.rug_pad_upsell]
+  assign configured_rug_pad_upsell = rug_pad_upsell | default: settings.rug_pad_upsell
+  assign rug_pad_upsell = all_products[configured_rug_pad_upsell]
 
   if product.metafields.custom_fields.rug_pad_upsell != blank
     assign rug_pad_upsell = all_products[product.metafields.custom_fields.rug_pad_upsell]

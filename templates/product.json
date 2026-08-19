@@ -12,13 +12,24 @@
     "header": {
       "type": "product-header",
       "settings": {
+        "padding_top": 30,
+        "padding_bottom": 92,
+        "padding_top_mobile": 16,
+        "padding_bottom_mobile": 40,
+        "shipping_message": "Free Shipping on All Rugs",
+        "in_stock_message": "",
+        "out_of_stock_message": "",
+        "variant_non_existent": "",
+        "rug_pad_upsell": "",
+        "tooltip_message": "",
+        "tooltip_message2": "",
         "ek003-redirect-to-checkout": false,
         "ek013-show-simple-popup": true,
         "ek002-affirm-desktop": true,
         "ek002-affirm-mobile": false,
         "ek002-affirm-css-selector": ".product-form .product-price .affirm-as-low-as",
-        "ek022-show-urgency-prop-desktop": true,
-        "ek022-show-urgency-prop-mobile": true,
+        "ek022-show-urgency-prop-desktop": false,
+        "ek022-show-urgency-prop-mobile": false,
         "ek022-show-urgency-prop-label": "Limited Inventory - Act Fast!",
         "ek022-show-urgency-prop-image": "shopify://shop_images/clock-54x54_2.png",
         "ek022-show-urgency-prop-image-width": 25,
@@ -30,50 +41,337 @@
       "disabled": true,
       "settings": {}
     },
-    "e1022fdb-349b-40fd-991b-799be72abbaf": {
-      "type": "spacer",
-      "disabled": true,
+    "product_details_metafields_PPJPXX": {
+      "type": "product-details-metafields",
+      "blocks": {
+        "image_with_text_hjgzeC": {
+          "type": "image_with_text",
+          "settings": {
+            "image": "{{ product.metafields.custom.highlight_1_image.value }}",
+            "text": "{{ product.metafields.custom.highlight_1_text.value }}"
+          }
+        },
+        "image_with_text_PFQr87": {
+          "type": "image_with_text",
+          "settings": {
+            "image": "{{ product.metafields.custom.highlight_2_image.value }}",
+            "text": "{{ product.metafields.custom.highlight_2_text.value }}"
+          }
+        },
+        "image_with_text_GyTNRG": {
+          "type": "image_with_text",
+          "settings": {
+            "image": "{{ product.metafields.custom.highlight_3_image.value }}",
+            "text": "{{ product.metafields.custom.highlight_3_text.value }}"
+          }
+        },
+        "accordion_CnBiti": {
+          "type": "accordion",
+          "settings": {
+            "title": "Product Specifications",
+            "content_layout": "specification_scales",
+            "content": "",
+            "open_by_default": true,
+            "softness_low_label": "Soft",
+            "softness_high_label": "Heavenly Soft",
+            "shedding_low_label": "Minimal Shedding",
+            "shedding_high_label": "Significant Shedding",
+            "traffic_low_label": "Low Traffic",
+            "traffic_high_label": "High Traffic",
+            "thickness_low_label": "Thin",
+            "thickness_high_label": "Thick"
+          }
+        },
+        "accordion_d7p4kC": {
+          "type": "accordion",
+          "settings": {
+            "title": "Materials and Finishes",
+            "content_layout": "rich_text",
+            "content": "{{ product.metafields.custom.materials_and_finishes | metafield_tag }}",
+            "open_by_default": false,
+            "softness_low_label": "Soft",
+            "softness_high_label": "Heavenly Soft",
+            "shedding_low_label": "Minimal Shedding",
+            "shedding_high_label": "Significant Shedding",
+            "traffic_low_label": "Low Traffic",
+            "traffic_high_label": "High Traffic",
+            "thickness_low_label": "Thin",
+            "thickness_high_label": "Thick"
+          }
+        },
+        "accordion_EnEmdQ": {
+          "type": "accordion",
+          "settings": {
+            "title": "Maintenances and Warranties",
+            "content_layout": "rich_text",
+            "content": "{{ product.metafields.custom.maintenance_and_warranties | metafield_tag }}",
+            "open_by_default": false,
+            "softness_low_label": "Soft",
+            "softness_high_label": "Heavenly Soft",
+            "shedding_low_label": "Minimal Shedding",
+            "shedding_high_label": "Significant Shedding",
+            "traffic_low_label": "Low Traffic",
+            "traffic_high_label": "High Traffic",
+            "thickness_low_label": "Thin",
+            "thickness_high_label": "Thick"
+          }
+        }
+      },
+      "block_order": [
+        "image_with_text_hjgzeC",
+        "image_with_text_PFQr87",
+        "image_with_text_GyTNRG",
+        "accordion_CnBiti",
+        "accordion_d7p4kC",
+        "accordion_EnEmdQ"
+      ],
+      "name": "Product details fields",
       "settings": {
-        "height_desktop": 40,
-        "height_mobile": 20,
-        "background_color": "#fefef8",
-        "background_color_mobile": "#fefef8"
+        "padding_top": 104,
+        "padding_bottom": 104,
+        "padding_top_mobile": 80,
+        "padding_bottom_mobile": 80,
+        "title": "About this product",
+        "description": "{{ product.description }}",
+        "core_features_title": "Core Features",
+        "core_features_content": "{{ product.metafields.custom.core_features | metafield_tag }}",
+        "highlights_heading": "Highlights"
       }
     },
-    "d032c240-f5b9-4c40-8d38-fbbe2c4cc724": {
-      "type": "fifty-fifty",
+    "about_us_cards_ctafb4": {
+      "type": "about-us-cards",
+      "blocks": {
+        "card_wCMHMf": {
+          "type": "card",
+          "settings": {
+            "article": "news/wool",
+            "link_label": ""
+          }
+        },
+        "card_AY3DiD": {
+          "type": "card",
+          "settings": {
+            "article": "news/hand-knotted",
+            "link_label": ""
+          }
+        },
+        "card_X9r3FM": {
+          "type": "card",
+          "settings": {
+            "article": "news/artisan-crafted",
+            "link_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "card_wCMHMf",
+        "card_AY3DiD",
+        "card_X9r3FM"
+      ],
+      "name": "About Us Cards",
       "settings": {
-        "padding_top_desktop": 0,
-        "padding_bottom_desktop": 0,
-        "padding_top_mobile": 28,
-        "padding_bottom_mobile": 28,
-        "delete_top_bottom_padding_on-text": true,
-        "desktop_image": "shopify://shop_images/Enkay_web_illustrations_homepage_3_To_the_trade_c859a829-4442-48ac-a38b-b9d7dfc058d4.jpg",
-        "mobile_image": "shopify://shop_images/Enkay_web_illustrations_homepage_3_To_the_trade_c859a829-4442-48ac-a38b-b9d7dfc058d4.jpg",
+        "heading": "Our Craftsmanship",
+        "background_color": "#f9f7f3",
+        "padding_top_desktop": 80,
+        "padding_bottom_desktop": 64,
+        "padding_top_mobile": 52,
+        "padding_bottom_mobile": 52,
+        "description_width_desktop": 400,
+        "description_width_mobile": 330,
+        "section_id": ""
+      }
+    },
+    "product_home_heading_XUqqzC": {
+      "type": "product-home-heading",
+      "name": "At home heading",
+      "settings": {
+        "title": "At Home With Enkay",
+        "description": "{{ product.metafields.custom.at_home_description.value }}",
+        "background_color": "#f9f7f3",
+        "padding_top": 120,
+        "padding_bottom": 64,
+        "title_width": 800,
+        "description_width": 800,
+        "padding_top_mobile": 64,
+        "padding_bottom_mobile": 76,
+        "title_width_mobile": 219,
+        "description_width_mobile": 320
+      }
+    },
+    "fifty_fifty_itC3iK": {
+      "type": "fifty-fifty",
+      "name": "Fifty Fifty",
+      "settings": {
+        "background_color": "#f9f7f3",
+        "padding_top_desktop": 48,
+        "padding_bottom_desktop": 48,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 64,
+        "mobile_description_before_image": true,
+        "media_height_desktop": 520,
+        "media_height_mobile": 320,
+        "delete_top_bottom_padding_on-text": false,
+        "content_max_width": 360,
+        "show_video_controls": false,
         "video_url": "",
-        "video_aspect_ratio": "embed--16x9",
-        "media_width": "fifty-fifty__column--15",
+        "desktop_image": "shopify://shop_images/d41f9940037e4f5fbad4bdc26c0c0afb_1_1c548b0d-fffa-4dc0-bddf-f0dfb40a586c.png",
+        "media_width": "fifty-fifty__column--60",
         "media_aligment": "fifty-fifty__column--left",
-        "section_title": "<p>Interested in a Custom Size or Shape?</p>",
-        "body_copy": "<p>Send us a message and we can discuss your needs</p>",
-        "cta_text": "Inquire Now",
-        "cta_url": "shopify://pages/custom-rug-contact",
-        "cta_button_class": "button--primary",
+        "eyebrow": "Enkay Inspired",
+        "section_title": "<p>{{ product.metafields.custom.fifty_section_title.value }}</p>",
+        "heading_size_desktop": 34,
+        "heading_size_mobile": 31,
+        "body_copy": "<p>{{ product.metafields.custom.fifty_section_description.value }}</p>",
+        "description_padding_top": 26,
+        "description_width_desktop": 340,
+        "description_width_mobile": 600,
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--secondary",
+        "cta_2_text": "",
+        "cta_2_url": "",
+        "cta_2_button_class": "button--secondary",
         "outlined_box": false,
         "section_id": "",
         "ek001-hide-on-mobile": false
       }
     },
-    "1630011470657b93a4": {
-      "type": "product-fifty-fifty-slider",
-      "settings": {}
+    "fifty_fifty_3bnLMh": {
+      "type": "fifty-fifty",
+      "name": "Fifty Fifty",
+      "settings": {
+        "background_color": "#f9f7f3",
+        "padding_top_desktop": 48,
+        "padding_bottom_desktop": 144,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 80,
+        "mobile_description_before_image": true,
+        "media_height_desktop": 520,
+        "media_height_mobile": 320,
+        "delete_top_bottom_padding_on-text": false,
+        "content_max_width": 360,
+        "show_video_controls": false,
+        "video_url": "",
+        "desktop_image": "shopify://shop_images/image_4.png",
+        "media_width": "fifty-fifty__column--60",
+        "media_aligment": "fifty-fifty__column--right",
+        "eyebrow": "Enkay Inspired",
+        "section_title": "<p>{{ product.metafields.custom.fifty_second_section_title.value }}</p>",
+        "heading_size_desktop": 34,
+        "heading_size_mobile": 31,
+        "body_copy": "<p>{{ product.metafields.custom.fifty_second_section_description.value }}</p>",
+        "description_padding_top": 26,
+        "description_width_desktop": 340,
+        "description_width_mobile": 600,
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--secondary",
+        "cta_2_text": "",
+        "cta_2_url": "",
+        "cta_2_button_class": "button--secondary",
+        "outlined_box": false,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
     },
-    "d3ed5c27-d7b5-44f8-b471-162f8911e13a": {
-      "type": "faq-header",
+    "tabbed_faq_eqmzLF": {
+      "type": "tabbed-faq",
+      "blocks": {
+        "category_YVaRWx": {
+          "type": "category",
+          "settings": {
+            "title": "General FAQs",
+            "category_key": "general"
+          }
+        },
+        "category_CtChPP": {
+          "type": "category",
+          "settings": {
+            "title": "Size & Placement",
+            "category_key": "size-placement"
+          }
+        },
+        "category_zWknrt": {
+          "type": "category",
+          "settings": {
+            "title": "Cleaning & Care Guide",
+            "category_key": "cleaning-care"
+          }
+        },
+        "faq_RnJffX": {
+          "type": "faq",
+          "settings": {
+            "category_key": "general",
+            "question": "Lorem ipsum dolor sit amet?",
+            "answer": "<p>Add your answer here.</p>"
+          }
+        },
+        "faq_e7RVjb": {
+          "type": "faq",
+          "settings": {
+            "category_key": "general",
+            "question": "Lorem ipsum dolor sit amet?",
+            "answer": "<p>Add your answer here.</p>"
+          }
+        },
+        "faq_jnc4Hh": {
+          "type": "faq",
+          "settings": {
+            "category_key": "general",
+            "question": "Lorem ipsum dolor sit amet?",
+            "answer": "<p>Add your answer here.</p>"
+          }
+        },
+        "faq_YVUQ7H": {
+          "type": "faq",
+          "settings": {
+            "category_key": "size-placement",
+            "question": "Lorem ipsum dolor sit amet?",
+            "answer": "<p>Add your answer here.</p>"
+          }
+        },
+        "faq_PyFF4m": {
+          "type": "faq",
+          "settings": {
+            "category_key": "cleaning-care",
+            "question": "Lorem ipsum dolor sit amet?",
+            "answer": "<p>Add your answer here.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "category_YVaRWx",
+        "category_CtChPP",
+        "category_zWknrt",
+        "faq_RnJffX",
+        "faq_e7RVjb",
+        "faq_jnc4Hh",
+        "faq_YVUQ7H",
+        "faq_PyFF4m"
+      ],
+      "name": "Tabbed FAQ",
+      "settings": {
+        "title": "Frequently Asked Questions",
+        "max_width": 1200,
+        "padding_top": 148,
+        "padding_bottom": 144,
+        "padding_top_mobile": 64,
+        "padding_bottom_mobile": 32
+      }
+    },
+    "162767064924379790": {
+      "type": "featured-collection",
       "disabled": true,
       "settings": {
-        "header_title": "Buying Guide",
-        "section_id": ""
+        "section_title": "Explore More",
+        "featured_collection": "all-rugs",
+        "amount": 11,
+        "padding_top": 55,
+        "padding_bottom": 35,
+        "padding_top_mobile": 35,
+        "padding_bottom_mobile": 35,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
       }
     },
     "32daef6a-cd0f-49c7-89bf-39e695078f8d": {
@@ -133,158 +431,101 @@
         "b4830b0e-f817-4e1b-8748-ff1abfff8358",
         "3a282aea-3da2-4c91-953b-857d7968e80f"
       ],
+      "disabled": true,
       "settings": {
         "section_title": "Size And Placement",
         "section_description": "Start by measuring your room to determine its area, paying close attention to constraints like door openings, any places where walls jut out, and your ideal furniture arrangement. Most designers recommend leaving two feet of bare floor between the rug and walls to keep a space from feeling overwhelmed, but feel free to bend this rule in smaller spaces or according to your personal preference. We’ve provided some inspiration below to guide you as you choose the right rug for each room in your home.",
         "section_id": "guide"
       }
     },
-    "1639581404d222ef71": {
-      "type": "faq-header",
-      "settings": {
-        "header_title": "Cleaning And Care Guide",
-        "section_id": ""
-      }
-    },
-    "1639581439a878270f": {
-      "type": "faq-accordion",
-      "blocks": {
-        "ffaba579-c1da-4870-8ae3-6ab4fe8d25f8": {
-          "type": "FAQ",
-          "settings": {
-            "question": "General Recommendations",
-            "answer": "<p>—Loose fibers, known as sprouts, are common in handmade rugs and may be trimmed with scissors.<br/>—As with all fine fibers, fading may occur over time, especially if your rug is placed in direct sunlight.</p><p>—Rotate your rug every six months to prevent uneven fading and wear.<br/>—Moisture can damage fine rugs. Blot—don’t rub—when spills occur.<br/>—Vacuum regularly to remove surface dirt.<br/>—When needed, have your rug professionally cleaned by experts skilled in the care of handmade rugs.</p>"
-          }
-        },
-        "ea0faf08-3650-4adf-a62d-6039a9ee84ce": {
-          "type": "FAQ",
-          "settings": {
-            "question": "Vacuuming Guide",
-            "answer": "<p>—Before vacuums, brooms were used to sweep fine rugs (and they still work well, especially on a rug’s edges or fringe).</p><p>—Canister vacuums are ideal for the care of handcrafted rugs as their hand-held cleaning attachments use suction to clean without the help of beater bar, or rotating brush, which may loosen the fibers of fine rugs.</p><p>—Should your vacuum have a bare floor setting, use that setting to raise the rotating brush as you care for handmade rug, avoiding the rug’s edges and fringe when possible.</p>"
-          }
-        },
-        "62af5c55-4be1-410e-9e5a-dcb00f816984": {
-          "type": "FAQ",
-          "settings": {
-            "question": "Cleaning Guide",
-            "answer": "<p>The following is a general recommendation. Be sure to check any specific requirements for your rug before cleaning:<br/>—Blot, don’t rub, when spills occur and clean with a small amount of mild soap followed by a solution made from equal parts white vinegar and cold or lukewarm water.</p><p>—Do not use hot water or oxygen cleaners on your rug. Remove any remaining moisture with dry towels.<br/>—For best results, we recommend periodic professional cleaning by an expert skilled in the care of handmade rugs.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "ffaba579-c1da-4870-8ae3-6ab4fe8d25f8",
-        "ea0faf08-3650-4adf-a62d-6039a9ee84ce",
-        "62af5c55-4be1-410e-9e5a-dcb00f816984"
-      ],
-      "settings": {
-        "section_title": "",
-        "section_id": ""
-      }
-    },
-    "1630011493293aa6bd": {
-      "type": "product-faq",
-      "settings": {}
-    },
-    "162767064924379790": {
-      "type": "featured-collection",
-      "settings": {
-        "section_title": "Explore More",
-        "featured_collection": "isparta-collection",
-        "padding_top": 55,
-        "padding_bottom": 35,
-        "section_id": "",
-        "ek001-hide-on-mobile": false
-      }
-    },
-    "162879643546826685": {
-      "type": "value-props",
-      "blocks": {
-        "91b19b5f-5ec5-4e23-823d-e53ed9b6e045": {
-          "type": "value_prop",
-          "settings": {
-            "value_image": "shopify://shop_images/1_Free_shipping.jpg",
-            "value_title": "<p>Free Shipping</p>",
-            "value_description": "<p>No extra costs to consider</p>",
-            "value_cta_text": "",
-            "value_cta_url": "shopify://pages/enkay-shipping-and-returns"
-          }
-        },
-        "0f92a665-02a6-41a1-8665-f4e51ebc03f2": {
-          "type": "value_prop",
-          "settings": {
-            "value_image": "shopify://shop_images/2_To_the_trade.jpg",
-            "value_title": "<p>To The Trade</p>",
-            "value_description": "<p>Sign up for our trade program</p>",
-            "value_cta_text": "",
-            "value_cta_url": ""
-          }
-        },
-        "d5b03812-a2e7-4bc3-9083-7698a48c9540": {
-          "type": "value_prop",
-          "settings": {
-            "value_image": "shopify://shop_images/3_Design_Advice.jpg",
-            "value_title": "<p>Design Advice</p>",
-            "value_description": "<p>Our experts are here to help</p>",
-            "value_cta_text": "",
-            "value_cta_url": ""
-          }
-        },
-        "ca1071a1-eda0-4c0e-bd34-33de54c13f45": {
-          "type": "value_prop",
-          "settings": {
-            "value_image": "shopify://shop_images/Minimal_shedding.jpg",
-            "value_title": "<p>Rug Swatch</p>",
-            "value_description": "<p>Large swatches available</p>",
-            "value_cta_text": "",
-            "value_cta_url": ""
-          }
-        }
-      },
-      "block_order": [
-        "91b19b5f-5ec5-4e23-823d-e53ed9b6e045",
-        "0f92a665-02a6-41a1-8665-f4e51ebc03f2",
-        "d5b03812-a2e7-4bc3-9083-7698a48c9540",
-        "ca1071a1-eda0-4c0e-bd34-33de54c13f45"
-      ],
-      "settings": {
-        "section_title": "Our services",
-        "padding_top": 35,
-        "padding_bottom": 35,
-        "section_id": "",
-        "ek001-hide-on-mobile": false
-      }
-    },
     "reviews": {
       "type": "product-reviews",
+      "disabled": true,
       "settings": {}
     },
     "recommendations": {
       "type": "product-recommendations",
       "settings": {
-        "heading": "Product Recommendations",
-        "sub_heading": ""
+        "heading": "You May Also Like",
+        "products_to_show": 8,
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "padding_top_mobile": 32,
+        "padding_bottom_mobile": 60
       }
     },
     "1630442702806a20dc": {
       "type": "content-blocks",
+      "disabled": true,
       "settings": {}
+    },
+    "three_columns_gqBbTn": {
+      "type": "three-columns",
+      "blocks": {
+        "column_YKhdTm": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Image_2026-07-08_at_4.48.14_PM_1_bb79437d-77a3-48ab-9cbf-792a8e77398f.png",
+            "link": "",
+            "title": "Rugs Ship Free",
+            "description": "<p>Lorem ipsum dolor sit amet consectetur. Velit non nunc nam nisl sociis gravida aliquet nulla.</p>",
+            "text": ""
+          }
+        },
+        "column_3WVzL4": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Image_2026-07-08_at_4.48.14_PM_1_f2168cf4-c89e-4b29-b032-f8c9148ac40a.png",
+            "link": "",
+            "title": "Rugs Ship Free",
+            "description": "<p>Lorem ipsum dolor sit amet consectetur. Velit non nunc nam nisl sociis gravida aliquet nulla.</p>",
+            "text": ""
+          }
+        },
+        "column_YAeyMa": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Image_2026-07-08_at_4.48.14_PM_1_6ef97330-4045-435d-8da7-247b7ad9bbbd.png",
+            "link": "",
+            "title": "Rugs Ship Free",
+            "description": "<p>Lorem ipsum dolor sit amet consectetur. Velit non nunc nam nisl sociis gravida aliquet nulla.</p>",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_YKhdTm",
+        "column_3WVzL4",
+        "column_YAeyMa"
+      ],
+      "name": "Three Columns - Card",
+      "settings": {
+        "section_id": "",
+        "heading": "<p>Choose With <em>Confidence</em></p>",
+        "background_color": "#faf1e4",
+        "button_label": "Frequently Asked Questions",
+        "button_link": "#",
+        "padding_top_desktop": 114,
+        "padding_bottom_desktop": 158,
+        "padding_top_mobile": 80,
+        "padding_bottom_mobile": 80
+      }
     }
   },
   "order": [
     "header",
     "specifications",
-    "e1022fdb-349b-40fd-991b-799be72abbaf",
-    "d032c240-f5b9-4c40-8d38-fbbe2c4cc724",
-    "1630011470657b93a4",
-    "d3ed5c27-d7b5-44f8-b471-162f8911e13a",
-    "32daef6a-cd0f-49c7-89bf-39e695078f8d",
-    "1639581404d222ef71",
-    "1639581439a878270f",
-    "1630011493293aa6bd",
+    "product_details_metafields_PPJPXX",
+    "about_us_cards_ctafb4",
+    "product_home_heading_XUqqzC",
+    "fifty_fifty_itC3iK",
+    "fifty_fifty_3bnLMh",
+    "tabbed_faq_eqmzLF",
     "162767064924379790",
-    "162879643546826685",
+    "32daef6a-cd0f-49c7-89bf-39e695078f8d",
     "reviews",
     "recommendations",
-    "1630442702806a20dc"
+    "1630442702806a20dc",
+    "three_columns_gqBbTn"
   ]
 }

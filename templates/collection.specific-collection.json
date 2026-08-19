@@ -59,7 +59,7 @@
       ],
       "name": "PLP Hero Carousel",
       "settings": {
-        "overlay_header": false,
+        "overlay_header": true,
         "enable_autoplay": true,
         "autoplay_delay": 5,
         "enable_loop": true,

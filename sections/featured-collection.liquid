@@ -62,136 +62,7 @@
             <div class="featured-collection__track" data-featured-collection-track>
           {% endif %}
           {% render 'featured-product-card', card_product: card_product, is_lead_card: is_lead_card, visible_swatch_limit: visible_swatch_limit %}
-          {% comment %}Legacy inline card retained temporarily for theme-version comparison.
-          <article class="featured-product-card{% if is_lead_card %} featured-product-card--lead{% endif %}" data-product-card>
-            <div class="featured-product-card__image-slider" data-product-image-slider data-image-index="0">
-              <a class="featured-product-card__image-link" href="{{ card_product.url }}" data-product-link draggable="false">
-                <div class="featured-product-card__image-track" data-product-image-track>
-                  {% if card_product.images != blank %}
-                    {% for product_image in card_product.images %}
-                      {{ product_image | image_url: width: 900 | image_tag:
-                        class: 'featured-product-card__image',
-                        loading: 'lazy',
-                        widths: '320, 480, 640, 900',
-                        sizes: '(min-width: 1200px) 30vw, (min-width: 650px) 42vw, 50vw',
-                        data-product-image: forloop.first,
-                        data-media-id: product_image.id
-                      }}
-                    {% endfor %}
-                  {% else %}
-                    {{ 'product-1' | placeholder_svg_tag: 'featured-product-card__image placeholder-svg' }}
-                  {% endif %}
-                </div>
-              </a>
 
-              {% if card_product.images.size > 1 %}
-                <div
-                  class="featured-product-card__image-scrollbar"
-                  data-image-scrollbar
-                  role="slider"
-                  tabindex="0"
-                  aria-label="Choose image for {{ card_product.title | escape }}"
-                  aria-valuemin="1"
-                  aria-valuemax="{{ card_product.images.size }}"
-                  aria-valuenow="1"
-                  style="--image-count: {{ card_product.images.size }}; --image-index: 0;"
-                >
-                  <span class="featured-product-card__image-scrollbar-thumb" aria-hidden="true"></span>
-                </div>
-                <span class="u-sr-only" data-image-status aria-live="polite">Image 1 of {{ card_product.images.size }}</span>
-              {% endif %}
-            </div>
-
-            <div class="featured-product-card__details">
-              {% if color_option != nil %}
-                <div class="featured-product-card__swatch-row" data-swatch-row>
-                  <div class="featured-product-card__swatches" aria-label="{{ color_option.name | escape }} options">
-                    {% for color_value in color_option.values %}
-                      {%- liquid
-                        assign swatch_variant = nil
-                        for variant in card_product.variants
-                          assign variant_matches = false
-                          if color_option_position == 1 and variant.option1 == color_value
-                            assign variant_matches = true
-                          elsif color_option_position == 2 and variant.option2 == color_value
-                            assign variant_matches = true
-                          elsif color_option_position == 3 and variant.option3 == color_value
-                            assign variant_matches = true
-                          endif
-                          if variant_matches
-                            assign swatch_variant = variant
-                            if variant.featured_image != blank
-                              break
-                            endif
-                          endif
-                        endfor
-                        assign variant_image = swatch_variant.featured_image | default: card_image
-                        assign swatch_name = color_value | handleize
-                        assign swatch_asset_name = 'color_' | append: color_value | replace: '/', '-' | replace: ' ', '' | downcase | append: '_swatch_30x.jpg'
-                      -%}
-                      <button
-                        type="button"
-                        class="featured-product-card__swatch{% if forloop.first %} is-selected{% endif %}{% if forloop.index > visible_swatch_limit %} is-extra{% endif %}"
-                        aria-label="Show {{ color_value | escape }}"
-                        aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
-                        data-variant-id="{{ swatch_variant.id }}"
-                        data-variant-url="{{ card_product.url }}?variant={{ swatch_variant.id }}"
-                        data-image-id="{{ variant_image.id }}"
-                        data-image-src="{{ variant_image | image_url: width: 900 }}"
-                        data-image-alt="{{ variant_image.alt | default: card_product.title | escape }}"
-                        style="--swatch-image: url('{{ swatch_asset_name | file_url }}'); --swatch-color: {{ swatch_name }};"
-                      ><span class="u-sr-only">{{ color_value }}</span></button>
-                    {% endfor %}
-                  </div>
-                  {% if color_option.values.size > visible_swatch_limit %}
-                    <button
-                      type="button"
-                      class="featured-product-card__swatch-toggle"
-                      aria-expanded="false"
-                      aria-label="Show all colors"
-                      data-swatch-toggle
-                    ><span aria-hidden="true" data-toggle-symbol>+</span></button>
-                  {% endif %}
-                </div>
-              {% endif %}
-
-              <h3 class="featured-product-card__title">
-                <a href="{{ card_product.url }}" data-product-link>{{ card_product.title | escape }}</a>
-              </h3>
-              {% if why_best_seller != blank %}
-                <div class="featured-product-card__meta-row featured-product-card__why-best-seller">
-                  {% if why_best_seller.type != blank %}
-                    {{ why_best_seller | metafield_tag }}
-                  {% else %}
-                    {{ why_best_seller }}
-                  {% endif %}
-                </div>
-              {% endif %}
-              {% if sub_features != blank %}
-                <div class="featured-product-card__meta-row featured-product-card__sub-features">
-                  {% if sub_features.type != blank %}
-                    {{ sub_features | metafield_tag }}
-                  {% else %}
-                    {{ sub_features }}
-                  {% endif %}
-                </div>
-              {% endif %}
-              <p class="featured-product-card__price">From {{ card_product.price_min | money }}</p>
-              {% if color_option != nil and color_option.values.size > visible_swatch_limit %}
-                <button
-                  type="button"
-                  class="featured-product-card__mobile-swatch-toggle"
-                  aria-expanded="false"
-                  aria-label="Show all colors"
-                  data-swatch-toggle
-                >
-                  <span>Add Swatch</span>
-                  <span class="featured-product-card__mobile-swatch-toggle-icon" aria-hidden="true" data-toggle-symbol>+</span>
-                </button>
-              {% endif %}
-            </div>
-          </article>
-          {% endcomment %}
           {% if forloop.first %}
             </div>
           {% elsif forloop.last %}
@@ -342,6 +213,25 @@
 
   [data-section-id="{{ section.id }}"] .featured-product-card__image-slider.is-dragging {
     cursor: grabbing;
+  }
+
+  [data-section-id="{{ section.id }}"] .featured-product-card__badge {
+    position: absolute;
+    top: var(--product-card-badge-offset);
+    left: var(--product-card-badge-offset);
+    z-index: 3;
+    padding: var(--product-card-badge-padding-block) var(--product-card-badge-padding-inline);
+    color: var(--product-card-badge-text-color);
+    font-family: var(--font-family-sohne);
+    font-size: var(--product-card-badge-font-size);
+    font-style: var(--font-style-normal);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--product-card-badge-line-height);
+    letter-spacing: var(--product-card-badge-letter-spacing);
+    text-transform: uppercase;
+    background: var(--color-background);
+    border: var(--spacing-px) solid var(--product-card-badge-color);
+    border-radius: var(--radius-pill);
   }
 
   [data-section-id="{{ section.id }}"] .featured-product-card__image-link {

@@ -54,11 +54,15 @@
                 {{ card_article.content }}
               {% endif %}
             </div>
+            {% if block.settings.link_label !=blank %}
             <a class="about-us-card__link" href="{{ card_article.url }}">{{ block.settings.link_label | default: 'Learn More' | escape }}</a>
+            {% endif %}
           {% else %}
             <h3 class="about-us-card__title">Blog article</h3>
             <p class="about-us-card__description">Select a blog article in the theme editor.</p>
+            {% if block.settings.link_label !=blank %}
             <span class="about-us-card__link">{{ block.settings.link_label | default: 'Learn More' | escape }}</span>
+            {% endif %}
           {% endif %}
         </article>
       {% else %}
@@ -70,7 +74,9 @@
             </div>
             <h3 class="about-us-card__title">{{ placeholder_title }}</h3>
             <p class="about-us-card__description">Add an image and supporting copy in the theme editor to share more about your brand.</p>
-            <span class="about-us-card__link">Learn More</span>
+              {% if block.settings.link_label !=blank %}
+              <span class="about-us-card__link">Learn More</span>
+              {% endif %}
           </article>
         {% endfor %}
       {% endfor %}

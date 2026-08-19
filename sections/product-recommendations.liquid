@@ -1,40 +1,103 @@
-{%- capture product_data -%}
-  {%- include 'json--product' product: product -%}
-{%- endcapture -%}
+<script src="{{ 'product-recommendations-api.js' | asset_url }}" defer></script>
 
-<section class="product-recommendations__wrapper">
-  <product-recommendations section-title="{{section.settings.heading | escape}}" :product="{{ product_data | escape | strip }}" />
-  <base-button
-    class="button--blue product-recommendations__show-all-button"
-    v-if="['mobile'].includes($mq)"
-    href="/collections/{{section.settings.collection}}"
-  >Shop All</base-button>
-</section>
+<api-product-recommendations
+  class="product-recommendations-api featured-collection collection-grid-section"
+  data-section-id="{{ section.id }}"
+  data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.products_to_show }}&intent=related"
+  style="--recommendations-padding-top: {{ section.settings.padding_top }}px; --recommendations-padding-bottom: {{ section.settings.padding_bottom }}px; --recommendations-padding-top-mobile: {{ section.settings.padding_top_mobile }}px; --recommendations-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;"
+>
+  {% if recommendations.performed? and recommendations.products_count > 0 %}
+    <section class="product-recommendations-api__content" aria-labelledby="RecommendationsHeading-{{ section.id }}">
+      <div class="product-recommendations-api__header">
+        {% if section.settings.heading != blank %}<h2 class="product-recommendations-api__title" id="RecommendationsHeading-{{ section.id }}">{{ section.settings.heading }}</h2>{% endif %}
+        <div class="product-recommendations-api__arrows" aria-label="Recommendation carousel controls">
+          <button type="button" class="product-recommendations-api__arrow" data-carousel-previous aria-label="Previous products">{% render 'icon-previous-button' %}</button>
+          <button type="button" class="product-recommendations-api__arrow" data-carousel-next aria-label="Next products">{% render 'icon-next-button' %}</button>
+        </div>
+      </div>
+
+      <div class="product-recommendations-api__products">
+        <div class="product-recommendations-api__track" data-featured-collection-track>
+          {% for card_product in recommendations.products %}
+            {% if card_product.featured_image != blank %}
+              {% render 'featured-product-card', card_product: card_product, is_lead_card: false, visible_swatch_limit: 3, image_limit: 3 %}
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  {% else %}
+    <span class="product-recommendations-api__loading" aria-live="polite">Loading recommendations…</span>
+  {% endif %}
+</api-product-recommendations>
+
+{% stylesheet %}
+  .product-recommendations-api { display: block; width: 100%; padding: var(--recommendations-padding-top) 0 var(--recommendations-padding-bottom); overflow: hidden; color: var(--color-light-black); background: var(--color-background); }
+  .product-recommendations-api[hidden] { display: none; }
+  .product-recommendations-api__content { width: 100%; }
+  .product-recommendations-api__header { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-6); margin-bottom: var(--spacing-7); padding: 0 var(--spacing-36); }
+  .product-recommendations-api__title { margin: 0; color: var(--color-light-black); font-family: var(--font-family-tiempos-headline); font-size: var(--font-size-4xl); font-style: var(--font-style-normal); font-weight: var(--font-weight-light); line-height: var(--line-height-44); letter-spacing: var(--letter-spacing-fify-heading-tight); }
+  .product-recommendations-api__arrows { display: flex; gap: var(--spacing-6); }
+  .product-recommendations-api__arrow { display: grid; margin: 0; padding: var(--spacing-1); place-items: center; color: var(--color-light-black); background: transparent; border: 0; cursor: pointer; }
+  .product-recommendations-api__arrow svg path { stroke: currentColor; }
+  .product-recommendations-api__arrow:disabled { color: var(--color-grey-400); cursor: default; }
+  .product-recommendations-api__products { padding-left: var(--spacing-36); }
+  .product-recommendations-api__track { display: flex; min-width: 0; gap: var(--spacing-4); overflow-x: auto; overflow-y: hidden; overscroll-behavior-inline: contain; scroll-behavior: smooth; scroll-snap-type: inline mandatory; scrollbar-width: none; }
+  .product-recommendations-api__track::-webkit-scrollbar { display: none; }
+  .product-recommendations-api .featured-product-card { position: relative; width: 100%; min-width: 0; color: var(--color-light-black); }
+  .product-recommendations-api__track .featured-product-card { flex: 0 0 353px; width: 353px; min-width: 353px; scroll-snap-align: start; }
+  .product-recommendations-api .featured-product-card__image-slider { position: relative; width: 353px; height: 427px; overflow: hidden; background: var(--color-light-white); border-radius: var(--radius-medium); touch-action: pan-y; cursor: grab; }
+  .product-recommendations-api .featured-product-card__image-link,
+  .product-recommendations-api .featured-product-card__image-track { display: flex; width: 100%; height: 100%; }
+  .product-recommendations-api .featured-product-card__image-track { transition: transform var(--product-card-image-transition-duration) cubic-bezier(.4, 0, .2, 1); }
+  .product-recommendations-api .featured-product-card__image { box-sizing: border-box; display: block; flex: 0 0 100%; width: 100%; height: 100%; padding: var(--spacing-7); object-fit: contain; pointer-events: none; }
+  .product-recommendations-api .featured-product-card__image-scrollbar { position: absolute; right: 0; bottom: 0; left: 0; z-index: 2; height: var(--product-card-image-scrollbar-height); background: var(--color-grey-300); cursor: pointer; }
+  .product-recommendations-api .featured-product-card__image-scrollbar-thumb { display: block; width: calc(100% / var(--image-count)); height: 100%; background: var(--color-light-black); transform: translateX(calc(var(--image-index) * 100%)); transition: transform var(--product-card-image-transition-duration) cubic-bezier(.4, 0, .2, 1); }
+  .product-recommendations-api .featured-product-card__details { display: flex; flex-direction: column; gap: var(--spacing-1); padding-top: var(--spacing-3); }
+  .product-recommendations-api .featured-product-card__swatch-row { display: flex; min-height: var(--spacing-6); align-items: flex-start; justify-content: space-between; gap: var(--spacing-2); }
+  .product-recommendations-api .featured-product-card__swatches { display: flex; flex-wrap: wrap; gap: var(--spacing-1); }
+  .product-recommendations-api .featured-product-card__swatch { display: grid; width: var(--product-card-swatch-selected-size); height: var(--product-card-swatch-selected-size); padding: 0; place-items: center; background: transparent; border: var(--spacing-px) solid transparent; border-radius: var(--radius-pill); }
+  .product-recommendations-api .featured-product-card__swatch::before { width: var(--cart-drawer-swatch-size); height: var(--cart-drawer-swatch-size); background-color: var(--swatch-color); background-image: var(--swatch-image); background-size: cover; border-radius: var(--radius-pill); content: ""; }
+  .product-recommendations-api .featured-product-card__swatch.is-selected { border-color: var(--product-card-swatch-selected-border-color); }
+  .product-recommendations-api .featured-product-card__swatch.is-extra { display: none; }
+  .product-recommendations-api [data-swatch-row].is-expanded .featured-product-card__swatch.is-extra { display: grid; }
+  .product-recommendations-api .featured-product-card__swatch-toggle { box-sizing: border-box; display: inline-flex; width: var(--spacing-5); height: var(--spacing-5); min-height: var(--spacing-5); padding: 0; align-items: center; justify-content: center; overflow: hidden; color: var(--color-light-black); background: transparent; border: var(--spacing-px) solid var(--color-light-black); }
+  .product-recommendations-api .featured-product-card__swatch-toggle-label { display: none; }
+  .product-recommendations-api .featured-product-card__title { margin: 0; font-family: var(--font-family-tiempos-headline); font-size: var(--font-size-base); font-weight: var(--font-weight-light); line-height: var(--line-height-20); }
+  .product-recommendations-api .featured-product-card__title a { color: inherit; text-decoration: none; }
+  .product-recommendations-api .featured-product-card__meta-row,
+  .product-recommendations-api .featured-product-card__price { margin: 0; font-family: var(--font-family-sohne); font-size: var(--font-size-sm); font-weight: var(--font-weight-regular); line-height: var(--line-height-16); }
+  .product-recommendations-api .featured-product-card__badge { position: absolute; top: var(--product-card-badge-offset); left: var(--product-card-badge-offset); z-index: 3; padding: var(--product-card-badge-padding-block) var(--product-card-badge-padding-inline); color: var(--product-card-badge-text-color); font-family: var(--font-family-sohne); font-size: var(--product-card-badge-font-size); font-weight: var(--font-weight-medium); line-height: var(--product-card-badge-line-height); letter-spacing: var(--product-card-badge-letter-spacing); text-transform: uppercase; background: var(--color-background); border: var(--spacing-px) solid var(--product-card-badge-color); border-radius: var(--radius-pill); }
+  .product-recommendations-api .featured-product-card__mobile-swatch-toggle { display: none; }
+  .product-recommendations-api__loading { display: block; padding: 0 var(--spacing-36); font-family: var(--font-family-sohne); font-size: var(--font-size-14); }
+
+  @media (max-width: 649px) {
+    .product-recommendations-api { padding-top: var(--recommendations-padding-top-mobile); padding-bottom: var(--recommendations-padding-bottom-mobile); }
+    .product-recommendations-api__header { margin-bottom: var(--spacing-6); padding: 0 var(--spacing-4); }
+    .product-recommendations-api__title { font-size: var(--font-size-30); line-height: var(--line-height-34); }
+    .product-recommendations-api__arrows { display: none; }
+    .product-recommendations-api__products { padding: 0 var(--spacing-4); }
+    .product-recommendations-api__products::-webkit-scrollbar { display: none; }
+    .product-recommendations-api__track { gap: var(--spacing-3); }
+    .product-recommendations-api__track .featured-product-card { flex: 0 0 72vw; width: 72vw; min-width: 0; }
+    .product-recommendations-api .featured-product-card__image-slider { width: 100%; height: auto; aspect-ratio: var(--featured-card-image-ratio); }
+    .product-recommendations-api .featured-product-card__mobile-swatch-toggle { display: inline-flex; width: max-content; margin-top: var(--spacing-2); padding: var(--spacing-1) var(--spacing-3); gap: var(--spacing-3); color: var(--color-light-black); font-family: var(--font-family-sohne); font-size: var(--font-size-11); background: transparent; border: var(--spacing-px) solid var(--color-light-black); }
+  }
+{% endstylesheet %}
 
 {% schema %}
-  {
-    "name": "Product Recommendations",
-    "settings": [
-      {
-        "type": "header",
-        "content": "Content"
-      },
-      {
-        "type": "text",
-        "id": "heading",
-        "label": "Heading",
-        "default": "Product Recommendations"
-      },
-      {
-        "type": "text",
-        "id": "sub_heading",
-        "label": "Subheading"
-      }
-    ],
-    "presets": [
-      {
-        "name": "Product Recommendations"
-      }
-    ]
-  }
+{
+  "name": "Product recommendations",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "You May Also Like" },
+    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 2, "max": 10, "step": 1, "default": 8 },
+    { "type": "header", "content": "Desktop spacing" },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 64 },
+    { "type": "header", "content": "Mobile spacing" },
+    { "type": "range", "id": "padding_top_mobile", "label": "Padding top", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Padding bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "presets": [{ "name": "Product recommendations" }]
+}
 {% endschema %}

@@ -1,0 +1,201 @@
+{% assign highlight_blocks = section.blocks | where: 'type', 'image_with_text' %}
+
+<section
+  class="pdp-details"
+  id="product-details-{{ section.id }}"
+  style="--pdp-details-padding-top: {{ section.settings.padding_top }}px; --pdp-details-padding-bottom: {{ section.settings.padding_bottom }}px; --pdp-details-padding-top-mobile: {{ section.settings.padding_top_mobile }}px; --pdp-details-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;"
+>
+  <div class="pdp-details__inner">
+    <div class="pdp-details__left">
+      {% if section.settings.title != blank or section.settings.description != blank %}
+        <div class="pdp-details__about">
+          {% if section.settings.title != blank %}<h2>{{ section.settings.title }}</h2>{% endif %}
+          {% if section.settings.description != blank %}<div class="pdp-details__richtext">{{ section.settings.description }}</div>{% endif %}
+        </div>
+      {% endif %}
+
+      {% if highlight_blocks.size > 0 %}
+        <div class="pdp-details__highlights">
+          {% if section.settings.highlights_heading != blank %}<h3>{{ section.settings.highlights_heading }}</h3>{% endif %}
+          <div class="pdp-details__highlight-grid">
+            {% for block in highlight_blocks %}
+              <div class="pdp-details__highlight" {{ block.shopify_attributes }}>
+                {% if block.settings.image != blank %}
+                  {{ block.settings.image | image_url: width: 160 | image_tag: loading: 'lazy', widths: '80, 120, 160', alt: block.settings.text }}
+                {% endif %}
+                {% if block.settings.text != blank %}<p>{{ block.settings.text }}</p>{% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="pdp-details__right">
+      {% if section.settings.core_features_title != blank or section.settings.core_features_content != blank %}
+        <div class="pdp-details__features">
+          {% if section.settings.core_features_title != blank %}<h3>{{ section.settings.core_features_title }}</h3>{% endif %}
+          {% if section.settings.core_features_content != blank %}<div class="pdp-details__richtext">{{ section.settings.core_features_content }}</div>{% endif %}
+        </div>
+      {% endif %}
+
+      {% for block in section.blocks %}
+        {% if block.type == 'accordion' %}
+          <details class="pdp-details__drawer" {% if block.settings.open_by_default %}open{% endif %} {{ block.shopify_attributes }}>
+            <summary><span>{{ block.settings.title }}</span><span class="pdp-details__symbol" aria-hidden="true"></span></summary>
+            {% if block.settings.content_layout == 'specification_scales' %}
+              <div class="pdp-details__drawer-content pdp-details__scales">
+                {% assign scale_names = 'softness,shedding,traffic,thickness' | split: ',' %}
+                {% for scale_name in scale_names %}
+                  {% liquid
+                    assign low_key = scale_name | append: '_low_label'
+                    assign high_key = scale_name | append: '_high_label'
+                    assign rating_key = scale_name | append: '_rating'
+                    assign low_label = block.settings[low_key]
+                    assign high_label = block.settings[high_key]
+                    assign rating = product.metafields.custom[rating_key].value | default: 0 | plus: 0
+                    if rating > 5
+                      assign rating = 5
+                    endif
+                  %}
+                  <div class="pdp-details__scale">
+                    <div class="pdp-details__scale-labels"><span>{{ low_label }}</span><span>{{ high_label }}</span></div>
+                    <div class="pdp-details__scale-bars" role="img" aria-label="{{ low_label }} to {{ high_label }}: {{ rating }} out of 5">
+                      {% for step in (1..5) %}<span{% if step <= rating %} class="is-active"{% endif %}></span>{% endfor %}
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+            {% elsif block.settings.content != blank %}
+              <div class="pdp-details__drawer-content pdp-details__richtext">{{ block.settings.content }}</div>
+            {% endif %}
+          </details>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .pdp-details { padding: var(--pdp-details-padding-top) 0 var(--pdp-details-padding-bottom); color: var(--color-light-black); background-color: #f5f2eb; }
+  .pdp-details__inner { display: grid; grid-template-columns: minmax(0, 1.27fr) minmax(420px, 1fr); gap: 96px; width: min(100% - 112px, 1328px); margin: 0 auto; }
+  .pdp-details h2, .pdp-details h3, .pdp-details p, .pdp-details ul { margin-top: 0; }
+  .pdp-details h2 { margin-bottom: var(--spacing-5); color: var(--color-light-black); font-family: var(--font-family-tiempos-headline); font-size: var(--font-size-3xl); font-style: var(--font-style-normal); font-weight: var(--font-weight-light); line-height: var(--line-height-130); letter-spacing: var(--letter-spacing-tab-list-heading); }
+  .pdp-details h3, .pdp-details summary { font-family: var(--font-family-sohne, "Söhne", sans-serif); font-size: 16px; font-weight: 600; line-height: 20px; }
+  .pdp-details__richtext, .pdp-details__features { font-family: var(--font-family-sohne, "Söhne", sans-serif); font-size: var(--font-size-base);  line-height: 20.8px; }
+  .pdp-details__richtext .metafield-rich_text_field > :last-child { margin-bottom: 0; }
+  .pdp-details__about { max-width: 665px; }
+  .pdp-details__about .pdp-details__richtext { color: var(--color-light-black); font-family: var(--font-family-sohne); font-size: var(--font-size-2xl); font-style: var(--font-style-normal); font-weight: var(--font-weight-regular); line-height: var(--line-height-33-6); }
+  .pdp-details__about .pdp-details__richtext em { font-family: var(--font-family-tiempos-headline); font-size: var(--font-size-2sxl); font-style: var(--font-style-italic); font-weight: var(--font-weight-light); line-height: var(--line-height-33-6); }
+  .pdp-details__highlights { margin-top: var(--spacing-97); }
+  .pdp-details__highlights h3 { margin-bottom: var(--spacing-2); color: var(--color-light-black); font-family: var(--font-family-sohne); font-size: var(--font-size-base); font-style: var(--font-style-normal); font-weight: var(--font-weight-semibold); line-height: var(--line-height-20-8); }
+  .pdp-details__highlight-grid { display: flex; align-items: flex-start; gap: 48px; }
+  .pdp-details__highlight { width: 154px; text-align: center; }
+  .pdp-details__highlight img { display: block; width: 116px; height: 128px; aspect-ratio: 29 / 32; margin: 0 auto var(--spacing-14); object-fit: contain; }
+  .pdp-details__highlight p { margin-bottom: 0; color: var(--color-black-100); font-family: var(--font-family-sohne); font-size: var(--font-size-14); font-style: var(--font-style-normal); font-weight: var(--font-weight-medium); line-height: var(--line-height-18); text-align: center; }
+  .pdp-details__features { padding: 21px 0 35px; font-size: 16px; line-height: 1.45; }
+  .pdp-details__features h3 { margin-bottom: 18px; }
+  .pdp-details__features ul { margin-bottom: 0; padding-left: 18px; }
+  .pdp-details__features li { margin-bottom: 5px; padding-left: 1px; }
+  .pdp-details__drawer { border-top: 1px solid #c9c8c5; }
+  .pdp-details__drawer:last-child { border-bottom: 1px solid #c9c8c5; }
+  .pdp-details__drawer summary { display: flex; align-items: center; justify-content: space-between; list-style: none; cursor: pointer; padding: 25px 0;}
+  .pdp-details__drawer summary::-webkit-details-marker { display: none; }
+  .pdp-details__symbol::before { content: "+"; font-weight: 400; }
+  .pdp-details__drawer[open] .pdp-details__symbol::before { content: "−"; }
+  .pdp-details__drawer-content { padding: 28px 0 66px; }
+  .pdp-details__drawer-content.pdp-details__richtext { font-size: 16px; }
+  .pdp-details__scales { display: grid; grid-template-columns: 1fr; gap: 26px; padding-top: 22px; }
+  .pdp-details__scale { width: max-content; max-width: 100%; }
+  .pdp-details__scale-labels { display: flex; justify-content: space-between; margin-bottom: 9px; font-family: var(--font-family-sohne, "Söhne", sans-serif); font-size: 13px; line-height: 16px; }
+  .pdp-details__scale-bars { display: grid; grid-template-columns: repeat(5, var(--product-specification-bar-width)); gap: 12px; width: max-content; max-width: 100%; }
+  .pdp-details__scale-bars span { width: var(--product-specification-bar-width); height: var(--product-specification-bar-height); background: #cfd0d0; }
+  .pdp-details__scale-bars span.is-active { background: #373634; }
+
+  @media (max-width: 899px) {
+    .pdp-details { padding: var(--pdp-details-padding-top-mobile) 0 var(--pdp-details-padding-bottom-mobile); }
+    .pdp-details__inner { display: block; width: auto; margin: 0 16px; }
+    .pdp-details h2 { margin-bottom: var(--spacing-4); font-size: 29px; letter-spacing: -.9px; }
+    .pdp-details__richtext { font-size: 18px; line-height: 1.38; }
+    .pdp-details__about { max-width: none; }
+    .pdp-details__highlights { display: none; }
+    .pdp-details__features { padding: var(--spacing-8) 0; font-size: 14px; line-height: 1.3; }
+    .pdp-details__features h3 { margin-bottom: 22px; font-size: 14px; }
+    .pdp-details__features li { margin-bottom: 10px; }
+    .pdp-details__drawer summary {font-size: 14px; }
+    .pdp-details__drawer-content { padding: 32px 0 52px; }
+    .pdp-details__scales { gap: 28px; }
+    .pdp-details__scale-labels { margin-bottom: 10px; font-size: 13px; }
+    .pdp-details__scale-bars { gap: 10px; }
+    .pdp-details__about .pdp-details__richtext {font-size: var(--font-size-18);}
+    .pdp-details__features .pdp-details__richtext { font-size: var(--font-size-14); line-height: 1.3; }
+  }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Product details fields",
+  "settings": [
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 104 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 92 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Padding top — mobile", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 52 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Padding bottom — mobile", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 80 },
+    { "type": "text", "id": "title", "label": "Title", "default": "About this product" },
+    { "type": "richtext", "id": "description", "label": "Description" },
+    { "type": "text", "id": "core_features_title", "label": "Core features title", "default": "Core Features" },
+    { "type": "richtext", "id": "core_features_content", "label": "Core features content" },
+    { "type": "text", "id": "highlights_heading", "label": "Highlights heading", "default": "Highlights" }
+  ],
+  "blocks": [
+    {
+      "type": "image_with_text",
+      "name": "Image with text",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "accordion",
+      "name": "Accordion",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Accordion title" },
+        {
+          "type": "select",
+          "id": "content_layout",
+          "label": "Content layout",
+          "options": [
+            { "value": "rich_text", "label": "Rich text" },
+            { "value": "specification_scales", "label": "Specification scales" }
+          ],
+          "default": "rich_text"
+        },
+        { "type": "richtext", "id": "content", "label": "Content" },
+        { "type": "checkbox", "id": "open_by_default", "label": "Open by default", "default": false },
+        { "type": "header", "content": "Specification scale labels" },
+        { "type": "paragraph", "content": "These labels apply when Content layout is set to Specification scales. Ratings come from the product metafields softness_rating, shedding_rating, traffic_rating, and thickness_rating." },
+        { "type": "text", "id": "softness_low_label", "label": "Softness low label", "default": "Soft" },
+        { "type": "text", "id": "softness_high_label", "label": "Softness high label", "default": "Heavenly Soft" },
+        { "type": "text", "id": "shedding_low_label", "label": "Shedding low label", "default": "Minimal Shedding" },
+        { "type": "text", "id": "shedding_high_label", "label": "Shedding high label", "default": "Significant Shedding" },
+        { "type": "text", "id": "traffic_low_label", "label": "Traffic low label", "default": "Low Traffic" },
+        { "type": "text", "id": "traffic_high_label", "label": "Traffic high label", "default": "High Traffic" },
+        { "type": "text", "id": "thickness_low_label", "label": "Thickness low label", "default": "Thin" },
+        { "type": "text", "id": "thickness_high_label", "label": "Thickness high label", "default": "Thick" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product details fields",
+      "blocks": [
+        { "type": "image_with_text" },
+        { "type": "image_with_text" },
+        { "type": "image_with_text" },
+        { "type": "accordion", "settings": { "title": "Product Specifications", "content_layout": "specification_scales", "open_by_default": true } },
+        { "type": "accordion", "settings": { "title": "Materials and Finishes" } },
+        { "type": "accordion", "settings": { "title": "Maintenances and Warranties" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

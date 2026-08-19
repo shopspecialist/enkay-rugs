@@ -13,8 +13,10 @@
   "sections": {
     "ek027_sticky_add_to_cart_section_JAwAVE": {
       "type": "ek027-sticky-add-to-cart-section",
+      "disabled": true,
       "name": "Sticky Add To Cart (CRO)",
       "settings": {
+        "ek027-show-scrolling-atc-block": false,
         "ek027-hide-desktop": false,
         "ek027-hide-mobile": false,
         "ek027-hide-cro-testing": false,

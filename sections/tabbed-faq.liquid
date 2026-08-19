@@ -1,0 +1,153 @@
+{% assign category_blocks = section.blocks | where: 'type', 'category' %}
+<script src="{{ 'tabbed-faq.js' | asset_url }}" defer></script>
+
+<tabbed-faq
+  class="tabbed-faq"
+  id="tabbed-faq-{{ section.id }}"
+  style="--tabbed-faq-padding-top: {{ section.settings.padding_top }}px; --tabbed-faq-padding-bottom: {{ section.settings.padding_bottom }}px; --tabbed-faq-padding-top-mobile: {{ section.settings.padding_top_mobile }}px; --tabbed-faq-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px; --tabbed-faq-max-width: {{ section.settings.max_width }}px;"
+>
+  <div class="tabbed-faq__inner">
+    {% if section.settings.title != blank %}
+      <h2 class="tabbed-faq__title">{{ section.settings.title }}</h2>
+    {% endif %}
+
+    {% if category_blocks.size > 0 %}
+      <div class="tabbed-faq__layout">
+        <div class="tabbed-faq__tabs" role="tablist" aria-label="FAQ categories">
+          {% for block in category_blocks %}
+            {% assign category_key = block.settings.category_key | default: block.settings.title | handleize %}
+            <button
+              class="tabbed-faq__tab{% if forloop.first %} is-active{% endif %}"
+              type="button"
+              role="tab"
+              id="faq-tab-{{ section.id }}-{{ block.id }}"
+              aria-controls="faq-panel-{{ section.id }}-{{ block.id }}"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+              data-faq-category="{{ category_key | escape }}"
+              {{ block.shopify_attributes }}
+            >
+              {{ block.settings.title }}
+            </button>
+          {% endfor %}
+        </div>
+
+        <div class="tabbed-faq__panels">
+          {% for category_block in category_blocks %}
+            {% assign category_key = category_block.settings.category_key | default: category_block.settings.title | handleize %}
+            <div
+              class="tabbed-faq__panel{% if forloop.first %} is-active{% endif %}"
+              id="faq-panel-{{ section.id }}-{{ category_block.id }}"
+              role="tabpanel"
+              aria-labelledby="faq-tab-{{ section.id }}-{{ category_block.id }}"
+              data-faq-panel="{{ category_key | escape }}"
+              {% unless forloop.first %}hidden{% endunless %}
+            >
+              {% assign faq_count = 0 %}
+              {% for block in section.blocks %}
+                {% if block.type == 'faq' and block.settings.category_key == category_key %}
+                  {% assign faq_count = faq_count | plus: 1 %}
+                  <details class="tabbed-faq__item" {{ block.shopify_attributes }}>
+                    <summary>
+                      <span>{{ block.settings.question }}</span>
+                      {% render 'icon-chevron-down-23', class: 'tabbed-faq__icon' %}
+                    </summary>
+                    {% if block.settings.answer != blank %}
+                      <div class="tabbed-faq__answer">{{ block.settings.answer }}</div>
+                    {% endif %}
+                  </details>
+                {% endif %}
+              {% endfor %}
+              {% if faq_count == 0 and request.design_mode %}
+                <p class="tabbed-faq__empty">Add FAQ blocks with category key “{{ category_key }}”.</p>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</tabbed-faq>
+
+{% stylesheet %}
+  .tabbed-faq { display: block; padding: var(--tabbed-faq-padding-top) var(--spacing-4) var(--tabbed-faq-padding-bottom); color: var(--color-light-black); background: var(--color-background); }
+  .tabbed-faq__inner { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: var(--spacing-53); width: min(100%, var(--tabbed-faq-max-width)); margin: 0 auto; }
+  .tabbed-faq__title { grid-column: 2; margin: 0 0 var(--spacing-36); color: var(--color-light-black); font-family: var(--font-family-tiempos-headline); font-size: var(--font-size-38); font-style: var(--font-style-normal); font-weight: var(--font-weight-light); line-height: var(--line-height-100); }
+  .tabbed-faq__layout { display: contents; }
+  .tabbed-faq__tabs { display: flex; grid-column: 1; grid-row: 2; flex-direction: column; align-items: flex-start; gap: var(--spacing-7); padding: 0 var(--spacing-53) 0 0; border-right: 1px solid var(--color-faq-border); }
+  .tabbed-faq__tab { margin: 0; padding: 0; color: var(--color-green-700); font-family: var(--font-family-sohne); font-size: var(--font-size-14); font-style: var(--font-style-normal); font-weight: var(--font-weight-medium); line-height: var(--line-height-14); letter-spacing: var(--letter-spacing-tab-list-tabs); text-align: left; text-transform: capitalize; background: transparent; border: 0; cursor: pointer; }
+  .tabbed-faq__tab.is-active { color: var(--color-light-black); font-weight: var(--font-weight-medium); }
+  .tabbed-faq__panels { grid-column: 2; grid-row: 2; min-width: 0; }
+  .tabbed-faq__panel[hidden] { display: none; }
+  .tabbed-faq__item { border-top: 1px solid var(--color-faq-border); }
+  .tabbed-faq__item:last-child { border-bottom: 1px solid var(--color-faq-border); }
+  .tabbed-faq__item summary { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-4); padding: var(--spacing-22) 0; color: var(--color-light-black); font-family: var(--font-family-sohne); font-size: var(--font-size-19); font-style: var(--font-style-normal); font-weight: var(--font-weight-regular); line-height: var(--line-height-100); letter-spacing: var(--letter-spacing-faq-item); list-style: none; cursor: pointer; }
+  .tabbed-faq__item summary::-webkit-details-marker { display: none; }
+  .tabbed-faq__icon { flex: 0 0 23px; width: 23px; height: 23px; transition: transform .2s ease; }
+  .tabbed-faq__item[open] .tabbed-faq__icon { transform: rotate(180deg); }
+  .tabbed-faq__answer { padding: 0 var(--spacing-7) var(--spacing-5) 0; color: var(--color-light-black); font-family: var(--font-family-sohne); font-size: var(--font-size-base); font-weight: var(--font-weight-regular); line-height: var(--line-height-24); }
+  .tabbed-faq__answer > :last-child { margin-bottom: 0; }
+  .tabbed-faq__empty { color: var(--color-grey-600); font-family: var(--font-family-sohne); font-size: var(--font-size-14); }
+
+  @media (max-width: 749px) {
+    .tabbed-faq { padding-top: var(--tabbed-faq-padding-top-mobile); padding-bottom: var(--tabbed-faq-padding-bottom-mobile); }
+    .tabbed-faq__inner { display: block; }
+    .tabbed-faq__title { margin-bottom: var(--spacing-7); padding-left: 0; color: var(--color-black-100); font-family: var(--font-family-tiempos-headline); font-size: var(--font-size-28); font-style: var(--font-style-normal); font-weight: var(--font-weight-light); line-height: var(--line-height-100); text-align: left; }
+    .tabbed-faq__layout { display: block; }
+    .tabbed-faq__tabs { flex-direction: row; gap: var(--spacing-6); margin: 0 calc(var(--spacing-4) * -1) var(--spacing-7); padding: 0 var(--spacing-4) var(--spacing-3); overflow-x: auto; border-right: 0; scrollbar-width: none; }
+    .tabbed-faq__tabs::-webkit-scrollbar { display: none; }
+    .tabbed-faq__tab { flex: 0 0 auto; white-space: nowrap; }
+    .tabbed-faq__panels { padding-left: 0; }
+    .tabbed-faq__item summary { min-height: 0; padding-top: var(--spacing-17); padding-bottom: var(--spacing-17); font-size: var(--font-size-19); }
+    .tabbed-faq__answer { font-size: var(--font-size-14); line-height: var(--line-height-21); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Tabbed FAQ",
+  "max_blocks": 50,
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Frequently Asked Questions" },
+    { "type": "range", "id": "max_width", "label": "Maximum content width", "min": 800, "max": 1400, "step": 10, "unit": "px", "default": 1200 },
+    { "type": "header", "content": "Desktop spacing" },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 64 },
+    { "type": "header", "content": "Mobile spacing" },
+    { "type": "range", "id": "padding_top_mobile", "label": "Padding top", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Padding bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "FAQ category",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Tab title", "default": "General FAQs" },
+        { "type": "text", "id": "category_key", "label": "Category key", "default": "general", "info": "Use the same key on related FAQ item blocks." }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "FAQ item",
+      "settings": [
+        { "type": "text", "id": "category_key", "label": "Category key", "default": "general", "info": "Must exactly match an FAQ category block key." },
+        { "type": "text", "id": "question", "label": "Question", "default": "Lorem ipsum dolor sit amet?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Add your answer here.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tabbed FAQ",
+      "blocks": [
+        { "type": "category", "settings": { "title": "General FAQs", "category_key": "general" } },
+        { "type": "category", "settings": { "title": "Size & Placement", "category_key": "size-placement" } },
+        { "type": "category", "settings": { "title": "Cleaning & Care Guide", "category_key": "cleaning-care" } },
+        { "type": "faq", "settings": { "category_key": "general" } },
+        { "type": "faq", "settings": { "category_key": "general" } },
+        { "type": "faq", "settings": { "category_key": "general" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

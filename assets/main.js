@@ -3581,7 +3581,7 @@
       },
       computed: {
         reviewMessage: function () {
-          return "(" + this.count + ")";
+          return this.count + " Reviews";
         },
       },
       created: function () {
@@ -3743,7 +3743,7 @@
           return this.currentVariantNonExistent
             ? this.variantNonExistent
             : this.currentVariantIsAvailable
-            ? "Add to Cart"
+            ? "Add to Cart | " + (0, h.moneyWithoutDecimals)(this.currentPrice)
             : "Notify Me When Available";
         },
         currentVariantNonExistent: function () {
@@ -11427,6 +11427,9 @@
                     staticClass: "product-review-summary__stars",
                     attrs: { rating: t.rating },
                   }),
+                  i("span", { staticClass: "product-review-summary__score" }, [
+                    t._v(t._s(t.rating.toFixed(1).replace(".0", "")) + "/5"),
+                  ]),
                   t.count > 0
                     ? i(
                         "a",
@@ -11443,7 +11446,7 @@
                           staticClass: "product-review-summary__no-ratings",
                           attrs: { href: "#" },
                         },
-                        [t._v("No reviews yet!")]
+                        [t._v("No Reviews")]
                       )
                     : t._e(),
                 ],
@@ -15871,6 +15874,7 @@
                     min: 1,
                     max: t.remainingQuantity,
                     "icon-size": "16px",
+                    "text-symbols": !0,
                   },
                   model: {
                     value: t.quantity,
@@ -16557,6 +16561,13 @@
                     t._v(t._s(t.labelText) + " "),
                   ]),
                   "Color" === t.label
+                    ? i(
+                        "span",
+                        { staticClass: "option-select__legend--selection" },
+                        [t._v(t._s(t.value))]
+                      )
+                    : t._e(),
+                  "Size" === t.label
                     ? i(
                         "span",
                         { staticClass: "option-select__legend--selection" },

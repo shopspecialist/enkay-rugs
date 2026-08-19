@@ -35,6 +35,7 @@
   --font-weight-semibold: 600;
   --font-style-normal: normal;
   --font-style-italic: italic;
+  --line-height-9: 9px;
   --line-height-14: 15.4px;
   --line-height-16: 16px;
   --line-height-18: 18px;
@@ -44,13 +45,19 @@
   --line-height-26: 26px;
   --line-height-28: 28.6px;
   --line-height-32: 32px;
+  --line-height-33-6: 33.6px;
   --line-height-34: 34px;
   --line-height-37: 37.4px;
   --line-height-44: 44px;
+  --line-height-20-8: 20.8px;
+  --line-height-33-8: 33.8px;
+  --line-height-48-4: 48.4px;
+  --line-height-70-4: 70.4px;
   --line-height-100: 100%;
   --line-height-110: 73.7px;
   --line-height-130: 130%;
   --letter-spacing-tight: -0.18px;
+  --letter-spacing-faq-item: -0.19px;
   --letter-spacing-wide: 0.24px;
   --letter-spacing-wide-more: 0.4px;
   --letter-spacing-uppercase: 0.84px;
@@ -66,6 +73,9 @@
   --letter-spacing-tab-list-tabs: 0.28px;
   --letter-spacing-h1: -2.01px;
   --letter-spacing-hero-header: -2.68px;
+  --letter-spacing-product-title: -1.2px;
+  --letter-spacing-home-heading-mobile: -1.32px;
+  --letter-spacing-home-heading: -1.92px;
 
   /* Type scale */
   --font-size-0: 0;
@@ -78,15 +88,20 @@
   --font-size-lg: 15px;
   --font-size-base: 16px;
   --font-size-18: 18px;
+  --font-size-19: 19px;
   --font-size-xl: 20px;
   --font-size-22: 22px;
   --font-size-2xl: 24px;
   --font-size-26: 26px;
+  --font-size-28: 28px;
   --font-size-30: 30px;
   --font-size-3xl: 32px;
   --font-size-34: 34px;
+  --font-size-38: 38px;
   --font-size-4xl: 40px;
+  --font-size-44: 44px;
   --font-size-5xl: 48px;
+  --font-size-64: 64px;
   --font-size-h1: 67px;
   --collection-header-mobile-title-size: var(--font-size-4xl);
   --collection-header-mobile-title-line-height: var(--line-height-44);
@@ -103,9 +118,11 @@
   --color-green-700: #A0A0A0;
   --color-green-600: #c2c3b7;
   --color-grey-600: #797472;
+   --color-grey-500: #b1b1b1;
   --color-grey-400: #b7b4b2;
   --color-grey-300: #D4D4D4;
   --color-grey-200: #eeedeb;
+  --color-faq-border: #eaeaea;
   --color-error: #c6443b;
   --color-success: #64715a;
 
@@ -124,29 +141,39 @@
   --spacing-1: 4px;
   --spacing-2: 8px;
   --spacing-3: 12px;
+  --spacing-13: 13px;
+  --spacing-14: 14px;
   --spacing-15: 15px;
   --spacing-4: 16px;
+  --spacing-17: 17px;
   --spacing-18: 18px;
   --spacing-5: 20px;
+  --spacing-22: 22px;
   --spacing-23:23px;
   --spacing-6: 24px;
   --spacing-29: 29px;
   --spacing-7: 32px;
+  --spacing-33: 33px;
   --spacing-36: 36px;
   --spacing-38: 38px;
   --spacing-8: 40px;
   --spacing-44: 44px;
   --spacing-50: 50px;
   --spacing-52: 52px;
+  --spacing-53: 53px;
   --spacing-54: 54px;
   --spacing-60: 60px;
   --spacing-9: 64px;
   --spacing-87: 87px;
   --spacing-95: 95px;
+  --spacing-97: 97px;
   --spacing-10: 100px;
   --spacing-105: 105px;
   --spacing-111: 111px;
   --spacing-11: 128px;
+  --product-quantity-label-gap: 11px;
+  --product-specification-bar-width: 63px;
+  --product-specification-bar-height: 6px;
 
 
   /* Reusable box-model values. Prefer logical block/inline properties. */
@@ -455,6 +482,11 @@
   --cart-drawer-footer-padding-bottom: var(--spacing-5);
   --cart-drawer-mobile-max-width: 390px;
   --cart-drawer-border-color: #c2c2c2;
+}
+
+/* Remove the legacy global dashed focus outline from bvaccel.css. */
+:focus {
+  outline: none;
 }
 
 html,

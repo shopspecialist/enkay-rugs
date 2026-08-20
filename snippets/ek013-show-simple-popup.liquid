@@ -1,6 +1,6 @@
 <style>
-    [cro013-product-added] .sidecart__drawer,
-    [cro013-product-added] .sidecart__overlay{
+    [cro013-product-added="true"] .sidecart__drawer,
+    [cro013-product-added="true"] .sidecart__overlay{
         display: none !important;
     }
 
@@ -387,7 +387,10 @@
             }
             async get($callBack){
                 const $t = this;
-                fetch('/cart.js').then(($res)=>{
+                fetch('/cart.js', {
+                    credentials: 'same-origin',
+                    cache: 'no-store'
+                }).then(($res)=>{
                     return $res.json();
                 }).then(($data)=>{
                     window.sessionStorage.setItem($t.sessionTag, JSON.stringify($data));
@@ -491,8 +494,8 @@
                 this.wait(this.atcBtn, ()=>{
                     const $atcBtn = document.querySelector(this.atcBtn);
                     $atcBtn.classList.add(`cro013-trigger`);
-                    $atcBtn.addEventListener('click', ()=>{
-                        $t.clickEvent();
+                    $atcBtn.addEventListener('click', ($event)=>{
+                        $t.clickEvent($event.currentTarget);
                     });
                 });
                 this.addObserver(`.product-form__atc`,($mutationList)=>{
@@ -501,8 +504,8 @@
                             case `childList`:
                                 if(!$mutation.target.querySelector(`.product-form__submit`).classList.contains(`klaviyo-bis-trigger`) && !$mutation.target.querySelector(`.product-form__submit`).classList.contains(`cro013-trigger`) ){
                                     $mutation.target.querySelector(`.product-form__submit`).classList.add(`cro013-trigger`);
-                                    $mutation.target.querySelector(`.product-form__submit`).addEventListener(`click`,()=>{
-                                        $t.clickEvent();
+                                    $mutation.target.querySelector(`.product-form__submit`).addEventListener(`click`,($event)=>{
+                                        $t.clickEvent($event.currentTarget);
                                     });
                                 }
                                 break;
@@ -537,18 +540,30 @@
                 });
             }
 
-            clickEvent(){
-                this.wait(this.atcBtnWrapper,()=>{
-                    const $wrapper = document.querySelector(this.atcBtnWrapper);
-                    const $txt = $wrapper.querySelector('button').innerText.trim().toLowerCase();
-                    if($txt === 'add to cart'){
-                        this.debug('add to cart');
-                        document.body.setAttribute('cro013-product-added','true')
-                        setTimeout(()=>{
-                            this.updatePopup();
-                        }, 500);
-                    }
-                });
+            clickEvent($button){
+                const $txt = $button.innerText.trim().toLowerCase();
+                if($txt === 'add to cart'){
+                    this.debug('add to cart');
+                    const $counter = document.querySelector('[data-header-cart-count]');
+                    const $previousCount = parseInt(($counter && $counter.textContent) || '0', 10) || 0;
+                    this.waitForCartUpdate($previousCount);
+                }
+            }
+
+            waitForCartUpdate($previousCount, $attempt = 0){
+                const $t = this;
+                setTimeout(()=>{
+                    $t.cart.get(($data)=>{
+                        if($data.item_count > $previousCount){
+                            $t.updatePopup($data);
+                            document.body.setAttribute('cro013-product-added', 'true');
+                            return;
+                        }
+                        if($attempt < 14){
+                            $t.waitForCartUpdate($previousCount, $attempt + 1);
+                        }
+                    });
+                }, $attempt === 0 ? 150 : 100);
             }
 
             addBlock($data){
@@ -577,8 +592,8 @@
                 });
                 return $o;
             }
-            updatePopup(){
-                this.cart.get(($data)=>{
+            updatePopup($cartData = null){
+                const $render = ($data)=>{
                     document.querySelector('.cro013-popup-cart-count').innerHTML = $data.item_count;
                     document.querySelector('.cro013-popup-cart-subtotal').innerHTML = ($data.items_subtotal_price * .01).toFixed(2).replace('.00','');
                     if($data.item_count > 0){
@@ -598,7 +613,14 @@
                     else{
                         document.querySelector(`#ek021-freeshipping-msg-block`).classList.remove(`active`);
                     }
-                });
+                };
+
+                if($cartData){
+                    $render($cartData);
+                }
+                else{
+                    this.cart.get($render);
+                }
             }
             ek018SimplePopupPropsList($list = []){
                 let $html = ``;

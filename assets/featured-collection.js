@@ -83,8 +83,15 @@
     var track = section && section.querySelector('[data-featured-collection-track]');
     if (!track) return;
 
-    track.scrollBy({
-      left: track.clientWidth * 0.75 * direction,
+    var step = track.clientWidth * 0.75;
+    var maximumScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    var targetScroll = track.scrollLeft + (step * direction);
+
+    if (direction > 0 && maximumScroll - targetScroll < step) targetScroll = maximumScroll;
+    if (direction < 0 && targetScroll < step) targetScroll = 0;
+
+    track.scrollTo({
+      left: Math.max(0, Math.min(maximumScroll, targetScroll)),
       behavior: 'smooth'
     });
   }
@@ -203,7 +210,7 @@
 
     var slider = event.target.closest('[data-product-image-slider]');
     if (!slider || !getProductCard(slider)) return;
-    if (slider.setPointerCapture) slider.setPointerCapture(event.pointerId);
+    if (event.pointerType !== 'mouse' && slider.setPointerCapture) slider.setPointerCapture(event.pointerId);
     slider.classList.add('is-dragging');
     activeSwipe = {
       slider: slider,

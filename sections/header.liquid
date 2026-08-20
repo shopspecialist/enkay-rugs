@@ -213,7 +213,7 @@
                         <ul role="list">
                           {%- for child in mega_links -%}
                             {%- if child.url -%}
-                              <li><button class="enkay-mega-menu__child-trigger" type="button" data-mega-child-trigger="{{ forloop.index0 }}" aria-expanded="false">{{ child.title }}</button></li>
+                              <li><button class="enkay-mega-menu__child-trigger" type="button" data-mega-child-trigger="{{ forloop.index0 }}" aria-expanded="false"><span>{{ child.title }}</span>{% if child.links.size > 0 %}<span class="enkay-mega-menu__child-trigger-icon" aria-hidden="true">{% render 'icon-arrow-next' %}</span>{% endif %}</button></li>
                             {%- endif -%}
                           {%- endfor -%}
                         </ul>

@@ -329,6 +329,10 @@
       height: clamp(var(--fifty-fifty-height-mobile), 70vw, var(--fifty-fifty-height-desktop));
       margin-top: var(--spacing-0);
     }
+
+    [data-section-id="{{ section.id }}"] .fifty-fifty__column--copy {
+      padding-left: 0;
+    }
   }
 
   @media (min-width: 992px) and (max-width: 1195px) {

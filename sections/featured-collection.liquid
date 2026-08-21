@@ -62,7 +62,6 @@
             <div class="featured-collection__track" data-featured-collection-track>
           {% endif %}
           {% render 'featured-product-card', card_product: card_product, is_lead_card: is_lead_card, visible_swatch_limit: visible_swatch_limit %}
-
           {% if forloop.first %}
             </div>
           {% elsif forloop.last %}
@@ -299,6 +298,20 @@
     [data-section-id="{{ section.id }}"] .featured-collection__track .featured-product-card__image-slider {
       width: 353px;
       height: 427px;
+      aspect-ratio: 62 / 75;
+    }
+  }
+
+  @media (min-width: 650px) and (max-width: 991px) {
+    [data-section-id="{{ section.id }}"] .featured-collection__track .featured-product-card {
+      flex-basis: min(353px, 100%);
+      width: min(353px, 100%);
+      min-width: 0;
+    }
+
+    [data-section-id="{{ section.id }}"] .featured-collection__track .featured-product-card__image-slider {
+      width: 100%;
+      height: auto;
       aspect-ratio: 62 / 75;
     }
   }

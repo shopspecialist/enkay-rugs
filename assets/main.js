@@ -2395,6 +2395,7 @@
         return {
           quantity: this.item.quantity,
           updating: !1,
+          removing: !1,
           colorSwatch: "",
           storyName: "",
           optionNames: [],
@@ -2478,14 +2479,10 @@
       ),
       watch: {
         quantity: function (t, e) {
-          t !== e && this.updateItem();
+          t !== e && t !== this.item.quantity && this.updateItem();
         },
-        sideCartIsOpen: function () {
-          var t = this;
-          this.sideCartIsOpen &&
-            setTimeout(function () {
-              t.quantity = t.item.quantity;
-            }, 800);
+        "item.quantity": function (t) {
+          t !== this.quantity && (this.quantity = t);
         },
       },
       mounted: function () {
@@ -2554,15 +2551,29 @@
             });
         },
         updateItem: (0, o.debounce)(function () {
-          this.quantity > 0
-            ? this.$store.dispatch("cart/updateItem", {
+          var t = this;
+          if (this.updating || this.removing) return;
+          if (this.quantity <= 0) return this.removeItem();
+          this.updating = !0;
+          this.$store
+            .dispatch("cart/updateItem", {
                 key: this.item.key,
                 quantity: this.quantity,
               })
-            : this.removeItem();
+            .catch(function (e) {
+              return t.$store.dispatch("toast/send", {
+                text: e,
+                type: "error",
+              });
+            })
+            .then(function () {
+              t.updating = !1;
+            });
         }, 500),
         removeItem: function () {
           var t = this;
+          if (this.updating) return;
+          this.removing = !0;
           (this.updating = !0),
             this.$store
               .dispatch("cart/removeItem", this.item.key)
@@ -2574,6 +2585,7 @@
               })
               .then(function () {
                 t.updating = !1;
+                t.removing = !1;
               });
         },
         getProductStoryName: function (t) {
@@ -2713,7 +2725,7 @@
       },
       props: { item: Object, line: Number, storyName: String },
       data: function () {
-        return { quantity: this.item.quantity, updating: !1 };
+        return { quantity: this.item.quantity, updating: !1, removing: !1 };
       },
       computed: (0, r.default)(
         {},
@@ -2790,27 +2802,37 @@
       ),
       watch: {
         quantity: function (t, e) {
-          t !== e && this.updateItem();
+          t !== e && t !== this.item.quantity && this.updateItem();
         },
-        sideCartIsOpen: function () {
-          var t = this;
-          this.sideCartIsOpen &&
-            setTimeout(function () {
-              t.quantity = t.item.quantity;
-            }, 800);
+        "item.quantity": function (t) {
+          t !== this.quantity && (this.quantity = t);
         },
       },
       methods: {
         updateItem: (0, o.debounce)(function () {
-          this.quantity > 0
-            ? this.$store.dispatch("cart/updateItem", {
+          var t = this;
+          if (this.updating || this.removing) return;
+          if (this.quantity <= 0) return this.removeItem();
+          this.updating = !0;
+          this.$store
+            .dispatch("cart/updateItem", {
                 key: this.item.key,
                 quantity: this.quantity,
               })
-            : this.removeItem();
+            .catch(function (e) {
+              return t.$store.dispatch("toast/send", {
+                text: e,
+                type: "error",
+              });
+            })
+            .then(function () {
+              t.updating = !1;
+            });
         }, 500),
         removeItem: function () {
           var t = this;
+          if (this.updating) return;
+          this.removing = !0;
           (this.updating = !0),
             this.$store
               .dispatch("cart/removeItem", this.item.key)
@@ -2821,7 +2843,7 @@
                 });
               })
               .then(function () {
-                return (t.updating = !1);
+                (t.updating = !1), (t.removing = !1);
               });
         },
         getProductStoryName: function (t) {
@@ -3902,13 +3924,10 @@
             ));
         },
         currentVariant: function (t) {
-          var e = new URL(window.location),
-            i = t.option2.toLowerCase();
           if (void 0 !== t) {
-            var n = this.product.variants.find(function (t) {
-              return t.option2.toLowerCase() === i;
-            });
-            e.searchParams.set("variant", n.id),
+            var e = new URL(window.location),
+              i = t.option2 ? t.option2.toLowerCase() : "";
+            e.searchParams.set("variant", t.id),
               window.history.replaceState({}, "", e),
               this.$emit("changeVariantColor", i),
               this.$root.$emit("scrollCarousel", i);
@@ -3927,8 +3946,9 @@
           var e = this.product.variants.find(function (e) {
             return e.id.toString() === t.toString();
           });
-          (this.selectedOption1 = e.option1),
-            (this.selectedOption2 = e.option2);
+          e &&
+            ((this.selectedOption1 = e.option1),
+            (this.selectedOption2 = e.option2));
         }
       },
       methods: {
@@ -10075,11 +10095,11 @@
                                 return [
                                   t.isCustomProduct(e)
                                     ? i("customize-cart-line-item", {
-                                        key: n,
+                                        key: e.key || n,
                                         attrs: { item: e, line: n + 1 },
                                       })
                                     : i("cart-line-item", {
-                                        key: n,
+                                        key: e.key || n,
                                         attrs: { item: e, line: n + 1 },
                                       }),
                                 ];
@@ -10643,11 +10663,11 @@
                                         return [
                                           t.isCustomProduct(e)
                                             ? i("customize-cart-line-item", {
-                                                key: n,
+                                                key: e.key || n,
                                                 attrs: { item: e, line: n + 1 },
                                               })
                                             : i("cart-line-item", {
-                                                key: n,
+                                                key: e.key || n,
                                                 attrs: { item: e, line: n + 1 },
                                               }),
                                         ];
@@ -14891,6 +14911,7 @@
             {
               staticClass: "cart-line-item",
               class: t.updating ? "cart-line-item--updating" : null,
+              attrs: { "data-cart-item-key": t.item.key },
             },
             [
               i("img", {
@@ -15306,6 +15327,7 @@
             {
               staticClass: "cart-line-item",
               class: t.updating ? "cart-line-item--updating" : null,
+              attrs: { "data-cart-item-key": t.item.key },
             },
             [
               t.item.properties._Image_URL
@@ -15898,11 +15920,6 @@
                               disabled: t.isDisabled,
                               loading: t.adding,
                               type: "submit",
-                            },
-                            on: {
-                              click: function (e) {
-                                return t.addToCart();
-                              },
                             },
                           },
                           [t._v(t._s(t.buttonLabel))]
@@ -20512,7 +20529,7 @@
       r = {
         init: function (t) {
           var e = t.commit;
-          n.getCartData().then(function (t) {
+          return n.getCartData().then(function (t) {
             e("SET_DATA", t);
           });
         },
@@ -20523,13 +20540,13 @@
             a = e.id,
             o = e.properties,
             s = void 0 === o ? {} : o;
-          n.addItem(r, a, s).then(function (t) {
+          return n.addItem(r, a, s).then(function (t) {
             i("SET_DATA", t);
           });
         },
         addItems: function (t, e) {
           var i = t.commit;
-          n.addItems(e).then(function (t) {
+          return n.addItems(e).then(function (t) {
             i("SET_DATA", t);
           });
         },
@@ -20537,13 +20554,13 @@
           var i = t.commit,
             r = e.key,
             a = e.quantity;
-          n.updateItem(a, r).then(function (t) {
+          return n.updateItem(a, r).then(function (t) {
             i("SET_DATA", t);
           });
         },
         removeItem: function (t, e) {
           var i = t.commit;
-          n.updateItem(0, e).then(function (t) {
+          return n.updateItem(0, e).then(function (t) {
             return i("SET_DATA", t);
           });
         },
@@ -20614,7 +20631,7 @@
                     return t.data;
                   })
                   .catch(function (t) {
-                    return console.error(t);
+                    throw (console.error(t), t);
                   });
               },
             },
@@ -20625,12 +20642,10 @@
                 return o
                   .post("/cart/add.js", { quantity: t, id: e, properties: i })
                   .then(function (t) {
-                    return n.getCartData().catch(function (t) {
-                      return console.error(t);
-                    });
+                    return n.getCartData();
                   })
                   .catch(function (t) {
-                    return console.error(t);
+                    throw (console.error(t), t);
                   });
               },
             },
@@ -20645,12 +20660,10 @@
                 return o
                   .post("/cart/add.js", e)
                   .then(function () {
-                    return t.getCartData().catch(function (t) {
-                      return console.error(t);
-                    });
+                    return t.getCartData();
                   })
                   .catch(function (t) {
-                    return console.error(t);
+                    throw (console.error(t), t);
                   });
               },
             },
@@ -20664,7 +20677,7 @@
                     return t.data;
                   })
                   .catch(function (t) {
-                    return console.error(t);
+                    throw (console.error(t), t);
                   });
               },
             },
@@ -20678,7 +20691,7 @@
                     return t.data;
                   })
                   .catch(function (t) {
-                    return console.error(t);
+                    throw (console.error(t), t);
                   });
               },
             },

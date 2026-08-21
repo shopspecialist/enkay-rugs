@@ -94,6 +94,7 @@
                           type="checkbox"
                           name="{{ value.param_name }}"
                           value="{{ value.value | escape }}"
+                          {% if value.param_name == 'filter.v.availability' %}data-collection-availability-filter{% endif %}
                           {% if value.active %}checked{% endif %}
                           {% if value.count == 0 and value.active == false %}disabled{% endif %}
                         >
@@ -108,9 +109,11 @@
                         <input
                           type="number"
                           name="{{ filter.min_value.param_name }}"
+                          data-collection-price-min
                           value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"
                           min="0"
                           max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                          aria-describedby="CollectionPriceError-{{ section.id }}"
                           placeholder="0"
                         >
                       </label>
@@ -119,12 +122,21 @@
                         <input
                           type="number"
                           name="{{ filter.max_value.param_name }}"
+                          data-collection-price-max
                           value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"
                           min="0"
                           max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                          aria-describedby="CollectionPriceError-{{ section.id }}"
                           placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
                         >
                       </label>
+                      <p
+                        class="collection-filter-price__error"
+                        id="CollectionPriceError-{{ section.id }}"
+                        data-collection-price-error
+                        role="alert"
+                        hidden
+                      >Minimum price cannot be greater than maximum price.</p>
                     </div>
                 {% endcase %}
               </div>

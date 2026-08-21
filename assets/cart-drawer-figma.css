@@ -166,6 +166,7 @@
   font-style: normal;
   font-weight: var(--font-weight-regular);
   line-height: var(--cart-drawer-price-line-height) !important;
+  gap: 4px;
 }
 
 .sidecart__contents .cart-line-item__actions {

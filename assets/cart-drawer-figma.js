@@ -146,9 +146,13 @@
       document.querySelectorAll(".sidecart__contents .cart-line-item")
     );
     if (!lineItems.length) return;
+    var pendingLineItems = lineItems.filter(function (lineItem) {
+      return lineItem.getAttribute("data-cart-drawer-figma-enhanced") !== "true";
+    });
+    if (!pendingLineItems.length) return;
     syncing = true;
 
-    lineItems.forEach(removeUndefined);
+    pendingLineItems.forEach(removeUndefined);
 
     var storefrontRoot =
       (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || "/";
@@ -161,7 +165,11 @@
         if (!cart || !Array.isArray(cart.items)) return;
         var productTasks = [];
         lineItems.forEach(function (lineItem, index) {
-          var cartItem = cart.items[index];
+          if (lineItem.getAttribute("data-cart-drawer-figma-enhanced") === "true") return;
+          var lineItemKey = lineItem.getAttribute("data-cart-item-key");
+          var cartItem = lineItemKey
+            ? cart.items.find(function (item) { return item.key === lineItemKey; })
+            : cart.items[index];
           var link = lineItem.querySelector(".cart-line-item__product-title");
           var handle = cartItem && cartItem.handle;
           if (!handle && link) handle = productHandle(link.getAttribute("href"));
@@ -171,6 +179,7 @@
             if (!product) return;
             renderVariants(lineItem, cartItem, product);
             removeUndefined(lineItem);
+            lineItem.setAttribute("data-cart-drawer-figma-enhanced", "true");
           }));
         });
         return Promise.all(productTasks);
@@ -199,8 +208,30 @@
     scheduleSync();
   }
 
-  new MutationObserver(scheduleSync).observe(document.documentElement, {
-    childList: true,
-    subtree: true,
-  });
+  function observeDrawer() {
+    var sidecart = document.querySelector(".sidecart");
+    if (!sidecart) return;
+
+    new MutationObserver(function (mutations) {
+      var hasNewLineItem = mutations.some(function (mutation) {
+        return Array.prototype.some.call(mutation.addedNodes, function (node) {
+          return (
+            node.nodeType === Node.ELEMENT_NODE &&
+            (node.matches(".cart-line-item") || node.querySelector(".cart-line-item"))
+          );
+        });
+      });
+
+      if (hasNewLineItem) scheduleSync();
+    }).observe(sidecart, {
+      childList: true,
+      subtree: true,
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", observeDrawer);
+  } else {
+    observeDrawer();
+  }
 })();

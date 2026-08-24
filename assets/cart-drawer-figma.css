@@ -328,6 +328,21 @@
 }
 
 @media (max-width: 649px) {
+  .toast {
+    top: max(16px, env(safe-area-inset-top));
+    right: 16px;
+    bottom: auto;
+    left: 16px;
+    z-index: 202 !important;
+    width: auto;
+    max-width: none;
+  }
+
+  .toast__message {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
   .sidecart__drawer {
     max-width: var(--cart-drawer-mobile-max-width);
   }

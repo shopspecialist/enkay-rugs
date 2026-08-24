@@ -51,6 +51,7 @@
 .template-product .product-form__rug-upsell .product-form__tooltip-button { display: none; }
 .template-product .product-form__atc { position: relative; align-items: flex-start; gap: 10px; height: 83px; padding-top: calc(var(--line-height-18) + var(--product-quantity-label-gap)); box-sizing: border-box; }
 .template-product .product-form__atc::before { content: "Quantity"; position: absolute; top: 0; left: 0; color: var(--color-light-black); font-family: var(--font-family-sohne); font-size: var(--font-size-base); font-style: var(--font-style-normal); font-weight: var(--font-weight-semibold); line-height: var(--line-height-18); }
+.template-product .product-form__atc--quantity-hidden::before { display: none; }
 .template-product .quantity-input--product-form.product-form__quantity { width: 120px; height: 54px; margin: 0; color: var(--color-light-black); font-family: var(--font-family-sohne); font-size: var(--font-size-18); font-style: var(--font-style-normal); font-weight: var(--font-weight-medium); line-height: var(--line-height-24); text-align: center; text-transform: uppercase; background: var(--color-background); border: 1px solid var(--color-light-black); border-radius: var(--radius-medium); }
 .template-product .product-form__quantity .quantity-input__control,
 .template-product .product-form__quantity .quantity-input__input,

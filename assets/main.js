@@ -2395,9 +2395,12 @@
         return {
           quantity: this.item.quantity,
           updating: !1,
+          removing: !1,
           colorSwatch: "",
           storyName: "",
           optionNames: [],
+          inventoryVariant: null,
+          inventoryLoading: !0,
         };
       },
       computed: (0, r.default)(
@@ -2426,11 +2429,31 @@
           },
           variant: function () {
             var t = this;
-            return this.product && Array.isArray(this.product.variants)
+            var e = this.product && Array.isArray(this.product.variants)
               ? this.product.variants.find(function (e) {
                   return String(e.id) === String(t.item.id);
                 })
               : null;
+            return this.inventoryVariant || e;
+          },
+          maximumQuantity: function () {
+            if (!this.variant)
+              return this.inventoryLoading
+                ? Number(this.item.quantity) || 0
+                : void 0;
+            if ("" === this.variant.inventory_management)
+              return void 0;
+            var t = this,
+              e = (this.allItems || []).reduce(function (e, i) {
+                return i.key !== t.item.key &&
+                  String(i.variant_id || i.id) === String(t.item.id)
+                  ? e + Number(i.quantity || 0)
+                  : e;
+              }, 0);
+            return Math.max(
+              0,
+              (Number(this.variant.remaining_quantity) || 0) - e
+            );
           },
           isSubscription: function () {
             return this.item.properties && this.item.properties.subscription_id;
@@ -2478,14 +2501,10 @@
       ),
       watch: {
         quantity: function (t, e) {
-          t !== e && this.updateItem();
+          t !== e && t !== this.item.quantity && this.updateItem();
         },
-        sideCartIsOpen: function () {
-          var t = this;
-          this.sideCartIsOpen &&
-            setTimeout(function () {
-              t.quantity = t.item.quantity;
-            }, 800);
+        "item.quantity": function (t) {
+          t !== this.quantity && (this.quantity = t);
         },
       },
       mounted: function () {
@@ -2493,10 +2512,12 @@
           e = this.item.handle,
           i = this.item.id;
         this.getProductJSON(e, function (e) {
+          t.inventoryLoading = !1;
           if (!e || !Array.isArray(e.variants)) return;
           var n = e.variants.find(function (t) {
             return String(t.id) === String(i);
           });
+          t.inventoryVariant = n || null;
           t.optionNames = Array.isArray(e.options)
             ? e.options.map(function (t) {
                 return "string" === typeof t
@@ -2524,6 +2545,24 @@
         });
       },
       methods: {
+        getCartErrorMessage: function (t) {
+          var e = t && t.response && t.response.data;
+          return (
+            (e && "object" == typeof e
+              ? e.description || e.message
+              : "string" == typeof e
+              ? e
+              : null) ||
+            ("string" == typeof t ? t : t && t.message) ||
+            "We couldn't update this quantity. Please try again."
+          );
+        },
+        showQuantityLimitError: function () {
+          return this.$store.dispatch("toast/send", {
+            text: "The maximum quantity of this item is already in your cart.",
+            type: "error",
+          });
+        },
         optionName: function (t) {
           var e = this.optionNames[t];
           if (!e && this.product && Array.isArray(this.product.options)) {
@@ -2542,27 +2581,50 @@
         },
         getProductJSON: function (t, e) {
           d.default
-            .get("/products/" + t + ".js", { withCredentials: !0 })
+            .get("/products/" + t + "?view=json", { withCredentials: !0 })
             .then(function (t) {
-              t && t.data && e(t.data);
+              if (!t || !t.data) return e(null);
+              var i = t.data;
+              if ("string" == typeof i)
+                try {
+                  i = JSON.parse(i);
+                } catch (t) {
+                  return e(null);
+                }
+              e(i);
             })
             .catch(function (t) {
-              return console.error(
+              console.error(
                 "error fetching recommended products",
                 t.message
-              );
+              ), e(null);
             });
         },
         updateItem: (0, o.debounce)(function () {
-          this.quantity > 0
-            ? this.$store.dispatch("cart/updateItem", {
+          var t = this;
+          if (this.updating || this.removing) return;
+          if (this.quantity <= 0) return this.removeItem();
+          this.updating = !0;
+          this.$store
+            .dispatch("cart/updateItem", {
                 key: this.item.key,
                 quantity: this.quantity,
-              })
-            : this.removeItem();
+            })
+            .catch(function (e) {
+              t.quantity = t.item.quantity;
+              return t.$store.dispatch("toast/send", {
+                text: t.getCartErrorMessage(e),
+                type: "error",
+              });
+            })
+            .then(function () {
+              t.updating = !1;
+            });
         }, 500),
         removeItem: function () {
           var t = this;
+          if (this.updating) return;
+          this.removing = !0;
           (this.updating = !0),
             this.$store
               .dispatch("cart/removeItem", this.item.key)
@@ -2574,6 +2636,7 @@
               })
               .then(function () {
                 t.updating = !1;
+                t.removing = !1;
               });
         },
         getProductStoryName: function (t) {
@@ -2628,17 +2691,29 @@
         value: function (t, e) {
           t >= 0 && t !== e && (this.currentValue = t);
         },
-        currentValue: function () {
+        currentValue: function (t) {
+          var e = Number(t),
+            i = Number(this.min);
+          if (Number.isFinite(e) && Number.isFinite(i) && e < i)
+            return (this.currentValue = i), this.$emit("min-reached");
           this.$emit("input", this.currentValue);
         },
       },
       methods: {
         increment: function () {
-          (void 0 === this.max || this.currentValue < this.max) &&
-            (this.currentValue += 1);
+          var t = Number(this.currentValue),
+            e = Number(this.max);
+          Number.isFinite(t) || (t = Number(this.min) || 0),
+            null == this.max || !Number.isFinite(e) || t < e
+              ? (this.currentValue = t + 1)
+              : this.$emit("max-reached");
         },
         decrement: function () {
-          this.currentValue > this.min && (this.currentValue -= 1);
+          var t = Number(this.currentValue),
+            e = Number(this.min);
+          Number.isFinite(t) || (t = Number.isFinite(e) ? e : 0),
+            Number.isFinite(e) || (e = 0),
+            t > e && (this.currentValue = t - 1);
         },
       },
     };
@@ -2713,7 +2788,7 @@
       },
       props: { item: Object, line: Number, storyName: String },
       data: function () {
-        return { quantity: this.item.quantity, updating: !1 };
+        return { quantity: this.item.quantity, updating: !1, removing: !1 };
       },
       computed: (0, r.default)(
         {},
@@ -2790,27 +2865,38 @@
       ),
       watch: {
         quantity: function (t, e) {
-          t !== e && this.updateItem();
+          t !== e && t !== this.item.quantity && this.updateItem();
         },
-        sideCartIsOpen: function () {
-          var t = this;
-          this.sideCartIsOpen &&
-            setTimeout(function () {
-              t.quantity = t.item.quantity;
-            }, 800);
+        "item.quantity": function (t) {
+          t !== this.quantity && (this.quantity = t);
         },
       },
       methods: {
         updateItem: (0, o.debounce)(function () {
-          this.quantity > 0
-            ? this.$store.dispatch("cart/updateItem", {
+          var t = this;
+          if (this.updating || this.removing) return;
+          if (this.quantity <= 0) return this.removeItem();
+          this.updating = !0;
+          this.$store
+            .dispatch("cart/updateItem", {
                 key: this.item.key,
                 quantity: this.quantity,
-              })
-            : this.removeItem();
+            })
+            .catch(function (e) {
+              t.quantity = t.item.quantity;
+              return t.$store.dispatch("toast/send", {
+                text: t.getCartErrorMessage(e),
+                type: "error",
+              });
+            })
+            .then(function () {
+              t.updating = !1;
+            });
         }, 500),
         removeItem: function () {
           var t = this;
+          if (this.updating) return;
+          this.removing = !0;
           (this.updating = !0),
             this.$store
               .dispatch("cart/removeItem", this.item.key)
@@ -2821,7 +2907,7 @@
                 });
               })
               .then(function () {
-                return (t.updating = !1);
+                (t.updating = !1), (t.removing = !1);
               });
         },
         getProductStoryName: function (t) {
@@ -3774,12 +3860,12 @@
           );
         },
         currentVariantIsAvailable: function () {
-          return (
-            !!this.currentVariant &&
-            ("" === this.currentVariant.inventory_management ||
-              "continue" === this.currentVariant.inventory_policy ||
-              this.remainingQuantity > 0)
-          );
+          if (!this.currentVariant) return !1;
+          if ("" !== this.currentVariant.inventory_management)
+            return this.remainingQuantity > 0;
+          if ("boolean" == typeof this.currentVariant.available)
+            return this.currentVariant.available;
+          return !0;
         },
         currentUpsellVariant: function () {
           var t = this;
@@ -3795,12 +3881,12 @@
             : null;
         },
         currentUpsellVariantIsAvailable: function () {
-          return (
-            !(!this.upsellProduct || !this.currentUpsellVariant) &&
-            ("" === this.currentUpsellVariant.inventory_management ||
-              "continue" === this.currentUpsellVariant.inventory_policy ||
-              this.upsellRemainingQuantity > 0)
-          );
+          if (!this.upsellProduct || !this.currentUpsellVariant) return !1;
+          if ("" !== this.currentUpsellVariant.inventory_management)
+            return this.upsellRemainingQuantity > 0;
+          if ("boolean" == typeof this.currentUpsellVariant.available)
+            return this.currentUpsellVariant.available;
+          return !0;
         },
         currentUpsellVariantTitle: function () {
           return this.currentUpsellVariant
@@ -3819,6 +3905,27 @@
           return this.currentVariant
             ? this.currentVariant.remaining_quantity
             : 0;
+        },
+        maximumQuantity: function () {
+          if (!this.currentVariant) return 0;
+          if (!this.currentVariantIsAvailable) return 0;
+          if ("" === this.currentVariant.inventory_management)
+            return void 0;
+          return Math.max(
+            0,
+            (Number(this.currentVariant.remaining_quantity) || 0) -
+              this.currentVariantQuantityInCart
+          );
+        },
+        currentVariantQuantityInCart: function () {
+          var t = this.currentVariant ? this.currentVariant.id : null;
+          return (
+            (this.$store.state.cart.items || []).reduce(function (e, i) {
+              return null !== t && String(i.variant_id || i.id) === String(t)
+                ? e + Number(i.quantity || 0)
+                : e;
+            }, 0) || 0
+          );
         },
         upsellRemainingQuantity: function () {
           return this.currentUpsellVariant
@@ -3902,13 +4009,10 @@
             ));
         },
         currentVariant: function (t) {
-          var e = new URL(window.location),
-            i = t.option2.toLowerCase();
           if (void 0 !== t) {
-            var n = this.product.variants.find(function (t) {
-              return t.option2.toLowerCase() === i;
-            });
-            e.searchParams.set("variant", n.id),
+            var e = new URL(window.location),
+              i = t.option2 ? t.option2.toLowerCase() : "";
+            e.searchParams.set("variant", t.id),
               window.history.replaceState({}, "", e),
               this.$emit("changeVariantColor", i),
               this.$root.$emit("scrollCarousel", i);
@@ -3927,11 +4031,74 @@
           var e = this.product.variants.find(function (e) {
             return e.id.toString() === t.toString();
           });
-          (this.selectedOption1 = e.option1),
-            (this.selectedOption2 = e.option2);
+          e &&
+            ((this.selectedOption1 = e.option1),
+            (this.selectedOption2 = e.option2));
         }
       },
       methods: {
+        getCartErrorMessage: function (t) {
+          var e = t && t.response && t.response.data,
+            i =
+              e && "object" == typeof e
+                ? e.description || e.message
+                : "string" == typeof e
+                ? e
+                : null;
+          return (
+            i ||
+            ("string" == typeof t ? t : t && t.message) ||
+            "We couldn't add this quantity to your cart. Please reduce the quantity and try again."
+          );
+        },
+        getCartQuantityError: function () {
+          var e = Number(this.quantity);
+          if (!Number.isInteger(e) || e < 1)
+            return "Please select a quantity of at least 1.";
+          if (
+            !this.currentVariant ||
+            "" === this.currentVariant.inventory_management
+          )
+            return null;
+          var t = Number(this.currentVariant.remaining_quantity),
+            n = this.currentVariantQuantityInCart;
+          if (!Number.isFinite(t) || !Number.isFinite(e)) return null;
+          if (n >= t)
+            return "The maximum quantity of this item is already in your cart.";
+          if (n + e > t) {
+            var r = t - n;
+            return (
+              "Only " +
+              r +
+              " item" +
+              (1 === r ? "" : "s") +
+              " can be added to your cart due to availability."
+            );
+          }
+          return null;
+        },
+        showQuantityLimitError: function () {
+          var t = Number(this.currentVariant.remaining_quantity) || 0,
+            e = this.currentVariantQuantityInCart,
+            i =
+              e >= t
+                ? "The maximum quantity of this item is already in your cart."
+                : "Only " +
+                  (t - e) +
+                  " item" +
+                  (1 === t - e ? "" : "s") +
+                  " can be added to your cart due to availability.";
+          return this.$store.dispatch("toast/send", {
+            text: i,
+            type: "error",
+          });
+        },
+        showMinimumQuantityError: function () {
+          return this.$store.dispatch("toast/send", {
+            text: "Please select a quantity of at least 1.",
+            type: "error",
+          });
+        },
         publishToKlaviyo: function (t) {
           var e = {
             Name: t.title,
@@ -3946,7 +4113,13 @@
           window._learnq && window._learnq.push(["track", "Added to Cart", e]);
         },
         addToCart: function () {
-          var t = this;
+          var t = this,
+            i = this.getCartQuantityError();
+          if (i)
+            return this.$store.dispatch("toast/send", {
+              text: i,
+              type: "error",
+            });
           var gid = new Date().getTime();
           (this.adding = !0), this.publishToKlaviyo(this.product);
           var e = [{ id: this.currentVariant.id, quantity: this.quantity }];
@@ -3970,7 +4143,7 @@
             this.upsellSelected &&
             e.unshift({
               id: this.currentUpsellVariant.id,
-              quantity: this.quantity,
+              quantity: 1,
               properties: {
                 From: this.product.title,
                 _FromId: this.currentVariant.id,
@@ -3980,7 +4153,7 @@
           window.upsell &&
             e.unshift({
               id: window.upsell,
-              quantity: this.quantity,
+              quantity: 1,
               properties: {
                 Rugname: this.product.title,
                 _VariantId: this.currentVariant.id,
@@ -3991,11 +4164,17 @@
           this.$store
             .dispatch("cart/addItems", { items: e })
             .then(function () {
+              return t.$store.dispatch(
+                "products/addProduct",
+                t.product.handle
+              );
+            })
+            .then(function () {
               return t.$store.dispatch("cart/openSidecart");
             })
             .catch(function (e) {
               return t.$store.dispatch("toast/send", {
-                text: e,
+                text: t.getCartErrorMessage(e),
                 type: "error",
               });
             })
@@ -8075,7 +8254,12 @@
                   {
                     key: e.id,
                     staticClass: "toast__message",
-                    class: { error: "toast__message--error" === e.type },
+                    class: {
+                      "toast__message--error":
+                        "error" === e.type ||
+                        "toast__message--error" === e.type,
+                    },
+                    attrs: { role: "alert", "aria-live": "assertive" },
                   },
                   [
                     i("p", {
@@ -10075,11 +10259,11 @@
                                 return [
                                   t.isCustomProduct(e)
                                     ? i("customize-cart-line-item", {
-                                        key: n,
+                                        key: e.key || n,
                                         attrs: { item: e, line: n + 1 },
                                       })
                                     : i("cart-line-item", {
-                                        key: n,
+                                        key: e.key || n,
                                         attrs: { item: e, line: n + 1 },
                                       }),
                                 ];
@@ -10643,11 +10827,11 @@
                                         return [
                                           t.isCustomProduct(e)
                                             ? i("customize-cart-line-item", {
-                                                key: n,
+                                                key: e.key || n,
                                                 attrs: { item: e, line: n + 1 },
                                               })
                                             : i("cart-line-item", {
-                                                key: n,
+                                                key: e.key || n,
                                                 attrs: { item: e, line: n + 1 },
                                               }),
                                         ];
@@ -14891,6 +15075,7 @@
             {
               staticClass: "cart-line-item",
               class: t.updating ? "cart-line-item--updating" : null,
+              attrs: { "data-cart-item-key": t.item.key },
             },
             [
               i("img", {
@@ -15009,7 +15194,11 @@
                       { staticClass: "cart-line-item__quantity" },
                       [
                         i("quantity-input", {
-                          attrs: { label: "Quantity", "text-symbols": !0 },
+                          attrs: {
+                            label: "Quantity",
+                            max: t.maximumQuantity,
+                            "text-symbols": !0,
+                          },
                           model: {
                             value: t.quantity,
                             callback: function (e) {
@@ -15017,6 +15206,7 @@
                             },
                             expression: "quantity",
                           },
+                          on: { "max-reached": t.showQuantityLimitError },
                         }),
                       ],
                       1
@@ -15306,6 +15496,7 @@
             {
               staticClass: "cart-line-item",
               class: t.updating ? "cart-line-item--updating" : null,
+              attrs: { "data-cart-item-key": t.item.key },
             },
             [
               t.item.properties._Image_URL
@@ -15864,26 +16055,38 @@
               : t._e(),
             i(
               "div",
-              { staticClass: "product-form__atc" },
+              {
+                staticClass: "product-form__atc",
+                class: {
+                  "product-form__atc--quantity-hidden":
+                    !t.currentVariantIsAvailable,
+                },
+              },
               [
-                i("quantity-input", {
-                  staticClass:
-                    "quantity-input--product-form product-form__quantity",
-                  attrs: {
-                    label: "Quantity",
-                    min: 1,
-                    max: t.remainingQuantity,
-                    "icon-size": "16px",
-                    "text-symbols": !0,
-                  },
-                  model: {
-                    value: t.quantity,
-                    callback: function (e) {
-                      t.quantity = e;
-                    },
-                    expression: "quantity",
-                  },
-                }),
+                t.currentVariantIsAvailable
+                  ? i("quantity-input", {
+                      staticClass:
+                        "quantity-input--product-form product-form__quantity",
+                      attrs: {
+                        label: "Quantity",
+                        min: 1,
+                        max: t.maximumQuantity,
+                        "icon-size": "16px",
+                        "text-symbols": !0,
+                      },
+                      model: {
+                        value: t.quantity,
+                        callback: function (e) {
+                          t.quantity = e;
+                        },
+                        expression: "quantity",
+                      },
+                      on: {
+                        "max-reached": t.showQuantityLimitError,
+                        "min-reached": t.showMinimumQuantityError,
+                      },
+                    })
+                  : t._e(),
                 i(
                   "div",
                   { staticClass: "product-form__button-wrapper" },
@@ -15898,11 +16101,6 @@
                               disabled: t.isDisabled,
                               loading: t.adding,
                               type: "submit",
-                            },
-                            on: {
-                              click: function (e) {
-                                return t.addToCart();
-                              },
                             },
                           },
                           [t._v(t._s(t.buttonLabel))]
@@ -20512,7 +20710,7 @@
       r = {
         init: function (t) {
           var e = t.commit;
-          n.getCartData().then(function (t) {
+          return n.getCartData().then(function (t) {
             e("SET_DATA", t);
           });
         },
@@ -20523,13 +20721,13 @@
             a = e.id,
             o = e.properties,
             s = void 0 === o ? {} : o;
-          n.addItem(r, a, s).then(function (t) {
+          return n.addItem(r, a, s).then(function (t) {
             i("SET_DATA", t);
           });
         },
         addItems: function (t, e) {
           var i = t.commit;
-          n.addItems(e).then(function (t) {
+          return n.addItems(e).then(function (t) {
             i("SET_DATA", t);
           });
         },
@@ -20537,13 +20735,13 @@
           var i = t.commit,
             r = e.key,
             a = e.quantity;
-          n.updateItem(a, r).then(function (t) {
+          return n.updateItem(a, r).then(function (t) {
             i("SET_DATA", t);
           });
         },
         removeItem: function (t, e) {
           var i = t.commit;
-          n.updateItem(0, e).then(function (t) {
+          return n.updateItem(0, e).then(function (t) {
             return i("SET_DATA", t);
           });
         },
@@ -20614,7 +20812,7 @@
                     return t.data;
                   })
                   .catch(function (t) {
-                    return console.error(t);
+                    throw (console.error(t), t);
                   });
               },
             },
@@ -20625,12 +20823,10 @@
                 return o
                   .post("/cart/add.js", { quantity: t, id: e, properties: i })
                   .then(function (t) {
-                    return n.getCartData().catch(function (t) {
-                      return console.error(t);
-                    });
+                    return n.getCartData();
                   })
                   .catch(function (t) {
-                    return console.error(t);
+                    throw (console.error(t), t);
                   });
               },
             },
@@ -20645,12 +20841,10 @@
                 return o
                   .post("/cart/add.js", e)
                   .then(function () {
-                    return t.getCartData().catch(function (t) {
-                      return console.error(t);
-                    });
+                    return t.getCartData();
                   })
                   .catch(function (t) {
-                    return console.error(t);
+                    throw (console.error(t), t);
                   });
               },
             },
@@ -20664,7 +20858,7 @@
                     return t.data;
                   })
                   .catch(function (t) {
-                    return console.error(t);
+                    throw (console.error(t), t);
                   });
               },
             },
@@ -20678,7 +20872,7 @@
                     return t.data;
                   })
                   .catch(function (t) {
-                    return console.error(t);
+                    throw (console.error(t), t);
                   });
               },
             },

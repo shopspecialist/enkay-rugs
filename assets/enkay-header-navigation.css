@@ -33,6 +33,8 @@
 .enkay-mega-menu__column li a { font-size: var(--font-size-lg); line-height: 16.5px; }
 .enkay-mega-menu__group-links { min-width: var(--mega-menu-group-min-width); }
 .enkay-mega-menu__child-trigger { display: flex; margin: var(--spacing-0); padding: var(--spacing-0); color: var(--color-text); font: var( --font-body); font-size: var(--font-size-lg); font-weight: 400; text-align: left; background: transparent; border: 0; cursor: pointer; line-height: 16.5px;}
+.enkay-mega-menu__child-trigger-icon { display: inline-flex; align-items: center; margin-left: var(--spacing-2); }
+.enkay-mega-menu__child-trigger-icon svg { width: 16px; height: 16px; }
 .enkay-mega-menu__child-trigger:hover,
 .enkay-mega-menu__child-trigger.is-active { opacity: 1; }
 .enkay-mega-menu__child-trigger:hover { color: var(--color-grey-600); }

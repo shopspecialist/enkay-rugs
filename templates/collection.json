@@ -164,7 +164,7 @@
         "column_zVwyBw": {
           "type": "column",
           "settings": {
-            "image": "shopify://shop_images/Image_2026-07-08_at_4.48.14_PM_1.png",
+            "image": "shopify://shop_images/Asset_5.svg",
             "link": "",
             "title": "Rugs Ship Free",
             "description": "<p>Lorem ipsum dolor sit amet consectetur. Velit non nunc nam nisl sociis gravida aliquet nulla.</p>",
@@ -174,7 +174,7 @@
         "column_NLEYLM": {
           "type": "column",
           "settings": {
-            "image": "shopify://shop_images/Image_2026-07-08_at_4.48.14_PM_1_1cb2aec3-260c-4349-9df3-98f97fda55ea.png",
+            "image": "shopify://shop_images/Asset_6.svg",
             "link": "",
             "title": "Rugs Ship Free",
             "description": "<p>Lorem ipsum dolor sit amet consectetur. Velit non nunc nam nisl sociis gravida aliquet nulla.</p>",
@@ -184,7 +184,7 @@
         "column_WwthrB": {
           "type": "column",
           "settings": {
-            "image": "shopify://shop_images/Image_2026-07-08_at_4.48.14_PM_1_de448e71-ed20-48c3-a313-15e1290bfe4f.png",
+            "image": "shopify://shop_images/Asset_7.svg",
             "link": "",
             "title": "Rugs Ship Free",
             "description": "<p>Lorem ipsum dolor sit amet consectetur. Velit non nunc nam nisl sociis gravida aliquet nulla.</p>",
@@ -201,7 +201,9 @@
       "settings": {
         "section_id": "",
         "heading": "<p>Choose With <em>Confidence</em></p>",
+        "background_image": "shopify://shop_images/Rectangle_563_1305e178-e1d5-49d4-920b-5b162811e238.png",
         "background_color": "#faf1e4",
+        "icon_width": 90,
         "button_label": "Frequently Asked Questions",
         "button_link": "",
         "padding_top_desktop": 136,

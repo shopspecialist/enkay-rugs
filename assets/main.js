@@ -3667,8 +3667,26 @@
       },
       computed: {
         reviewMessage: function () {
-          return this.count + " Reviews";
+          return this.count + (1 === this.count ? " Review" : " Reviews");
         },
+      },
+      mounted: function () {
+        var t = this,
+          e = document.getElementById("product-reviews-section");
+        if (!e) return;
+        this.yotpoReviewObserver = new MutationObserver(function () {
+          t.syncReviewSummaryFromWidget(e);
+        });
+        this.yotpoReviewObserver.observe(e, {
+          childList: !0,
+          subtree: !0,
+          characterData: !0,
+          attributes: !0,
+        });
+        this.syncReviewSummaryFromWidget(e);
+      },
+      beforeDestroy: function () {
+        this.yotpoReviewObserver && this.yotpoReviewObserver.disconnect();
       },
       created: function () {
         var t = this;
@@ -3681,8 +3699,9 @@
           .then(function (e) {
             var i = e.data,
               n = i.response.bottomline.total_reviews || 0;
-            (t.count = n),
-              n > 0 && (t.rating = i.response.bottomline.average_score);
+            (n > 0 || 0 === t.count) &&
+              ((t.count = n),
+              n > 0 && (t.rating = i.response.bottomline.average_score));
           })
           .catch(function (t) {
             throw new Error(t.response.data.status.message);
@@ -3690,6 +3709,30 @@
           .finally(function () {
             t.loaded = !0;
           });
+      },
+      methods: {
+        syncReviewSummaryFromWidget: function (t) {
+          var e = t.querySelector(
+              '[itemprop="reviewCount"], .yotpo-review-count, .yotpo-bottomline .text-m'
+            ),
+            i = e && (e.getAttribute("content") || e.textContent),
+            s = String(i || "").match(/[\d,]+/),
+            n = s ? parseInt(s[0].replace(/,/g, ""), 10) : 0;
+          if (!Number.isFinite(n) || n < 1) return;
+
+          var r = t.querySelector(
+              '[itemprop="ratingValue"], .yotpo-bottomline [data-score]'
+            ),
+            a =
+              r &&
+              (r.getAttribute("content") ||
+                r.getAttribute("data-score") ||
+                r.textContent),
+            o = parseFloat(a);
+          (this.count = n),
+            Number.isFinite(o) && (this.rating = o),
+            (this.loaded = !0);
+        },
       },
     };
   },
@@ -4009,6 +4052,7 @@
             ));
         },
         currentVariant: function (t) {
+          (this.upsellSelected = !1), (window.upsell = void 0);
           if (void 0 !== t) {
             var e = new URL(window.location),
               i = t.option2 ? t.option2.toLowerCase() : "";
@@ -4122,20 +4166,26 @@
             });
           var gid = new Date().getTime();
           (this.adding = !0), this.publishToKlaviyo(this.product);
-          var e = [{ id: this.currentVariant.id, quantity: this.quantity }];
+          var e = [{ id: this.currentVariant.id, quantity: this.quantity }],
+            customUpsellCheckboxes = this.$el.querySelectorAll(
+              '.product-form__rug-upsell [name="upsell-checkbox"]'
+            ),
+            customUpsellCheckbox = customUpsellCheckboxes.length
+              ? customUpsellCheckboxes[customUpsellCheckboxes.length - 1]
+              : null,
+            customUpsellId =
+              customUpsellCheckbox && customUpsellCheckbox.checked
+                ? window.upsell
+                : null;
           if (
-            window.upsell &&
+            customUpsellId &&
             e[0] &&
-            document.querySelectorAll(
-              '.product-form__rug-upsell [name="upsell-checkbox"]'
-            ).length > 1
+            customUpsellCheckboxes.length > 1
           ) {
-            let title = document.querySelectorAll(
-              '.product-form__rug-upsell [name="upsell-checkbox"]'
-            )[1].value;
+            let title = customUpsellCheckbox.value;
             e[0].properties = {
-              With: title || window.upsell,
-              _WithId: window.upsell,
+              With: title || customUpsellId,
+              _WithId: customUpsellId,
               _gId: gid,
             };
           }
@@ -4150,9 +4200,9 @@
                 _gId: gid,
               },
             });
-          window.upsell &&
+          customUpsellId &&
             e.unshift({
-              id: window.upsell,
+              id: customUpsellId,
               quantity: 1,
               properties: {
                 Rugname: this.product.title,
@@ -11628,7 +11678,7 @@
                         "a",
                         {
                           staticClass: "product-review-summary__no-ratings",
-                          attrs: { href: "#" },
+                          attrs: { href: "#product-reviews-section" },
                         },
                         [t._v("No Reviews")]
                       )
@@ -15938,6 +15988,7 @@
                   { staticClass: "product-form__rug-upsell" },
                   [
                     i("checkbox-input", {
+                      key: "standard-upsell-" + t.currentVariant.id,
                       staticClass: "product-form__rug-upsell-checkbox",
                       attrs: {
                         name: "upsell-checkbox",
@@ -16005,6 +16056,7 @@
                   { staticClass: "product-form__rug-upsell" },
                   [
                     i("checkbox-input", {
+                      key: "custom-upsell-" + t.currentVariant.id,
                       staticClass: "product-form__rug-upsell-checkbox",
                       attrs: {
                         name: "upsell-checkbox",

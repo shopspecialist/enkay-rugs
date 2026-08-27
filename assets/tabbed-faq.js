@@ -33,7 +33,34 @@ class TabbedFaq extends HTMLElement {
       panel.hidden = !active;
       panel.classList.toggle('is-active', active);
     });
-    if (focusTab) selectedTab.focus();
+    if (focusTab) selectedTab.focus({ preventScroll: true });
+    this.scrollTabIntoView(selectedTab);
+  }
+
+  scrollTabIntoView(selectedTab) {
+    const tabList = selectedTab.closest('.tabbed-faq__tabs');
+    if (!tabList || tabList.scrollWidth <= tabList.clientWidth) return;
+
+    const tabListRect = tabList.getBoundingClientRect();
+    const selectedTabRect = selectedTab.getBoundingClientRect();
+    const tabListStyles = window.getComputedStyle(tabList);
+    const visibleLeft = tabListRect.left + (parseFloat(tabListStyles.paddingLeft) || 0);
+    const visibleRight = tabListRect.right - (parseFloat(tabListStyles.paddingRight) || 0);
+    let scrollOffset = 0;
+
+    if (selectedTabRect.left < visibleLeft) {
+      scrollOffset = selectedTabRect.left - visibleLeft;
+    } else if (selectedTabRect.right > visibleRight) {
+      scrollOffset = selectedTabRect.right - visibleRight;
+    }
+
+    if (scrollOffset === 0) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    tabList.scrollTo({
+      left: tabList.scrollLeft + scrollOffset,
+      behavior: reduceMotion ? 'auto' : 'smooth',
+    });
   }
 }
 

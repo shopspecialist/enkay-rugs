@@ -49,7 +49,6 @@
       "type": "brand-text",
       "settings": {
         "brand_text": "Buying Guide",
-        "font_size": 35,
         "brand_copy": "<p>A little guidance goes a long way to help you choose the rug that's best for you. Whether you  need advice on picking the ideal size or color, or want to know how to care for your purchase once it’s in your home, you’ve come to the right place. As always, if there's anything else you need, you can also get in touch using the contact form below.</p>",
         "bottom_left_text": "",
         "bottom_right_text": "",
@@ -127,7 +126,6 @@
       "disabled": true,
       "settings": {
         "brand_text": "Living Rooms",
-        "font_size": 35,
         "brand_copy": "<p>Couches may be placed on, partially on, or near your rug.<br/></p><p>Occasional chairs are ideally placed on rugs, but let your heart be your guide.</p>",
         "bottom_left_text": "",
         "bottom_right_text": "",
@@ -180,7 +178,6 @@
       "disabled": true,
       "settings": {
         "brand_text": "Dining Rooms",
-        "font_size": 35,
         "brand_copy": "<p>Dining chairs should sit on your rug, even when the chairs are pulled out. Allowing two to four feet on each side of each chair will ensure they stay on your rug at all times.<br/>Rectangular tables often look best with rectangular rugs. Round tables work well with round or rectangular rugs.</p>",
         "bottom_left_text": "",
         "bottom_right_text": "",
@@ -233,7 +230,6 @@
       "disabled": true,
       "settings": {
         "brand_text": "Bedrooms",
-        "font_size": 35,
         "brand_copy": "<p>Choose a rug that’s large enough to accommodate your bed and bedside furniture. If that’s not possible, select a rug that fills the desired space at the foot of your bed while extending at least halfway under your bed.</p>",
         "bottom_left_text": "",
         "bottom_right_text": "",
@@ -320,7 +316,6 @@
       "type": "brand-text",
       "settings": {
         "brand_text": "Rug Care",
-        "font_size": 35,
         "brand_copy": "<p>With proper care, a quality Enkay design will be a part of your home for many years. Here are some basic guidelines to follow to keep your rug looking beautiful.</p>",
         "bottom_left_text": "",
         "bottom_right_text": "",
@@ -369,7 +364,6 @@
       "type": "brand-text",
       "settings": {
         "brand_text": "Design Support",
-        "font_size": 35,
         "brand_copy": "<p>There’s a rug for almost every room in any home… but how do you choose? Picking a design is more of an art than a science, but here are some answers to common questions we get asked to help guide your decision.</p>",
         "bottom_left_text": "",
         "bottom_right_text": "",
@@ -442,7 +436,6 @@
       "type": "brand-text",
       "settings": {
         "brand_text": "Determining the right color",
-        "font_size": 35,
         "brand_copy": "<p>We do our best to make sure rug colors are represented accurately. However, there may be subtle variations in color due to the uniqueness of the natural fibers we use, or, if dyes are used, variations in dye lots.<br/><br/>Additionally, though we take care to ensure our photos match the actual color of our rugs as seen in natural daylight, lighting conditions in your home may differ. This is particularly the case with fibers that possess a natural sheen, which may look different in brighter lighting conditions.<br/><br/>For rugs with a higher pile, colors may appear more or less intense in different lighting conditions. Some general advice is that if you view a rug with the pile angled towards you, the rug will appear lighter. If you view a rug with pile angled away from you, the colors will appear more saturated.<br/><br/>Finally, color variations may be the result of your screen’s color, contrast, and brightness. We highly recommend you purchase a physical rug sample before making your final decision should you have any concern about matching your rug to other items in your room.<br/><br/>We are always happy to work with you to help you find the Enkay rug of your dreams. Email us at <a href=\"mailto:hello@enkay.com\" title=\"mailto:hello@enkay.com\">hello@enkay.com</a> and let us know how we can be of service.</p>",
         "bottom_left_text": "",
         "bottom_right_text": "",

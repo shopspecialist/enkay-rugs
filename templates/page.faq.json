@@ -80,7 +80,6 @@
       "type": "brand-text",
       "settings": {
         "brand_text": "",
-        "font_size": 45,
         "brand_copy": "",
         "bottom_left_text": "",
         "bottom_right_text": "",
@@ -145,7 +144,6 @@
       "type": "brand-text",
       "settings": {
         "brand_text": "",
-        "font_size": 45,
         "brand_copy": "",
         "bottom_left_text": "",
         "bottom_right_text": "",

@@ -49,7 +49,6 @@
       "type": "brand-text",
       "settings": {
         "brand_text": "Enkay Rug Guide",
-        "font_size": 35,
         "brand_copy": "",
         "bottom_left_text": "",
         "bottom_right_text": "",
@@ -63,7 +62,6 @@
       "type": "brand-text",
       "settings": {
         "brand_text": "From the artisan's home to yours",
-        "font_size": 30,
         "brand_copy": "<p>The rug buying process at a glance</p>",
         "bottom_left_text": "",
         "bottom_right_text": "",
@@ -300,7 +298,6 @@
       "type": "brand-text",
       "settings": {
         "brand_text": "Design FAQs",
-        "font_size": 35,
         "brand_copy": "<p>There’s a rug for almost every room in any home… but how do you choose? Picking a design is more of an art than a science, but here are some answers to common questions we get asked.</p>",
         "bottom_left_text": "",
         "bottom_right_text": "",
@@ -376,7 +373,6 @@
       "disabled": true,
       "settings": {
         "brand_text": "Determining the right color",
-        "font_size": 35,
         "brand_copy": "<p>We do our best to make sure rug colors are represented accurately. However, there may be subtle variations in color due to the uniqueness of the natural fibers we use, or, if dyes are used, variations in dye lots.<br/><br/>Additionally, though we take care to ensure our photos match the actual color of our rugs as seen in natural daylight, lighting conditions in your home may differ. This is particularly the case with fibers that possess a natural sheen, which may look different in brighter lighting conditions.<br/><br/>For rugs with a higher pile, colors may appear more or less intense in different lighting conditions. Some general advice is that if you view a rug with the pile angled towards you, the rug will appear lighter. If you view a rug with pile angled away from you, the colors will appear more saturated.<br/><br/>Finally, color variations may be the result of your screen’s color, contrast, and brightness. We highly recommend you purchase a physical rug sample before making your final decision should you have any concern about matching your rug to other items in your room.<br/><br/>We are always happy to work with you to help you find the Enkay rug of your dreams. Email us at <a href=\"mailto:hello@enkay.com\" title=\"mailto:hello@enkay.com\">hello@enkay.com</a> and let us know how we can be of service.</p>",
         "bottom_left_text": "",
         "bottom_right_text": "",

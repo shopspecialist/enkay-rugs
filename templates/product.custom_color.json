@@ -48,10 +48,9 @@
         "padding_top_mobile": 28,
         "padding_bottom_mobile": 28,
         "delete_top_bottom_padding_on-text": true,
+        "video_url": "",
         "desktop_image": "shopify://shop_images/Pom_Box.jpg",
         "mobile_image": "shopify://shop_images/Pom_Box.jpg",
-        "video_url": "",
-        "video_aspect_ratio": "embed--16x9",
         "media_width": "fifty-fifty__column--50",
         "media_aligment": "fifty-fifty__column--right",
         "section_title": "<p>Interested in a Custom Size, Shape or Color?</p>",
@@ -270,8 +269,7 @@
     "recommendations": {
       "type": "product-recommendations",
       "settings": {
-        "heading": "Product Recommendations",
-        "sub_heading": ""
+        "heading": "Product Recommendations"
       }
     },
     "1630442702806a20dc": {

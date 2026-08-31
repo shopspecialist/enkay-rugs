@@ -79,7 +79,8 @@
 
     if (!expanded) {
       var selectedExtra = row.querySelector('.featured-product-card__swatch.is-selected.is-extra');
-      var firstSwatch = row.querySelector('.featured-product-card__swatch');
+      var firstSwatch = row.querySelector('.featured-product-card__swatch--initial') ||
+        row.querySelector('.featured-product-card__swatch');
       if (selectedExtra && firstSwatch) selectSwatch(firstSwatch);
     }
   }

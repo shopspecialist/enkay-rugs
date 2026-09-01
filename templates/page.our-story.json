@@ -1,0 +1,443 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "1630086453728fe56f": {
+      "type": "faq-accordion",
+      "blocks": {
+        "142536ce-bae5-4159-ba14-e45f07644816": {
+          "type": "FAQ",
+          "settings": {
+            "question": "SHIPPING POLICY",
+            "answer": "<p><strong>Domestic Shipping:</strong><br/>Enkay is pleased to offer complimentary shipping on all orders in the contiguous United States.<br/><br/>Currently, we do not offer free shipping to Alaska, Hawaii and Puerto Rico. Shipping costs will vary depending on the size and weight of your order. <strong>Note</strong>: The best way to determine shipping costs would be to add the items to your cart and our system will automatically estimate the shipping costs based on destination.<br/><br/><strong>International Shipping:</strong><br/>We currently do not offer international shipping.<br/><br/><strong>Free Standard Shipping FAQ’s:</strong><br/>We ship all orders from our warehouse in Acworth, GA. Swatch and Pillow orders are generally processed within 2-4 days and Rugs are processed within 7-14 days. <br/><br/>Once shipped, your order should arrive within 2-7 business days if you reside within the contiguous US. Shipments. Shipping times will vary depending on your state.<br/><br/>Alaska, Hawaii, and Puerto Rico orders may take up to 10 business days to arrive.<br/><br/><strong>Expedited Shipping FAQ’s:</strong><br/>We also offer expedited shipping. At checkout, you will be able to select from standard shipping (free) or one of the expedited shipping options. The rates will vary depending on the size and weight of your package.<br/><br/>For expedited shipping we prioritize your order and do our best to process it in within a 24-hour time frame. When estimating your product arrival date, please consider the processing time in addition to the actual shipping time. For example, if you choose overnight shipping, your rug should arrive in 2-3 business days from the time of your order.<br/><br/> </p>"
+          }
+        },
+        "e2e2d93a-132e-4ef6-8985-2bed5c6c4386": {
+          "type": "FAQ",
+          "settings": {
+            "question": "RETURNS",
+            "answer": "<p>We make one of a kind, beautiful products and fully stand behind their quality. However, if you need to make a return, we offer a 60-day return policy from the date you receive your order for a full refund minus a $50 restocking fee.</p><p></p><p>The item must be returned in its original condition and packaging (or equivalent packaging).</p><p></p><p><span style=\"text-decoration:underline\"><strong> To initiate a return:</strong></span></p><p>1) Please send us an email at <a href=\"mailto:hello@enkay.com\">hello@enkay.com</a> with your order number and reason for return along with any photos that can be included.</p><p>2) Once approved, we will email you a shipping label.</p><p>3) Please print and attach the label to the original packaging and drop it off at your local carrier store that is mentioned on the label.</p><p>4) Once the returned shipment is received and inspected at ENKAY, a refund, minus a $50 restocking fee will be issued to your original form of payment. </p><p>The restocking fee is only applicable to rugs. </p><p></p><p></p><p><strong>If you are returning a rug from Hawaii, Alaska or Puerto Rico:</strong></p><p>Please reach out to <a href=\"mailto:hello@enkay.com\">hello@enkay.com</a> so we can provide the return shipping address and further instructions.</p><p></p><p><strong>For hygienic reasons we cannot accept returns on unsealed rug pads, pillow inserts or throws, unless there is a product defect.</strong></p>"
+          }
+        },
+        "0e3d8f90-cb40-4260-88a1-6d2222f50de1": {
+          "type": "FAQ",
+          "settings": {
+            "question": "BACKORDERS",
+            "answer": "<p>If an item you ordered is on backorder, it will be noted on your email receipt. Posted shipping dates are estimates and backorders may be shipped up to 2 weeks before or after the posted date. Backorders are charged when your order is placed but may be canceled at any time prior to shipping for a full refund.</p>"
+          }
+        },
+        "1bb40edc-eb6d-4868-9a8f-d2ccb0af361d": {
+          "type": "FAQ",
+          "settings": {
+            "question": "CANCELLATIONS",
+            "answer": "<p>All cancellation requests must be submitted in writing <a href=\"mailto:hello@enkay.com\">hello@enkay.com</a>. </p><p>A cancellation is confirmed only when Enkay responds and confirms that the order has been cancelled. </p><p>If a cancellation request is made after shipment of an order, the cancellation will be treated as a return. Please refer to the return steps above to initiate a return.</p>"
+          }
+        },
+        "ec82cb15-92f9-4906-86d7-429c439593fd": {
+          "type": "FAQ",
+          "settings": {
+            "question": "CONTACT US",
+            "answer": "<p>Should you have any questions, or need additional help, please contact our Customer Experience team. You can also reach us by email at <a href=\"mailto:hello@enkay.com\">hello@enkay.com</a> or by phone M-F 9am – 5pm EST at 888-77-ENKAY.<br/><br/></p>"
+          }
+        },
+        "d57a2208-9fea-4b8b-bcd9-ec129259ba8d": {
+          "type": "FAQ",
+          "settings": {
+            "question": "",
+            "answer": ""
+          }
+        },
+        "fce84f19-c1f4-45d7-9bf1-b6d53ff0a8b8": {
+          "type": "FAQ",
+          "disabled": true,
+          "settings": {
+            "question": "",
+            "answer": ""
+          }
+        }
+      },
+      "block_order": [
+        "142536ce-bae5-4159-ba14-e45f07644816",
+        "e2e2d93a-132e-4ef6-8985-2bed5c6c4386",
+        "0e3d8f90-cb40-4260-88a1-6d2222f50de1",
+        "1bb40edc-eb6d-4868-9a8f-d2ccb0af361d",
+        "ec82cb15-92f9-4906-86d7-429c439593fd",
+        "d57a2208-9fea-4b8b-bcd9-ec129259ba8d",
+        "fce84f19-c1f4-45d7-9bf1-b6d53ff0a8b8"
+      ],
+      "disabled": true,
+      "settings": {
+        "section_title": "Shipping and Returns",
+        "section_id": ""
+      }
+    },
+    "page-main": {
+      "type": "page-main",
+      "disabled": true,
+      "settings": {}
+    },
+    "hero_wDUWGK": {
+      "type": "hero",
+      "blocks": {
+        "hero_slide_QmBmEX": {
+          "type": "hero_slide",
+          "settings": {
+            "featured_product_1": "",
+            "featured_product_2": "",
+            "mobile_background_image": "shopify://shop_images/1779955046321-TRAD3-BEI-SPAZIO-1-3_1_9570a873-bb94-4b24-ad2f-5423ee93abe3.png",
+            "background_image": "shopify://shop_images/1779955046321-TRAD3-BEI-SPAZIO-1-3_1.png",
+            "video_url_text": "",
+            "background_image_alt": "",
+            "eyebrow": "ABOUT US",
+            "eyebrow_color": "#fefdfb",
+            "eyebrow_title_gap": 4,
+            "title": "<p>Lorem ipsum dolor sit amet <em>consectetur Iid cras at.</em></p>",
+            "title_italic_line": "",
+            "desktop_title_size": 67,
+            "mobile_title_size": 40,
+            "desktop_title_width": 760,
+            "mobile_title_width": 370,
+            "title_color": "#fefdfb",
+            "body_text": "<p>Lorem ipsum dolor sit amet consectetur. Nec a habitant fermentum lacus elit. Nascetur hendrerit a urna nunc.</p>",
+            "description_max_width": 760,
+            "mobile_description_max_width": 350,
+            "body_text_color": "#fefdfb",
+            "desktop_body_size": 16,
+            "mobile_body_size": 16,
+            "body_content_overlay_color": "",
+            "body_content_opacity": 0,
+            "cta_gap_desktop": 52,
+            "cta_gap_mobile": 32,
+            "cta_label": "",
+            "cta_link": "",
+            "cta_text_color": "#ffffff",
+            "cta_background_color": "rgba(0,0,0,0)",
+            "cta_border_color": "#ffffff",
+            "text_position_vertical": "center",
+            "text_vertical_offset": 10,
+            "text_position_horizontal": "center",
+            "text_align": "center",
+            "content_width": "",
+            "content_top_mobile": "",
+            "content_below": false,
+            "overlay_color": "",
+            "overlay_opacity": 0,
+            "mobile_text_position_vertical": "center",
+            "mobile_text_position_horizontal": "flex-start",
+            "mobile_overlay_color": "",
+            "mobile_overlay_opacity": 0,
+            "mobile_hide_content_bg": false
+          }
+        }
+      },
+      "block_order": [
+        "hero_slide_QmBmEX"
+      ],
+      "name": "Hero",
+      "settings": {
+        "use_page_width": false,
+        "margin": 0,
+        "padding": 80,
+        "desktop_height": 820,
+        "mobile_height": 720,
+        "content_max_width": 840,
+        "featured_products_label": "Featured Products",
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "image_with_text_jpcGmC": {
+      "type": "image-with-text",
+      "name": "Image with Text",
+      "settings": {
+        "image": "shopify://shop_images/image_46.png",
+        "image_alt": "",
+        "image_caption": "Asha Chaudhary and Mr. N. K. Chaudhary",
+        "image_height_desktop": 660,
+        "image_height_mobile": 400,
+        "description": "<p>We like to say that Enkay rugs are handcrafted for life. In those words, we tell three stories.</p>",
+        "name": "Asha Chaudhar",
+        "role": "Founder and CEO",
+        "content_width": 420,
+        "background_color": "#625b61",
+        "padding_top_desktop": 82,
+        "padding_bottom_desktop": 82,
+        "padding_top_mobile": 60,
+        "padding_bottom_mobile": 96
+      }
+    },
+    "rich_text_bLNB9a": {
+      "type": "rich-text",
+      "name": "Rich Text",
+      "settings": {
+        "eyebrow": "",
+        "heading": "",
+        "body": "<p>The first is the story of over 90 pairs of hands working together to craft a work of art that’s as beautiful as it is enduring. Carding, combing, spinning, knotting, finishing—our artisans carry out each moment of creation by hand, because hand-crafting is the only way we know to create the perfect marriage of softness and durability. <br/><br/>Another is the story of the lasting impact we seek to have on the lives of 40,000 artisans in our network. As a young man, my father, N. K. Chaudhary, sought to live a life of greater meaning. He found it among the hand-weavers of India and designed a transformative business model that eliminated middlemen. With that act, he elevated wages for the weavers he’d come to call family and created a direct link between maker and market. Today, my family and I continue the work he began almost fifty years ago: direct from our artisans, directly to you, to make a difference.<br/><br/>The last story is yours. Each Enkay rug begins its journey in the hands of artisans whose names and families we know, borne of rare wools from growers whose values we share. But the journey doesn’t end there. Hand-crafted for life means hand-crafted for your life, to become a part of your story in the same way that you have become a part of ours. <br/><br/>Asha Chaudhary <br/>Founder and CEO</p>",
+        "body_font_size_desktop": 19,
+        "body_font_size_mobile": 16,
+        "alignment": "left",
+        "content_width": 720,
+        "description_width": 680,
+        "description_width_mobile": 640,
+        "background_color": "#fefdfb",
+        "text_color": "#000000",
+        "padding_top_desktop": 170,
+        "padding_bottom_desktop": 170,
+        "padding_top_mobile": 88,
+        "padding_bottom_mobile": 88
+      }
+    },
+    "fifty_fifty_DWagmq": {
+      "type": "fifty-fifty",
+      "name": "Fifty Fifty",
+      "settings": {
+        "section_heading": "Crafting a Legacy",
+        "mobile_content_title_below_image": true,
+        "background_color": "#fefdfb",
+        "padding_top_desktop": 36,
+        "padding_bottom_desktop": 48,
+        "padding_top_mobile": 64,
+        "padding_bottom_mobile": 32,
+        "mobile_description_before_image": false,
+        "media_height_desktop": 540,
+        "media_height_mobile": 320,
+        "delete_top_bottom_padding_on-text": false,
+        "content_max_width": 360,
+        "show_video_controls": false,
+        "video_url": "",
+        "desktop_image": "shopify://shop_images/d41f9940037e4f5fbad4bdc26c0c0afb_1_7490ac61-31a9-4b75-98e4-183b2a699472.png",
+        "media_width": "fifty-fifty__column--60",
+        "media_aligment": "fifty-fifty__column--left",
+        "eyebrow": "",
+        "section_title": "<p>Timeless Design</p>",
+        "heading_size_desktop": 34,
+        "heading_size_mobile": 31,
+        "body_copy": "<p>We believe beauty isn’t only about looks. It’s in all the senses. In the way a piece feels and the way it brings joy into your life, day after day. That’s why we design with a point of view that’s defined by taste not trend. It’s how we’re able to craft heirloom-quality rugs and accessories that are as comfortable as they are stylish, with an appeal that endures for years. Because true beauty should be timeless.</p>",
+        "description_padding_top": 26,
+        "description_padding_top_mobile": 24,
+        "description_width_desktop": 300,
+        "description_width_mobile": 310,
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--secondary",
+        "cta_2_text": "",
+        "cta_2_url": "",
+        "cta_2_button_class": "button--secondary",
+        "outlined_box": false,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "fifty_fifty_A9fqch": {
+      "type": "fifty-fifty",
+      "name": "Fifty Fifty",
+      "settings": {
+        "section_heading": "",
+        "mobile_content_title_below_image": true,
+        "background_color": "#decfc7",
+        "padding_top_desktop": 48,
+        "padding_bottom_desktop": 48,
+        "padding_top_mobile": 32,
+        "padding_bottom_mobile": 40,
+        "mobile_description_before_image": false,
+        "media_height_desktop": 520,
+        "media_height_mobile": 320,
+        "delete_top_bottom_padding_on-text": false,
+        "content_max_width": 360,
+        "show_video_controls": false,
+        "video_url": "",
+        "desktop_image": "shopify://shop_images/image_47.png",
+        "media_width": "fifty-fifty__column--60",
+        "media_aligment": "fifty-fifty__column--right",
+        "eyebrow": "",
+        "section_title": "<p>Responsible Materials</p>",
+        "heading_size_desktop": 34,
+        "heading_size_mobile": 34,
+        "body_copy": "<p>The exceptional quality of our creations isn’t something we leave to chance. It’s the result of the careful decisions we make every step along the way. Whether woven from wool, jute, or another responsibly-sourced fiber, we always start with the finest materials, prepared using time-tested methods. Plus, by hand-crafting these with care, our designs each have a unique character no machine can replicate.</p>",
+        "description_padding_top": 26,
+        "description_padding_top_mobile": 24,
+        "description_width_desktop": 300,
+        "description_width_mobile": 600,
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--secondary",
+        "cta_2_text": "",
+        "cta_2_url": "",
+        "cta_2_button_class": "button--secondary",
+        "outlined_box": false,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "fifty_fifty_m8AkdF": {
+      "type": "fifty-fifty",
+      "name": "Fifty Fifty",
+      "settings": {
+        "section_heading": "",
+        "mobile_content_title_below_image": true,
+        "background_color": "#fefdfb",
+        "padding_top_desktop": 48,
+        "padding_bottom_desktop": 48,
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 64,
+        "mobile_description_before_image": false,
+        "media_height_desktop": 520,
+        "media_height_mobile": 320,
+        "delete_top_bottom_padding_on-text": false,
+        "content_max_width": 360,
+        "show_video_controls": false,
+        "video_url": "",
+        "desktop_image": "shopify://shop_images/d41f9940037e4f5fbad4bdc26c0c0afb_1_b99dfee2-4e54-4912-858a-d388acfea4ac.png",
+        "media_width": "fifty-fifty__column--60",
+        "media_aligment": "fifty-fifty__column--left",
+        "eyebrow": "",
+        "section_title": "<p>Empowering Women</p>",
+        "heading_size_desktop": 34,
+        "heading_size_mobile": 31,
+        "body_copy": "<p>Weaving is so much more than a job for each of our over 40,000 award-winning master artisans. It’s a path to elevating their livelihoods and securing a better future for their families. We deal directly with each one of these remarkable women, we know their names, and we’re a force for good in their communities. This connection not only ensures we guarantee a fair exchange of value, it also allows us to give their skill and their stories the recognition they deserve.</p>",
+        "description_padding_top": 26,
+        "description_padding_top_mobile": 24,
+        "description_width_desktop": 310,
+        "description_width_mobile": 600,
+        "cta_text": "",
+        "cta_url": "",
+        "cta_button_class": "button--secondary",
+        "cta_2_text": "",
+        "cta_2_url": "",
+        "cta_2_button_class": "button--secondary",
+        "outlined_box": false,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    },
+    "design_stories_carousel_FFWzcK": {
+      "type": "design-stories-carousel",
+      "blocks": {
+        "story_394iyH": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/4_5_74f1bd09-75f6-451b-9d25-366fd590c31b.png",
+            "category": "Investing",
+            "title_first_row": "Reinvesting for a lifetime",
+            "title_second_row": "",
+            "description_max_width": 620,
+            "button_label": "",
+            "link": ""
+          }
+        },
+        "story_hPbF9R": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/4_5_e5bfcc91-bf01-4a9d-bdb7-44d1833e4880.png",
+            "category": "Investing",
+            "title_first_row": "Reinvesting for a lifetime",
+            "title_second_row": "",
+            "description_max_width": 620,
+            "button_label": "",
+            "link": ""
+          }
+        },
+        "story_4hkAkr": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/4_5_5d441ae4-5d38-4a6a-8453-3aef5346a92b.png",
+            "category": "Investing",
+            "title_first_row": "Reinvesting for a lifetime",
+            "title_second_row": "",
+            "description_max_width": 620,
+            "button_label": "",
+            "link": ""
+          }
+        },
+        "story_kBPw6z": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/4_5_a2e3eac9-67fa-42ea-ba30-d42ffa7aea48.png",
+            "category": "Investing",
+            "title_first_row": "Reinvesting for a lifetime",
+            "title_second_row": "",
+            "description_max_width": 620,
+            "button_label": "",
+            "link": ""
+          }
+        },
+        "story_LKYwEe": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/4_5_9e378e91-20a4-4e7b-927b-93a337b183e4.png",
+            "category": "Investing",
+            "title_first_row": "Reinvesting for a lifetime",
+            "title_second_row": "",
+            "description_max_width": 620,
+            "button_label": "",
+            "link": ""
+          }
+        },
+        "story_XXFnPj": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/4_5_d1f0f026-202c-42a0-ac5b-dde4c87d9848.png",
+            "category": "Investing",
+            "title_first_row": "Reinvesting for a lifetime",
+            "title_second_row": "",
+            "description_max_width": 620,
+            "button_label": "Read Story",
+            "link": ""
+          }
+        },
+        "story_mJmkan": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/4_5_b9a225c8-cffb-4f63-a54f-b0df3238f6fe.png",
+            "category": "Investing",
+            "title_first_row": "Reinvesting for a lifetime",
+            "title_second_row": "",
+            "description_max_width": 620,
+            "button_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "story_394iyH",
+        "story_hPbF9R",
+        "story_4hkAkr",
+        "story_kBPw6z",
+        "story_LKYwEe",
+        "story_XXFnPj",
+        "story_mJmkan"
+      ],
+      "name": "Design Stories Carousel",
+      "settings": {
+        "heading": "<p>The Enkay <em>Difference</em></p>",
+        "background_color": "#F2EDE3",
+        "autoplay": true,
+        "autoplay_delay": 4,
+        "padding_top_desktop": 104,
+        "padding_bottom_desktop": 112,
+        "padding_top_mobile": 64,
+        "padding_bottom_mobile": 64,
+        "section_id": "",
+        "ek001-hide-on-mobile": false
+      }
+    }
+  },
+  "order": [
+    "1630086453728fe56f",
+    "page-main",
+    "hero_wDUWGK",
+    "image_with_text_jpcGmC",
+    "rich_text_bLNB9a",
+    "fifty_fifty_DWagmq",
+    "fifty_fifty_A9fqch",
+    "fifty_fifty_m8AkdF",
+    "design_stories_carousel_FFWzcK"
+  ]
+}

@@ -8546,8 +8546,9 @@
                                     {
                                       staticClass: "hero__heading",
                                       style: { color: e.title_color },
+                                      domProps: { innerHTML: t._s(e.title) },
                                     },
-                                    [t._v(t._s(e.title))]
+                                    []
                                   )
                                 : t._e(),
                               e.body_text

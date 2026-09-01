@@ -11,7 +11,6 @@
   "sections": {
     "1630086453728fe56f": {
       "type": "faq-accordion",
-      "disabled": true,
       "blocks": {
         "142536ce-bae5-4159-ba14-e45f07644816": {
           "type": "FAQ",
@@ -73,6 +72,7 @@
         "d57a2208-9fea-4b8b-bcd9-ec129259ba8d",
         "fce84f19-c1f4-45d7-9bf1-b6d53ff0a8b8"
       ],
+      "disabled": true,
       "settings": {
         "section_title": "Shipping and Returns",
         "section_id": ""
@@ -80,6 +80,7 @@
     },
     "page-main": {
       "type": "page-main",
+      "disabled": true,
       "settings": {}
     }
   },

@@ -8,6 +8,8 @@
     --rich-text-content-width: {{ section.settings.content_width }}px;
     --rich-text-description-width-desktop: {{ section.settings.description_width | default: section.settings.content_width }}px;
     --rich-text-description-width-mobile: {{ section.settings.description_width_mobile | default: section.settings.description_width | default: section.settings.content_width }}px;
+    --rich-text-body-font-size-desktop: {{ section.settings.body_font_size_desktop }}px;
+    --rich-text-body-font-size-mobile: {{ section.settings.body_font_size_mobile }}px;
     --rich-text-padding-top-desktop: {{ section.settings.padding_top_desktop }}px;
     --rich-text-padding-bottom-desktop: {{ section.settings.padding_bottom_desktop }}px;
     --rich-text-padding-top-mobile: {{ section.settings.padding_top_mobile }}px;
@@ -83,7 +85,7 @@
     margin-top: var(--spacing-29);
     color: inherit;
     font-family: var(--font-family-sohne);
-    font-size: var(--font-size-base);
+    font-size: var(--rich-text-body-font-size-desktop);
     font-weight: var(--font-weight-regular);
     line-height: var(--line-height-24);
     letter-spacing: var(--letter-spacing-tight);
@@ -123,7 +125,7 @@
     #RichText-{{ section.id }} .rich-text-section__body {
       max-width: var(--rich-text-description-width-mobile);
       margin-top: var(--spacing-7);
-      font-size: var(--font-size-base);
+      font-size: var(--rich-text-body-font-size-mobile);
       line-height: var(--line-height-26);
       letter-spacing: var(--letter-spacing-description);
     }
@@ -150,6 +152,26 @@
       "id": "body",
       "label": "Body",
       "default": "<p>Each piece highlights a refined palette, using shifts in tone and texture to bring quiet vibrancy into any space. Thoughtfully woven and globally inspired, this edit celebrates color as a design element in its purest form: balanced, modern, and artfully understated.</p>"
+    },
+    {
+      "type": "range",
+      "id": "body_font_size_desktop",
+      "label": "Desktop body font size",
+      "min": 10,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "body_font_size_mobile",
+      "label": "Mobile body font size",
+      "min": 10,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 16
     },
     {
       "type": "select",

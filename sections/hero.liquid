@@ -492,6 +492,9 @@
     text-transform: uppercase;
   }
   #shopify-section-{{ section.id }} .hero__slide:nth-child({{ forloop.index }}) .hero__heading {
+    width: min(100%, {{ block.settings.desktop_title_width }}px);
+    max-width: {{ block.settings.desktop_title_width }}px;
+    margin-inline: auto;
     margin-bottom: 17px;
     color: var(--color-white) !important;
     font-family: var(--font-family-tiempos-headline);
@@ -500,6 +503,12 @@
     line-height: var(--line-height-110);
     letter-spacing: var(--letter-spacing-hero-header);
     --font-size-h1: {{ block.settings.desktop_title_size }}px;
+  }
+  #shopify-section-{{ section.id }} .hero__slide:nth-child({{ forloop.index }}) .hero__heading p {
+    margin: 0;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
   }
   #shopify-section-{{ section.id }} .hero__slide:nth-child({{ forloop.index }}) .hero__heading::after {
     display: block;
@@ -542,7 +551,8 @@
     #shopify-section-{{ section.id }} .hero__slide:nth-child({{ forloop.index }}) .hero__heading {
       --font-size-h1: {{ block.settings.mobile_title_size }}px;
       letter-spacing: -.8px;
-      max-width: 350px;
+      width: min(100%, {{ block.settings.mobile_title_width }}px);
+      max-width: {{ block.settings.mobile_title_width }}px;
       margin: 0 auto;
       padding-bottom: 17px;
       line-height: var(--line-height-44);
@@ -848,7 +858,7 @@
             "default": 4
           },
           {
-            "type": "text",
+            "type": "richtext",
             "id": "title",
             "label": "Title first line"
           },
@@ -877,6 +887,26 @@
             "step": 2,
             "unit": "px",
             "default": 40
+          },
+          {
+            "type": "range",
+            "id": "desktop_title_width",
+            "label": "Desktop title width",
+            "min": 200,
+            "max": 1200,
+            "step": 10,
+            "unit": "px",
+            "default": 760
+          },
+          {
+            "type": "range",
+            "id": "mobile_title_width",
+            "label": "Mobile title width",
+            "min": 150,
+            "max": 500,
+            "step": 10,
+            "unit": "px",
+            "default": 290
           },
           {
             "type": "color",

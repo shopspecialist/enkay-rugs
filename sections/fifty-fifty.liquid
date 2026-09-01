@@ -1,5 +1,5 @@
 <section
-  class="fifty-fifty{% if section.settings.mobile_description_before_image %} fifty-fifty--mobile-description-first{% endif %}"
+  class="fifty-fifty{% if section.settings.mobile_description_before_image %} fifty-fifty--mobile-description-first{% endif %}{% if section.settings.mobile_content_title_below_image %} fifty-fifty--mobile-content-title-below-image{% endif %}"
   {% render 'section-id' %}
   data-section-id="{{ section.id }}"
   style="
@@ -10,7 +10,8 @@
     --fifty-fifty-padding-bottom-desktop: {{ section.settings.padding_bottom_desktop }}px;
     --fifty-fifty-padding-top-mobile: {{ section.settings.padding_top_mobile }}px;
     --fifty-fifty-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;
-    --fifty-fifty-description-padding-top: {{ section.settings.description_padding_top }}px;
+    --fifty-fifty-description-padding-top-desktop: {{ section.settings.description_padding_top }}px;
+    --fifty-fifty-description-padding-top-mobile: {{ section.settings.description_padding_top_mobile }}px;
     --fifty-fifty-description-width-desktop: {{ section.settings.description_width_desktop }}px;
     --fifty-fifty-description-width-mobile: {{ section.settings.description_width_mobile }}px;
     --fifty-fifty-heading-size-desktop: {{ section.settings.heading_size_desktop }}px;
@@ -18,6 +19,10 @@
     --fifty-fifty-content-max-width: {{ section.settings.content_max_width }}px;
   "
 >
+  {% if section.settings.section_heading != blank %}
+    <h2 class="fifty-fifty__heading page-width">{{ section.settings.section_heading | escape }}</h2>
+  {% endif %}
+
   <div class="fifty-fifty__wrapper page-width{% if section.settings.outlined_box %} fifty-fifty__wrapper--outline-box{% endif %}" >
     <div class="fifty-fifty__column fifty-fifty__column--media {{ section.settings.media_width }} {{ section.settings.media_aligment }}">
       {% if section.settings.hosted_video != blank %}
@@ -82,6 +87,20 @@
     padding-top: var(--fifty-fifty-padding-top-mobile);
     padding-bottom: var(--fifty-fifty-padding-bottom-mobile);
     background: var(--fifty-fifty-background-color);
+  }
+
+  [data-section-id="{{ section.id }}"] .fifty-fifty__heading {
+    margin-top: 0;
+    margin-bottom: 52px;
+    color: #161412;
+    text-align: center;
+    font-family: "Test Tiempos Headline", serif;
+    font-size: var(--font-size-64);
+    font-style: normal;
+    font-weight: 300;
+    line-height: 110%;
+    letter-spacing: -1.32px;
+    text-transform: capitalize;
   }
 
   [data-section-id="{{ section.id }}"] .fifty-fifty__wrapper {
@@ -157,7 +176,7 @@
     width: 100%;
     max-width: var(--fifty-fifty-description-width-mobile);
     margin-top: var(--spacing-0);
-    padding-top: var(--fifty-fifty-description-padding-top);
+    padding-top: var(--fifty-fifty-description-padding-top-mobile);
     color: var(--color-light-black);
     font-family: var(--font-family-sohne);
     font-size: var(--font-size-14);
@@ -200,12 +219,45 @@
   }
 
   @media (max-width: 649px) {
+    [data-section-id="{{ section.id }}"].fifty-fifty--mobile-content-title-below-image .fifty-fifty__section-title {
+      grid-row: 4;
+      margin-top: 39px;
+    }
+
+    [data-section-id="{{ section.id }}"].fifty-fifty--mobile-content-title-below-image .fifty-fifty__column--media {
+      margin-bottom: 0;
+    }
+
+    [data-section-id="{{ section.id }}"].fifty-fifty--mobile-content-title-below-image .fifty-fifty__body {
+      grid-row: 5;
+    }
+
+    [data-section-id="{{ section.id }}"].fifty-fifty--mobile-content-title-below-image .fifty-fifty__buttons {
+      grid-row: 6;
+    }
+
     [data-section-id="{{ section.id }}"].fifty-fifty--mobile-description-first .fifty-fifty__body {
       grid-row: 3;
     }
 
     [data-section-id="{{ section.id }}"].fifty-fifty--mobile-description-first .fifty-fifty__column--media {
       grid-row: 4;
+    }
+
+    [data-section-id="{{ section.id }}"].fifty-fifty--mobile-description-first.fifty-fifty--mobile-content-title-below-image .fifty-fifty__section-title {
+      grid-row: 5;
+    }
+
+    [data-section-id="{{ section.id }}"].fifty-fifty--mobile-description-first.fifty-fifty--mobile-content-title-below-image .fifty-fifty__body {
+      grid-row: 3;
+    }
+
+    [data-section-id="{{ section.id }}"].fifty-fifty--mobile-description-first.fifty-fifty--mobile-content-title-below-image .fifty-fifty__buttons {
+      grid-row: 6;
+    }
+
+    [data-section-id="{{ section.id }}"] .fifty-fifty__heading {
+      font-size: var(--font-size-44);
     }
   }
 
@@ -240,6 +292,7 @@
 
     [data-section-id="{{ section.id }}"] .fifty-fifty__body {
       max-width: var(--fifty-fifty-description-width-desktop);
+      padding-top: var(--fifty-fifty-description-padding-top-desktop);
     }
 
     [data-section-id="{{ section.id }}"] .fifty-fifty__section-title,
@@ -267,8 +320,8 @@
 
     [data-section-id="{{ section.id }}"] .fifty-fifty__body {
       font-size: var(--font-size-md);
-       padding-top: 0;
-       letter-spacing: var(--letter-spacing-body-tight-mobile);
+      padding-top: var(--fifty-fifty-description-padding-top-mobile);
+      letter-spacing: var(--letter-spacing-body-tight-mobile);
     }
 
     [data-section-id="{{ section.id }}"] .fifty-fifty__column--media {
@@ -320,7 +373,7 @@
     [data-section-id="{{ section.id }}"] .fifty-fifty__body {
       width: 100%;
       max-width: min(var(--fifty-fifty-description-width-desktop), 100%);
-      padding-top: max(var(--fifty-fifty-description-padding-top), var(--spacing-3));
+      padding-top: var(--fifty-fifty-description-padding-top-desktop);
     }
 
     [data-section-id="{{ section.id }}"] .fifty-fifty__column--media {
@@ -369,6 +422,17 @@
 {
   "name": "Fifty Fifty",
   "settings": [
+    {
+      "type": "text",
+      "id": "section_heading",
+      "label": "Section title"
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_content_title_below_image",
+      "label": "Show content title below image on mobile",
+      "default": false
+    },
     {
       "type": "color",
       "id": "background_color",
@@ -548,7 +612,17 @@
     {
       "type": "range",
       "id": "description_padding_top",
-      "label": "Description padding top",
+      "label": "Description padding top desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "description_padding_top_mobile",
+      "label": "Description padding top mobile",
       "min": 0,
       "max": 100,
       "step": 1,

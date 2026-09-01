@@ -429,7 +429,7 @@
   z-index: 3;
   padding: 0 1rem;
   width: 90%;
-  background: rgba(254, 254, 248, 0.7);
+  
 }
 @media (min-width: 992px) {
   .hero__content[data-v-784d58a4] {

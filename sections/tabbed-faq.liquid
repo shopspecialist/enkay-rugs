@@ -94,7 +94,8 @@
     .tabbed-faq__inner { display: block; }
     .tabbed-faq__title { margin-bottom: var(--spacing-7); padding-left: 0; color: var(--color-black-100); font-family: var(--font-family-tiempos-headline); font-size: var(--font-size-28); font-style: var(--font-style-normal); font-weight: var(--font-weight-light); line-height: var(--line-height-100); text-align: left; }
     .tabbed-faq__layout { display: block; }
-    .tabbed-faq__tabs { flex-direction: row; gap: var(--spacing-6); margin: 0 calc(var(--spacing-4) * -1) var(--spacing-7); padding: 0 var(--spacing-4) var(--spacing-3); overflow-x: auto; border-right: 0; scrollbar-width: none; }
+    .tabbed-faq__tabs { flex-direction: row; gap: var(--spacing-6); margin: 0 calc(var(--spacing-4) * -1) var(--spacing-7); padding: 0 var(--spacing-4) var(--spacing-3); overflow-x: auto; border-right: 0; scroll-padding-inline: var(--spacing-4); scrollbar-width: none; }
+    .tabbed-faq__tabs::after { flex: 0 0 var(--spacing-4); content: ""; }
     .tabbed-faq__tabs::-webkit-scrollbar { display: none; }
     .tabbed-faq__tab { flex: 0 0 auto; white-space: nowrap; }
     .tabbed-faq__panels { padding-left: 0; }

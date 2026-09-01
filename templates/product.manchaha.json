@@ -49,10 +49,9 @@
         "padding_top_mobile": 28,
         "padding_bottom_mobile": 28,
         "delete_top_bottom_padding_on-text": true,
+        "video_url": "",
         "desktop_image": "shopify://shop_images/Enkay_web_illustrations_homepage_3_To_the_trade_c859a829-4442-48ac-a38b-b9d7dfc058d4.jpg",
         "mobile_image": "shopify://shop_images/Enkay_web_illustrations_homepage_3_To_the_trade_c859a829-4442-48ac-a38b-b9d7dfc058d4.jpg",
-        "video_url": "",
-        "video_aspect_ratio": "embed--16x9",
         "media_width": "fifty-fifty__column--15",
         "media_aligment": "fifty-fifty__column--left",
         "section_title": "<p>Interested in a Custom Size or Shape?</p>",
@@ -271,8 +270,7 @@
     "recommendations": {
       "type": "product-recommendations",
       "settings": {
-        "heading": "Product Recommendations",
-        "sub_heading": ""
+        "heading": "Product Recommendations"
       }
     },
     "1630442702806a20dc": {

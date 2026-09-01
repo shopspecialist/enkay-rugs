@@ -3,6 +3,10 @@
   assign card_image = card_product.featured_image
   assign color_option = nil
   assign color_option_position = nil
+  assign initial_color_value = blank
+  assign initial_color_index = 1
+  assign initial_swatch_variant = nil
+  assign initial_card_url = card_product.url
   assign visible_swatch_limit = visible_swatch_limit | default: 3
   assign image_limit = image_limit | default: card_product.images.size
   assign rendered_image_count = card_product.images.size
@@ -37,6 +41,36 @@
       break
     endif
   endfor
+  if color_option_position != nil and card_image != blank
+    for variant in card_product.variants
+      if variant.featured_image != blank and variant.featured_image.id == card_image.id
+        assign initial_swatch_variant = variant
+        if color_option_position == 1
+          assign initial_color_value = variant.option1
+        elsif color_option_position == 2
+          assign initial_color_value = variant.option2
+        elsif color_option_position == 3
+          assign initial_color_value = variant.option3
+        endif
+        break
+      endif
+    endfor
+  endif
+  if initial_color_value == blank and color_option != nil
+    assign initial_color_value = color_option.values.first
+  endif
+  if color_option != nil
+    for color_value in color_option.values
+      if color_value == initial_color_value
+        assign initial_color_index = forloop.index
+        break
+      endif
+    endfor
+  endif
+  if initial_swatch_variant != nil
+    assign initial_variant_query = '?variant=' | append: initial_swatch_variant.id
+    assign initial_card_url = card_product.url | append: initial_variant_query
+  endif
 -%}
 
 <article class="featured-product-card{% if is_lead_card %} featured-product-card--lead{% endif %}" data-product-card>
@@ -44,7 +78,7 @@
     {% if badge_text != blank %}
       <span class="featured-product-card__badge">{{ badge_text | escape }}</span>
     {% endif %}
-    <a class="featured-product-card__image-link" href="{{ card_product.url }}" data-product-link draggable="false">
+    <a class="featured-product-card__image-link" href="{{ initial_card_url }}" data-product-link draggable="false">
       <div class="featured-product-card__image-track" data-product-image-track>
         {% if card_product.images != blank %}
           {% for product_image in card_product.images limit: image_limit %}
@@ -107,12 +141,20 @@
               assign variant_image = swatch_variant.featured_image | default: card_image
               assign swatch_name = color_value | handleize
               assign swatch_asset_name = 'color_' | append: color_value | replace: '/', '-' | replace: ' ', '' | downcase | append: '_swatch_30x.jpg'
+              assign swatch_is_extra = false
+              if initial_color_index > visible_swatch_limit
+                if color_value != initial_color_value and forloop.index >= visible_swatch_limit
+                  assign swatch_is_extra = true
+                endif
+              elsif forloop.index > visible_swatch_limit
+                assign swatch_is_extra = true
+              endif
             -%}
             <button
               type="button"
-              class="featured-product-card__swatch{% if forloop.first %} is-selected{% endif %}{% if forloop.index > visible_swatch_limit %} is-extra{% endif %}"
+              class="featured-product-card__swatch{% if color_value == initial_color_value %} featured-product-card__swatch--initial is-selected{% endif %}{% if swatch_is_extra %} is-extra{% endif %}"
               aria-label="Show {{ color_value | escape }}"
-              aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+              aria-pressed="{% if color_value == initial_color_value %}true{% else %}false{% endif %}"
               data-variant-id="{{ swatch_variant.id }}"
               data-variant-url="{{ card_product.url }}?variant={{ swatch_variant.id }}"
               data-image-id="{{ variant_image.id }}"
@@ -138,7 +180,7 @@
     {% endif %}
 
     <h3 class="featured-product-card__title">
-      <a href="{{ card_product.url }}" data-product-link>{{ card_product.title | escape }}</a>
+      <a href="{{ initial_card_url }}" data-product-link>{{ card_product.title | escape }}</a>
     </h3>
     {% if why_best_seller != blank %}
       <div class="featured-product-card__meta-row featured-product-card__why-best-seller">

@@ -6,6 +6,7 @@
     --three-columns-padding-bottom-desktop: {{ section.settings.padding_bottom_desktop }}px;
     --three-columns-padding-top-mobile: {{ section.settings.padding_top_mobile }}px;
     --three-columns-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;
+    --three-columns-card-icon-width: {{ section.settings.icon_width }}px;
     background-color: {{ section.settings.background_color }};
     {% if section.settings.background_image != blank %}background-image: url('{{ section.settings.background_image | image_url: width: 2400 }}');{% else %}background-image: none;{% endif %}
   "
@@ -70,6 +71,16 @@
       "id": "background_color",
       "label": "Background color",
       "default": "#f7f5ef"
+    },
+    {
+      "type": "range",
+      "id": "icon_width",
+      "label": "Icon width",
+      "min": 40,
+      "max": 300,
+      "step": 5,
+      "unit": "px",
+      "default": 180
     },
     {
       "type": "text",

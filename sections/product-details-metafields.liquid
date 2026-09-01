@@ -3,7 +3,14 @@
 <section
   class="pdp-details"
   id="product-details-{{ section.id }}"
-  style="--pdp-details-padding-top: {{ section.settings.padding_top }}px; --pdp-details-padding-bottom: {{ section.settings.padding_bottom }}px; --pdp-details-padding-top-mobile: {{ section.settings.padding_top_mobile }}px; --pdp-details-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;"
+  style="
+    --pdp-details-padding-top: {{ section.settings.padding_top }}px;
+    --pdp-details-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --pdp-details-padding-top-mobile: {{ section.settings.padding_top_mobile }}px;
+    --pdp-details-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;
+    background-color: {{ section.settings.background_color }};
+    {% if section.settings.background_image != blank %}background-image: url('{{ section.settings.background_image | image_url: width: 2400 }}');{% else %}background-image: none;{% endif %}
+  "
 >
   <div class="pdp-details__inner">
     <div class="pdp-details__left">
@@ -19,9 +26,13 @@
           {% if section.settings.highlights_heading != blank %}<h3>{{ section.settings.highlights_heading }}</h3>{% endif %}
           <div class="pdp-details__highlight-grid">
             {% for block in highlight_blocks %}
-              <div class="pdp-details__highlight" {{ block.shopify_attributes }}>
+              <div
+                class="pdp-details__highlight"
+                style="--pdp-details-highlight-image-width: {{ block.settings.image_width }}px;"
+                {{ block.shopify_attributes }}
+              >
                 {% if block.settings.image != blank %}
-                  {{ block.settings.image | image_url: width: 160 | image_tag: loading: 'lazy', widths: '80, 120, 160', alt: block.settings.text }}
+                  {{ block.settings.image | image_url: width: 360 | image_tag: loading: 'lazy', widths: '80, 120, 160, 240, 360', sizes: '180px', alt: block.settings.text }}
                 {% endif %}
                 {% if block.settings.text != blank %}<p>{{ block.settings.text }}</p>{% endif %}
               </div>
@@ -77,7 +88,7 @@
 </section>
 
 {% stylesheet %}
-  .pdp-details { padding: var(--pdp-details-padding-top) 0 var(--pdp-details-padding-bottom); color: var(--color-light-black); background-color: #f5f2eb; }
+  .pdp-details { padding: var(--pdp-details-padding-top) 0 var(--pdp-details-padding-bottom); color: var(--color-light-black); background-repeat: no-repeat; background-position: center; background-size: cover; }
   .pdp-details__inner { display: grid; grid-template-columns: minmax(0, 1.27fr) minmax(420px, 1fr); gap: 96px; width: min(100% - 112px, 1328px); margin: 0 auto; }
   .pdp-details h2, .pdp-details h3, .pdp-details p, .pdp-details ul { margin-top: 0; }
   .pdp-details h2 { margin-bottom: var(--spacing-5); color: var(--color-light-black); font-family: var(--font-family-tiempos-headline); font-size: var(--font-size-3xl); font-style: var(--font-style-normal); font-weight: var(--font-weight-light); line-height: var(--line-height-130); letter-spacing: var(--letter-spacing-tab-list-heading); }
@@ -88,10 +99,10 @@
   .pdp-details__about .pdp-details__richtext { color: var(--color-light-black); font-family: var(--font-family-sohne); font-size: var(--font-size-2xl); font-style: var(--font-style-normal); font-weight: var(--font-weight-regular); line-height: var(--line-height-33-6); }
   .pdp-details__about .pdp-details__richtext em { font-family: var(--font-family-tiempos-headline); font-size: var(--font-size-2sxl); font-style: var(--font-style-italic); font-weight: var(--font-weight-light); line-height: var(--line-height-33-6); }
   .pdp-details__highlights { margin-top: var(--spacing-97); }
-  .pdp-details__highlights h3 { margin-bottom: var(--spacing-2); color: var(--color-light-black); font-family: var(--font-family-sohne); font-size: var(--font-size-base); font-style: var(--font-style-normal); font-weight: var(--font-weight-semibold); line-height: var(--line-height-20-8); }
+  .pdp-details__highlights h3 { margin-bottom: var(--spacing-33); color: var(--color-light-black); font-family: var(--font-family-sohne); font-size: var(--font-size-base); font-style: var(--font-style-normal); font-weight: var(--font-weight-semibold); line-height: var(--line-height-20-8); }
   .pdp-details__highlight-grid { display: flex; align-items: flex-start; gap: 48px; }
   .pdp-details__highlight { width: 154px; text-align: center; }
-  .pdp-details__highlight img { display: block; width: 116px; height: 128px; aspect-ratio: 29 / 32; margin: 0 auto var(--spacing-14); object-fit: contain; }
+  .pdp-details__highlight img { display: block; width: var(--pdp-details-highlight-image-width); height: auto; aspect-ratio: 29 / 32; margin: 0 auto var(--spacing-14); object-fit: contain; }
   .pdp-details__highlight p { margin-bottom: 0; color: var(--color-black-100); font-family: var(--font-family-sohne); font-size: var(--font-size-14); font-style: var(--font-style-normal); font-weight: var(--font-weight-medium); line-height: var(--line-height-18); text-align: center; }
   .pdp-details__features { padding: 21px 0 35px; font-size: 16px; line-height: 1.45; }
   .pdp-details__features h3 { margin-bottom: 18px; }
@@ -125,8 +136,10 @@
     .pdp-details__drawer summary {font-size: 14px; }
     .pdp-details__drawer-content { padding: 32px 0 52px; }
     .pdp-details__scales { gap: 28px; }
+    .pdp-details__scale { width: 100%; }
     .pdp-details__scale-labels { margin-bottom: 10px; font-size: 13px; }
-    .pdp-details__scale-bars { gap: 10px; }
+    .pdp-details__scale-bars { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; width: 100%; }
+    .pdp-details__scale-bars span { width: 100%; }
     .pdp-details__about .pdp-details__richtext {font-size: var(--font-size-18);}
     .pdp-details__features .pdp-details__richtext { font-size: var(--font-size-14); line-height: 1.3; }
   }
@@ -135,6 +148,8 @@
 {
   "name": "Product details fields",
   "settings": [
+    { "type": "image_picker", "id": "background_image", "label": "Background texture" },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#f5f2eb" },
     { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 104 },
     { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 92 },
     { "type": "range", "id": "padding_top_mobile", "label": "Padding top — mobile", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 52 },
@@ -151,6 +166,7 @@
       "name": "Image with text",
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "range", "id": "image_width", "label": "Image width", "min": 40, "max": 180, "step": 2, "unit": "px", "default": 116 },
         { "type": "text", "id": "text", "label": "Text" }
       ]
     },

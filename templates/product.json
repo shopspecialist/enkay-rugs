@@ -48,6 +48,7 @@
           "type": "image_with_text",
           "settings": {
             "image": "{{ product.metafields.custom.highlight_1_image.value }}",
+            "image_width": 64,
             "text": "{{ product.metafields.custom.highlight_1_text.value }}"
           }
         },
@@ -55,6 +56,7 @@
           "type": "image_with_text",
           "settings": {
             "image": "{{ product.metafields.custom.highlight_2_image.value }}",
+            "image_width": 64,
             "text": "{{ product.metafields.custom.highlight_2_text.value }}"
           }
         },
@@ -62,6 +64,7 @@
           "type": "image_with_text",
           "settings": {
             "image": "{{ product.metafields.custom.highlight_3_image.value }}",
+            "image_width": 64,
             "text": "{{ product.metafields.custom.highlight_3_text.value }}"
           }
         },
@@ -127,6 +130,8 @@
       ],
       "name": "Product details fields",
       "settings": {
+        "background_image": "shopify://shop_images/Rectangle_563_1305e178-e1d5-49d4-920b-5b162811e238.png",
+        "background_color": "#f5f2eb",
         "padding_top": 104,
         "padding_bottom": 104,
         "padding_top_mobile": 80,
@@ -465,7 +470,7 @@
         "column_YKhdTm": {
           "type": "column",
           "settings": {
-            "image": "shopify://shop_images/Image_2026-07-08_at_4.48.14_PM_1_bb79437d-77a3-48ab-9cbf-792a8e77398f.png",
+            "image": "shopify://shop_images/Asset_5.svg",
             "link": "",
             "title": "Rugs Ship Free",
             "description": "<p>Lorem ipsum dolor sit amet consectetur. Velit non nunc nam nisl sociis gravida aliquet nulla.</p>",
@@ -475,7 +480,7 @@
         "column_3WVzL4": {
           "type": "column",
           "settings": {
-            "image": "shopify://shop_images/Image_2026-07-08_at_4.48.14_PM_1_f2168cf4-c89e-4b29-b032-f8c9148ac40a.png",
+            "image": "shopify://shop_images/Asset_6.svg",
             "link": "",
             "title": "Rugs Ship Free",
             "description": "<p>Lorem ipsum dolor sit amet consectetur. Velit non nunc nam nisl sociis gravida aliquet nulla.</p>",
@@ -485,7 +490,7 @@
         "column_YAeyMa": {
           "type": "column",
           "settings": {
-            "image": "shopify://shop_images/Image_2026-07-08_at_4.48.14_PM_1_6ef97330-4045-435d-8da7-247b7ad9bbbd.png",
+            "image": "shopify://shop_images/Asset_7.svg",
             "link": "",
             "title": "Rugs Ship Free",
             "description": "<p>Lorem ipsum dolor sit amet consectetur. Velit non nunc nam nisl sociis gravida aliquet nulla.</p>",
@@ -502,7 +507,9 @@
       "settings": {
         "section_id": "",
         "heading": "<p>Choose With <em>Confidence</em></p>",
+        "background_image": "shopify://shop_images/Rectangle_563_1305e178-e1d5-49d4-920b-5b162811e238.png",
         "background_color": "#faf1e4",
+        "icon_width": 70,
         "button_label": "Frequently Asked Questions",
         "button_link": "#",
         "padding_top_desktop": 114,

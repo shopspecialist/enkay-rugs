@@ -277,10 +277,14 @@
                         if($product !== -1 && $qty > 0){
 
                           let $upsell2_title = '';
+                          let $customUpsellId = null;
                           const $gid = new Date().getTime();
                           try{
-                            if(window.upsell && ($e.target.closest('form').querySelectorAll('.product-form__rug-upsell [name="upsell-checkbox"]').length > 1)){
-                              $upsell2_title = $e.target.closest('form').querySelectorAll('.product-form__rug-upsell [name="upsell-checkbox"]')[1].value;
+                            const $upsellCheckboxes = $e.target.closest('form').querySelectorAll('.product-form__rug-upsell [name="upsell-checkbox"]');
+                            const $customUpsellCheckbox = $upsellCheckboxes.length ? $upsellCheckboxes[$upsellCheckboxes.length - 1] : null;
+                            $customUpsellId = $customUpsellCheckbox && $customUpsellCheckbox.checked ? window.upsell : null;
+                            if($customUpsellId && $upsellCheckboxes.length > 1){
+                              $upsell2_title = $customUpsellCheckbox.value;
                             }
                           }catch(err){
                             console.log("JustError: ", err)
@@ -292,10 +296,10 @@
                                 ]
                             };
                           
-                          if(window.upsell && $upsell2_title){
+                          if($customUpsellId && $upsell2_title){
                             $data = {
                                 items:[
-                                    {id:$product, quantity:$qty, properties: {"With": $upsell2_title, "_WithId": window.upsell, _gId: $gid} }
+                                    {id:$product, quantity:$qty, properties: {"With": $upsell2_title, "_WithId": $customUpsellId, _gId: $gid} }
                                 ]
                             };
                             
@@ -308,8 +312,8 @@
                                     $data.items.unshift({id:$upsellId, quantity:$qty, properties: {"From": $variant.title || $product , "_FromId": $product, _gId: $gid}});
                                 }
 
-                                if(window.upsell){
-                                    $data.items.unshift({id:window.upsell, quantity:$qty, properties: {"RugName": $variant.title || $product, "_VariantId": $product, _gId: $gid}});
+                                if($customUpsellId){
+                                    $data.items.unshift({id:$customUpsellId, quantity:$qty, properties: {"RugName": $variant.title || $product, "_VariantId": $product, _gId: $gid}});
                                 }
                             }
                             this.cart.add($data, ()=>{

@@ -43,7 +43,7 @@
           alt: block.settings.background_image_alt,
           aspect_ratio: block.settings.aspect_ratio
         %},
-        "video_url_text": {{ block.settings.video_url_text | json }}
+        "video_url_text": {% if block.settings.hosted_video != blank %}{{ block.settings.hosted_video.sources.first.url | json }}{% else %}{{ block.settings.video_url_text | json }}{% endif %}
         {% if block.settings.video_url != blank %}
           "video": {% render 'json--video-media-object',
             video_url: block.settings.video_url,
@@ -463,6 +463,17 @@
   #shopify-section-{{ section.id }} .hero__media {
     display: block;
   }
+  #shopify-section-{{ section.id }} .hero,
+  #shopify-section-{{ section.id }} .hero__slide,
+  #shopify-section-{{ section.id }} .hero__media-video {
+    width: 100%;
+    max-width: none;
+  }
+  #shopify-section-{{ section.id }} .hero__media-video {
+    min-width: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
   #shopify-section-{{ section.id }} .hero__slide,
   #shopify-section-{{ section.id }} .hero__media,
   #shopify-section-{{ section.id }} .hero__media img,
@@ -820,10 +831,16 @@
             "label": "Background Image"
           },
           {
+            "type": "video",
+            "id": "hosted_video",
+            "label": "Shopify-hosted video",
+            "info": "When selected, the video displays instead of the background image. The image is used as the poster and fallback."
+          },
+          {
             "type": "text",
             "label": "Video URL",
             "id": "video_url_text",
-            "info": "Accepts an .mp4 file that has been uploaded here: Settings → Files and then copying the uploaded file name"
+            "info": "Optional legacy MP4 URL. Used only when no Shopify-hosted video is selected."
           },
           {
             "type": "text",

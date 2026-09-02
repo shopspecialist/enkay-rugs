@@ -1,38 +1,632 @@
-<!-- fifty-fifty-shopify-video.liquid -->
-<section class="fifty-fifty" style="padding-top: 28px; padding-bottom: 28px;">
-<div class="fifty-fifty__wrapper" style="max-width: 1196px;">
-  <div class="fifty-fifty__column fifty-fifty__column--media fifty-fifty__column--left fifty-fifty__column--50">
-      {% if section.settings.video_url %}
-      <video controls autoplay loop muted style="width: 100%; height: auto;">
-        <source src="{{ section.settings.video_url }}" type="video/mp4">
-        Your browser does not support the video tag.
-      </video>
-    {% endif %}
+<section
+  class="fifty-fifty{% if section.settings.mobile_description_before_image %} fifty-fifty--mobile-description-first{% endif %}{% if section.settings.mobile_content_title_below_image %} fifty-fifty--mobile-content-title-below-image{% endif %}"
+  {% render 'section-id' %}
+  data-section-id="{{ section.id }}"
+  style="
+    --fifty-fifty-background-color: {{ section.settings.background_color }};
+    --fifty-fifty-height-desktop: {{ section.settings.media_height_desktop }}px;
+    --fifty-fifty-height-mobile: {{ section.settings.media_height_mobile }}px;
+    --fifty-fifty-padding-top-desktop: {{ section.settings.padding_top_desktop }}px;
+    --fifty-fifty-padding-bottom-desktop: {{ section.settings.padding_bottom_desktop }}px;
+    --fifty-fifty-padding-top-mobile: {{ section.settings.padding_top_mobile }}px;
+    --fifty-fifty-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;
+    --fifty-fifty-description-padding-top-desktop: {{ section.settings.description_padding_top }}px;
+    --fifty-fifty-description-padding-top-mobile: {{ section.settings.description_padding_top_mobile }}px;
+    --fifty-fifty-description-width-desktop: {{ section.settings.description_width_desktop }}px;
+    --fifty-fifty-description-width-mobile: {{ section.settings.description_width_mobile }}px;
+    --fifty-fifty-heading-size-desktop: {{ section.settings.heading_size_desktop }}px;
+    --fifty-fifty-heading-size-mobile: {{ section.settings.heading_size_mobile }}px;
+    --fifty-fifty-content-max-width: {{ section.settings.content_max_width }}px;
+  "
+>
+  {% if section.settings.section_heading != blank %}
+    <h2 class="fifty-fifty__heading page-width">{{ section.settings.section_heading | escape }}</h2>
+  {% endif %}
+
+  <div class="fifty-fifty__wrapper page-width{% if section.settings.outlined_box %} fifty-fifty__wrapper--outline-box{% endif %}" >
+    <div class="fifty-fifty__column fifty-fifty__column--media{% if section.settings.hosted_video != blank and section.settings.desktop_image != blank %} fifty-fifty__column--multiple-media{% endif %} {{ section.settings.media_width }} {{ section.settings.media_aligment }}">
+      {% if section.settings.hosted_video != blank %}
+        {{ section.settings.hosted_video | video_tag:
+          class: 'fifty-fifty__media',
+          autoplay: true,
+          loop: true,
+          muted: true,
+          controls: section.settings.show_video_controls,
+          playsinline: true,
+          image_size: '1200x'
+        }}
+      {% endif %}
+      {% if section.settings.desktop_image != blank %}
+        <picture>
+          {% if section.settings.mobile_image != blank %}
+            <source media="(max-width: 649px)" srcset="{{ section.settings.mobile_image | image_url: width: 900 }}">
+          {% endif %}
+          {{ section.settings.desktop_image | image_url: width: 1600 | image_tag:
+            class: 'fifty-fifty__media',
+            loading: 'lazy',
+            widths: '480, 760, 960, 1200, 1600',
+            sizes: '(min-width: 650px) 60vw, 100vw'
+          }}
+        </picture>
+      {% endif %}
     </div>
-  <div class="fifty-fifty__column fifty-fifty__column--copy"><h2 class="fifty-fifty__section-title">
-  {{ section.settings.section_title }}</h2>
-  <div>{{ section.settings.body_copy }}</div> 
-  {{ section.settings.cta_url }}
-  {{ section.settings.cta_text }}
+
+    <div class="fifty-fifty__column fifty-fifty__column--copy{% if section.settings.delete_top_bottom_padding_on-text %} fifty-fifty__column--copy-compact{% endif %}">
+     <div class="fifty-fifty__column-content">
+      {% if section.settings.eyebrow != blank %}
+        <p class="fifty-fifty__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {% endif %}
+      {% if section.settings.section_title != blank %}
+        <div class="fifty-fifty__section-title">{{ section.settings.section_title }}</div>
+      {% endif %}
+      {% if section.settings.body_copy != blank %}
+        <div class="fifty-fifty__body">{{ section.settings.body_copy }}</div>
+      {% endif %}
+      <div class="fifty-fifty__buttons">
+        {% if section.settings.cta_text != blank and section.settings.cta_url != blank %}
+          <a class="fifty-fifty__button button {{ section.settings.cta_button_class }}" href="{{ section.settings.cta_url }}">{{ section.settings.cta_text | escape }}</a>
+        {% endif %}
+        {% if section.settings.cta_2_text != blank and section.settings.cta_2_url != blank %}
+          <a class="fifty-fifty__button button {{ section.settings.cta_2_button_class }}" href="{{ section.settings.cta_2_url }}">{{ section.settings.cta_2_text | escape }}</a>
+        {% endif %}
+      </div>
+      </div>
+    </div>
   </div>
-</div>
 </section>
 
+<style>
+  [data-section-id="{{ section.id }}"].fifty-fifty {
+    padding-top: var(--fifty-fifty-padding-top-mobile);
+    padding-bottom: var(--fifty-fifty-padding-bottom-mobile);
+    background: var(--fifty-fifty-background-color);
+  }
+
+  [data-section-id="{{ section.id }}"] .fifty-fifty__heading {
+    margin-top: 0;
+    margin-bottom: 52px;
+    color: #161412;
+    text-align: center;
+    font-family: "Test Tiempos Headline", serif;
+    font-size: var(--font-size-64);
+    font-style: normal;
+    font-weight: 300;
+    line-height: 110%;
+    letter-spacing: -1.32px;
+    text-transform: capitalize;
+  }
+
+  [data-section-id="{{ section.id }}"] .fifty-fifty__wrapper {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-0);
+  }
+
+  [data-section-id="{{ section.id }}"] .fifty-fifty__column--copy {
+    display: contents;
+  }
+
+  [data-section-id="{{ section.id }}"] .fifty-fifty__column-content {
+    display: contents;
+  }
+
+  [data-section-id="{{ section.id }}"] .fifty-fifty__column--media {
+    grid-row: 3;
+    width: 100%;
+    height: var(--fifty-fifty-height-mobile);
+    margin-top: var(--spacing-6);
+    margin-bottom: var(--spacing-7);
+    overflow: hidden;
+    border-radius: var(--radius-medium);
+  }
+
+  [data-section-id="{{ section.id }}"] .fifty-fifty__column--media picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  [data-section-id="{{ section.id }}"] .fifty-fifty__media,
+  [data-section-id="{{ section.id }}"] .fifty-fifty__media iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: var(--spacing-0);
+  }
+
+  [data-section-id="{{ section.id }}"] .fifty-fifty__column--multiple-media {
+    display: flex;
+    height: auto;
+    flex-direction: column;
+    gap: var(--spacing-6);
+    overflow: visible;
+    border-radius: var(--spacing-0);
+  }
+
+  [data-section-id="{{ section.id }}"] .fifty-fifty__column--multiple-media > .fifty-fifty__media,
+  [data-section-id="{{ section.id }}"] .fifty-fifty__column--multiple-media > picture {
+    flex: 0 0 var(--fifty-fifty-height-mobile);
+    height: var(--fifty-fifty-height-mobile);
+    overflow: hidden;
+    border-radius: var(--radius-medium);
+  }
+
+  [data-section-id="{{ section.id }}"] .fifty-fifty__eyebrow {
+    grid-row: 1;
+    margin: var(--spacing-0) var(--spacing-0) var(--spacing-6);
+    color: var(--color-light-black);
+    font-family: var(--font-family-sohne);
+    font-size: var(--font-size-sm);
+    font-style: normal;
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-100);
+    letter-spacing: var(--letter-spacing-uppercase-sm);
+    text-transform: uppercase;
+  }
+
+  [data-section-id="{{ section.id }}"] .fifty-fifty__section-title,
+  [data-section-id="{{ section.id }}"] .fifty-fifty__section-title * {
+    margin: var(--spacing-0);
+    color: var(--color-light-black);
+    font-family: var(--font-family-tiempos-headline);
+    font-size: var(--fifty-fifty-heading-size-mobile);
+    font-weight: var(--font-weight-light);
+    line-height: var(--line-height-37);
+    text-transform: capitalize;
+    letter-spacing: var(--letter-spacing-fify-heading-tight);
+  }
+
+  [data-section-id="{{ section.id }}"] .fifty-fifty__section-title {
+    grid-row: 2;
+  }
+
+  [data-section-id="{{ section.id }}"] .fifty-fifty__body {
+    grid-row: 4;
+    width: 100%;
+    max-width: var(--fifty-fifty-description-width-mobile);
+    margin-top: var(--spacing-0);
+    padding-top: var(--fifty-fifty-description-padding-top-mobile);
+    color: var(--color-light-black);
+    font-family: var(--font-family-sohne);
+    font-size: var(--font-size-14);
+    font-style: normal;
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-130);
+    letter-spacing: var(--letter-spacing-body-tight);
+  }
+
+  [data-section-id="{{ section.id }}"] .fifty-fifty__body * {
+    margin: var(--spacing-0);
+    font: inherit;
+    line-height: inherit;
+  }
+
+  [data-section-id="{{ section.id }}"] .fifty-fifty__button {
+    flex: 1 1 0;
+    grid-row: 5;
+    margin-top: var(--spacing-7);
+    padding: var(--spacing-2) var(--spacing-3);
+    width: auto;
+    max-width: fit-content;
+    min-width: 0;
+    font-family: var(--font-family-sohne);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-24);
+    text-transform: uppercase;
+    border-width: var(--spacing-px);
+    border-style: solid;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+  }
+
+  [data-section-id="{{ section.id }}"] .fifty-fifty__buttons {
+    display: flex;
+    flex-wrap: nowrap;
+    grid-row: 5;
+    gap: var(--spacing-4);
+  }
+
+  @media (max-width: 649px) {
+    [data-section-id="{{ section.id }}"].fifty-fifty--mobile-content-title-below-image .fifty-fifty__section-title {
+      grid-row: 4;
+      margin-top: 39px;
+    }
+
+    [data-section-id="{{ section.id }}"].fifty-fifty--mobile-content-title-below-image .fifty-fifty__column--media {
+      margin-bottom: 0;
+    }
+
+    [data-section-id="{{ section.id }}"].fifty-fifty--mobile-content-title-below-image .fifty-fifty__body {
+      grid-row: 5;
+    }
+
+    [data-section-id="{{ section.id }}"].fifty-fifty--mobile-content-title-below-image .fifty-fifty__buttons {
+      grid-row: 6;
+    }
+
+    [data-section-id="{{ section.id }}"].fifty-fifty--mobile-description-first .fifty-fifty__body {
+      grid-row: 3;
+    }
+
+    [data-section-id="{{ section.id }}"].fifty-fifty--mobile-description-first .fifty-fifty__column--media {
+      grid-row: 4;
+    }
+
+    [data-section-id="{{ section.id }}"].fifty-fifty--mobile-description-first.fifty-fifty--mobile-content-title-below-image .fifty-fifty__section-title {
+      grid-row: 5;
+    }
+
+    [data-section-id="{{ section.id }}"].fifty-fifty--mobile-description-first.fifty-fifty--mobile-content-title-below-image .fifty-fifty__body {
+      grid-row: 3;
+    }
+
+    [data-section-id="{{ section.id }}"].fifty-fifty--mobile-description-first.fifty-fifty--mobile-content-title-below-image .fifty-fifty__buttons {
+      grid-row: 6;
+    }
+
+    [data-section-id="{{ section.id }}"] .fifty-fifty__heading {
+      font-size: var(--font-size-44);
+    }
+  }
+
+  @media (min-width: 650px) {
+    [data-section-id="{{ section.id }}"].fifty-fifty {
+      padding-top: var(--fifty-fifty-padding-top-desktop);
+      padding-bottom: var(--fifty-fifty-padding-bottom-desktop);
+    }
+
+    [data-section-id="{{ section.id }}"] .fifty-fifty__wrapper {
+      display: flex;
+      gap: var(--spacing-8);
+    }
+
+    [data-section-id="{{ section.id }}"] .fifty-fifty__column--media {
+      height: var(--fifty-fifty-height-desktop);
+      margin-top: var(--spacing-0);
+      margin-bottom: var(--spacing-0);
+    }
+
+    [data-section-id="{{ section.id }}"] .fifty-fifty__column--multiple-media {
+      height: auto;
+    }
+
+    [data-section-id="{{ section.id }}"] .fifty-fifty__column--multiple-media > .fifty-fifty__media,
+    [data-section-id="{{ section.id }}"] .fifty-fifty__column--multiple-media > picture {
+      flex-basis: var(--fifty-fifty-height-desktop);
+      height: var(--fifty-fifty-height-desktop);
+    }
+
+    [data-section-id="{{ section.id }}"] .fifty-fifty__column--copy {
+      display: block;
+      flex: 1 1 auto;
+      min-width: 0;
+      padding-left: var(--spacing-87);
+    }
+    [data-section-id="{{ section.id }}"] .fifty-fifty__column-content {
+      display: block;
+      width: 100%;
+      max-width: var(--fifty-fifty-content-max-width);
+    }
+
+    [data-section-id="{{ section.id }}"] .fifty-fifty__body {
+      max-width: var(--fifty-fifty-description-width-desktop);
+      padding-top: var(--fifty-fifty-description-padding-top-desktop);
+    }
+
+    [data-section-id="{{ section.id }}"] .fifty-fifty__section-title,
+    [data-section-id="{{ section.id }}"] .fifty-fifty__section-title * {
+      font-size: var(--fifty-fifty-heading-size-desktop);
+    }
+
+    [data-section-id="{{ section.id }}"] .fifty-fifty__column--copy-compact {
+      padding-block: var(--spacing-0);
+    }
+
+    [data-section-id="{{ section.id }}"] .fifty-fifty__buttons {
+      gap: var(--spacing-14);
+    }
+  }
+
+  @media (max-width: 767px) {
+    [data-section-id="{{ section.id }}"] .fifty-fifty__section-title p {
+      max-width: 325px;
+    }
+
+    [data-section-id="{{ section.id }}"] .fifty-fifty__eyebrow {
+      margin: var(--spacing-0) var(--spacing-0) var(--spacing-4);
+    }
+
+    [data-section-id="{{ section.id }}"] .fifty-fifty__body {
+      font-size: var(--font-size-md);
+      padding-top: var(--fifty-fifty-description-padding-top-mobile);
+      letter-spacing: var(--letter-spacing-body-tight-mobile);
+    }
+
+    [data-section-id="{{ section.id }}"] .fifty-fifty__column--media {
+      grid-row: 3;
+      min-width: 0;
+      max-width: 100%;
+      width: 100%;
+      height: var(--fifty-fifty-height-mobile);
+      margin-top: var(--spacing-23);
+      margin-bottom: var(--spacing-23);
+      overflow: hidden;
+      border-radius: var(--radius-medium);
+    }
+
+    [data-section-id="{{ section.id }}"] .fifty-fifty__column--multiple-media {
+      height: auto;
+      overflow: visible;
+      border-radius: var(--spacing-0);
+    }
+
+     [data-section-id="{{ section.id }}"] .fifty-fifty__button {
+      padding: var(--spacing-1) var(--spacing-6);
+    }
+
+    [data-section-id="{{ section.id }}"] .fifty-fifty__section-title,
+    [data-section-id="{{ section.id }}"] .fifty-fifty__section-title * {
+      margin: var(--spacing-0);
+      color: var(--color-light-black);
+      font-family: var(--font-family-tiempos-headline);
+      font-size: var(--fifty-fifty-heading-size-mobile);
+      font-weight: var(--font-weight-light);
+      line-height: var(--line-height-34);
+      text-transform: capitalize;
+      letter-spacing: var(--letter-spacing-fify-heading-tight);
+    }
+  }
+
+  @media (min-width: 650px) and (max-width: 991px) {
+    [data-section-id="{{ section.id }}"] .fifty-fifty__wrapper {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--spacing-6);
+    }
+
+    [data-section-id="{{ section.id }}"] .fifty-fifty__column--copy {
+      width: 100%;
+      padding-block: var(--spacing-0);
+    }
+
+    [data-section-id="{{ section.id }}"] .fifty-fifty__column-content {
+      width: 100%;
+      max-width: var(--fifty-fifty-content-max-width);
+    }
+
+    [data-section-id="{{ section.id }}"] .fifty-fifty__body {
+      width: 100%;
+      max-width: min(var(--fifty-fifty-description-width-desktop), 100%);
+      padding-top: var(--fifty-fifty-description-padding-top-desktop);
+    }
+
+    [data-section-id="{{ section.id }}"] .fifty-fifty__column--media {
+      flex: 0 0 auto;
+      width: 100%;
+      height: clamp(var(--fifty-fifty-height-mobile), 70vw, var(--fifty-fifty-height-desktop));
+      margin-top: var(--spacing-0);
+    }
+
+    [data-section-id="{{ section.id }}"] .fifty-fifty__column--multiple-media {
+      height: auto;
+    }
+
+    [data-section-id="{{ section.id }}"] .fifty-fifty__column--copy {
+      padding-left: 0;
+    }
+  }
+
+  @media (min-width: 992px) and (max-width: 1195px) {
+    [data-section-id="{{ section.id }}"] .fifty-fifty__column--media {
+      flex-basis: calc(50% - var(--spacing-4));
+    }
+
+    [data-section-id="{{ section.id }}"] .fifty-fifty__column--copy {
+      min-width: 0;
+      padding-left: var(--spacing-8);
+    }
+
+    [data-section-id="{{ section.id }}"] .fifty-fifty__column-content {
+      width: min(var(--fifty-fifty-content-max-width), 100%);
+    }
+  }
+
+  @media (min-width: 1196px) and (max-width: 1279px) {
+    [data-section-id="{{ section.id }}"] .fifty-fifty__column--copy {
+      padding-left: var(--spacing-8);
+    }
+  }
+</style>
+
+{% if section.settings.ek001-hide-on-mobile %}
+  <style>
+    @media all and (max-width: 767px) {
+      [data-section-id="{{ section.id }}"] { display: none !important; }
+    }
+  </style>
+{% endif %}
 
 {% schema %}
 {
   "name": "Fifty Fifty Shopify Video",
   "settings": [
     {
-      "type": "url",
-      "id": "video_url",
-      "label": "Video URL",
-      "info": "Enter a Shopify file URL. Ensure the video format is supported by most browsers (typically MP4)."
+      "type": "text",
+      "id": "section_heading",
+      "label": "Section title"
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_content_title_below_image",
+      "label": "Show content title below image on mobile",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#fefdfb"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Padding top desktop",
+      "min": 0,
+      "step": 4,
+      "max": 200,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Padding bottom desktop",
+      "min": 0,
+      "step": 4,
+      "max": 200,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top mobile",
+      "min": 0,
+      "step": 4,
+      "max": 200,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom mobile",
+      "min": 0,
+      "step": 4,
+      "max": 200,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_description_before_image",
+      "label": "Show description before image on mobile",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "media_height_desktop",
+      "label": "Media height desktop",
+      "min": 240,
+      "max": 800,
+      "step": 10,
+      "default": 540,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "media_height_mobile",
+      "label": "Media height mobile",
+      "min": 200,
+      "max": 700,
+      "step": 10,
+      "default": 320,
+      "unit": "px"
+    },
+    {
+      "type": "checkbox",
+      "id": "delete_top_bottom_padding_on-text",
+      "label": "Remove vertical text padding",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "content_max_width",
+      "label": "Content maximum width",
+      "min": 200,
+      "max": 800,
+      "step": 10,
+      "default": 360,
+      "unit": "px"
+    },
+    {
+      "type": "video",
+      "id": "hosted_video",
+      "label": "Shopify-hosted video",
+      "info": "Select a Shopify-hosted video."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_video_controls",
+      "label": "Show video controls",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_image",
+      "label": "Desktop image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile image",
+      "info": "Optional. The desktop image is used on mobile when this is blank."
+    },
+    {
+      "type": "select",
+      "id": "media_width",
+      "label": "Media width",
+      "options": [
+        { "value": "fifty-fifty__column--30", "label": "30%" },
+        { "value": "fifty-fifty__column--40", "label": "40%" },
+        { "value": "fifty-fifty__column--50", "label": "50%" },
+        { "value": "fifty-fifty__column--60", "label": "60%" },
+        { "value": "fifty-fifty__column--70", "label": "70%" }
+      ],
+      "default": "fifty-fifty__column--60"
+    },
+    {
+      "type": "select",
+      "id": "media_aligment",
+      "label": "Media alignment",
+      "options": [
+        { "value": "fifty-fifty__column--left", "label": "Left" },
+        { "value": "fifty-fifty__column--right", "label": "Right" }
+      ],
+      "default": "fifty-fifty__column--right"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The Craft of Enkay"
     },
     {
       "type": "richtext",
       "id": "section_title",
-      "label": "Section title"
+      "label": "Heading"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "label": "Heading font size desktop",
+      "min": 20,
+      "max": 80,
+      "step": 1,
+      "default": 34,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading font size mobile",
+      "min": 20,
+      "max": 60,
+      "step": 1,
+      "default": 34,
+      "unit": "px"
     },
     {
       "type": "richtext",
@@ -40,89 +634,100 @@
       "label": "Body copy"
     },
     {
-      "type": "url",
-      "id": "cta_url",
-      "label": "CTA URL"
+      "type": "range",
+      "id": "description_padding_top",
+      "label": "Description padding top desktop",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "description_padding_top_mobile",
+      "label": "Description padding top mobile",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "description_width_desktop",
+      "label": "Description width desktop",
+      "min": 100,
+      "max": 800,
+      "step": 10,
+      "default": 360,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "description_width_mobile",
+      "label": "Description width mobile",
+      "min": 100,
+      "max": 800,
+      "step": 10,
+      "default": 600,
+      "unit": "px"
     },
     {
       "type": "text",
       "id": "cta_text",
-      "label": "CTA Text"
+      "label": "Button text"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Button link"
     },
     {
       "type": "select",
       "id": "cta_button_class",
-      "label": "CTA Button Class",
+      "label": "Button style",
       "options": [
-        {"label": "Primary Button", "value": "button--primary"},
-        {"label": "Secondary Button", "value": "button--secondary"}
-      ]
+        { "label": "Primary", "value": "button--primary" },
+        { "label": "Secondary", "value": "button--secondary" }
+      ],
+      "default": "button--secondary"
+    },
+    {
+      "type": "text",
+      "id": "cta_2_text",
+      "label": "Button 2 text"
+    },
+    {
+      "type": "url",
+      "id": "cta_2_url",
+      "label": "Button 2 link"
     },
     {
       "type": "select",
-      "id": "media_width",
-      "label": "Media Width",
+      "id": "cta_2_button_class",
+      "label": "Button 2 style",
       "options": [
-        {"value": "50%", "label": "50%"},
-        {"value": "30%", "label": "30%"},
-        {"value": "20%", "label": "20%"}
+        { "label": "Primary", "value": "button--primary" },
+        { "label": "Secondary", "value": "button--secondary" }
       ],
-      "default": "50%"
-    },
-    {
-      "type": "select",
-      "id": "media_alignment",
-      "label": "Media Alignment",
-      "options": [
-        {"value": "left", "label": "Left"},
-        {"value": "right", "label": "Right"}
-      ],
-      "default": "left"
-    },
-    {
-      "type": "range",
-      "id": "padding_top_desktop",
-      "label": "Padding Top Desktop",
-      "min": 0,
-      "max": 200,
-      "step": 4,
-      "default": 28,
-      "unit": "px"
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom_desktop",
-      "label": "Padding Bottom Desktop",
-      "min": 0,
-      "max": 200,
-      "step": 4,
-      "default": 28,
-      "unit": "px"
-    },
-    {
-      "type": "range",
-      "id": "padding_top_mobile",
-      "label": "Padding Top Mobile",
-      "min": 0,
-      "max": 200,
-      "step": 4,
-      "default": 28,
-      "unit": "px"
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom_mobile",
-      "label": "Padding Bottom Mobile",
-      "min": 0,
-      "max": 200,
-      "step": 4,
-      "default": 28,
-      "unit": "px"
+      "default": "button--secondary"
     },
     {
       "type": "checkbox",
       "id": "outlined_box",
-      "label": "Outlined Box",
+      "label": "Outlined box",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "section_id",
+      "label": "Section ID"
+    },
+    {
+      "type": "checkbox",
+      "id": "ek001-hide-on-mobile",
+      "label": "Hide on mobile",
       "default": false
     }
   ],

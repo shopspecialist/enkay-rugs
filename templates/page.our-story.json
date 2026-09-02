@@ -102,8 +102,6 @@
             "title_italic_line": "",
             "desktop_title_size": 67,
             "mobile_title_size": 40,
-            "desktop_title_width": 760,
-            "mobile_title_width": 370,
             "title_color": "#fefdfb",
             "body_text": "<p>Lorem ipsum dolor sit amet consectetur. Nec a habitant fermentum lacus elit. Nascetur hendrerit a urna nunc.</p>",
             "description_max_width": 760,

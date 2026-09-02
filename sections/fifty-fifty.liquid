@@ -4,6 +4,11 @@
   data-section-id="{{ section.id }}"
   style="
     --fifty-fifty-background-color: {{ section.settings.background_color }};
+    {% if section.settings.background_image != blank %}
+      --fifty-fifty-background-image: url('{{ section.settings.background_image | image_url: width: 2400 }}');
+    {% else %}
+      --fifty-fifty-background-image: none;
+    {% endif %}
     --fifty-fifty-height-desktop: {{ section.settings.media_height_desktop }}px;
     --fifty-fifty-height-mobile: {{ section.settings.media_height_mobile }}px;
     --fifty-fifty-padding-top-desktop: {{ section.settings.padding_top_desktop }}px;
@@ -87,6 +92,10 @@
     padding-top: var(--fifty-fifty-padding-top-mobile);
     padding-bottom: var(--fifty-fifty-padding-bottom-mobile);
     background: var(--fifty-fifty-background-color);
+    background-image: var(--fifty-fifty-background-image);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
   }
 
   [data-section-id="{{ section.id }}"] .fifty-fifty__heading {
@@ -310,9 +319,7 @@
   }
 
   @media (max-width: 767px) {
-    [data-section-id="{{ section.id }}"] .fifty-fifty__section-title p {
-      max-width: 325px;
-    }
+ 
 
     [data-section-id="{{ section.id }}"] .fifty-fifty__eyebrow {
       margin: var(--spacing-0) var(--spacing-0) var(--spacing-4);
@@ -433,12 +440,18 @@
       "label": "Show content title below image on mobile",
       "default": false
     },
-    {
-      "type": "color",
-      "id": "background_color",
-      "label": "Background color",
-      "default": "#fefdfb"
-    },
+      {
+        "type": "color",
+        "id": "background_color",
+        "label": "Background color",
+        "default": "#fefdfb"
+      },
+      {
+        "type": "image_picker",
+        "id": "background_image",
+        "label": "Section background image",
+        "info": "Optional. The background color is used when no image is selected."
+      },
     {
       "type": "range",
       "id": "padding_top_desktop",

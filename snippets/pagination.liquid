@@ -1,3 +1,44 @@
+{% if numbered %}
+  <nav aria-label="Pagination">
+    <ul class="pagination pagination--numbered">
+      <li class="pagination__item pagination__item--prev">
+        {% if paginate.previous %}
+          <a class="pagination__arrow" href="{{ paginate.previous.url }}" aria-label="Previous page">
+            <svg viewBox="0 0 16 28" aria-hidden="true"><path d="M14 2 2 14l12 12"/></svg>
+          </a>
+        {% else %}
+          <span class="pagination__arrow" aria-disabled="true">
+            <svg viewBox="0 0 16 28" aria-hidden="true"><path d="M14 2 2 14l12 12"/></svg>
+          </span>
+        {% endif %}
+      </li>
+
+      {% for part in paginate.parts %}
+        <li class="pagination__item">
+          {% if part.is_link %}
+            <a class="pagination__page" href="{{ part.url }}" aria-label="Page {{ part.title }}">{{ part.title }}</a>
+          {% elsif part.title == paginate.current_page %}
+            <span class="pagination__page pagination__page--active" aria-current="page">{{ part.title }}</span>
+          {% else %}
+            <span class="pagination__ellipsis">{{ part.title }}</span>
+          {% endif %}
+        </li>
+      {% endfor %}
+
+      <li class="pagination__item pagination__item--next">
+        {% if paginate.next %}
+          <a class="pagination__arrow" href="{{ paginate.next.url }}" aria-label="Next page">
+            <svg viewBox="0 0 16 28" aria-hidden="true"><path d="m2 2 12 12L2 26"/></svg>
+          </a>
+        {% else %}
+          <span class="pagination__arrow" aria-disabled="true">
+            <svg viewBox="0 0 16 28" aria-hidden="true"><path d="m2 2 12 12L2 26"/></svg>
+          </span>
+        {% endif %}
+      </li>
+    </ul>
+  </nav>
+{% else %}
 <ul class="pagination">
   <li class="pagination__item pagination__item--prev">
     <base-button
@@ -31,3 +72,4 @@
       </base-button>
     </li>
 </ul>
+{% endif %}

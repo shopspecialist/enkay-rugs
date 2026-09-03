@@ -515,6 +515,9 @@
     letter-spacing: var(--letter-spacing-hero-header);
     --font-size-h1: {{ block.settings.desktop_title_size }}px;
   }
+  #shopify-section-{{ section.id }} .hero__slide:nth-child({{ forloop.index }}) .hero__content {
+    text-align: {{ block.settings.text_align }} !important;
+  }
   #shopify-section-{{ section.id }} .hero__slide:nth-child({{ forloop.index }}) .hero__heading p {
     margin: 0;
     color: inherit;
@@ -576,14 +579,47 @@
     #shopify-section-{{ section.id }} .hero__slide:nth-child({{ forloop.index }}) .hero__body-text {
       width: min(100%, {{ block.settings.mobile_description_max_width | default: 350 }}px);
     }
-    #shopify-section-{{ section.id }} .hero__slide-overlay {
+    #shopify-section-{{ section.id }} .hero__slide:nth-child({{ forloop.index }}) .hero__slide-overlay {
       background-color: {{ block.settings.mobile_overlay_color | default: block.settings.overlay_color }} !important;
       opacity: {{ block.settings.mobile_overlay_opacity }} !important;
     }
-    #shopify-section-{{ section.id }} .hero__slide-container {
+    #shopify-section-{{ section.id }} .hero__slide:nth-child({{ forloop.index }}) .hero__slide-container {
       align-items: {{ block.settings.mobile_text_position_vertical | default: block.settings.text_position_vertical }} !important;
       justify-content: {{ block.settings.mobile_text_position_horizontal | default: block.settings.text_position_horizontal }} !important;
+      padding-top: 30px !important;
+      padding-bottom: 30px !important;
     }
+    #shopify-section-{{ section.id }} .hero__slide:nth-child({{ forloop.index }}) .hero__content {
+      width: min(
+        calc(100% - 32px),
+        max(
+          {{ block.settings.mobile_title_width | default: 290 }}px,
+          {{ block.settings.mobile_description_max_width | default: 350 }}px
+        )
+      ) !important;
+      max-width: calc(100% - 32px) !important;
+      text-align: {{ block.settings.mobile_text_align | default: block.settings.text_align }} !important;
+    }
+
+    {%- assign mobile_text_align = block.settings.mobile_text_align | default: block.settings.text_align -%}
+    {%- if mobile_text_align == 'left' -%}
+      #shopify-section-{{ section.id }} .hero__slide:nth-child({{ forloop.index }}) .hero__heading,
+      #shopify-section-{{ section.id }} .hero__slide:nth-child({{ forloop.index }}) .hero__body-text {
+        margin-left: 0;
+        margin-right: auto;
+      }
+    {%- elsif mobile_text_align == 'right' -%}
+      #shopify-section-{{ section.id }} .hero__slide:nth-child({{ forloop.index }}) .hero__heading,
+      #shopify-section-{{ section.id }} .hero__slide:nth-child({{ forloop.index }}) .hero__body-text {
+        margin-left: auto;
+        margin-right: 0;
+      }
+    {%- else -%}
+      #shopify-section-{{ section.id }} .hero__slide:nth-child({{ forloop.index }}) .hero__heading,
+      #shopify-section-{{ section.id }} .hero__slide:nth-child({{ forloop.index }}) .hero__body-text {
+        margin-inline: auto;
+      }
+    {%- endif -%}
 
      #shopify-section-{{ section.id }} .hero__slide:nth-child({{ forloop.index }}) .hero__eyebrow {
       font-size: var(--font-size-sm);
@@ -605,7 +641,7 @@
     border-radius: 999px;
   }
     {%- if block.settings.mobile_hide_content_bg -%}
-    #shopify-section-{{ section.id }} .hero__content {
+    #shopify-section-{{ section.id }} .hero__slide:nth-child({{ forloop.index }}) .hero__content {
       background: transparent !important;
     }
     {%- endif -%}
@@ -747,7 +783,7 @@
         "type": "range",
         "id": "desktop_height",
         "label": "Desktop height",
-        "min": 360,
+        "min": 320,
         "max": 900,
         "step": 10,
         "unit": "px",
@@ -757,7 +793,7 @@
         "type": "range",
         "id": "mobile_height",
         "label": "Mobile height",
-        "min": 400,
+        "min": 250,
         "max": 900,
         "step": 10,
         "unit": "px",
@@ -1184,6 +1220,17 @@
               { "value": "flex-end",   "label": "Right" }
             ],
             "default": "flex-start"
+          },
+          {
+            "type": "select",
+            "id": "mobile_text_align",
+            "label": "Mobile text alignment",
+            "options": [
+              { "value": "left", "label": "Left" },
+              { "value": "center", "label": "Center" },
+              { "value": "right", "label": "Right" }
+            ],
+            "default": "left"
           },
           {
             "type": "color",

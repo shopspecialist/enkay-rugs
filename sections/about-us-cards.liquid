@@ -48,11 +48,7 @@
           {% if card_article != blank %}
             <h3 class="about-us-card__title">{{ card_article.title | escape }}</h3>
             <div class="about-us-card__description">
-              {% if card_article.excerpt != blank %}
-                {{ card_article.excerpt }}
-              {% else %}
-                {{ card_article.content }}
-              {% endif %}
+              <p>{{ card_article.excerpt_or_content | strip_html | strip_newlines | strip }}</p>
             </div>
             {% if block.settings.link_label !=blank %}
             <a class="about-us-card__link" href="{{ card_article.url }}">{{ block.settings.link_label | default: 'Learn More' | escape }}</a>
@@ -151,7 +147,12 @@
   }
 
   #shopify-section-{{ section.id }} .about-us-card__description {
+    display: -webkit-box;
     width: min(100%, var(--about-us-description-width-mobile));
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
   }
 
   #shopify-section-{{ section.id }} .about-us-card__link {

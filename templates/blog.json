@@ -9,95 +9,12 @@
  */
 {
   "sections": {
-    "hero_4Jziy6": {
-      "type": "hero",
-      "blocks": {
-        "hero_slide_zUNhBP": {
-          "type": "hero_slide",
-          "settings": {
-            "featured_product_1": "",
-            "featured_product_2": "",
-            "mobile_background_image": "shopify://shop_images/1779955046321-TRAD3-BEI-SPAZIO-1-3_1_e97458f3-160c-48db-819e-b50df971113d.png",
-            "background_image": "shopify://shop_images/taylor-friehl-B2vrSzxm43U-unsplash_2_ea060c7c-5890-4d37-9d5c-ec92ed7948ad.png",
-            "video_url_text": "",
-            "background_image_alt": "",
-            "eyebrow": "",
-            "eyebrow_color": "#fefdfb",
-            "eyebrow_title_gap": 4,
-            "title": "<p>The Journal</p>",
-            "title_italic_line": "",
-            "desktop_title_size": 67,
-            "mobile_title_size": 40,
-            "desktop_title_width": 760,
-            "mobile_title_width": 290,
-            "title_color": "#fefdfb",
-            "body_text": "<p>Lorem ipsum dolor sit amet consectetur. Netus quis amet porttitor nunc massa ultrices duis.</p>",
-            "description_max_width": 760,
-            "mobile_description_max_width": 350,
-            "body_text_color": "#fefdfb",
-            "desktop_body_size": 14,
-            "mobile_body_size": 14,
-            "body_content_overlay_color": "",
-            "body_content_opacity": 0,
-            "cta_gap_desktop": 52,
-            "cta_gap_mobile": 32,
-            "cta_label": "",
-            "cta_link": "",
-            "cta_text_color": "#ffffff",
-            "cta_background_color": "rgba(0,0,0,0)",
-            "cta_border_color": "#ffffff",
-            "text_position_vertical": "flex-end",
-            "text_vertical_offset": 0,
-            "text_position_horizontal": "flex-start",
-            "text_align": "left",
-            "content_width": "",
-            "content_top_mobile": "",
-            "content_below": false,
-            "overlay_color": "",
-            "overlay_opacity": 0,
-            "mobile_text_position_vertical": "flex-end",
-            "mobile_text_position_horizontal": "flex-start",
-            "mobile_text_align": "left",
-            "mobile_overlay_color": "",
-            "mobile_overlay_opacity": 0,
-            "mobile_hide_content_bg": false
-          }
-        }
-      },
-      "block_order": [
-        "hero_slide_zUNhBP"
-      ],
-      "name": "Hero",
-      "settings": {
-        "use_page_width": false,
-        "margin": 0,
-        "padding": 80,
-        "desktop_height": 350,
-        "mobile_height": 260,
-        "content_max_width": 440,
-        "featured_products_label": "Featured Products",
-        "section_id": "",
-        "ek001-hide-on-mobile": false
-      }
-    },
     "blog-template": {
       "type": "blog-template",
-      "settings": {
-        "background_color": "#fefdfb",
-        "pagination_background_color": "#ffffff",
-        "title_width_desktop": 350,
-        "description_width_desktop": 350,
-        "padding_top_desktop": 40,
-        "padding_bottom_desktop": 64,
-        "title_width_mobile": 300,
-        "description_width_mobile": 300,
-        "padding_top_mobile": 32,
-        "padding_bottom_mobile": 32
-      }
+      "settings": {}
     }
   },
   "order": [
-    "hero_4Jziy6",
     "blog-template"
   ]
 }

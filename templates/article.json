@@ -11,10 +11,59 @@
   "sections": {
     "article-template": {
       "type": "article-template",
-      "settings": {}
+      "settings": {
+        "padding_top_desktop": 32,
+        "padding_bottom_desktop": 0,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 28
+      }
+    },
+    "about_us_cards_wBnrjy": {
+      "type": "about-us-cards",
+      "blocks": {
+        "card_GqKqLE": {
+          "type": "card",
+          "settings": {
+            "article": "news-1/minimalist-musings-with-kai-avent-deleon",
+            "link_label": "Read More"
+          }
+        },
+        "card_NqKbqG": {
+          "type": "card",
+          "settings": {
+            "article": "news-1/art-imitating-life-with-aysha-sow",
+            "link_label": "Read More"
+          }
+        },
+        "card_dPqTRg": {
+          "type": "card",
+          "settings": {
+            "article": "news-1/step-inside-amy-roberts-osni-s-new-malibu-home-1",
+            "link_label": "Read More"
+          }
+        }
+      },
+      "block_order": [
+        "card_GqKqLE",
+        "card_NqKbqG",
+        "card_dPqTRg"
+      ],
+      "name": "About Us Cards",
+      "settings": {
+        "heading": "About Us",
+        "background_color": "#fefef8",
+        "padding_top_desktop": 40,
+        "padding_bottom_desktop": 40,
+        "padding_top_mobile": 32,
+        "padding_bottom_mobile": 32,
+        "description_width_desktop": 360,
+        "description_width_mobile": 600,
+        "section_id": ""
+      }
     }
   },
   "order": [
-    "article-template"
+    "article-template",
+    "about_us_cards_wBnrjy"
   ]
 }

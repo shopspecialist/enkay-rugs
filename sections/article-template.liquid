@@ -1,4 +1,13 @@
-<article role="article" class="article">
+<article
+  role="article"
+  class="article"
+  style="
+    --article-padding-top-desktop: {{ section.settings.padding_top_desktop }}px;
+    --article-padding-bottom-desktop: {{ section.settings.padding_bottom_desktop }}px;
+    --article-padding-top-mobile: {{ section.settings.padding_top_mobile }}px;
+    --article-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;
+  "
+>
 
   {%- assign new_comment = false -%}
    {%- assign number_of_comments = article.comments_count -%}
@@ -26,17 +35,14 @@
     {%- endunless -%}
   {%- endif -%}
 
-  <div class="article__header">
-    <a class="article__return-link" href="{{blog.url}}" > < Return to blog</a>
-      <div class="article__header-title">
-        <h1>{{article.title}}</h1>
-        <p class="article__header-date heading heading--6" >{{article.author}}/{{ article.published_at | date: '%d.%m.%y' }}</p>
-      </div>
-  </div>
+  <div class="article__intro page-width{% unless article.image %} article__intro--without-image{% endunless %}">
+    <header class="article__header-title">
+      <p class="article__header-date">{{ article.author }}/{{ article.published_at | date: '%d.%m.%y' }}</p>
+      <h1>{{ article.title }}</h1>
+    </header>
 
-  {%- if article.image -%}
-    <div class="article__hero">
-      <div class="article__hero-wrapper">
+    {%- if article.image -%}
+      <div class="article__hero">
         <img class="article__hero-image"
           src="{{ article.image | img_url: '1400x' }}"
           srcset="{{ article.image | img_url: '768x' }} 768w,
@@ -44,8 +50,8 @@
                   {{ article.image | img_url: '1400x' }} 1400w"
           alt="{{ article.image.alt }}" />
       </div>
-    </div>
-  {%- endif -%}
+    {%- endif -%}
+  </div>
 
   <div class="article__content-wrapper">
     <div class="article__content container--tiny container">{{ article.content }}</div>
@@ -59,10 +65,9 @@
         {%- endfor -%}
       </ul>
     {%- endif -%}
-    <a class="article__return-link article__return-link--mobile" href="{{blog.url}}" > < Return to blog</a>
   </div>
 
-  {%- if blog.next_article or blog.previous_article -%}
+  {% comment %} {%- if blog.next_article or blog.previous_article -%}
     <div class="article__paginate">
       <base-button
         href="{{ blog.previous_article }}"
@@ -81,7 +86,8 @@
         {% unless blog.next_article %}:disabled="true"{% endunless %}>
       </base-button>
     </div>
-  {%- endif -%}
+  {%- endif -%} {% endcomment %}
+
 
   {%- if blog.comments_enabled? -%}
     <section class="article__comments-section">
@@ -189,3 +195,175 @@
     </section>
   {%- endif -%}
 </article>
+
+<style>
+  .article {
+    padding-top: var(--article-padding-top-mobile);
+    padding-bottom: var(--article-padding-bottom-mobile);
+  }
+
+  .article__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-0);
+  }
+
+  .article__intro .article__hero {
+    margin: var(--spacing-23) var(--spacing-0);
+    width: 100%;
+    max-width: none;
+    height: 240px;
+    overflow: hidden;
+    border-radius: var(--radius-medium);
+  }
+
+  .article__intro .article__hero-image {
+    position: static;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .article__intro .article__header-title {
+    text-align: left;
+  }
+
+  .article__intro .article__header-date {
+    margin: var(--spacing-0) var(--spacing-0) var(--spacing-4);
+    color: var(--color-light-black);
+    font-family: var(--font-family-sohne);
+    font-size: var(--font-size-sm);
+    font-style: normal;
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-100);
+    letter-spacing: var(--letter-spacing-uppercase-sm);
+    text-transform: uppercase;
+  }
+
+  .article__intro .article__header-title h1 {
+    margin: var(--spacing-0);
+    padding: var(--spacing-0);
+    color: var(--color-light-black);
+    font-family: var(--font-family-tiempos-headline);
+    font-size: 34px;
+    font-weight: var(--font-weight-light);
+    line-height: var(--line-height-34);
+    letter-spacing: var(--letter-spacing-fify-heading-tight);
+    text-transform: capitalize;
+  }
+
+  .article__content-wrapper {
+    padding-top: 55px;
+  }
+
+  @media (min-width: 650px) {
+    .article {
+      padding-top: var(--article-padding-top-desktop);
+      padding-bottom: var(--article-padding-bottom-desktop);
+    }
+
+    .article__intro {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-8);
+    }
+
+    .article__intro .article__hero {
+      flex: 0 0 60%;
+      height: 540px;
+      margin: var(--spacing-0);
+    }
+
+    .article__intro .article__header-title {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding-right: var(--spacing-87);
+    }
+
+    .article__intro .article__header-title h1 {
+      font-size: 34px;
+      line-height: var(--line-height-37);
+    }
+
+    .article__content-wrapper {
+      padding-top: 92px;
+    }
+
+    .article__intro--without-image .article__header-title {
+      max-width: var(--content-fifty-fifty-narrow);
+      padding-right: var(--spacing-0);
+    }
+  }
+
+  @media (min-width: 650px) and (max-width: 1195px) {
+    .article__intro .article__header-title {
+      padding-right: var(--spacing-8);
+    }
+  }
+
+  @media (min-width: 650px) and (max-width: 991px) {
+    .article__intro {
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--spacing-6);
+    }
+
+    .article__intro .article__hero {
+      flex-basis: auto;
+      height: clamp(320px, 70vw, 540px);
+    }
+
+    .article__intro .article__header-title {
+      padding-right: var(--spacing-0);
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Article template",
+  "settings": [
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Padding top desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Padding bottom desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 92,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top mobile",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 28,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom mobile",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "default": 92,
+      "unit": "px"
+    }
+  ]
+}
+{% endschema %}

@@ -1,148 +1,321 @@
-{%- paginate blog.articles by 6 -%}
-  <div class='blog'>
-    <div class='blog__top-section'>
-      <div class='blog__billboard'>
-        <div class='blog-banner'>
-          {% if section.settings.desktop_image != blank %}
-            <picture class='blog-banner__image'>
-              <source media='(min-width:768px)' srcset='{{section.settings.desktop_image | img_url: '1400x'}}'>
-              <source srcset='{{section.settings.mobile_image | img_url: '768x'}}'>
-              <img src='{{section.settings.desktop_image | img_url: '1400x'}}' alt='banner-image'>
-            </picture>
-          {% endif %}
-        </div>
-      </div>
-      <div class='blog__heading'>
-        <p class='blog__pre-heading'>Our Blog</p>
-        <h1 class='u-text-center blog__title'>
-          {%- if current_tags -%}
-            {{ blog.title | link_to: blog.url }}
-          {%- else -%}
-            {{ blog.title }}
-          {%- endif -%}
-        </h1>
-      </div>
-    </div>
-
-    <div class='blog__grid'>
-      {% if section.settings.featured_desktop_image != blank %}
-        <div class='blog__featured-post'>
-          {% if section.settings.featured_desktop_image != blank %}
-            <div class='blog__featured-post-image'>
-              <picture>
-                <source media='(min-width:1200px)' srcset='{{section.settings.featured_desktop_image | img_url: '1400x'}}'>
-                <source media='(min-width:375px)' srcset='{{section.settings.featured_mobile_image | img_url: '375x'}}'>
-                <img src='{{section.settings.featured_desktop_image | img_url: '1400x'}}' alt='{{section.settings.featured_desktop_image.alt | escape}}'>
-              </picture>
-            </div>
-          {% endif %}
-
-          <div class='blog__featured-post-text'>
-            {% if section.settings.article_title != blank %}
-              <h3>{{ section.settings.article_title }}</h3>
-            {% endif %}
-            {% if section.settings.article_text != blank %}
-              <p>{{ section.settings.article_text }}</p>
-            {% endif %}
-            {% if section.settings.article_url != blank %}
-              <div class='blog__featured--button-wrapper'>
-                <base-button href='{{section.settings.article_url}}' class='button--primary blog__featured-post-cta'>{{ section.settings.article_btn }}</base-button>
-              </div>
-            {% endif %}
-          </div>
-        </div>
-      {% endif %}
-
-      <div class='row small-up-1 medium-up-3 blog__posts'>
+{%- paginate blog.articles by 9 -%}
+  <section
+    class="blog"
+    data-section-id="{{ section.id }}"
+    style="
+      --blog-background: {{ section.settings.background_color }};
+      --blog-pagination-background: {{ section.settings.pagination_background_color }};
+      --blog-title-width-mobile: {{ section.settings.title_width_mobile }}px;
+      --blog-title-width-desktop: {{ section.settings.title_width_desktop }}px;
+      --blog-description-width-mobile: {{ section.settings.description_width_mobile }}px;
+      --blog-description-width-desktop: {{ section.settings.description_width_desktop }}px;
+      --blog-padding-top-mobile: {{ section.settings.padding_top_mobile }}px;
+      --blog-padding-bottom-mobile: {{ section.settings.padding_bottom_mobile }}px;
+      --blog-padding-top-desktop: {{ section.settings.padding_top_desktop }}px;
+      --blog-padding-bottom-desktop: {{ section.settings.padding_bottom_desktop }}px;
+    "
+  >
+    <div class="blog__grid page-width">
+      <div class="blog__posts">
         {%- for article in blog.articles -%}
-          <div class='column'>
-            <div class='blog__post'>
-              {%- if article.image -%}
-                <a class='blog__post-thumbnail' href='{{ article.url }}'>
-                  <img class='blog__post-image' src='{{ article.image | image_url: width: 702, height: 878, crop: 'center' }}' alt='{{ article.img.alt }}'>
-                </a>
-              {%- endif -%}
+          <article class="blog__post">
+            {%- if article.image -%}
+              <a class="blog__post-thumbnail" href="{{ article.url }}">
+                {{ article.image | image_url: width: 1000 | image_tag:
+                  class: 'blog__post-image',
+                  loading: 'lazy',
+                  widths: '320, 480, 640, 800, 1000',
+                  sizes: '(min-width: 768px) 33vw, 100vw',
+                  alt: article.image.alt | default: article.title
+                }}
+              </a>
+            {%- endif -%}
 
-              <div class='blog__post-wrapper'>
-                <h3 class='blog__post-title heading heading--4'>
-                  <a class='link--unstyled' href='{{ article.url }}'>{{ article.title }}</a>
-                </h3>
+            <div class="blog__post-wrapper">
+              <h2 class="blog__post-title">
+                <a class="link--unstyled" href="{{ article.url }}">{{ article.title | escape }}</a>
+              </h2>
 
-                <div class='blog__post-excerpt'>
-                  {%- if article.excerpt.size > 0 -%}
-                    {{ article.excerpt }}
-                  {%- else -%}
-                    <p>{{ article.content | strip_html | truncatewords: 10 }}</p>
-                  {%- endif -%}
-                </div>
-
-                <a href='{{ article.url }}' class='blog__post-link'>{{ 'blogs.article.learn_more' | t }}</a>
+              <div class="blog__post-excerpt">
+                {%- assign article_description = article.excerpt | default: article.content | strip_html | strip -%}
+                <p>{{ article_description }}</p>
               </div>
+
+              <a href="{{ article.url }}" class="blog__post-link">Read More</a>
             </div>
-          </div>
+          </article>
         {%- endfor -%}
       </div>
+
     </div>
-    <div class='blog__pagination'>
-      {%- if paginate.pages > 1 -%}
-        {%- include 'pagination' -%}
-      {%- endif -%}
-    </div>
-  </div>
+
+    {%- if paginate.pages > 1 -%}
+      <div class="blog__pagination">
+        {%- render 'pagination', paginate: paginate, numbered: true -%}
+      </div>
+    {%- endif -%}
+  </section>
 {%- endpaginate -%}
+
+<style>
+  #shopify-section-{{ section.id }} .blog {
+    background: var(--blog-background);
+  }
+
+  #shopify-section-{{ section.id }} .blog__grid {
+    padding-top: var(--blog-padding-top-mobile);
+    padding-bottom: var(--blog-padding-bottom-mobile);
+  }
+
+  #shopify-section-{{ section.id }} .blog__posts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  #shopify-section-{{ section.id }} .blog__post {
+    min-width: 0;
+  }
+
+  #shopify-section-{{ section.id }} .blog__post-thumbnail {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.5;
+    overflow: hidden;
+    background: var(--color-surface);
+  }
+
+  #shopify-section-{{ section.id }} .blog__post-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #shopify-section-{{ section.id }} .blog__post-wrapper {
+    padding: 0;
+  }
+
+  #shopify-section-{{ section.id }} .blog__post-title {
+    margin: 24px 0 4px;
+    color: #161412;
+    font-family: "Test Tiempos Headline", var(--font-family-tiempos-headline);
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 130%;
+    letter-spacing: -0.44px;
+    width: min(100%, var(--blog-title-width-mobile));
+  }
+
+  #shopify-section-{{ section.id }} .blog__post-excerpt,
+  #shopify-section-{{ section.id }} .blog__post-excerpt p,
+  #shopify-section-{{ section.id }} .blog__post-link {
+    margin: 0;
+    color: #161412;
+    font-family: "Sohne", var(--font-family-sohne);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 130%;
+  }
+
+  #shopify-section-{{ section.id }} .blog__post-excerpt {
+    display: -webkit-box;
+    min-height: 36.4px;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    width: min(100%, var(--blog-description-width-mobile));
+  }
+
+  #shopify-section-{{ section.id }} .blog__post-link {
+    display: inline-block;
+    margin-top: 8px;
+    text-decoration: underline;
+  }
+
+  #shopify-section-{{ section.id }} .blog__pagination {
+    margin: 27px 0;
+    padding: 20px 16px;
+    background: var(--blog-pagination-background);
+  }
+
+  #shopify-section-{{ section.id }} .blog__pagination .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  #shopify-section-{{ section.id }} .blog__pagination .pagination__page,
+  #shopify-section-{{ section.id }} .blog__pagination .pagination__ellipsis,
+  #shopify-section-{{ section.id }} .blog__pagination .pagination__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    color: #000;
+    text-align: center;
+    font-family: "Helvetica Now Display", Helvetica, Arial, sans-serif;
+    font-size: var(--Paragraph-2-Size, 13px);
+    font-style: normal;
+    font-weight: 400;
+    line-height: 18.2px;
+    text-decoration: none;
+  }
+
+  #shopify-section-{{ section.id }} .blog__pagination .pagination__page--active {
+    color: #fff;
+    background: #2c2929;
+  }
+
+  #shopify-section-{{ section.id }} .blog__pagination .pagination__arrow {
+    min-width: 28px;
+    color: #6f706f;
+  }
+
+  #shopify-section-{{ section.id }} .blog__pagination .pagination__arrow[aria-disabled="true"] {
+    opacity: 0.5;
+  }
+
+  #shopify-section-{{ section.id }} .blog__pagination .pagination__arrow svg {
+    width: 9px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+
+  @media (min-width: 768px) {
+    #shopify-section-{{ section.id }} .blog__grid {
+      padding-top: var(--blog-padding-top-desktop);
+      padding-bottom: var(--blog-padding-bottom-desktop);
+    }
+
+    #shopify-section-{{ section.id }} .blog__posts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 10px;
+      row-gap: 40px;
+    }
+
+    #shopify-section-{{ section.id }} .blog__post-title {
+      font-size: 24px;
+      letter-spacing: -0.264px;
+      width: min(100%, var(--blog-title-width-desktop));
+    }
+
+    #shopify-section-{{ section.id }} .blog__post-excerpt {
+      width: min(100%, var(--blog-description-width-desktop));
+    }
+  }
+</style>
 
 {% schema %}
 {
-  "name": "Blog Banner",
+  "name": "Blog posts",
   "settings": [
     {
-      "type": "image_picker",
-      "id": "desktop_image",
-      "label": "Please select desktop image",
-      "info": "1440 * 400 px .png/.jpg recommends"
+      "type": "color",
+      "id": "background_color",
+      "label": "Section background color",
+      "default": "#fefef8"
     },
     {
-      "type": "image_picker",
-      "id": "mobile_image",
-      "label": "Please select mobile image",
-      "info": "375 * 400 px .png/.jpg recommends"
+      "type": "color",
+      "id": "pagination_background_color",
+      "label": "Pagination background color",
+      "default": "#ffffff"
     },
     {
       "type": "header",
-      "content": "Featured Blog"
+      "content": "Desktop settings"
     },
     {
-      "type": "image_picker",
-      "id": "featured_desktop_image",
-      "label": "Please select desktop image",
-      "info": "530 * 517 px .png/.jpg recommends"
+      "type": "range",
+      "id": "title_width_desktop",
+      "label": "Title width",
+      "min": 100,
+      "max": 800,
+      "step": 10,
+      "unit": "px",
+      "default": 400
     },
     {
-      "type": "image_picker",
-      "id": "featured_mobile_image",
-      "label": "Please select mobile image",
-      "info": "315 * 390 px .png/.jpg recommends"
+      "type": "range",
+      "id": "description_width_desktop",
+      "label": "Description width",
+      "min": 100,
+      "max": 800,
+      "step": 10,
+      "unit": "px",
+      "default": 400
     },
     {
-      "type": "text",
-      "id": "article_title",
-      "label": "please enter featured article title"
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Blog grid padding top",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 40
     },
     {
-      "type": "text",
-      "id": "article_text",
-      "label": "Please enter article body text"
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Blog grid padding bottom",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 40
     },
     {
-      "type": "url",
-      "id": "article_url",
-      "label": "Please enter article url"
+      "type": "header",
+      "content": "Mobile settings"
     },
     {
-      "type": "text",
-      "id": "article_btn",
-      "label": "Please enter cta text",
-      "default": "Read More"
+      "type": "range",
+      "id": "title_width_mobile",
+      "label": "Title width",
+      "min": 100,
+      "max": 800,
+      "step": 10,
+      "unit": "px",
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "description_width_mobile",
+      "label": "Description width",
+      "min": 100,
+      "max": 800,
+      "step": 10,
+      "unit": "px",
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Blog grid padding top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Blog grid padding bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 32
     }
   ]
 }

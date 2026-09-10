@@ -62,6 +62,7 @@
             "overlay_opacity": 0,
             "mobile_text_position_vertical": "center",
             "mobile_text_position_horizontal": "flex-start",
+            "mobile_text_align": "left",
             "mobile_overlay_color": "",
             "mobile_overlay_opacity": 0,
             "mobile_hide_content_bg": false
@@ -130,7 +131,7 @@
       "name": "Rich Text",
       "settings": {
         "eyebrow": "",
-        "heading": "<p>Enhancing lives and livelihoods</p>",
+        "heading": "<p>Enhancing Lives and Livelihoods</p>",
         "body": "<p>The foundation works across 669 villages in the states of Rajasthan and Uttar Pradesh, many of which are home to our artisans. The ability to earn an income through partnerships with businesses like Enkay is a life-changing opportunity for these individuals, but it is only the beginning. They also need access to educational, social and healthcare services in order to truly thrive - and can be in short supply in India's rural areas.</p>",
         "title_font_size_desktop": 42,
         "title_font_size_mobile": 40,
@@ -410,6 +411,7 @@
             "overlay_opacity": 0,
             "mobile_text_position_vertical": "center",
             "mobile_text_position_horizontal": "flex-start",
+            "mobile_text_align": "left",
             "mobile_overlay_color": "",
             "mobile_overlay_opacity": 0,
             "mobile_hide_content_bg": false
@@ -569,11 +571,11 @@
             "mobile_title_size": 40,
             "desktop_title_width": 760,
             "mobile_title_width": 420,
-            "title_color": "#FEFDFB",
+            "title_color": "#fefdfb",
             "body_text": "<p>Be a part of our journey of inclusivity and help rural India grow.</p>",
             "description_max_width": 260,
             "mobile_description_max_width": 410,
-            "body_text_color": "#FEFDFB",
+            "body_text_color": "#fefdfb",
             "desktop_body_size": 14,
             "mobile_body_size": 14,
             "body_content_overlay_color": "",
@@ -596,6 +598,7 @@
             "overlay_opacity": 0,
             "mobile_text_position_vertical": "center",
             "mobile_text_position_horizontal": "flex-start",
+            "mobile_text_align": "left",
             "mobile_overlay_color": "",
             "mobile_overlay_opacity": 0,
             "mobile_hide_content_bg": false

@@ -8,6 +8,15 @@
 {%- capture _slides -%}
   [
     {%- for block in hero_slide_blocks -%}
+      {%- liquid
+        assign hosted_video_source = blank
+        if block.settings.hosted_video != blank
+          assign hosted_video_source = block.settings.hosted_video.sources | where: 'format', 'mp4' | first
+          if hosted_video_source == blank
+            assign hosted_video_source = block.settings.hosted_video.sources.first
+          endif
+        endif
+      -%}
       {
         "background_image": {{ block.settings.background_image | json }},
         "background_image_alt":{{ block.settings.background_image_alt | json }},
@@ -43,9 +52,11 @@
           alt: block.settings.background_image_alt,
           aspect_ratio: block.settings.aspect_ratio
         %},
-        "video_url_text": {% if block.settings.hosted_video != blank %}{{ block.settings.hosted_video.sources.first.url | json }}{% else %}{{ block.settings.video_url_text | json }}{% endif %}
+        "video_url_text": {% if hosted_video_source != blank %}{{ hosted_video_source.url | json }}{% else %}{{ block.settings.video_url_text | json }}{% endif %},
+        "video_mime_type": {% if hosted_video_source != blank %}{{ hosted_video_source.mime_type | json }}{% elsif block.settings.video_url_text != blank %}"video/mp4"{% else %}null{% endif %},
+        "video_poster": {% if block.settings.hosted_video.preview_image != blank %}{{ block.settings.hosted_video.preview_image | image_url: width: 2000 | json }}{% elsif block.settings.background_image != blank %}{{ block.settings.background_image | image_url: width: 2000 | json }}{% else %}null{% endif %}
         {% if block.settings.video_url != blank %}
-          "video": {% render 'json--video-media-object',
+          ,"video": {% render 'json--video-media-object',
             video_url: block.settings.video_url,
             image: block.settings.background_image,
             alt: block.settings.background_image_alt,
@@ -481,9 +492,11 @@
     height: {{ section.settings.desktop_height }}px;
   }
   #shopify-section-{{ section.id }} .hero__media img,
+  #shopify-section-{{ section.id }} img.hero__media,
   #shopify-section-{{ section.id }} .hero__media picture {
     width: 100%;
     object-fit: cover;
+    object-position: center;
   }
   #shopify-section-{{ section.id }} .hero__content {
     width: min(100%, {{ section.settings.content_max_width }}px) !important;

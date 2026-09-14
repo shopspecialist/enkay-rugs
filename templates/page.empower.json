@@ -61,8 +61,8 @@
             "overlay_color": "",
             "overlay_opacity": 0,
             "mobile_text_position_vertical": "center",
-            "mobile_text_position_horizontal": "flex-start",
-            "mobile_text_align": "left",
+            "mobile_text_position_horizontal": "center",
+            "mobile_text_align": "center",
             "mobile_overlay_color": "",
             "mobile_overlay_opacity": 0,
             "mobile_hide_content_bg": false
@@ -410,8 +410,8 @@
             "overlay_color": "",
             "overlay_opacity": 0,
             "mobile_text_position_vertical": "center",
-            "mobile_text_position_horizontal": "flex-start",
-            "mobile_text_align": "left",
+            "mobile_text_position_horizontal": "center",
+            "mobile_text_align": "center",
             "mobile_overlay_color": "",
             "mobile_overlay_opacity": 0,
             "mobile_hide_content_bg": false
@@ -597,8 +597,8 @@
             "overlay_color": "",
             "overlay_opacity": 0,
             "mobile_text_position_vertical": "center",
-            "mobile_text_position_horizontal": "flex-start",
-            "mobile_text_align": "left",
+            "mobile_text_position_horizontal": "center",
+            "mobile_text_align": "center",
             "mobile_overlay_color": "",
             "mobile_overlay_opacity": 0,
             "mobile_hide_content_bg": false

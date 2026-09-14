@@ -17,6 +17,7 @@
     --fifty-fifty-heading-size-desktop: {{ section.settings.heading_size_desktop }}px;
     --fifty-fifty-heading-size-mobile: {{ section.settings.heading_size_mobile }}px;
     --fifty-fifty-content-max-width: {{ section.settings.content_max_width }}px;
+    --fifty-fifty-video-aspect-ratio: {{ section.settings.hosted_video.aspect_ratio | default: 1.777777 }};
   "
 >
   {% if section.settings.section_heading != blank %}
@@ -24,7 +25,7 @@
   {% endif %}
 
   <div class="fifty-fifty__wrapper page-width{% if section.settings.outlined_box %} fifty-fifty__wrapper--outline-box{% endif %}" >
-    <div class="fifty-fifty__column fifty-fifty__column--media{% if section.settings.hosted_video != blank and section.settings.desktop_image != blank %} fifty-fifty__column--multiple-media{% endif %} {{ section.settings.media_width }} {{ section.settings.media_aligment }}">
+    <div class="fifty-fifty__column fifty-fifty__column--media{% if section.settings.hosted_video != blank and section.settings.desktop_image != blank %} fifty-fifty__column--multiple-media{% elsif section.settings.hosted_video != blank %} fifty-fifty__column--video-only{% endif %} {{ section.settings.media_width }} {{ section.settings.media_aligment }}">
       {% if section.settings.hosted_video != blank %}
         {{ section.settings.hosted_video | video_tag:
           class: 'fifty-fifty__media',
@@ -133,6 +134,11 @@
     height: 100%;
     object-fit: cover;
     border: var(--spacing-0);
+  }
+
+  /* Keep the complete video frame visible so captions near its edges are not cropped. */
+  [data-section-id="{{ section.id }}"] video.fifty-fifty__media {
+    object-fit: contain;
   }
 
   [data-section-id="{{ section.id }}"] .fifty-fifty__column--multiple-media {
@@ -437,6 +443,13 @@
     [data-section-id="{{ section.id }}"] .fifty-fifty__column--copy {
       padding-left: var(--spacing-8);
     }
+  }
+
+  /* Match video-only players to the source ratio: no cropping and no letterboxing. */
+  [data-section-id="{{ section.id }}"] .fifty-fifty__column--media.fifty-fifty__column--video-only {
+    height: auto;
+    aspect-ratio: var(--fifty-fifty-video-aspect-ratio);
+    align-self: flex-start;
   }
 </style>
 

@@ -1130,6 +1130,8 @@
                 content_top_mobile: Number,
                 content_below: Boolean,
                 video_url_text: String,
+                video_mime_type: String,
+                video_poster: String,
               },
             ];
           },
@@ -8478,7 +8480,7 @@
                             {
                               staticClass: "hero__media hero__media-video",
                               attrs: {
-                                poster: e.background_image,
+                                poster: e.video_poster,
                                 autoplay: "true",
                                 muted: "true",
                                 loop: "true",
@@ -8486,7 +8488,14 @@
                               },
                               domProps: { muted: !0 },
                             },
-                            [i("source", { attrs: { src: e.video_url_text } })]
+                            [
+                              i("source", {
+                                attrs: {
+                                  src: e.video_url_text,
+                                  type: e.video_mime_type,
+                                },
+                              }),
+                            ]
                           )
                         : i("img", {
                             staticClass: "hero__media",

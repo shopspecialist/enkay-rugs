@@ -102,6 +102,8 @@
             "title_italic_line": "",
             "desktop_title_size": 67,
             "mobile_title_size": 40,
+            "desktop_title_width": 760,
+            "mobile_title_width": 290,
             "title_color": "#fefdfb",
             "body_text": "<p>Lorem ipsum dolor sit amet consectetur. Nec a habitant fermentum lacus elit. Nascetur hendrerit a urna nunc.</p>",
             "description_max_width": 760,
@@ -128,7 +130,8 @@
             "overlay_color": "",
             "overlay_opacity": 0,
             "mobile_text_position_vertical": "center",
-            "mobile_text_position_horizontal": "flex-start",
+            "mobile_text_position_horizontal": "center",
+            "mobile_text_align": "center",
             "mobile_overlay_color": "",
             "mobile_overlay_opacity": 0,
             "mobile_hide_content_bg": false
@@ -178,6 +181,8 @@
         "eyebrow": "",
         "heading": "",
         "body": "<p>The first is the story of over 90 pairs of hands working together to craft a work of art that’s as beautiful as it is enduring. Carding, combing, spinning, knotting, finishing—our artisans carry out each moment of creation by hand, because hand-crafting is the only way we know to create the perfect marriage of softness and durability. <br/><br/>Another is the story of the lasting impact we seek to have on the lives of 40,000 artisans in our network. As a young man, my father, N. K. Chaudhary, sought to live a life of greater meaning. He found it among the hand-weavers of India and designed a transformative business model that eliminated middlemen. With that act, he elevated wages for the weavers he’d come to call family and created a direct link between maker and market. Today, my family and I continue the work he began almost fifty years ago: direct from our artisans, directly to you, to make a difference.<br/><br/>The last story is yours. Each Enkay rug begins its journey in the hands of artisans whose names and families we know, borne of rare wools from growers whose values we share. But the journey doesn’t end there. Hand-crafted for life means hand-crafted for your life, to become a part of your story in the same way that you have become a part of ours. <br/><br/>Asha Chaudhary <br/>Founder and CEO</p>",
+        "title_font_size_desktop": 26,
+        "title_font_size_mobile": 24,
         "body_font_size_desktop": 19,
         "body_font_size_mobile": 16,
         "alignment": "left",
@@ -415,7 +420,7 @@
       "name": "Design Stories Carousel",
       "settings": {
         "heading": "<p>The Enkay <em>Difference</em></p>",
-        "background_color": "#F2EDE3",
+        "background_color": "#f2ede3",
         "autoplay": true,
         "autoplay_delay": 4,
         "padding_top_desktop": 104,

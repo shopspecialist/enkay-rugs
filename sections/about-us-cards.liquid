@@ -1,5 +1,5 @@
 <section
-  class="about-us-cards"
+  class="about-us-cards{% if section.settings.show_full_description %} about-us-cards--show-full-description{% endif %}"
   data-section-id="{{ section.id }}"
   {% render 'section-id' %}
   style="
@@ -155,6 +155,13 @@
     line-clamp: 2;
   }
 
+  #shopify-section-{{ section.id }} .about-us-cards--show-full-description .about-us-card__description {
+    display: block;
+    overflow: visible;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+  }
+
   #shopify-section-{{ section.id }} .about-us-card__link {
     display: inline-block;
     margin-top: 8px;
@@ -215,6 +222,13 @@
       "id": "background_color",
       "label": "Background color",
       "default": "#fefef8"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_full_description",
+      "label": "Show full descriptions",
+      "info": "When disabled, descriptions are limited to two lines.",
+      "default": false
     },
     {
       "type": "range",
